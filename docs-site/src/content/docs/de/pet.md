@@ -44,6 +44,9 @@ Wähle das Feld **Blubs** oben links im Zimmer deines Haustiers, um den Shop zu 
 - Unter **Für dein Haustier** findest du eine Fellfarbe (**Schneeweißes Fell**) und einen Schal (**Roter Schal**). Dein Haustier kann beides tragen.
 - Der **Schmuckstein für den Napf** sitzt auf dem Futternapf. Du brauchst zuerst den Futternapf und ein höheres Level.
 - Den **Hundeknochen** gibt es nur für Hunde.
+- **Weitere Fellfarben, Schals und Dinge fürs Zimmer** kommen mit dem Level. Auf jedem Level von 1 bis 20 wartet etwas Neues. Die goldenen Dinge gibt es erst auf Level 20.
+- **Spielzeug** gibt es für jede Tierart einzeln: ein Wollknäuel für die Katze, einen Tannenzapfen für den Fuchs, einen Honigtopf für den Bären und eine Glitzerkugel für den Schleim.
+- **Designs zu deinen Erfolgen:** Jedes Abzeichen, das du dir verdienst, schaltet ein Design für Wand und Boden frei, nämlich das Muster der Serie in der Farbe des Abzeichens. Zehn Schritte schalten zum Beispiel grüne Fußspuren frei. Die einfarbigen Wandfarben kommen mit dem Level.
 - **Eine vierte Mahlzeit am Tag** (ab Level 5) und **eine fünfte Mahlzeit am Tag** (ab Level 10) erhöhen die Zahl der Mahlzeiten, bis dein Haustier satt ist. Das gilt dauerhaft und ohne Zeitlimit.
 
 ## Das Inventar

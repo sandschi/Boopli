@@ -44,6 +44,9 @@ Kies het veld **Blubs** linksboven in de kamer van je huisdier om de winkel te o
 - Onder **Voor je huisdier** vind je een vachtkleur (**Sneeuwwitte vacht**) en een sjaal (**Rode sjaal**) die je huisdier kan dragen.
 - De **Edelsteen voor het voerbakje** zit op het voerbakje. Je hebt eerst het voerbakje en een hoger level nodig.
 - Het **Hondenbot** is alleen voor honden.
+- **Meer vachtkleuren, sjaals en spullen voor de kamer** komen met het level. Op elk level van 1 tot 20 wacht er iets nieuws. De gouden spullen kun je pas op level 20 krijgen.
+- **Speelgoed** is er voor elke diersoort apart: een bol wol voor de kat, een dennenappel voor de vos, een honingpot voor de beer en een glitterbal voor het slijm.
+- **Ontwerpen bij je prestaties:** elke medaille die je verdient ontgrendelt één ontwerp voor de muur en de vloer, namelijk het patroon van de reeks in de kleur van de medaille. Tien stappen ontgrendelen bijvoorbeeld groene voetsporen. De effen muurkleuren komen met het level.
 - **Een vierde maaltijd per dag** (vanaf level 5) en **een vijfde maaltijd per dag** (vanaf level 10) verhogen het aantal maaltijden dat je huisdier kan eten. Ze blijven altijd werken, zonder timer.
 
 ## Je voorraad

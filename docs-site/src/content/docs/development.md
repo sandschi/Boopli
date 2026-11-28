@@ -28,7 +28,10 @@ A shop item is data: one row in `SHOP_ITEMS` in `engine.py` (price, kind, level 
 | Something that stands in the room | one row in `ROOM_ITEMS`: its picture and a spot (`SPOTS`) |
 | Something that sits on another item (a gem on a bowl) | a row in `ROOM_ITEMS` with `attach` and the item it sits on |
 | Something for one kind of pet only | `species` on its row |
-| A pet's fur colour or a scarf | one entry in `PET_FUR` or `PET_NECK` |
+| A pet's fur colour or a scarf | one entry in `PET_FUR` or `PET_NECK` (a striped scarf is two colours, `"#scarf\|#stripes"`) |
+| What an achievement unlocks | a design: one entry in `DESIGN_PAINT` (`design-art.ts`, a motif for each series and a colour for each tier) and one row in `SHOP_ITEMS` with `achievement=` |
+
+Unlocks follow one rule: an achievement unlocks exactly one design (a room pattern in a tier colour), and everything else unlocks by level, so that every level from 1 to 20 gives something. A gold item that hangs on no achievement sits at `GOLD_LEVEL` (20). A test checks all of this.
 
 To look at every item at a glance, run the check page. It is for development only and is not part of the panel:
 

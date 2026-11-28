@@ -509,8 +509,38 @@ def test_the_first_step_reaches_the_first_tier_and_nothing_breaks():
 def test_every_item_that_hangs_on_an_achievement_names_one_that_exists():
     known = {a.id for a in engine.ACHIEVEMENTS}
     bound = [i for i in engine.SHOP_ITEMS if i.achievement]
-    assert {i.id for i in bound} >= {"color_grey", "color_green", "color_blue", "color_purple", "color_gold"}
     assert all(i.achievement in known for i in bound)
+
+
+def test_every_achievement_unlocks_exactly_one_design_and_nothing_else_does():
+    bound = [i for i in engine.SHOP_ITEMS if i.achievement]
+    # 5 series x 5 tiers and the three one-offs, one design each, for the wall and the floor
+    assert len(bound) == len(engine.ACHIEVEMENTS) == 28
+    assert {i.achievement for i in bound} == {a.id for a in engine.ACHIEVEMENTS}
+    assert all(i.kind == engine.KIND_PATTERN and i.id.startswith("design_") and not i.min_level > 1 for i in bound)
+    assert [i.price for i in bound if i.id.startswith("design_steps_")] == list(engine.DESIGN_PRICES)
+    # the plain wall colours are level items now, not achievement items
+    plain = [i for i in engine.SHOP_ITEMS if i.kind == engine.KIND_COLOR]
+    assert plain and all(not i.achievement for i in plain)
+
+
+def test_every_level_from_1_to_20_unlocks_something():
+    unlocked = {i.min_level for i in engine.SHOP_ITEMS if not i.achievement}
+    assert set(range(1, 21)) <= unlocked
+    assert max(unlocked) == engine.GOLD_LEVEL
+
+
+def test_gold_items_that_hang_on_no_achievement_sit_at_the_gold_level():
+    gold = [i for i in engine.SHOP_ITEMS if "gold" in i.id and not i.achievement]
+    assert {i.id for i in gold} == {"color_gold", "scarf_gold", "fur_gold"}
+    assert all(i.min_level == engine.GOLD_LEVEL for i in gold)
+
+
+def test_every_attachment_names_an_item_that_exists_and_every_requirement_too():
+    ids = {i.id for i in engine.SHOP_ITEMS}
+    assert all(i.attach_to in ids for i in engine.SHOP_ITEMS if i.attach_to)
+    assert all(i.requires in ids for i in engine.SHOP_ITEMS if i.requires)
+    assert len(ids) == len(engine.SHOP_ITEMS)
 
 
 def test_the_one_offs_are_counted_and_reached():

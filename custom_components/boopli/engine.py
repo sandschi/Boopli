@@ -1107,6 +1107,10 @@ class ShopItem:
     food: str = ""  # for food: its size
 
 
+GOLD_LEVEL = 20  # the level of every gold item that does not hang on an achievement
+DESIGN_PRICES = (20, 20, 30, 40, 150)  # a design of an achievement series, one price for each tier (in the order of TIERS)
+ONE_OFF_DESIGN_PRICE = 60  # the design of a one-off achievement
+
 SHOP_ITEMS: tuple[ShopItem, ...] = (
     ShopItem("water_bowl", KIND_EXTRA, 30, min_level=1),
     ShopItem("food_bowl", KIND_EXTRA, 40, min_level=2),
@@ -1117,17 +1121,47 @@ SHOP_ITEMS: tuple[ShopItem, ...] = (
     ShopItem("pattern_stars", KIND_PATTERN, 30, min_level=4),
     ShopItem("pattern_waves", KIND_PATTERN, 40, min_level=6),
     ShopItem("pattern_checks", KIND_PATTERN, 40, min_level=8),
-    # One colour for each tier of the steps series, unlocked by reaching it (grey, green, blue, purple, gold).
-    ShopItem("color_grey", KIND_COLOR, 20, achievement=achievement_id("steps", TIER_COMMON)),
-    ShopItem("color_green", KIND_COLOR, 20, achievement=achievement_id("steps", TIER_UNCOMMON)),
-    ShopItem("color_blue", KIND_COLOR, 30, achievement=achievement_id("steps", TIER_RARE)),
-    ShopItem("color_purple", KIND_COLOR, 40, achievement=achievement_id("steps", TIER_EPIC)),
-    ShopItem("color_gold", KIND_COLOR, 150, achievement=achievement_id("steps", TIER_LEGENDARY)),
+    # The plain wall colours come with the pet's level (the grey to gold of the achievement tiers). Every gold
+    # item that does not hang on an achievement sits at level 20.
+    ShopItem("color_grey", KIND_COLOR, 20, min_level=2),
+    ShopItem("color_green", KIND_COLOR, 20, min_level=4),
+    ShopItem("color_blue", KIND_COLOR, 30, min_level=8),
+    ShopItem("color_purple", KIND_COLOR, 40, min_level=10),
+    ShopItem("color_gold", KIND_COLOR, 150, min_level=GOLD_LEVEL),
     # The first items of the modular shop, one for each kind of thing the shop can hold (issue #14).
     ShopItem("dog_bone", KIND_EXTRA, 40, species="dog"),  # an item of one pet kind
     ShopItem("bowl_gem", KIND_EXTRA, 120, min_level=5, attach_to="food_bowl"),  # sits on another item
     ShopItem("scarf_red", KIND_WEAR, 50, min_level=2),  # what the pet wears
     ShopItem("fur_snow", KIND_FUR, 60, min_level=3),  # the pet's fur colour
+    # More content (issue #51): every level from 1 to 20 unlocks something.
+    ShopItem("toy_yarn", KIND_EXTRA, 40, min_level=3, species="cat"),
+    ShopItem("toy_cone", KIND_EXTRA, 40, min_level=3, species="fox"),
+    ShopItem("toy_honey", KIND_EXTRA, 40, min_level=3, species="bear"),
+    ShopItem("toy_glitter", KIND_EXTRA, 40, min_level=3, species="slime"),
+    ShopItem("fur_ginger", KIND_FUR, 60, min_level=5),
+    ShopItem("scarf_blue", KIND_WEAR, 50, min_level=6),
+    ShopItem("wall_picture", KIND_EXTRA, 60, min_level=7),
+    ShopItem("fur_cocoa", KIND_FUR, 60, min_level=9),
+    ShopItem("scarf_green", KIND_WEAR, 60, min_level=10),
+    ShopItem("plant", KIND_EXTRA, 70, min_level=11),
+    ShopItem("fur_mint", KIND_FUR, 80, min_level=12),
+    ShopItem("wall_clock", KIND_EXTRA, 60, min_level=13),
+    ShopItem("bed_pillow", KIND_EXTRA, 90, min_level=14, attach_to="bed"),
+    ShopItem("fur_rose", KIND_FUR, 80, min_level=15),
+    ShopItem("fur_charcoal", KIND_FUR, 60, min_level=16),
+    ShopItem("scarf_striped", KIND_WEAR, 70, min_level=17),
+    ShopItem("bowl_flower", KIND_EXTRA, 80, min_level=18, attach_to="water_bowl"),
+    ShopItem("fur_midnight", KIND_FUR, 120, min_level=19),
+    ShopItem("scarf_gold", KIND_WEAR, 200, min_level=GOLD_LEVEL),
+    ShopItem("fur_gold", KIND_FUR, 200, min_level=GOLD_LEVEL),
+    # One design for each tier of each series (a pattern of the series in the colour of the tier) and one for
+    # each one-off. Each is unlocked by its own achievement and by nothing else; it fits the wall and the floor.
+    *(
+        ShopItem(f"design_{series}_{tier}", KIND_PATTERN, price, achievement=achievement_id(series, tier))
+        for series, _stat, _targets in SERIES
+        for tier, price in zip(TIERS, DESIGN_PRICES)
+    ),
+    *(ShopItem(f"design_{name}", KIND_PATTERN, ONE_OFF_DESIGN_PRICE, achievement=name) for name, _stat in SINGLE_ACHIEVEMENTS),
     ShopItem("meal_4", KIND_UPGRADE, 300, min_level=5, effect=EFFECT_MEALS, effect_value=1),
     ShopItem("meal_5", KIND_UPGRADE, 800, min_level=10, effect=EFFECT_MEALS, effect_value=1, requires="meal_4"),
     ShopItem("food_small", KIND_FOOD, FOOD[FOOD_SMALL][0], food=FOOD_SMALL),

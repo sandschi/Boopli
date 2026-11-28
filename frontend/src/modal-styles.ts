@@ -40,6 +40,7 @@ export const modalStyles = css`
     min-height: 0;
   }
   .head {
+    flex: none;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -90,6 +91,7 @@ export const modalStyles = css`
     white-space: nowrap;
   }
   .cats {
+    flex: none; /* a low window shrinks the list below, never the tabs */
     display: flex;
     gap: 6px;
     padding: 10px 12px 0;
@@ -246,6 +248,7 @@ export const modalStyles = css`
   }
   /* The bar at the bottom: what is chosen, and what to do with it. */
   .detail {
+    flex: none;
     display: flex;
     align-items: center;
     gap: 12px;

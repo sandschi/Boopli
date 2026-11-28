@@ -73,9 +73,16 @@ export interface NeckAt {
   w: number;
 }
 
-/** A scarf around the neck with one end hanging down. Drawn before the head, so the chin lies over it. `color` empty = no scarf. */
-export function scarfArt(color: string | undefined, at: NeckAt): SVGTemplateResult {
-  if (!color) return svg``;
+/** A scarf's colours: "#rrggbb" for a plain scarf, "#rrggbb|#rrggbb" for a striped one (the scarf and its stripes). */
+export function splitScarf(colors: string): { color: string; stripe: string } {
+  const [color, stripe = ""] = colors.split("|");
+  return { color, stripe };
+}
+
+/** A scarf around the neck with one end hanging down. Drawn before the head, so the chin lies over it. `colors` empty = no scarf. */
+export function scarfArt(colors: string | undefined, at: NeckAt): SVGTemplateResult {
+  if (!colors) return svg``;
+  const { color, stripe } = splitScarf(colors);
   const l = at.x - at.w / 2;
   const r = at.x + at.w / 2;
   const y = at.y;
@@ -83,7 +90,7 @@ export function scarfArt(color: string | undefined, at: NeckAt): SVGTemplateResu
   return svg`<g class="scarf">
     <path d="M${at.x + at.w * 0.12} ${y + 8} L${at.x + at.w * 0.12 + 3} ${y + 30} L${at.x + at.w * 0.12 + 16} ${y + 27} L${at.x + at.w * 0.12 + 12} ${y + 5} Z" fill=${dark} stroke=${INK} stroke-width="3" stroke-linejoin="round"/>
     <path d="M${l} ${y - 6} Q${at.x} ${y + 10} ${r} ${y - 6} L${r - 2} ${y + 6} Q${at.x} ${y + 22} ${l + 2} ${y + 6} Z" fill=${color} stroke=${INK} stroke-width="3" stroke-linejoin="round"/>
-    <path d="M${l + at.w * 0.28} ${y + 2} L${l + at.w * 0.3} ${y + 14} M${l + at.w * 0.5} ${y + 5} L${l + at.w * 0.5} ${y + 17} M${l + at.w * 0.72} ${y + 2} L${l + at.w * 0.7} ${y + 14}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M${l + at.w * 0.28} ${y + 2} L${l + at.w * 0.3} ${y + 14} M${l + at.w * 0.5} ${y + 5} L${l + at.w * 0.5} ${y + 17} M${l + at.w * 0.72} ${y + 2} L${l + at.w * 0.7} ${y + 14}" fill="none" stroke=${stripe || "#fff"} stroke-width=${stripe ? 4 : 2.4} stroke-linecap="round" opacity=${stripe ? 1 : 0.55}/>
   </g>`;
 }
 
