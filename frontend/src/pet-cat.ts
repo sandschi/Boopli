@@ -63,24 +63,24 @@ function eyes(mood: Mood): SVGTemplateResult {
 }
 
 function mouth(mood: Mood): SVGTemplateResult {
-  const line = svg`<path d="M100 95 V98" stroke=${EYE} stroke-width="2.8" stroke-linecap="round"/>`;
+  const line = svg`<path d="M100 95 V98" stroke=${EYE_LINE} stroke-width="2.8" stroke-linecap="round"/>`;
   switch (mood) {
     case "happy":
-      return svg`${line}<path d="M91 99 Q100 114 109 99 Z" fill=${DARK} stroke=${EYE} stroke-width="2.8" stroke-linejoin="round"/>
+      return svg`${line}<path d="M91 99 Q100 114 109 99 Z" fill=${DARK} stroke=${EYE_LINE} stroke-width="2.8" stroke-linejoin="round"/>
         <path d="M95 106 Q100 101 105 106 Q100 111 95 106 Z" fill="#FF7FA3"/>`;
     case "sleepy":
-      return svg`${line}<ellipse cx="100" cy="104" rx="3.2" ry="2.6" fill=${EYE}/>`;
+      return svg`${line}<ellipse cx="100" cy="104" rx="3.2" ry="2.6" fill=${EYE_LINE}/>`;
     case "sad":
-      return svg`${line}<path d="M92 107 Q100 99 108 107" fill="none" stroke=${EYE} stroke-width="3" stroke-linecap="round"/>`;
+      return svg`${line}<path d="M92 107 Q100 99 108 107" fill="none" stroke=${EYE_LINE} stroke-width="3" stroke-linecap="round"/>`;
     case "hibernating":
-      return svg`${line}<path d="M95 101 Q100 105 105 101" fill="none" stroke=${EYE} stroke-width="3" stroke-linecap="round"/>`;
+      return svg`${line}<path d="M95 101 Q100 105 105 101" fill="none" stroke=${EYE_LINE} stroke-width="3" stroke-linecap="round"/>`;
     default:
-      return svg`${line}<path d="M92 100 Q96 106 100 98 Q104 106 108 100" fill="none" stroke=${EYE} stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+      return svg`${line}<path d="M92 100 Q96 106 100 98 Q104 106 108 100" fill="none" stroke=${EYE_LINE} stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
 }
 
 function whiskers(): SVGTemplateResult {
-  return svg`<g class="whiskers" fill="none" stroke=${EYE} stroke-width="2" stroke-linecap="round" opacity="0.85">
+  return svg`<g class="whiskers" fill="none" stroke=${EYE_LINE} stroke-width="2" stroke-linecap="round" opacity="0.85">
     <path d="M68 92 L34 84"/><path d="M68 97 L32 98"/><path d="M70 102 L38 112"/>
     <path d="M132 92 L166 84"/><path d="M132 97 L168 98"/><path d="M130 102 L162 112"/>
   </g>`;
@@ -136,7 +136,7 @@ export function catSvg(mood: Mood, options: CatOptions = {}): SVGTemplateResult 
       <path d="M62 70 C62 60 70 54 82 52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.14"/>
       ${whiskers()} ${eyes(mood)}
       <path d="M94.5 89 L105.5 89 L100 96 Z" fill=${NOSE} stroke=${NOSE} stroke-width="2" stroke-linejoin="round"/>
-      ${moment === "wake" ? svg`<path d="M100 95 V98" stroke=${EYE} stroke-width="2.8" stroke-linecap="round"/>` : mouth(mood)}
+      ${moment === "wake" ? svg`<path d="M100 95 V98" stroke=${EYE_LINE} stroke-width="2.8" stroke-linecap="round"/>` : mouth(mood)}
       ${sleepBubble(mood)}
       ${options.neck ? svg`` : svg`<g><path d="M100 121 L80 112 L80 130 Z" fill=${BOW} stroke=${BOW_DARK} stroke-width="2.4" stroke-linejoin="round"/>
         <path d="M100 121 L120 112 L120 130 Z" fill=${BOW} stroke=${BOW_DARK} stroke-width="2.4" stroke-linejoin="round"/>
