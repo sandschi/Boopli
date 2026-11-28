@@ -44,6 +44,9 @@ Sélectionne le champ **Blubs** en haut à gauche de la pièce de ton animal pou
 - Sous **Pour ton animal**, tu trouves une couleur de pelage (**Pelage blanc neige**) et une écharpe (**Écharpe rouge**) que ton animal peut porter.
 - La **Gemme pour la gamelle** se pose sur la gamelle. Il te faut d’abord la gamelle et un niveau plus élevé.
 - L’article **Os pour chien** est réservé aux chiens.
+- **D’autres couleurs de pelage, écharpes et objets pour la pièce** arrivent avec le niveau. Il y a quelque chose de nouveau à chaque niveau, de 1 à 20, et les objets dorés t’attendent au niveau 20.
+- **Les jouets** sont propres à chaque sorte d’animal : une pelote de laine pour le chat, une pomme de pin pour le renard, un pot de miel pour l’ours et une boule à paillettes pour le slime.
+- **Des motifs pour tes succès :** chaque insigne que tu gagnes débloque un motif pour le mur et le sol, celui de sa série, dans la couleur de l’insigne. Dix étapes débloquent par exemple des empreintes vertes. Les couleurs unies pour le mur arrivent avec le niveau.
 - **Un quatrième repas par jour** (à partir du niveau 5) et **un cinquième repas par jour** (à partir du niveau 10) augmentent le nombre de repas que ton animal peut prendre. Ces améliorations restent actives sans limite de temps.
 
 ## L’inventaire

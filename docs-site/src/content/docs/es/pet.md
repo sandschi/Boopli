@@ -44,6 +44,9 @@ Selecciona el campo **Blubs** en la parte superior izquierda de la habitación d
 - En **Para tu mascota** encontrarás un color de pelaje (**Pelaje blanco nieve**) y una bufanda (**Bufanda roja**) que puede llevar tu mascota.
 - La **Gema para el cuenco** va sobre el cuenco de comida. Primero necesitas el cuenco y un nivel más alto.
 - El **Hueso para perro** es solo para perros.
+- **Más colores de pelaje, bufandas y cosas para la habitación** llegan con el nivel. Hay algo nuevo en cada nivel, del 1 al 20, y las cosas doradas esperan al nivel 20.
+- **Los juguetes** son para cada tipo de mascota: un ovillo de lana para el gato, una piña para el zorro, un tarro de miel para el oso y una bola de purpurina para el slime.
+- **Diseños por tus logros:** cada insignia que ganas desbloquea un diseño para la pared y el suelo: el patrón de su serie en el color de la insignia. Diez pasos desbloquean, por ejemplo, huellas verdes. Los colores lisos para la pared llegan con el nivel.
 - **Una cuarta comida al día** (a partir del nivel 5) y **una quinta comida al día** (a partir del nivel 10) aumentan la cantidad de comidas que puede tomar tu mascota. Estas mejoras quedan activas para siempre.
 
 ## El inventario

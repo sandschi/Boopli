@@ -44,6 +44,9 @@ Select the **Blubs** field at the top left of the pet's room to open the shop. I
 - Under **For your pet**, you'll find a fur color (**Snow fur**) and a scarf (**Red scarf**) for your pet to wear.
 - The **Bowl gem** sits on the food bowl. You need the bowl first and a higher level.
 - The **Dog bone** is only for dogs.
+- **More fur colors, scarves and things for the room** come with your pet's level. There is something new at every level from 1 to 20, and the gold things wait at level 20.
+- **Toys** are for one kind of pet each: a ball of yarn for the cat, a pine cone for the fox, a honey pot for the bear and a glitter ball for the slime.
+- **Designs from your achievements:** every badge you earn unlocks one design for the wall and the floor, the pattern of its series in the color of the badge. Ten steps, for example, unlock green footprints. The plain wall colors come with the level.
 - **A 4th and 5th meal a day** (from level 5 and level 10) raise the number of meals before the pet is full. They work for good, with no timer.
 
 ## The inventory
