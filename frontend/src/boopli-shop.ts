@@ -16,6 +16,24 @@ const GROUPS: { id: string; icon: string; title: () => string; kinds: ShopItem["
   { id: "upgrades", icon: "arrow-up-bold-circle-outline", title: () => t("shop.upgrades"), kinds: ["upgrade"] },
 ];
 
+/** The things that can be bought now come first, then the ones that wait for a level or an achievement. */
+const byLevel = (a: ShopItem, b: ShopItem): number =>
+  Number(a.locked !== "") - Number(b.locked !== "") || a.min_level - b.min_level || a.price - b.price;
+
+/**
+ * What a group shows, in sections. "Wall and floor" has three: the plain colors, the patterns (by level) and the
+ * designs the achievements unlock (kept in the order of the integration: a series, tier by tier). Every other group is one list.
+ */
+function sectionsOf(id: string, items: ShopItem[]): { title: string; items: ShopItem[] }[] {
+  if (id !== "looks") return [{ title: "", items: [...items].sort((a, b) => a.price - b.price) }];
+  const design = (i: ShopItem) => i.id.startsWith("design_");
+  return [
+    { title: t("shop.section_colors"), items: items.filter((i) => i.kind === "color").sort(byLevel) },
+    { title: t("shop.section_patterns"), items: items.filter((i) => i.kind === "pattern" && !design(i)).sort(byLevel) },
+    { title: t("shop.section_designs"), items: items.filter(design) },
+  ].filter((section) => section.items.length);
+}
+
 /**
  * The shop, in its own window. It sells what the integration lists (`pet.items`): food again and again,
  * everything else once (a bought item is gone from here and shows up in the inventory). Pick a group at the top,
@@ -149,7 +167,7 @@ export class BoopliShop extends LitElement {
     const groups = pet
       ? GROUPS.map((g) => ({
           ...g,
-          items: pet.items.filter((i) => g.kinds.includes(i.kind) && (!i.owned || i.kind === "food")).sort((a, b) => a.price - b.price),
+          items: pet.items.filter((i) => g.kinds.includes(i.kind) && (!i.owned || i.kind === "food")),
         })).filter((g) => g.items.length)
       : [];
     const group = groups.find((g) => g.id === this._cat) ?? groups[0];
@@ -186,7 +204,13 @@ export class BoopliShop extends LitElement {
             <div class="body">
               ${this._note ? html`<p class="muted note" role="status">${this._note}</p>` : nothing}
               ${this._error ? html`<p class="error note" role="alert">${this._error}</p>` : nothing}
-              ${group ? html`<div class="slots">${group.items.map((i) => this._slot(i, pet))}</div>` : nothing}
+              ${group
+                ? sectionsOf(group.id, group.items).map((section) =>
+                    section.title
+                      ? html`<div class="group"><h4>${section.title}</h4><div class="slots">${section.items.map((i) => this._slot(i, pet))}</div></div>`
+                      : html`<div class="slots">${section.items.map((i) => this._slot(i, pet))}</div>`,
+                  )
+                : nothing}
             </div>
             ${this._detail(pet)}
           </div>`
