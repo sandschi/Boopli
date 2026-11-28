@@ -69,15 +69,19 @@ class BoopliItemCheck extends LitElement {
 
       <h2>What a pet wears (fur colour, scarf)</h2>
       <div class="grid">
-        ${kinds.flatMap((kind) =>
-          Object.keys(PET_FUR).flatMap((fur) =>
-            Object.keys(PET_NECK).flatMap((neck) => [
-              html`<figure>${this._stage(kind, [], { fur })}<figcaption>${kind}: ${fur}</figcaption></figure>`,
-              html`<figure>${this._stage(kind, [], { neck })}<figcaption>${kind}: ${neck}</figcaption></figure>`,
-              html`<figure>${this._stage(kind, [], { fur, neck })}<figcaption>${kind}: ${fur} and ${neck}</figcaption></figure>`,
-            ]),
-          ),
-        )}
+        ${kinds.flatMap((kind) => {
+          const furs = Object.keys(PET_FUR);
+          const necks = Object.keys(PET_NECK);
+          // each fur and each scarf alone, and each fur with one scarf (not every pair: that is too many pictures)
+          return [
+            ...furs.map((fur) => html`<figure>${this._stage(kind, [], { fur })}<figcaption>${kind}: ${fur}</figcaption></figure>`),
+            ...necks.map((neck) => html`<figure>${this._stage(kind, [], { neck })}<figcaption>${kind}: ${neck}</figcaption></figure>`),
+            ...furs.map((fur, i) => {
+              const neck = necks[i % necks.length];
+              return html`<figure>${this._stage(kind, [], { fur, neck })}<figcaption>${kind}: ${fur} and ${neck}</figcaption></figure>`;
+            }),
+          ];
+        })}
       </div>
 
       <h2>Pets</h2>

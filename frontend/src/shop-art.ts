@@ -1,8 +1,10 @@
-import { html, svg, type TemplateResult } from "lit";
+﻿import { html, svg, type TemplateResult } from "lit";
 import { t } from "./i18n";
 import type { FoodSize } from "./types";
 import type { PetKind } from "./pets";
-import { BONE, GEM } from "./room-art";
+import { BONE, CLOCK, FLOWER, GEM, GLITTER_BALL, HONEY_POT, PICTURE, PILLOW, PINE_CONE, PLANT, YARN } from "./room-art";
+import { DESIGN_PAINT } from "./design-art";
+import { splitScarf } from "./pet-kit";
 
 /**
  * The pictures of the shop items, and what a colour or a pattern looks like in the room.
@@ -142,12 +144,14 @@ export const ROOM_PAINT: Record<string, string> = {
     "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon fill='%23ffe978' points='12,3 14.6,9 21,9.5 16.1,13.8 17.7,20.2 12,16.8 6.3,20.2 7.9,13.8 3,9.5 9.4,9'/%3E%3C/svg%3E\") 0 0 / 26px 26px, #5b6bc0",
   pattern_waves: "radial-gradient(circle at 50% 100%, transparent 58%, rgba(255,255,255,0.6) 60% 66%, transparent 68%) 0 0 / 24px 14px, #4fb3bf",
   pattern_checks: "conic-gradient(rgba(255,255,255,0.5) 25%, transparent 0 50%, rgba(255,255,255,0.5) 0 75%, transparent 0) 0 0 / 24px 24px, #f0b27a",
-  // the colours of the achievement tiers (steps series)
+  // the plain colours, one for each tier of the achievements (they come with the pet's level)
   color_grey: "#aeb4bc",
   color_green: "#7fcf8a",
   color_blue: "#6aa8f0",
   color_purple: "#b07fe0",
   color_gold: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)",
+  // what the achievements unlock: a pattern of the series in the colour of the tier (see design-art.ts)
+  ...DESIGN_PAINT,
 };
 
 /** The CSS background of a wall or floor with this item on it ("" when it has none). */
@@ -175,7 +179,7 @@ export interface Spot {
   psleep?: string;
 }
 
-export type SpotId = "floor-1" | "floor-2" | "floor-right" | "floor-gap" | "wall-left" | "wall-right";
+export type SpotId = "floor-1" | "floor-2" | "floor-right" | "floor-gap" | "floor-plant" | "wall-left" | "wall-right";
 
 export const SPOTS: Record<SpotId, Spot> = {
   "floor-1": { l: "7%", b: "3cqh", w: "36cqh", pl: "3%", pw: "30cqh" },
@@ -198,6 +202,8 @@ export const SPOTS: Record<SpotId, Spot> = {
   },
   // The small gap between the pet and the bed.
   "floor-gap": { r: "calc(3% + 84cqh)", b: "3cqh", w: "22cqh", pr: "calc(3% + 66cqh)", pw: "20cqh" },
+  // Left of the gap, towards the middle of the room: a plant stands there.
+  "floor-plant": { r: "calc(3% + 108cqh)", b: "3cqh", w: "24cqh", pr: "calc(3% + 86cqh)", pw: "20cqh" },
   "wall-left": { l: "22%", t: "12cqh", w: "26cqh", pl: "14%", pw: "22cqh" },
   "wall-right": { r: "22%", t: "12cqh", w: "26cqh", pr: "14%", pw: "22cqh" },
 };
@@ -231,6 +237,16 @@ export const ROOM_ITEMS: RoomItem[] = [
   // Starter items (issue #14): one for each kind of thing the room can hold. Not in the shop yet (see engine.SHOP_ITEMS).
   { id: "bowl_gem", art: html`${GEM}`, attach: { to: "food_bowl", x: 37, y: 42, w: 26 } },
   { id: "dog_bone", art: html`${BONE}`, spot: "floor-gap", species: "dog" },
+  // More things (issue #51): a toy for each other pet kind, wall things, a plant, and two attachments.
+  { id: "toy_yarn", art: html`${YARN}`, spot: "floor-gap", species: "cat" },
+  { id: "toy_cone", art: html`${PINE_CONE}`, spot: "floor-gap", species: "fox" },
+  { id: "toy_honey", art: html`${HONEY_POT}`, spot: "floor-gap", species: "bear" },
+  { id: "toy_glitter", art: html`${GLITTER_BALL}`, spot: "floor-gap", species: "slime" },
+  { id: "wall_picture", art: html`${PICTURE}`, spot: "wall-left" },
+  { id: "wall_clock", art: html`${CLOCK}`, spot: "wall-right" },
+  { id: "plant", art: html`${PLANT}`, spot: "floor-plant" },
+  { id: "bed_pillow", art: html`${PILLOW}`, attach: { to: "bed", x: 52, y: 20, w: 38 } },
+  { id: "bowl_flower", art: html`${FLOWER}`, attach: { to: "water_bowl", x: 62, y: -14, w: 24 } },
 ];
 
 /**
@@ -240,10 +256,22 @@ export const ROOM_ITEMS: RoomItem[] = [
  */
 export const PET_FUR: Record<string, string> = {
   fur_snow: "#F4F1EA",
+  fur_ginger: "#E39A52",
+  fur_cocoa: "#8A5A3C",
+  fur_mint: "#BEE8D2",
+  fur_rose: "#F2B8C6",
+  fur_charcoal: "#4A4A52",
+  fur_midnight: "#2F3C6B",
+  fur_gold: "#E8C45A",
 };
 
 export const PET_NECK: Record<string, string> = {
   scarf_red: "#E8505B",
+  scarf_blue: "#4F86E0",
+  scarf_green: "#4FB36B",
+  // two colours: the scarf and its stripes ("scarf|stripes", see splitScarf)
+  scarf_striped: "#F6E3B4|#3E6FD0",
+  scarf_gold: "#E8C45A",
 };
 
 /** The fur colour and scarf colour a pet wears, from what is put on it (`placed`). "" = nothing: the pet keeps its own look. */
@@ -255,11 +283,14 @@ export function petLook(placed: { fur?: string; neck?: string } | undefined): { 
 export const PET_SLOTS = ["fur", "neck"] as const;
 
 /** A scarf as a picture, for the shop and the inventory. */
-const scarfPicture = (color: string) => svg`<svg viewBox="0 0 48 48" aria-hidden="true">
+const scarfPicture = (colors: string) => {
+  const { color, stripe } = splitScarf(colors);
+  return svg`<svg viewBox="0 0 48 48" aria-hidden="true">
   <path d="M26 24 L28 44 L38 42 L35 22 Z" fill=${color} stroke=${INK} stroke-width="2.5" stroke-linejoin="round" opacity="0.85"/>
   <path d="M6 14 Q24 32 42 14 L40 26 Q24 42 8 26 Z" fill=${color} stroke=${INK} stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M15 21 L16 31 M24 25 L24 35 M33 21 L32 31" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>
+  <path d="M15 21 L16 31 M24 25 L24 35 M33 21 L32 31" fill="none" stroke=${stripe || "#fff"} stroke-width=${stripe ? 3.6 : 2.4} stroke-linecap="round" opacity=${stripe ? 1 : 0.6}/>
 </svg>`;
+};
 
 /** The picture of an item, for the shop and the inventory. */
 export function itemArt(id: string): TemplateResult {
