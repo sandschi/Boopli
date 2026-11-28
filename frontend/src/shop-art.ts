@@ -1,4 +1,4 @@
-﻿import { html, svg, type TemplateResult } from "lit";
+import { html, svg, type TemplateResult } from "lit";
 import { t } from "./i18n";
 import type { FoodSize } from "./types";
 import type { PetKind } from "./pets";

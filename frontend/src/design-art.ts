@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The designs the achievements unlock (issue #51): a pattern in a colour for the wall and the floor.
  * The pattern belongs to the series (the symbol of its medal) and the colour to the tier, so "green with
  * footprints" is what ten steps unlock, and nothing else. The one-offs each have a pattern and a colour of their own.

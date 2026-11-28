@@ -1,4 +1,4 @@
-﻿import { svg } from "lit";
+import { svg } from "lit";
 
 /**
  * Pictures of the smaller room things: the starter items of the modular shop (an attachment and an item of
