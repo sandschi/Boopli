@@ -13,7 +13,6 @@ interface Line {
   at: number; // when it starts (not used for an all-day event)
   allDay: boolean;
   day: string; // the calendar day in Home Assistant's time zone (YYYY-MM-DD); an all-day event keeps its own date as it is
-  key: string; // day and time of day as text, so events sort and compare without any time zone arithmetic
 }
 
 /** The calendar day (YYYY-MM-DD) and the time of day (HH:MM) of a moment in a time zone, built from the parts (the order of a formatted date is up to the browser). */
@@ -90,15 +89,15 @@ export class WallTileCalendar extends WallTile {
           const title = e.summary ?? t("wall_tile_calendar.no_title");
           if (!e.start.dateTime) {
             const date = String(e.start.date ?? "");
-            return /^\d{4}-\d{2}-\d{2}$/.test(date) ? { title, at: 0, allDay: true, day: date, key: `${date}T00:00` } : null;
+            return /^\d{4}-\d{2}-\d{2}$/.test(date) ? { title, at: 0, allDay: true, day: date } : null;
           }
           const at = Date.parse(e.start.dateTime);
           if (Number.isNaN(at)) return null;
-          const { day, time } = dayAndTime(at, tz);
-          return { title, at, allDay: false, day, key: `${day}T${time}` };
+          const { day } = dayAndTime(at, tz);
+          return { title, at, allDay: false, day };
         })
         .filter((l): l is Line => l !== null)
-        .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+        .sort((a, b) => (a.day < b.day ? -1 : a.day > b.day ? 1 : a.allDay !== b.allDay ? (a.allDay ? -1 : 1) : a.at - b.at)); // by day, all-day first, then by the real moment (the hour the clocks go back has two 01:30)
       this._error = "";
     } catch {
       if (seq === this._seq) this._error = t("wall_tile_calendar.could_not_read_the_calendar");

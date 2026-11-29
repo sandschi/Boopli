@@ -80,6 +80,7 @@ export class BoopliChoreEditor extends LitElement {
 
   set draft(value: ChoreDraft) {
     if (value === this._given) return;
+    if (this._given !== undefined) this._base = undefined; // another chore replaces the one being edited: "unsaved" is measured against the new one
     this._given = value;
     const old = this._working;
     this._working = value;

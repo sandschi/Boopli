@@ -48,7 +48,7 @@ EXPECTED = {
     "step_snooze": ACCESS_USE,
     "step_on_it": ACCESS_USE,
     "step_not_on_it": ACCESS_USE,
-    "chat_prompt": ACCESS_USE,
+    "chat_prompt": ACCESS_NOTES,  # it can quote the saved room notes
     "home_save": ACCESS_NOTES,
     "home_sync": ACCESS_NOTES,
     "rooms_guess": ACCESS_NOTES,
@@ -235,3 +235,14 @@ def test_a_snapshot_for_a_person_carries_the_access():
     assert snapshot["access"]["level"] == ACCESS_USE
     assert snapshot["chores"] == []
     assert "access" not in manager.snapshot()
+
+
+def test_room_notes_travel_only_to_people_who_may_edit_them():
+    manager = manager_module.BoopliManager(MagicMock())
+    manager.snapshot = lambda: {"home": {"enabled": True, "rooms": [{"id": "a", "name": "Kitchen", "notes": "Door sticks"}]}}
+    manager.access_level = ACCESS_USE
+    low = manager.snapshot_for(PERSON)["home"]["rooms"][0]
+    assert low["name"] == "Kitchen" and low["notes"] == ""
+    assert manager.snapshot_for(ADMIN)["home"]["rooms"][0]["notes"] == "Door sticks"
+    manager.access_level = ACCESS_NOTES
+    assert manager.snapshot_for(PERSON)["home"]["rooms"][0]["notes"] == "Door sticks"
