@@ -8193,12 +8193,13 @@ function Ln(e, t) {
 	}).format(new Date(e));
 }
 function Rn(e, t) {
-	return new Intl.DateTimeFormat("en-CA", {
+	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
 		month: "2-digit",
 		day: "2-digit"
-	}).format(e);
+	}).formatToParts(e).reduce((e, t) => (e[t.type] = t.value, e), {});
+	return `${n.year}-${n.month}-${n.day}`;
 }
 function zn(e) {
 	let [t, n, r] = e.split("-").map(Number);
@@ -15663,13 +15664,25 @@ var ps = () => [
 		this._roomsTouched = !0, this._rooms = this._rooms.includes(e) ? this._rooms.filter((t) => t !== e) : [...this._rooms, e], this._preview = null;
 	}
 	async _showPreview() {
-		if (this.hass) {
-			if (this._preview) this._preview = null;
-			else try {
-				this._preview = await Lt(this.hass, this._task.trim() || x("breakdown.your_task"), this.kind, this._answers, this._notes, this._rooms, this._scene);
-			} catch (e) {
-				this._error = C(e);
-			}
+		if (!this.hass) return;
+		if (this._preview) {
+			this._preview = null;
+			return;
+		}
+		let e = () => JSON.stringify([
+			this._task.trim(),
+			this.kind,
+			this._answers,
+			this._notes,
+			this._rooms,
+			this._scene
+		]), t = e();
+		try {
+			let n = await Lt(this.hass, this._task.trim() || x("breakdown.your_task"), this.kind, this._answers, this._notes, this._rooms, this._scene);
+			if (e() !== t) return;
+			this._preview = n;
+		} catch (e) {
+			this._error = C(e);
 		}
 	}
 	_renderRooms() {
@@ -19940,6 +19953,7 @@ var gc = class extends v {
 			_preview: { state: !0 },
 			_busy: { state: !0 },
 			_error: { state: !0 },
+			_failure: { state: !0 },
 			_done: { state: !0 }
 		};
 	}
@@ -19951,13 +19965,13 @@ var gc = class extends v {
 				bubbles: !0,
 				composed: !0
 			}));
-		}, this._copyName = "", this.mode = "export", this._parts = [...jt], this._file = null, this._preview = null, this._busy = !1, this._error = "", this._done = [];
+		}, this._copyName = "", this.mode = "export", this._parts = [...jt], this._file = null, this._preview = null, this._busy = !1, this._error = "", this._failure = "", this._done = [];
 	}
 	firstUpdated() {
 		this.renderRoot.querySelector("dialog")?.showModal();
 	}
 	_toggle(e, t) {
-		this._parts = jt.filter((n) => n === e ? t : this._parts.includes(n)), this._error = "", this.mode === "import" && this._file && this._look();
+		this._parts = jt.filter((n) => n === e ? t : this._parts.includes(n)), this._error = "", this._failure = "", this.mode === "import" && this._file && this._look();
 	}
 	async _download(e) {
 		if (!this.hass) return null;
@@ -19966,12 +19980,12 @@ var gc = class extends v {
 	}
 	async _export() {
 		if (!this._busy && this._parts.length) {
-			this._busy = !0, this._error = "";
+			this._busy = !0, this._error = "", this._failure = "";
 			try {
 				let e = await this._download(this._parts);
 				this._done = [x("backup.saved_3", { name: e }), x("backup.keep_it_somewhere_private_it_holds")];
 			} catch (e) {
-				this._error = C(e);
+				this._failure = C(e);
 			} finally {
 				this._busy = !1;
 			}
@@ -19979,12 +19993,12 @@ var gc = class extends v {
 	}
 	async _saveCopy() {
 		if (!this._busy) {
-			this._busy = !0, this._error = "";
+			this._busy = !0, this._error = "", this._failure = "";
 			try {
 				let e = await this._download([...jt]);
 				this._error = "", this._copyName = e ?? "";
 			} catch (e) {
-				this._error = C(e);
+				this._failure = C(e);
 			} finally {
 				this._busy = !1, this.requestUpdate();
 			}
@@ -19993,7 +20007,7 @@ var gc = class extends v {
 	async _choose(e) {
 		let t = e.target.files?.[0];
 		if (!t || !this.hass) return;
-		if (this._error = "", this._file = null, this._preview = null, this._copyName = "", t.size > fc) {
+		if (this._error = "", this._failure = "", this._file = null, this._preview = null, this._copyName = "", t.size > fc) {
 			this._error = x("backup.this_file_is_too_big_to");
 			return;
 		}
@@ -20024,7 +20038,7 @@ var gc = class extends v {
 	}
 	async _import() {
 		if (!this._busy && this.hass && this._file && this._parts.length) {
-			this._busy = !0, this._error = "";
+			this._busy = !0, this._error = "", this._failure = "";
 			try {
 				let e = await Pt(this.hass, this._file.data, this._parts);
 				this._done = [
@@ -20033,7 +20047,7 @@ var gc = class extends v {
 					...e.runs_ended ? [x("backup.runs_ended_with_replaced", { count: e.runs_ended })] : []
 				];
 			} catch (e) {
-				this._error = C(e);
+				this._failure = C(e);
 			} finally {
 				this._busy = !1;
 			}
@@ -20125,7 +20139,7 @@ var gc = class extends v {
         ${this._done.length ? m`<h2>${D("check-circle-outline")} ${x("common.done")}</h2>
               ${this._done.map((e) => m`<p>${e}</p>`)}
               <div class="foot"><button class="primary" @click=${this._close}>${x("common.close")}</button></div>` : this.mode === "export" ? this._renderExport() : this._renderImport()}
-        ${this._error ? m`<div class="error" role="alert">${this._error}</div>` : _}
+        ${this._error || this._failure ? m`<div class="error" role="alert">${this._error || this._failure}</div>` : _}
       </div>
     </dialog>`;
 	}
@@ -24186,7 +24200,7 @@ var Qc = 6e5, $c = 7, el = class extends Q {
 					day: r,
 					key: `${r}T${i}`
 				};
-			}).filter((e) => e !== null).sort((e, t) => e.key < t.key ? -1 : +(e.key > t.key)), this._error = "";
+			}).filter((e) => e !== null).sort((e, t) => e.key < t.key ? -1 : e.key > t.key ? 1 : e.at - t.at), this._error = "";
 		} catch {
 			n === this._seq && (this._error = x("wall_tile_calendar.could_not_read_the_calendar"));
 		}

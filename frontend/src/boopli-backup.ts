@@ -46,6 +46,7 @@ export class BoopliBackup extends LitElement {
     _preview: { state: true },
     _busy: { state: true },
     _error: { state: true },
+    _failure: { state: true },
     _done: { state: true },
   };
 
@@ -57,6 +58,7 @@ export class BoopliBackup extends LitElement {
   declare _preview: BackupPreview | null;
   declare _busy: boolean;
   declare _error: string;
+  declare _failure: string; // an export, import or safety copy that failed: apart from `_error`, which keeps Import off
   declare _done: string[]; // what happened, as lines (the last screen)
 
   constructor() {
@@ -67,6 +69,7 @@ export class BoopliBackup extends LitElement {
     this._preview = null;
     this._busy = false;
     this._error = "";
+    this._failure = "";
     this._done = [];
   }
 
@@ -88,6 +91,7 @@ export class BoopliBackup extends LitElement {
   private _toggle(part: BackupPart, on: boolean): void {
     this._parts = BACKUP_PARTS.filter((p) => (p === part ? on : this._parts.includes(p)));
     this._error = "";
+    this._failure = "";
     if (this.mode === "import" && this._file) void this._look();
   }
 
@@ -113,11 +117,12 @@ export class BoopliBackup extends LitElement {
     if (this._busy || !this._parts.length) return;
     this._busy = true;
     this._error = "";
+    this._failure = "";
     try {
       const name = await this._download(this._parts);
       this._done = [t("backup.saved_3", { name }), t("backup.keep_it_somewhere_private_it_holds")];
     } catch (err) {
-      this._error = errorMessage(err);
+      this._failure = errorMessage(err);
     } finally {
       this._busy = false;
     }
@@ -128,12 +133,13 @@ export class BoopliBackup extends LitElement {
     if (this._busy) return;
     this._busy = true;
     this._error = "";
+    this._failure = "";
     try {
       const name = await this._download([...BACKUP_PARTS]);
       this._error = "";
       this._copyName = name ?? "";
     } catch (err) {
-      this._error = errorMessage(err);
+      this._failure = errorMessage(err);
     } finally {
       this._busy = false;
       this.requestUpdate();
@@ -148,6 +154,7 @@ export class BoopliBackup extends LitElement {
     const file = input.files?.[0];
     if (!file || !this.hass) return;
     this._error = "";
+    this._failure = "";
     this._file = null;
     this._preview = null;
     this._copyName = "";
@@ -198,6 +205,7 @@ export class BoopliBackup extends LitElement {
     if (this._busy || !this.hass || !this._file || !this._parts.length) return;
     this._busy = true;
     this._error = "";
+    this._failure = "";
     try {
       const r = await importBackup(this.hass, this._file.data, this._parts);
       this._done = [
@@ -206,7 +214,7 @@ export class BoopliBackup extends LitElement {
         ...(r.runs_ended ? [t("backup.runs_ended_with_replaced", { count: r.runs_ended })] : []),
       ];
     } catch (err) {
-      this._error = errorMessage(err);
+      this._failure = errorMessage(err);
     } finally {
       this._busy = false;
     }
@@ -325,7 +333,7 @@ export class BoopliBackup extends LitElement {
           : this.mode === "export"
             ? this._renderExport()
             : this._renderImport()}
-        ${this._error ? html`<div class="error" role="alert">${this._error}</div>` : nothing}
+        ${this._error || this._failure ? html`<div class="error" role="alert">${this._error || this._failure}</div>` : nothing}
       </div>
     </dialog>`;
   }

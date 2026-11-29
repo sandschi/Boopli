@@ -206,8 +206,10 @@ export class BoopliBreakdown extends LitElement {
       this._preview = null;
       return;
     }
+    const inputs = () => JSON.stringify([this._task.trim(), this.kind, this._answers, this._notes, this._rooms, this._scene]);
+    const asked = inputs();
     try {
-      this._preview = await aiPreview(
+      const preview = await aiPreview(
         this.hass,
         this._task.trim() || t("breakdown.your_task"),
         this.kind,
@@ -216,6 +218,8 @@ export class BoopliBreakdown extends LitElement {
         this._rooms,
         this._scene
       );
+      if (inputs() !== asked) return; // the draft changed while the answer was on its way: it no longer fits
+      this._preview = preview;
     } catch (err) {
       this._error = errorMessage(err);
     }

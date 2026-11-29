@@ -19,12 +19,16 @@ export function fmtTime(iso: string, tz: string): string {
 
 /** "2026-11-21", the calendar day in the given time zone. */
 export function dayKey(date: Date, tz: string): string {
-  return new Intl.DateTimeFormat("en-CA", {
+  // built from the parts, so it does not depend on the order a locale formats a date in
+  const p = new Intl.DateTimeFormat("en-US", {
     timeZone: tz,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(date);
+  })
+    .formatToParts(date)
+    .reduce<Record<string, string>>((o, x) => ((o[x.type] = x.value), o), {});
+  return `${p.year}-${p.month}-${p.day}`;
 }
 
 function dayNumber(key: string): number {

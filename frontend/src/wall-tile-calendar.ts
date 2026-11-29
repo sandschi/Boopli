@@ -98,7 +98,7 @@ export class WallTileCalendar extends WallTile {
           return { title, at, allDay: false, day, key: `${day}T${time}` };
         })
         .filter((l): l is Line => l !== null)
-        .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+        .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : a.at - b.at)); // the same clock text (the hour the clocks go back) falls back to the real moment
       this._error = "";
     } catch {
       if (seq === this._seq) this._error = t("wall_tile_calendar.could_not_read_the_calendar");
