@@ -132,11 +132,9 @@ export class BoopliBackup extends LitElement {
   private async _saveCopy(): Promise<void> {
     if (this._busy) return;
     this._busy = true;
-    this._error = "";
-    this._failure = "";
+    this._failure = ""; // `_error` stays: a selection that does not fit keeps Import off, whatever the copy does
     try {
       const name = await this._download([...BACKUP_PARTS]);
-      this._error = "";
       this._copyName = name ?? "";
     } catch (err) {
       this._failure = errorMessage(err);

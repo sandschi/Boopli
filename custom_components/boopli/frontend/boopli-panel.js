@@ -19993,10 +19993,10 @@ var gc = class extends v {
 	}
 	async _saveCopy() {
 		if (!this._busy) {
-			this._busy = !0, this._error = "", this._failure = "";
+			this._busy = !0, this._failure = "";
 			try {
 				let e = await this._download([...jt]);
-				this._error = "", this._copyName = e ?? "";
+				this._copyName = e ?? "";
 			} catch (e) {
 				this._failure = C(e);
 			} finally {
@@ -24186,8 +24186,7 @@ var Qc = 6e5, $c = 7, el = class extends Q {
 						title: t,
 						at: 0,
 						allDay: !0,
-						day: n,
-						key: `${n}T00:00`
+						day: n
 					} : null;
 				}
 				let n = Date.parse(e.start.dateTime);
@@ -24197,10 +24196,9 @@ var Qc = 6e5, $c = 7, el = class extends Q {
 					title: t,
 					at: n,
 					allDay: !1,
-					day: r,
-					key: `${r}T${i}`
+					day: r
 				};
-			}).filter((e) => e !== null).sort((e, t) => e.key < t.key ? -1 : e.key > t.key ? 1 : e.at - t.at), this._error = "";
+			}).filter((e) => e !== null).sort((e, t) => e.day < t.day ? -1 : e.day > t.day ? 1 : e.allDay === t.allDay ? e.at - t.at : e.allDay ? -1 : 1), this._error = "";
 		} catch {
 			n === this._seq && (this._error = x("wall_tile_calendar.could_not_read_the_calendar"));
 		}
