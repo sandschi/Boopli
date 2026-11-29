@@ -793,7 +793,7 @@ async def ws_scene_photos(
     connection.send_result(msg["id"], result)
 
 
-@_access(ACCESS_USE)
+@_access(ACCESS_NOTES)
 @websocket_api.websocket_command(
     {
         vol.Required("type"): "boopli/chat_prompt",

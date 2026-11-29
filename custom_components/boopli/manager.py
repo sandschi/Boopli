@@ -351,8 +351,14 @@ class BoopliManager:
         }
 
     def snapshot_for(self, user: Any) -> dict[str, Any]:
-        """The snapshot with what this person may do."""
-        return {**self.snapshot(), "access": self.access_for(user)}
+        """The snapshot with what this person may do. Room notes go only to people who may edit them."""
+        snapshot = self.snapshot()
+        home = snapshot.get("home")
+        if isinstance(home, dict) and not self.may(user, ACCESS_NOTES):
+            # the rooms stay (their names), the notes do not travel
+            home = {**home, "rooms": [{**room, "notes": ""} for room in home.get("rooms", [])]}
+            snapshot = {**snapshot, "home": home}
+        return {**snapshot, "access": self.access_for(user)}
 
     def set_access_level(self, level: Any) -> None:
         """An administrator chose what everyone else may do."""
