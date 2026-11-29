@@ -16565,7 +16565,7 @@ var vs = 8, ys = () => [{
 	}
 	set draft(e) {
 		if (e === this._given) return;
-		this._given = e;
+		this._given !== void 0 && (this._base = void 0), this._given = e;
 		let t = this._working;
 		this._working = e, this.requestUpdate("draft", t);
 	}
