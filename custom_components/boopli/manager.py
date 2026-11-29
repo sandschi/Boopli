@@ -1358,38 +1358,6 @@ class BoopliManager:
             raise BoopliError(err) from err
         self._tick()
 
-    def park_part(self, run_id: str, group: str, when: str, at: str = "") -> engine.Chore:
-        """Set a part of a running task aside as a small task of its own, to do later.
-
-        Nothing is deleted: the part's open steps move into a new task that starts
-        by itself at the chosen time, or waits until the user starts it.
-        """
-        run = self.runs.get(run_id)
-        if run is None:
-            raise BoopliError("That chore is no longer in progress.")
-        now = dt_util.utcnow()
-        try:
-            due = engine.park_time(when, at, now, self.tz)
-            steps, events = engine.park_part(run, group, now)
-        except ValueError as err:
-            raise BoopliError(err) from err
-        chore = engine.parked_chore(run, self.chores.get(run.chore_id), group.strip(), steps, due, now)
-        self.chores[chore.id] = chore
-        self._announce(events)
-        self._tick()
-        return chore
-
-    def set_parked_time(self, chore_id: str, when: str, at: str = "") -> None:
-        """Change when a parked part comes back (or make it wait for the user again)."""
-        chore = self.chores.get(chore_id)
-        if chore is None or not chore.parked or self._active_run_for(chore.id):
-            raise BoopliError("That part is not waiting any more.")
-        try:
-            chore.next_due = engine.park_time(when, at, dt_util.utcnow(), self.tz)
-        except ValueError as err:
-            raise BoopliError(err) from err
-        self._tick()
-
     def complete_step(self, run_id: str, step_id: str) -> None:
         """Mark a step done (the user pressed Done)."""
         run = self.runs.get(run_id)
