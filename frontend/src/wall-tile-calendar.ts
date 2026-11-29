@@ -93,7 +93,7 @@ export class WallTileCalendar extends WallTile {
           }
           const at = Date.parse(e.start.dateTime);
           if (Number.isNaN(at)) return null;
-          const { day, time } = dayAndTime(at, tz);
+          const { day } = dayAndTime(at, tz);
           return { title, at, allDay: false, day };
         })
         .filter((l): l is Line => l !== null)

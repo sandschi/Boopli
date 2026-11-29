@@ -24191,7 +24191,7 @@ var Qc = 6e5, $c = 7, el = class extends Q {
 				}
 				let n = Date.parse(e.start.dateTime);
 				if (Number.isNaN(n)) return null;
-				let { day: r, time: i } = Zc(n, a);
+				let { day: r } = Zc(n, a);
 				return {
 					title: t,
 					at: n,
