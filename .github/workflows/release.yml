@@ -3,6 +3,10 @@ name: Stable release
 # Started by hand: Actions, "Stable release", Run workflow, branch main.
 # It stamps the version into manifest.json on a commit that only exists for the tag
 # (main itself is not touched) and publishes the release.
+#
+# AFTER EVERY STABLE RELEASE: raise the base version in custom_components/boopli/manifest.json
+# on dev (for example 0.1.0-dev -> 0.2.0-dev, or 1.0.0-dev). Until then the alpha workflow
+# refuses to run, because the alphas would count below the stable version.
 on:
   workflow_dispatch:
     inputs:
@@ -61,3 +65,13 @@ jobs:
           if [ "$PRERELEASE" = "true" ]; then flag="--prerelease"; else flag="--latest"; fi
           gh release create "v${VERSION}" --verify-tag $flag \
             --title "Boopli ${VERSION}" --generate-notes
+
+      - name: Remind about the next base version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          echo "::notice title=Next step::v${VERSION} is out. Raise the base version in custom_components/boopli/manifest.json on dev (for example to the next minor version with -dev), or the alpha workflow will refuse to run."
+          {
+            echo "### v${VERSION} is out"
+            echo "Raise the base version in \`custom_components/boopli/manifest.json\` on \`dev\` (for example to the next minor version with \`-dev\`). Until then the alpha workflow refuses to run."
+          } >> "$GITHUB_STEP_SUMMARY"
