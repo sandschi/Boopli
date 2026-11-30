@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 from pathlib import Path
@@ -82,8 +83,21 @@ BREAK_DOWN_SCHEMA = vol.Schema(
 
 
 def _read_version() -> str:
-    """Read the integration version, used to bust the browser cache."""
+    """Read the integration version (shown in the panel's header)."""
     return json.loads(MANIFEST.read_text(encoding="utf-8")).get("version", "0")
+
+
+def _bundle_fingerprint() -> str:
+    """A short fingerprint of the built panel bundle, used to bust the browser cache.
+
+    The version alone is no longer enough: the version in the repository is not raised with
+    every change any more (the release workflow stamps it), so a changed bundle with the same
+    version would otherwise stay in the browser's cache.
+    """
+    try:
+        return hashlib.sha1((FRONTEND_DIR / PANEL_BUNDLE).read_bytes()).hexdigest()[:10]  # noqa: S324 - not security
+    except OSError:
+        return "0"
 
 
 def _manager(hass: HomeAssistant) -> BoopliManager:
@@ -208,13 +222,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
         version = await hass.async_add_executor_job(_read_version)
         manager.version = str(version)  # the panel shows it in its header
+        fingerprint = await hass.async_add_executor_job(_bundle_fingerprint)
         await panel_custom.async_register_panel(
             hass,
             frontend_url_path=PANEL_URL_PATH,
             webcomponent_name=PANEL_ELEMENT,
             sidebar_title=PANEL_TITLE,
             sidebar_icon=PANEL_ICON,
-            module_url=f"{STATIC_URL}/{PANEL_BUNDLE}?v={version}",
+            module_url=f"{STATIC_URL}/{PANEL_BUNDLE}?v={version}-{fingerprint}",
             embed_iframe=False,
             require_admin=False,
         )
