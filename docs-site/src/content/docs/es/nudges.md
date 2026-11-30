@@ -39,7 +39,7 @@ En el editor puedes darle a cada tarea su propio color de luz (rojo para las pas
 
 ### Horas de silencio
 
-Están desactivadas por defecto. Puedes elegir distintas horas de inicio y fin para cada día de la semana. Puedes dejar una tarea fuera de ese horario, por ejemplo, la de tomar pastillas.
+Están desactivadas por defecto. Puedes elegir distintas horas de inicio y fin para cada día de la semana. Puedes dejar una tarea fuera de ese horario, por ejemplo, la de tomar pastillas. En **Hoy** y en el Wallboard puedes ver cuándo terminan las horas de silencio.
 
 ### Presencia (opcional)
 

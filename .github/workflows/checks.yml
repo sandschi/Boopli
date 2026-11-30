@@ -66,5 +66,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # The icon ships with a later change; remove this line when brand/icon.png is in.
-          ignore: brands

@@ -13,6 +13,8 @@ El panel también se adapta al teléfono. Puedes usarlo desde la aplicación de 
 
 ## Qué puedes ver
 
+Mientras las horas de silencio pausan los recordatorios, arriba aparece una línea fina con «Horas de silencio hasta las 07:30».
+
 - El paso actual muestra su grupo, una barra de progreso y un contador como «Paso 3 de 8». Cuando terminas una tarea, aparece una celebración.
 - **Listo**. Marca el paso como completado y detiene sus recordatorios.
 - **Estoy en ello**. Le dice a Boopli que ya estás trabajando en el paso. Pausa los recordatorios. Pasado el tiempo configurado, Boopli puede enviarte una notificación al teléfono para preguntarte cómo vas. Selecciona **Reanudar recordatorios** para deshacer la pausa. Consulta [Tareas y horarios](/Boopli/es/chores/).

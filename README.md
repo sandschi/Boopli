@@ -6,7 +6,6 @@ Boopli turns chores into small steps, nudges you with the lights, speakers and p
 
 ![Boopli: the Today screen](docs-site/public/img/today.jpg)
 
-[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sandschi&repository=Boopli&category=integration)
 [![Open your Home Assistant instance and start setting up Boopli.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=boopli)
 
 > **Status: early development.** Boopli is not ready for daily use yet.
@@ -15,9 +14,16 @@ The panel and the integration’s Home Assistant texts are available in English 
 
 ## Install
 
-1. Add `https://github.com/sandschi/Boopli` to HACS as a custom repository of type **Integration** (the first button above), download Boopli, and restart Home Assistant.
-2. Add the **Boopli** integration under **Settings, Devices & services** (the second button above).
-3. Open **Boopli** in the sidebar. A setup wizard guides you through the rest.
+1. Open **Settings → Marketplace** in Home Assistant 2026.11 or later. Add `https://github.com/sandschi/Boopli` as a custom repository. You can also enter `sandschi/Boopli`.
+2. Download Boopli and restart Home Assistant.
+3. Add the **Boopli** integration under **Settings → Devices & services**, or use the button above.
+4. Open **Boopli** in the sidebar. A setup wizard guides you through the rest.
+
+### Early versions
+
+Alongside stable releases, there are early versions to test, such as `0.1.0-alpha.3`. Turn on “Include pre-releases” for Boopli in the Marketplace to see them. To check for a new version, select “Refresh information”.
+
+Before updating, save a copy of your Boopli setup under **Settings → Backup → Export** in Boopli. Save a Home Assistant backup too. [Home Assistant recommends restoring a backup](https://www.home-assistant.io/integrations/marketplace/#installing-another-version) if you need to go back to an older version.
 
 ## Documentation
 

@@ -18,6 +18,16 @@ pip install pytest
 pytest tests
 ```
 
+## Branches and releases
+
+Open all feature pull requests against `dev`. The Python tests, Frontend, hassfest and HACS validation checks all need to pass.
+
+Every merge into `dev` publishes a pre-release such as `v0.1.0-alpha.3`. The workflow picks the next alpha number.
+
+For a stable release, first merge `dev` into `main` with a pull request. Then run **Stable release** in GitHub Actions on `main`.
+
+On `dev`, the version in `custom_components/boopli/manifest.json` is the next stable version with `-dev` at the end, such as `0.1.0-dev`. After each stable release, bump that version (for example to `0.2.0-dev`) so the alpha workflow can run again.
+
 ## Adding shop items
 
 A shop item is data: one row in `SHOP_ITEMS` in `engine.py` (price, kind, level or achievement it needs), its picture and where it goes in `frontend/src/shop-art.ts`, and its name in the language files (`shop.item_<id>`). Nothing else is touched.

@@ -13,7 +13,7 @@ Das Panel gibt es auf Englisch (en), Deutsch (de), Niederländisch (nl), Franzö
 
 ## Wenn du neu hier bist
 
-1. [Installiere Boopli](/Boopli/de/install/) mit HACS oder von Hand.
+1. [Installiere Boopli](/Boopli/de/install/) über den Marketplace oder von Hand.
 2. [Richte Boopli ein](/Boopli/de/setup/). Ein Assistent stellt dir pro Seite eine Frage. Du kannst jeden Schritt überspringen.
 3. Schau dir [„Heute“](/Boopli/de/today/) an. Dort erledigst du deine Aufgaben.
 4. Erstelle unter [Aufgaben und Zeitpläne](/Boopli/de/chores/) deine erste Aufgabe.

@@ -13,6 +13,8 @@ Het paneel past ook op je telefoon. Je kunt het dus vanuit de Home Assistant-app
 
 ## Wat je ziet
 
+Zolang de stille uren de seintjes pauzeren, staat er bovenaan een smalle regel met “Stille uren tot 07:30”.
+
 - Bij de huidige stap zie je de groep, een voortgangsbalk en bijvoorbeeld “Stap 3 van 8”. Als een taak klaar is, zie je een feestelijke animatie.
 - **Klaar.** Vinkt de stap af. De seintjes voor die stap stoppen.
 - **Ik ben bezig.** Laat Boopli weten dat je aan de stap werkt. De seintjes pauzeren. Na de ingestelde wachttijd kan Boopli op je telefoon vragen of je nog bezig bent. Kies **Seintjes hervatten** om de pauze op te heffen. Zie [Taken en planning](/Boopli/nl/chores/).
