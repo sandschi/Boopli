@@ -433,11 +433,12 @@ export class BoopliWall extends LitElement {
     .black small {
       font-size: 4vmin;
       font-weight: 300;
+      color: #666;
     }
     .quiet {
       flex: none;
       margin-bottom: 12px;
-      padding: 6px 16px;
+      padding: 6px 160px 6px 16px; /* room on the right: the controls sit fixed at the top right (up to three buttons) */
       border-radius: 12px;
       background: color-mix(in srgb, var(--secondary-text-color) 14%, var(--card-background-color, transparent));
       border: 1px solid var(--divider-color);

@@ -8622,7 +8622,7 @@ function Zn(e, t) {
 }
 // src/wall-night.ts
 function Qn(e) {
-	let t = /^(\d{1,2}):(\d{1,2})$/.exec(String(e).trim());
+	let t = /^(\d{1,2})\s*:\s*(\d{1,2})$/.exec(String(e).trim());
 	return !t || Number(t[1]) > 23 || Number(t[2]) > 59 ? NaN : Number(t[1]) * 60 + Number(t[2]);
 }
 function $n(e, t) {
@@ -20381,7 +20381,7 @@ var Cc = class extends v {
 		}
 	}
 	render() {
-		let e = Fn(this.haUrl, this.snapshot);
+		let e = !this.haUrl.trim() && this.snapshot?.settings?.ai?.claude_ha_url?.trim() ? "" : Fn(this.haUrl, this.snapshot);
 		return m`
       <p>${S("wizard.do_this_once_on_claude_ai")}</p>
       <ol class="how">
@@ -26845,11 +26845,12 @@ var Il = Symbol.for(""), Ll = (e) => {
     .black small {
       font-size: 4vmin;
       font-weight: 300;
+      color: #666;
     }
     .quiet {
       flex: none;
       margin-bottom: 12px;
-      padding: 6px 16px;
+      padding: 6px 160px 6px 16px; /* room on the right: the controls sit fixed at the top right (up to three buttons) */
       border-radius: 12px;
       background: color-mix(in srgb, var(--secondary-text-color) 14%, var(--card-background-color, transparent));
       border: 1px solid var(--divider-color);

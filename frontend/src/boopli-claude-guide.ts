@@ -36,7 +36,9 @@ export class BoopliClaudeGuide extends LitElement {
   }
 
   render() {
-    const host = routineHost(this.haUrl, this.snapshot);
+    // A saved address that was cleared here but not saved yet: the reported host is still the old one, so show none.
+    const cleared = !this.haUrl.trim() && !!this.snapshot?.settings?.ai?.claude_ha_url?.trim();
+    const host = cleared ? "" : routineHost(this.haUrl, this.snapshot);
     return html`
       <p>${rich("wizard.do_this_once_on_claude_ai")}</p>
       <ol class="how">
