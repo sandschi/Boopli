@@ -8190,7 +8190,9 @@ function Pn(e, t) {
 function Fn(e, t) {
 	if (e?.trim()) try {
 		return new URL(e.trim()).hostname;
-	} catch {}
+	} catch {
+		return "";
+	}
 	return t?.claude?.callback_host || "";
 }
 var In = () => Ct(() => x("claude.you_are_the_answering_side_of"));
