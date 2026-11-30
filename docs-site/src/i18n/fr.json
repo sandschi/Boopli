@@ -17,7 +17,7 @@
     "early_note": "Boopli en est au début de son développement et n’est pas encore prêt pour un usage quotidien. Gratuit, avec un code source ouvert (MIT).",
     "hero_image_alt": "Boopli, le Slime, dans sa pièce, à côté d’un bol d’eau, d’une gamelle et d’un lit",
     "steps_title": "Démarre en trois étapes",
-    "step_1": "<b>Ajoute le dépôt.</b> Ajoute le dépôt à HACS et télécharge Boopli.",
+    "step_1": "<b>Ajoute le dépôt.</b> Ajoute le dépôt au Marketplace comme dépôt personnalisé, puis télécharge Boopli.",
     "step_2": "<b>Ajoute l’intégration.</b> Ajoute Boopli dans Paramètres → Appareils et services.",
     "step_3": "<b>Suis l’assistant.</b> Ouvre Boopli dans la barre latérale. L’assistant te pose une question par écran.",
     "read_more": "En savoir plus",

@@ -17,7 +17,7 @@
     "early_note": "Boopli is nog in ontwikkeling en nog niet klaar voor dagelijks gebruik. Gratis en met open broncode (MIT).",
     "hero_image_alt": "Boopli het slijm in een kamer met een waterbakje, een voerbakje en een bed",
     "steps_title": "Aan de slag in drie stappen",
-    "step_1": "<b>Voeg Boopli toe.</b> Voeg de repository toe aan HACS en download Boopli.",
+    "step_1": "<b>Voeg Boopli toe.</b> Voeg de repository in de Marketplace toe als aangepaste repository en download Boopli.",
     "step_2": "<b>Zet Boopli aan.</b> Voeg de Boopli-integratie toe via Instellingen, Apparaten en diensten.",
     "step_3": "<b>Volg de stappen.</b> Open Boopli in de zijbalk. Je krijgt één vraag per scherm.",
     "read_more": "Lees meer",

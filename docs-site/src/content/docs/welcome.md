@@ -13,7 +13,7 @@ The panel is available in English (en), German (de), Dutch (nl), French (fr) and
 
 ## If you are new
 
-1. [Install Boopli](/Boopli/install/) with HACS or by hand.
+1. [Install Boopli](/Boopli/install/) from the Marketplace or by hand.
 2. [Set it up](/Boopli/setup/). A wizard asks one question per screen, and every step can be skipped.
 3. Look at [the Today screen](/Boopli/today/). It is where you do things.
 4. Make your first chore in [Chores and schedules](/Boopli/chores/).

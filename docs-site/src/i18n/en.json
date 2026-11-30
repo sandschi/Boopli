@@ -17,7 +17,7 @@
     "early_note": "Early development: Boopli is not ready for daily use yet. Free and open source (MIT).",
     "hero_image_alt": "Boopli the slime in its room, next to a water bowl, a food bowl and a bed",
     "steps_title": "Up and running in three steps",
-    "step_1": "<b>Add it.</b> Add the repository to HACS and download Boopli.",
+    "step_1": "<b>Add it.</b> Add the repository to the Marketplace as a custom repository and download Boopli.",
     "step_2": "<b>Switch it on.</b> Add the Boopli integration under Settings, Devices &amp; services.",
     "step_3": "<b>Follow the wizard.</b> Open Boopli in the sidebar. A guide asks one question per screen.",
     "read_more": "Read more",

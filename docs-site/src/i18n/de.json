@@ -17,7 +17,7 @@
     "early_note": "Boopli ist noch am Anfang der Entwicklung und noch nicht für den Alltag bereit. Kostenlos und quelloffen (MIT).",
     "hero_image_alt": "Boopli, das Schleim-Haustier, in seinem Zimmer neben einem Wassernapf, einem Futternapf und einem Bett",
     "steps_title": "In drei Schritten startklar",
-    "step_1": "<b>Herunterladen.</b> Füge das Repository zu HACS hinzu und lade Boopli herunter.",
+    "step_1": "<b>Herunterladen.</b> Füge das Repository im Marketplace als benutzerdefiniertes Repository hinzu und lade Boopli herunter.",
     "step_2": "<b>Hinzufügen.</b> Füge die Boopli-Integration unter Einstellungen → Geräte &amp; Dienste hinzu.",
     "step_3": "<b>Einrichten.</b> Öffne Boopli in der Seitenleiste. Der Assistent stellt dir pro Seite eine Frage.",
     "read_more": "Mehr erfahren",
