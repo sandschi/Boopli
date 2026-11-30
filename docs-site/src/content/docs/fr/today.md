@@ -13,6 +13,8 @@ Le panneau s’adapte aussi au téléphone. Tu peux l’utiliser dans l’applic
 
 ## Ce que tu y trouves
 
+Quand les heures calmes mettent les rappels en pause, une petite ligne en haut affiche « Heures calmes jusqu’à 07:30 ».
+
 - L’étape en cours affiche sa partie, une barre de progression et un compteur comme « Étape 3 sur 8 ». Une petite animation fête la fin de la tâche.
 - **Terminé**. Marque l’étape comme terminée et arrête ses rappels.
 - **Je m’y mets**. Indique à Boopli que tu fais l’étape. Les rappels se mettent en pause. Une fois le délai prévu écoulé, Boopli peut te demander où tu en es sur ton téléphone. Sélectionne **Reprendre les rappels** pour annuler la pause. Voir [Tâches et planning](/Boopli/fr/chores/).

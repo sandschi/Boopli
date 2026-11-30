@@ -39,7 +39,7 @@ In the chore editor you can give a chore its own light color (pills red, laundry
 
 ### Quiet hours
 
-off by default, with different start and stop times for each weekday. A chore can opt out (for example pills).
+off by default, with different start and stop times for each weekday. A chore can opt out (for example pills). Today and the wall board show when quiet hours end.
 
 ### Presence (optional)
 

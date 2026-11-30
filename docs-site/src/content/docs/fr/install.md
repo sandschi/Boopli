@@ -1,17 +1,20 @@
 ---
 title: Installer Boopli
-description: Installe Boopli avec HACS ou à la main, puis ajoute-le à Home Assistant.
+description: Installe Boopli depuis le Marketplace ou à la main, puis ajoute-le à Home Assistant.
 ---
 
 Boopli est une intégration personnalisée pour Home Assistant. Tu peux utiliser ses tâches et ses rappels avec ton installation actuelle de Home Assistant.
 
-## Avec HACS
+## Depuis le Marketplace
 
-1. Ouvre HACS et ajoute `https://github.com/sandschi/Boopli` comme dépôt personnalisé de type **Intégration**. Ce bouton le fait pour toi :
+1. À partir de Home Assistant 2026.11, ouvre **Paramètres → Marketplace**. Ajoute `https://github.com/sandschi/Boopli` comme dépôt personnalisé. Tu peux aussi saisir `sandschi/Boopli`.
+2. Télécharge Boopli, puis redémarre Home Assistant.
 
-   [![Ouvre ton instance Home Assistant, puis ce dépôt dans HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sandschi&repository=Boopli&category=integration)
+### Versions à tester
 
-2. Télécharge Boopli dans HACS, puis redémarre Home Assistant.
+En plus des versions stables, il y a des versions à tester, comme `0.1.0-alpha.3`. Active « Include pre-releases » pour Boopli dans le Marketplace pour les voir. Pour chercher une nouvelle version, sélectionne « Refresh information ».
+
+Avant la mise à jour, garde une copie de ta configuration dans Boopli avec **Paramètres → Sauvegarde → Exporter**. Fais aussi une sauvegarde de Home Assistant. Si tu veux revenir à une version précédente, [Home Assistant conseille de restaurer une sauvegarde](https://www.home-assistant.io/integrations/marketplace/#installing-another-version).
 
 ## À la main
 

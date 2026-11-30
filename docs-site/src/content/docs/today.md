@@ -13,6 +13,8 @@ The panel fits a phone too, so you can use it from the Home Assistant app.
 
 ## What is on it
 
+While quiet hours pause nudges, a slim line at the top shows when they end (for example, “Quiet hours until 07:30”).
+
 - The current step shows its group, a progress bar and a count such as “Step 3 of 8.” A celebration shows when a chore is finished.
 - **Done.** Marks the step done. The nudges for it stop.
 - **On it.** Tells Boopli you are working on the step. It pauses nudges and can send a phone check-in after the check-in time. Select **Resume nudges** to take it back. See [Chores and schedules](/Boopli/chores/).
