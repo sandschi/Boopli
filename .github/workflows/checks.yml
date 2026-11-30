@@ -1,0 +1,70 @@
+name: Checks
+
+# Runs on every pull request into dev or main. The job names below are what branch protection
+# will ask for, so keep them stable.
+on:
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The tests need Home Assistant itself, so they run in its own image (the same way as locally).
+      - name: Run the tests in the Home Assistant image
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo --entrypoint sh \
+            ghcr.io/home-assistant/home-assistant:stable \
+            -c "uv pip install --system -q pytest && python -m pytest tests -q"
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run typecheck
+        working-directory: frontend
+      # "build" runs the text check (i18n) first and then writes the bundle.
+      - run: npm run build
+        working-directory: frontend
+      - name: The committed bundle must equal a fresh build
+        run: |
+          if ! git diff --exit-code -- custom_components/boopli/frontend; then
+            echo "::error::The committed panel bundle is not what a fresh build produces. Run 'npm run build' in frontend/ and commit the result."
+            exit 1
+          fi
+
+  hassfest:
+    name: hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    name: HACS validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+          # The icon ships with a later change; remove this line when brand/icon.png is in.
+          ignore: brands
