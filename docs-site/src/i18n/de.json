@@ -10,7 +10,6 @@
     "hero_line_1": "Aufgaben in winzigen Schritten.",
     "hero_line_2": "Ein Haustier, das dich anfeuert.",
     "lead": "Boopli ist ein ADHS-freundlicher Aufgabenbegleiter und läuft direkt in <b>Home Assistant</b>. Es stupst dich mit den Lampen, Lautsprechern und dem Handy an, die du schon hast. Boopli braucht kein eigenes Konto und keinen eigenen Server. Solange die KI-Hilfe ausgeschaltet ist, wird nichts nach außen geschickt. Auf Englisch, Deutsch, Niederländisch, Französisch und Spanisch verfügbar.",
-    "badge_hacs_alt": "Öffne deine Home-Assistant-Instanz und rufe dieses Repository in HACS auf.",
     "badge_setup_alt": "Öffne deine Home-Assistant-Instanz und beginne mit der Einrichtung von Boopli.",
     "install_button": "Boopli installieren",
     "setup_button": "Boopli einrichten",

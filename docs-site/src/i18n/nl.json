@@ -10,7 +10,6 @@
     "hero_line_1": "Taken in kleine stapjes.",
     "hero_line_2": "Een huisdier dat je aanmoedigt.",
     "lead": "Boopli helpt je met je taken in <b>Home Assistant</b> en houdt rekening met ADHD. Je krijgt seintjes via de lampen, luidsprekers en telefoon die je al hebt. Je hebt geen account of server nodig. Boopli stuurt niets door tenzij je AI-hulp aanzet. Beschikbaar in het Engels, Duits, Nederlands, Frans en Spaans.",
-    "badge_hacs_alt": "Open je Home Assistant-installatie en open deze repository in HACS.",
     "badge_setup_alt": "Open je Home Assistant-installatie en begin met het instellen van Boopli.",
     "install_button": "Installeer Boopli",
     "setup_button": "Stel Boopli in",

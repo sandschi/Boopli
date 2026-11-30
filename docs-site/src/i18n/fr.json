@@ -10,7 +10,6 @@
     "hero_line_1": "Tes tâches à petits pas.",
     "hero_line_2": "Un animal qui t’encourage.",
     "lead": "Boopli t’accompagne dans tes tâches avec une approche adaptée au TDAH. Il fonctionne dans <b>Home Assistant</b>. Il te fait des rappels avec les lampes, les enceintes et le téléphone que tu as déjà. Pas de compte ni de serveur. Rien n’est envoyé ailleurs, sauf si tu actives l’aide de l’IA. Disponible en anglais, en allemand, en néerlandais, en français et en espagnol.",
-    "badge_hacs_alt": "Ouvre ton instance Home Assistant, puis ce dépôt dans HACS.",
     "badge_setup_alt": "Ouvre ton instance Home Assistant et lance la configuration de Boopli.",
     "install_button": "Installer Boopli",
     "setup_button": "Configurer Boopli",

@@ -10,7 +10,6 @@
     "hero_line_1": "Chores in tiny steps.",
     "hero_line_2": "A pet that cheers you on.",
     "lead": "Boopli is an ADHD-friendly chore companion that lives inside <b>Home Assistant</b>. It nudges you with the lights, speakers and phone you already have. No account and no server. Nothing is sent anywhere unless you turn on AI help. Available in English, German, Dutch, French and Spanish.",
-    "badge_hacs_alt": "Open your Home Assistant instance and open this repository in HACS.",
     "badge_setup_alt": "Open your Home Assistant instance and start setting up Boopli.",
     "install_button": "Install Boopli",
     "setup_button": "Set it up",
