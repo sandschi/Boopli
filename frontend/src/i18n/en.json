@@ -950,8 +950,8 @@
     "no_board_yet_make_one_in": "No wall board yet. Create one under Wall board in Settings.",
     "edit_this_tile": "Edit this tile: {replace}",
     "no_board_yet_ask_an_admin": "No wall board yet. Ask an administrator to create one.",
-    "awake_because_a_step_is_due": "Awake because a step is due",
-    "awake_for_a_moment_after_a_tap": "Awake for a moment after a tap"
+    "awake_because_a_step_is_due": "A step is due",
+    "awake_for_a_moment_after_a_tap": "On briefly after a tap"
   },
   "wizard": {
     "a_board_is_a_grid_of": "A wall board is a grid of tiles for a screen on the wall. You can add a clock, your pet, chores that are due, weather and more.",
@@ -1125,7 +1125,7 @@
     "do_this_once_on_claude_ai": "Do this once on <b>claude.ai</b>, under Routines:",
     "make_a_new_routine_name_it": "Make a new routine. Name it <b>{item}</b>.",
     "make_an_environment": "Make an <b>environment</b> for it with network access <b>Limited</b>, and allow this address:",
-    "home_assistant_address_unknown": "<b>your Home Assistant's address on the internet</b>. Home Assistant does not know it yet: set the external URL in Home Assistant, or enter the address in the Ask Claude fields, under \"Advanced: Home Assistant's web address\".",
+    "home_assistant_address_unknown": "<b>your Home Assistant's address on the internet</b>. Home Assistant doesn't know it yet. Set the external URL in Home Assistant or enter the address in Ask Claude under \"Advanced: Home Assistant's web address\".",
     "add_an_to_the_routine_and": "Add an <b>{item}</b> to the routine and select <b>{item2}</b>. Copy the token now. Claude shows it only once.",
     "leave_every_connector_gmail_calendar_and": "Leave every connector (Gmail, calendar and so on) switched <b>{item}</b>. The routine does not need them.",
     "link_for_the_tablets_start_page": "Link for the tablet's start page: <code>{value}</code>",
