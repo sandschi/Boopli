@@ -5,7 +5,7 @@ import { html as shtml, unsafeStatic } from "lit/static-html.js";
 import { html } from "lit";
 import { awayWhen } from "./boopli-away";
 import { buildToday } from "./today";
-import { isNight } from "./wall-night";
+import { isNight, quietEnd, quietText } from "./wall-night";
 import { settle } from "./wall-layout";
 import { pickBoard, tileDef } from "./wall-tiles";
 import "./wall-tiles";
@@ -129,9 +129,17 @@ export class BoopliWall extends LitElement {
       Date.now() >= this._awakeUntil;
     const down = !this.preview && this.hass?.connected === false;
     const away = !this.preview && this.snapshot.away_now ? this.snapshot.away : null; // only while it is on, not while it is only planned
+    // While the quiet hours hold nudging back, say until when. When the board stays awake all the same
+    // (a step is due, or someone tapped it), say why.
+    const quiet = this.preview ? null : quietEnd(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), tz);
+    const blackNow = night && board.night === "black";
+    const wakeNote = quiet && !night && board.night !== "off" ? (dueNow ? t("wall.awake_because_a_step_is_due") : t("wall.awake_for_a_moment_after_a_tap")) : "";
     return html`<div class="wall ${night ? `night-${board.night}` : ""}" @pointerdown=${this._wake}>
       ${away
         ? html`<div class="away" role="status">${icon("bag-suitcase")} <b>${t("wall.away_mode_is_on")}</b> <span>${awayWhen(away, this.nowMs, tz, true)}</span></div>`
+        : nothing}
+      ${quiet && !blackNow
+        ? html`<div class="quiet" role="status">${icon("weather-night")} <b>${quietText(quiet)}</b>${wakeNote ? html` <span>${wakeNote}</span>` : nothing}</div>`
         : nothing}
       <div class="stage">
       <div class="grid" style="--cols:${board.columns};--rows:${board.rows}" @pointerdown=${this._down} @pointermove=${this._move} @pointerup=${this._up} @pointercancel=${this._cancel}>
@@ -155,7 +163,7 @@ export class BoopliWall extends LitElement {
         )}
       </div>
       </div>
-      ${night && board.night === "black" ? html`<div class="black">${this._time(tz)}</div>` : nothing}
+      ${blackNow ? html`<div class="black"><div>${this._time(tz)}</div>${quiet ? html`<small>${quietText(quiet)}</small>` : nothing}</div>` : nothing}
       ${down ? html`<div class="down" role="status">${t("wall.reconnecting_to_home_assistant")}</div>` : nothing}
       ${this.preview
         ? nothing
@@ -412,12 +420,35 @@ export class BoopliWall extends LitElement {
     .black {
       position: fixed;
       inset: 0;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2vmin;
       background: #000;
       color: #444;
       font-size: 14vmin;
       font-weight: 200;
+    }
+    .black small {
+      font-size: 4vmin;
+      font-weight: 300;
+    }
+    .quiet {
+      flex: none;
+      margin-bottom: 12px;
+      padding: 6px 16px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--secondary-text-color) 14%, var(--card-background-color, transparent));
+      border: 1px solid var(--divider-color);
+      font-size: 16px;
+    }
+    .quiet span {
+      color: var(--secondary-text-color);
+      margin-left: 8px;
+    }
+    .night-dim .quiet {
+      opacity: 0.6;
     }
     .controls {
       position: fixed;
