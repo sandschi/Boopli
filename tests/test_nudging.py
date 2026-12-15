@@ -132,6 +132,18 @@ def test_quiet_hours_off_by_default():
     assert decide(active_step(), quiet=engine.QuietHours()).action == "send"
 
 
+def test_quiet_hours_times_are_stored_as_hh_mm():
+    # The backend reads "007:30" and "+7:30" as 07:30; the panel must see the same plain time.
+    q = engine.QuietHours.from_dict(
+        {"enabled": True, "days": {"1": {"start": "007:30", "stop": "+22:0"}, "2": {"start": "7:5", "stop": "22:00"}}}
+    )
+    assert (q.days["1"].start, q.days["1"].stop) == ("07:30", "22:00")
+    assert q.days["2"].start == "07:05"
+    # Something that is not a time stays as typed, so validation still rejects it.
+    junk = engine.QuietHours.from_dict({"days": {"0": {"start": "soon", "stop": "22:00"}}})
+    assert junk.days["0"].start == "soon"
+
+
 def test_weekday_morning_holds_until_0730():
     q = working_week_quiet()
     monday_0600 = vienna(2026, 11, 23, 6, 0)  # a Monday

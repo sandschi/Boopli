@@ -8624,7 +8624,7 @@ function Zn(e, t) {
 }
 // src/wall-night.ts
 function Qn(e) {
-	let t = /^(\d{1,2})\s*:\s*(\d{1,2})$/.exec(String(e).trim());
+	let t = /^\+?(\d+)\s*:\s*\+?(\d+)$/.exec(String(e).trim());
 	return !t || Number(t[1]) > 23 || Number(t[2]) > 59 ? NaN : Number(t[1]) * 60 + Number(t[2]);
 }
 function $n(e, t) {
@@ -20442,6 +20442,9 @@ var Cc = class extends v {
       .actions button {
         min-width: 84px;
         min-height: 46px;
+      }
+      code {
+        overflow-wrap: anywhere;
       }
       .note {
         margin: 6px 0;

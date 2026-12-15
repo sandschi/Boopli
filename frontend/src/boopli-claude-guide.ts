@@ -97,6 +97,9 @@ export class BoopliClaudeGuide extends LitElement {
         min-width: 84px;
         min-height: 46px;
       }
+      code {
+        overflow-wrap: anywhere;
+      }
       .note {
         margin: 6px 0;
       }
