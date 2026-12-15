@@ -411,3 +411,12 @@ def test_restore_turns_a_light_that_was_off_back_off():
 
 def test_restore_of_an_on_off_light_is_a_plain_turn_on():
     assert engine.restore_plan("on", {"color_mode": "onoff"}) == ("turn_on", {})
+
+
+def test_a_time_beyond_the_integer_range_is_not_a_time_and_does_not_crash():
+    huge = "99999999999999999999:00"
+    # Loading keeps it as it is (setup must not fail), saving says it is not a time.
+    q = engine.QuietHours.from_dict({"days": {"0": {"start": huge, "stop": "22:00"}}})
+    assert q.days["0"].start == huge
+    settings = engine.Settings.from_dict({"quiet_hours": {"enabled": True, "days": {"0": {"start": "1:00", "stop": huge}}}})
+    assert engine.validate_settings(settings) == "Quiet hours times must look like 07:30."

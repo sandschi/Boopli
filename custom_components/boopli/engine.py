@@ -1416,7 +1416,7 @@ def validate_chore(chore: Chore, ladder_ids: Iterable[str] = ()) -> str | None:
 def _time_ok(value: str) -> bool:
     try:
         _parse_hhmm(value)
-    except (ValueError, IndexError):
+    except (ValueError, IndexError, OverflowError):
         return False
     return True
 
@@ -1455,7 +1455,7 @@ def _canonical_hhmm(value: str) -> str:
     """A time the parser accepts ("7:30", "007:30", "+7:30") as "07:30"; anything else unchanged, so validation still rejects it."""
     try:
         return f"{_parse_hhmm(value):%H:%M}"
-    except (ValueError, IndexError):
+    except (ValueError, IndexError, OverflowError):
         return value
 
 
@@ -3242,7 +3242,7 @@ def validate_settings(settings: Settings) -> str | None:
             continue
         try:
             start, stop = _parse_hhmm(day.start), _parse_hhmm(day.stop)
-        except (ValueError, IndexError):
+        except (ValueError, IndexError, OverflowError):
             return "Quiet hours times must look like 07:30."
         if start >= stop:
             return "Nudges must start before they stop on the same day."
