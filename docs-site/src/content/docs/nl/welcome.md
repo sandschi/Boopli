@@ -13,7 +13,7 @@ Het paneel is beschikbaar in het Engels (en), Duits (de), Nederlands (nl), Frans
 
 ## Als je net begint
 
-1. [Installeer Boopli](/Boopli/nl/install/) met HACS of met de hand.
+1. [Installeer Boopli](/Boopli/nl/install/) via de Marketplace of met de hand.
 2. [Stel Boopli in](/Boopli/nl/setup/). Je krijgt één vraag per scherm en kunt elke stap overslaan.
 3. Bekijk [het scherm Vandaag](/Boopli/nl/today/). Hier ga je aan de slag.
 4. Maak je eerste taak bij [Taken en planning](/Boopli/nl/chores/).

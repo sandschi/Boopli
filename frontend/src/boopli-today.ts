@@ -4,6 +4,7 @@ import "./boopli-questions";
 import { agentOn, anyAi } from "./claude";
 import { awayWhen } from "./boopli-away";
 import { buildToday } from "./today";
+import { quietEnd, quietText } from "./wall-night";
 import { petLook } from "./shop-art";
 import { describeWhen, fmtTime, isToday, sinceLabel } from "./time";
 import { sharedStyles } from "./styles";
@@ -573,6 +574,13 @@ export class BoopliToday extends LitElement {
     </section>`;
   }
 
+  /** A slim line while the quiet hours hold nudging back, so a silent phone is not a mystery. */
+  private _renderQuiet(tz: string) {
+    const end = quietEnd(this.snapshot?.settings?.quiet_hours, this.nowMs || Date.now(), tz);
+    if (!end) return nothing;
+    return html`<div class="quiet-line" role="status">${icon("weather-night")}<span>${quietText(end)}</span></div>`;
+  }
+
   /** Chores that started by themselves with all steps and still wait for the answers to their questions. */
   private _renderQuestions() {
     const open = (this.snapshot?.runs ?? []).filter((r) => r.questions_open && (r.questions ?? []).length > 0);
@@ -817,6 +825,7 @@ export class BoopliToday extends LitElement {
     const setup = this.snapshot.setup?.status;
     return html`
       ${this._renderAway(tz)}
+      ${this._renderQuiet(tz)}
       ${accessOf(this.snapshot).all
         ? nothing
         : html`<section class="card"><boopli-away .hass=${this.hass} .snapshot=${this.snapshot} .nowMs=${this.nowMs}></boopli-away></section>`}
@@ -1133,6 +1142,23 @@ export class BoopliToday extends LitElement {
         background: linear-gradient(155deg, color-mix(in srgb, var(--hue) 30%, var(--pane)), var(--pane) 65%);
         box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
         color: var(--primary-text-color);
+      }
+      .quiet-line {
+        --hue: #8793a6;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: var(--gap);
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid color-mix(in srgb, var(--hue) 40%, transparent);
+        background: color-mix(in srgb, var(--hue) 14%, var(--pane));
+        font-size: 18px;
+      }
+      .quiet-line ha-icon {
+        --mdc-icon-size: 22px;
+        display: flex;
+        color: var(--hue);
       }
       .away-banner.planned {
         border-style: dashed;

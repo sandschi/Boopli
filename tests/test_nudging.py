@@ -132,6 +132,18 @@ def test_quiet_hours_off_by_default():
     assert decide(active_step(), quiet=engine.QuietHours()).action == "send"
 
 
+def test_quiet_hours_times_are_stored_as_hh_mm():
+    # The backend reads "007:30" and "+7:30" as 07:30; the panel must see the same plain time.
+    q = engine.QuietHours.from_dict(
+        {"enabled": True, "days": {"1": {"start": "007:30", "stop": "+22:0"}, "2": {"start": "7:5", "stop": "22:00"}}}
+    )
+    assert (q.days["1"].start, q.days["1"].stop) == ("07:30", "22:00")
+    assert q.days["2"].start == "07:05"
+    # Something that is not a time stays as typed, so validation still rejects it.
+    junk = engine.QuietHours.from_dict({"days": {"0": {"start": "soon", "stop": "22:00"}}})
+    assert junk.days["0"].start == "soon"
+
+
 def test_weekday_morning_holds_until_0730():
     q = working_week_quiet()
     monday_0600 = vienna(2026, 11, 23, 6, 0)  # a Monday
@@ -399,3 +411,12 @@ def test_restore_turns_a_light_that_was_off_back_off():
 
 def test_restore_of_an_on_off_light_is_a_plain_turn_on():
     assert engine.restore_plan("on", {"color_mode": "onoff"}) == ("turn_on", {})
+
+
+def test_a_time_beyond_the_integer_range_is_not_a_time_and_does_not_crash():
+    huge = "99999999999999999999:00"
+    # Loading keeps it as it is (setup must not fail), saving says it is not a time.
+    q = engine.QuietHours.from_dict({"days": {"0": {"start": huge, "stop": "22:00"}}})
+    assert q.days["0"].start == huge
+    settings = engine.Settings.from_dict({"quiet_hours": {"enabled": True, "days": {"0": {"start": "1:00", "stop": huge}}}})
+    assert engine.validate_settings(settings) == "Quiet hours times must look like 07:30."

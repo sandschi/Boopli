@@ -39,7 +39,7 @@ Dans l’éditeur de tâches, tu peux donner une couleur de lampe à chaque tâc
 
 ### Heures calmes
 
-Elles sont désactivées par défaut. Tu peux choisir des heures de début et de fin différentes pour chaque jour de la semaine. Tu peux faire une exception pour une tâche, comme les médicaments.
+Elles sont désactivées par défaut. Tu peux choisir des heures de début et de fin différentes pour chaque jour de la semaine. Tu peux faire une exception pour une tâche, comme les médicaments. Dans **Aujourd’hui** et sur le Wallboard, tu vois quand les heures calmes se terminent.
 
 ### Présence (facultatif)
 

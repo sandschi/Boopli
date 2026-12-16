@@ -3,6 +3,7 @@ import { claudeTest, claudeToken, errorMessage } from "./api";
 import { sharedStyles } from "./styles";
 import type { AiSettings, Hass, Snapshot } from "./types";
 import { t, rich } from "./i18n";
+import "./boopli-claude-guide";
 
 /**
  * The "Ask Claude" fields: switch, fire address, token, test. Used by the AI card in
@@ -117,6 +118,12 @@ export class BoopliClaude extends LitElement {
         />
         ${t("common.switch_ask_claude_on")}
       </label>
+      ${this.hideIntro
+        ? nothing
+        : html`<details>
+            <summary>${t("claude.how_to_set_up_the_routine")}</summary>
+            <boopli-claude-guide .snapshot=${this.snapshot} .haUrl=${ai.claude_ha_url ?? ""}></boopli-claude-guide>
+          </details>`}
       <div class="field">
         <label for="claude-url">${t("claude.the_routines_fire_address")}</label>
         <input

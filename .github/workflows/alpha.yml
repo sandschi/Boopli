@@ -1,0 +1,65 @@
+name: Alpha release
+
+# Every change that lands on dev becomes an alpha pre-release (v0.1.0-alpha.1, .2, ...).
+# Nobody raises a version by hand: the number is counted here. The home Home Assistant takes
+# these through the Marketplace with "Include pre-releases" switched on.
+#
+# The release tag points to a commit that only exists for the tag (the stamped manifest.json),
+# so the Marketplace downloads a Boopli that carries the alpha version. dev itself is not touched.
+on:
+  push:
+    branches: [dev]
+    paths-ignore:
+      - "docs-site/**"
+      - "**/*.md"
+      - ".github/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alpha-release
+  cancel-in-progress: false
+
+jobs:
+  alpha:
+    name: Alpha pre-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out the alpha version
+        id: v
+        run: |
+          # manifest.json on dev says what comes next, for example 0.1.0-dev.
+          base=$(jq -r .version custom_components/boopli/manifest.json | sed 's/-.*$//')
+          if git rev-parse -q --verify "refs/tags/v${base}" >/dev/null; then
+            echo "::error::v${base} is already released. Raise the base version in custom_components/boopli/manifest.json on dev (for example to the next minor version with -dev)."
+            exit 1
+          fi
+          last=$(git tag -l "v${base}-alpha.*" | sed "s/^v${base}-alpha\.//" | sort -n | tail -1)
+          next=$(( ${last:-0} + 1 ))
+          echo "version=${base}-alpha.${next}" >> "$GITHUB_OUTPUT"
+
+      - name: Stamp the version and tag it
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          sed -i -E "s/(\"version\": \")[^\"]*(\")/\1${VERSION}\2/" custom_components/boopli/manifest.json
+          grep '"version"' custom_components/boopli/manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Alpha ${VERSION}"
+          git tag "v${VERSION}"
+          git push origin "v${VERSION}"
+
+      - name: Publish the pre-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          gh release create "v${VERSION}" --verify-tag --prerelease \
+            --title "Boopli ${VERSION}" --generate-notes

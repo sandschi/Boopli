@@ -13,7 +13,7 @@ El panel está disponible en inglés (en), alemán (de), neerlandés (nl), franc
 
 ## Si acabas de llegar
 
-1. [Instala Boopli](/Boopli/es/install/) con HACS o de forma manual.
+1. [Instala Boopli](/Boopli/es/install/) desde el Marketplace o de forma manual.
 2. [Configúralo](/Boopli/es/setup/). Un asistente te hace una pregunta por pantalla. Puedes saltarte cualquier paso.
 3. Echa un vistazo a [la pantalla Hoy](/Boopli/es/today/). Ahí es donde haces tus tareas.
 4. Crea tu primera tarea en [Tareas y horarios](/Boopli/es/chores/).

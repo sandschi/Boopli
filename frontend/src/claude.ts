@@ -29,7 +29,7 @@ export function waitSeconds(snapshot: Snapshot | undefined, via: Via): number {
 
 /**
  * The host name Claude's routine must be allowed to reach: where Home Assistant answers from
- * outside. An address typed in the settings wins; else the one Home Assistant itself reports
+ * outside. An address typed in the settings wins (empty when it cannot be read as an address); else the one Home Assistant itself reports
  * (its external URL), never the address this panel happens to be open on.
  */
 export function routineHost(haUrl: string | undefined, snapshot?: Snapshot): string {
@@ -37,7 +37,7 @@ export function routineHost(haUrl: string | undefined, snapshot?: Snapshot): str
     try {
       return new URL(haUrl.trim()).hostname;
     } catch {
-      /* fall through to the address Home Assistant reports */
+      return ""; // typed but not an address (yet): the reported host would be the wrong one to name
     }
   }
   return snapshot?.claude?.callback_host || "";

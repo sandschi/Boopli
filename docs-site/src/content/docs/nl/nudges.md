@@ -39,7 +39,7 @@ Geef een taak bij het bewerken een eigen lampkleur, bijvoorbeeld rood voor pille
 
 ### Stille uren
 
-Stille uren staan standaard uit. Je kunt per dag van de week een begin- en eindtijd kiezen. Voor een taak kun je een uitzondering maken, bijvoorbeeld voor pillen.
+Stille uren staan standaard uit. Je kunt per dag van de week een begin- en eindtijd kiezen. Voor een taak kun je een uitzondering maken, bijvoorbeeld voor pillen. Op **Vandaag** en op het Wallboard zie je wanneer de stille uren aflopen.
 
 ### Aanwezigheid (optioneel)
 

@@ -39,7 +39,7 @@ Beim Bearbeiten einer Aufgabe kannst du ihr eine eigene Lichtfarbe geben, etwa R
 
 ### Ruhezeiten
 
-Ruhezeiten sind standardmäßig aus. Du kannst für jeden Wochentag einen eigenen Anfang und ein eigenes Ende festlegen. Für einzelne Aufgaben sind Ausnahmen möglich, zum Beispiel für Tabletten.
+Ruhezeiten sind standardmäßig aus. Du kannst für jeden Wochentag einen eigenen Anfang und ein eigenes Ende festlegen. Für einzelne Aufgaben sind Ausnahmen möglich, zum Beispiel für Tabletten. Unter **Heute** und auf dem Wallboard siehst du, wann die Ruhezeiten enden.
 
 ### Anwesenheit (optional)
 
