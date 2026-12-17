@@ -1669,7 +1669,29 @@
     "item_design_level_legendary": "Pfeile, gold",
     "item_design_egg": "Katzenköpfe",
     "item_design_first_chore": "Klemmbretter",
-    "item_design_setup": "Raketen"
+    "item_design_setup": "Raketen",
+    "item_hat_beanie": "Strickmütze",
+    "item_hat_cap": "Baseballkappe",
+    "item_hat_party": "Partyhut",
+    "item_hat_beret": "Baskenmütze",
+    "item_hat_bow": "Haarschleife",
+    "item_hat_straw": "Strohhut",
+    "item_hat_headphones": "Kopfhörer",
+    "item_hat_flowers": "Blumenkranz",
+    "item_hat_chef": "Kochmütze",
+    "item_hat_tophat": "Zylinder",
+    "item_hat_cowboy": "Cowboyhut",
+    "item_hat_pirate": "Piratenhut",
+    "item_hat_wizard": "Zauberhut",
+    "item_hat_tophat_gold": "Goldener Zylinder",
+    "item_crown_steps": "Krone „Schritte“",
+    "item_crown_chores": "Krone „Aufgaben“",
+    "item_crown_meals": "Krone „Mahlzeiten“",
+    "item_crown_streak": "Krone „Serie“",
+    "item_crown_level": "Krone „Level“",
+    "item_bow_teal": "Türkise Fliege",
+    "item_bow_red": "Rote Fliege",
+    "item_bow_black": "Schwarze Fliege mit Goldrand"
   },
   "inventory": {
     "inventory": "Inventar",
@@ -1691,8 +1713,9 @@
     "pet_looks": "Was {name} trägt",
     "fur": "Fell",
     "neck": "Hals",
+    "head": "Kopf",
     "own_colour": "Eigene Farbe",
-    "neck_default": "Standard"
+    "nothing": "Nichts"
   },
   "news": {
     "title_badge": "Neuer Erfolg!",

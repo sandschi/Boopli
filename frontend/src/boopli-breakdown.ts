@@ -354,6 +354,7 @@ export class BoopliBreakdown extends LitElement {
         ? html`<boopli-wait
             .label=${this._lookVia === "claude" ? t("common.claude_is_looking_at_your_photos") : t("common.the_ai_is_looking_at_your")}
             .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
+            .placed=${this.snapshot?.pet?.placed}
             .max=${waitSeconds(this.snapshot, this._lookVia)}
             @stop-waiting=${() => this._stopLooking()}
           ></boopli-wait>`
@@ -722,6 +723,7 @@ export class BoopliBreakdown extends LitElement {
           ? t("breakdown.writing_the_steps")
           : t("common.thinking")}
       .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
+      .placed=${this.snapshot?.pet?.placed}
       .max=${waitSeconds(this.snapshot, this._via)}
       @stop-waiting=${() => this._stopWaiting()}
     ></boopli-wait>`;

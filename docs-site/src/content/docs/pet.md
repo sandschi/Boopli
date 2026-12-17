@@ -3,7 +3,7 @@ title: Your pet
 description: Pick a pet, its room and its moods.
 ---
 
-Select a pet in Settings (the first setup wizard asks too): slime, bear, cat, dog or fox. The pet lives in a small room at the top of Today. It has its own mood (happy, content, sleepy, sad, hibernating) that shows in its face and how it moves, and its room shows what you bought for it in the shop (a water bowl, a food bowl, a bed, a color or pattern on the wall and the floor). Your pet can also change its fur color and wear a scarf. While away mode is on, a little suitcase stands next to it. When it is sleepy or hibernating it sleeps in its bed with the blanket pulled over it. While you work on a step (**On it**) it does housework with you (it wipes the floor, washes a sock and takes out the trash), and it types on a laptop while the AI writes your steps. It also reacts when you finish a step, level up, or wake it up, and when you interact with it. **▶ Preview your pet** in Settings opens a window where you can play every mood, activity and moment on demand and see its room. All five pets are drawn and animated in code (nothing to download). Animations pause while the page is hidden and follow your system's "reduce motion" setting.
+Select a pet in Settings (the first setup wizard asks too): slime, bear, cat, dog or fox. The pet lives in a small room at the top of Today. It has its own mood (happy, content, sleepy, sad, hibernating) that shows in its face and how it moves, and its room shows what you bought for it in the shop (a water bowl, a food bowl, a bed, a color or pattern on the wall and the floor). Your pet can also change its fur color, wear a scarf or a bow tie, and put on a hat or a crown. While away mode is on, a little suitcase stands next to it. When it is sleepy or hibernating it sleeps in its bed with the blanket pulled over it. While you work on a step (**On it**) it does housework with you (it wipes the floor, washes a sock and takes out the trash), and it types on a laptop while the AI writes your steps. It also reacts when you finish a step, level up, or wake it up, and when you interact with it. **▶ Preview your pet** in Settings opens a window where you can play every mood, activity and moment on demand and see its room. All five pets are drawn and animated in code (nothing to download). Animations pause while the page is hidden and follow your system's "reduce motion" setting.
 
 ## Moods
 
@@ -41,17 +41,18 @@ Select the **Blubs** field at the top left of the pet's room to open the shop. I
 
 - **Water bowl** (level 1), **food bowl** (level 2) and **bed** (level 3) appear in the room as soon as you buy them.
 - **A color and a pattern** can be put on the wall or the floor.
-- Under **For your pet**, you'll find a fur color (**Snow fur**) and a scarf (**Red scarf**) for your pet to wear.
+- Under **For your pet**, you'll find fur colors, scarves, bow ties, hats and crowns. You can buy the first hat (**Knit beanie**) and bow tie (**Teal bow tie**) from level 1.
 - The **Bowl gem** sits on the food bowl. You need the bowl first and a higher level.
 - The **Dog bone** is only for dogs.
-- **More fur colors, scarves and things for the room** come with your pet's level. There is something new at every level from 1 to 20, and the gold things wait at level 20.
+- **More fur colors, scarves, bow ties, hats and things for the room** unlock as your pet levels up. There is something new at every level from 1 to 20, and the gold things wait at level 20.
 - **Toys** are for one kind of pet each: a ball of yarn for the cat, a pine cone for the fox, a honey pot for the bear and a glitter ball for the slime.
 - **Designs from your achievements:** every badge you earn unlocks one design for the wall and the floor, the pattern of its series in the color of the badge. Ten steps, for example, unlock green footprints. The plain wall colors come with the level.
+- **Crowns from your achievements:** each series has a different crown. You unlock it with that series' gold badge. The goals are 1,000 steps, 400 chores, 300 meals, 50 days in a row, or level 30.
 - **A 4th and 5th meal a day** (from level 5 and level 10) raise the number of meals before the pet is full. They work for good, with no timer.
 
 ## The inventory
 
-Select the button next to the Blubs field to open the inventory. Here you feed the pet from your food, and you choose what the wall and the floor look like: a color, a pattern, or plain. Under **What {name} wears**, choose a color or **Own color** for **Fur**, and a scarf or **Default** for **Neck**. With **Default**, your pet goes back to what it usually wears around its neck. A cat keeps its bow tie, for example. You can change these choices any time, and nothing is paid back. Choose a food, a color or a pattern, then press **Feed** or **Use** at the bottom. The inventory also lists the things that stand in the room. The button at the top takes you to the shop.
+Select the button next to the Blubs field to open the inventory. Here you feed the pet from your food, and you choose what the wall and the floor look like: a color, a pattern, or plain. Under **What {name} wears**, choose a color or **Own color** for **Fur**. For **Neck**, choose a scarf, a bow tie or **Nothing**. For **Head**, choose a hat, a crown or **Nothing**. Each section appears once you own an item for it. You can change these choices any time, and nothing is paid back. Choose a food, a color or a pattern, then press **Feed** or **Use** at the bottom. The inventory also lists the things that stand in the room. The button at the top takes you to the shop.
 
 ## Accent color
 

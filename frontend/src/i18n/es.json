@@ -1669,7 +1669,29 @@
     "item_design_level_legendary": "Flechas, dorado",
     "item_design_egg": "Cabezas de gato",
     "item_design_first_chore": "Portapapeles",
-    "item_design_setup": "Cohetes"
+    "item_design_setup": "Cohetes",
+    "item_hat_beanie": "Gorro de punto",
+    "item_hat_cap": "Gorra de béisbol",
+    "item_hat_party": "Gorro de fiesta",
+    "item_hat_beret": "Boina",
+    "item_hat_bow": "Lazo para el pelo",
+    "item_hat_straw": "Sombrero de paja",
+    "item_hat_headphones": "Auriculares",
+    "item_hat_flowers": "Corona de flores",
+    "item_hat_chef": "Gorro de chef",
+    "item_hat_tophat": "Sombrero de copa",
+    "item_hat_cowboy": "Sombrero de vaquero",
+    "item_hat_pirate": "Sombrero de pirata",
+    "item_hat_wizard": "Sombrero de mago",
+    "item_hat_tophat_gold": "Sombrero de copa dorado",
+    "item_crown_steps": "Corona «Pasos»",
+    "item_crown_chores": "Corona «Tareas»",
+    "item_crown_meals": "Corona «Comidas»",
+    "item_crown_streak": "Corona «Racha»",
+    "item_crown_level": "Corona «Nivel»",
+    "item_bow_teal": "Pajarita turquesa",
+    "item_bow_red": "Pajarita roja",
+    "item_bow_black": "Pajarita negra con borde dorado"
   },
   "inventory": {
     "inventory": "Inventario",
@@ -1691,8 +1713,9 @@
     "pet_looks": "Lo que lleva {name}",
     "fur": "Pelaje",
     "neck": "Cuello",
+    "head": "Cabeza",
     "own_colour": "Color propio",
-    "neck_default": "Predeterminado"
+    "nothing": "Nada"
   },
   "news": {
     "title_badge": "¡Nuevo logro!",

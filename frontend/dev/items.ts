@@ -1,6 +1,7 @@
 import { LitElement, html, css } from "lit";
 import "../src/boopli-stage";
-import { PET_FUR, PET_NECK, ROOM_ITEMS as CATALOGUE, ROOM_PAINT } from "../src/shop-art";
+import { PET_FUR, ROOM_ITEMS as CATALOGUE, ROOM_PAINT } from "../src/shop-art";
+import { HEAD_ITEMS, NECK_ITEMS } from "../src/pet-wear";
 import { PETS, MOODS, type PetKind } from "../src/pets";
 import type { Mood } from "../src/types";
 
@@ -27,7 +28,7 @@ class BoopliItemCheck extends LitElement {
   private _stage(
     kind: PetKind,
     owned: string[],
-    placed: { wall?: string; floor?: string; fur?: string; neck?: string } = {},
+    placed: { wall?: string; floor?: string; fur?: string; neck?: string; head?: string } = {},
     mood: Mood = this._mood,
   ) {
     return html`<boopli-stage .kind=${kind} .mood=${mood} .level=${4} .owned=${owned} .placed=${placed}></boopli-stage>`;
@@ -67,15 +68,16 @@ class BoopliItemCheck extends LitElement {
         )}
       </div>
 
-      <h2>What a pet wears (fur colour, scarf)</h2>
+      <h2>What a pet wears (fur colour, scarf or bow tie, hat or crown)</h2>
       <div class="grid">
         ${kinds.flatMap((kind) => {
           const furs = Object.keys(PET_FUR);
-          const necks = Object.keys(PET_NECK);
-          // each fur and each scarf alone, and each fur with one scarf (not every pair: that is too many pictures)
+          const necks = NECK_ITEMS;
+          // each fur, neck and head item alone, and each fur with one neck item (not every pair: that is too many pictures)
           return [
             ...furs.map((fur) => html`<figure>${this._stage(kind, [], { fur })}<figcaption>${kind}: ${fur}</figcaption></figure>`),
             ...necks.map((neck) => html`<figure>${this._stage(kind, [], { neck })}<figcaption>${kind}: ${neck}</figcaption></figure>`),
+            ...HEAD_ITEMS.map((head) => html`<figure>${this._stage(kind, [], { head })}<figcaption>${kind}: ${head}</figcaption></figure>`),
             ...furs.map((fur, i) => {
               const neck = necks[i % necks.length];
               return html`<figure>${this._stage(kind, [], { fur, neck })}<figcaption>${kind}: ${fur} and ${neck}</figcaption></figure>`;

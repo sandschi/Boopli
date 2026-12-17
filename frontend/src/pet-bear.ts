@@ -1,5 +1,6 @@
 import { css, svg, type SVGTemplateResult } from "lit";
-import { extras, scarfArt } from "./pet-kit";
+import { extras } from "./pet-kit";
+import { bowArt, headArt, neckArt } from "./pet-wear";
 import { momentArt, workArms, workBehind, workFront, type Activity, type Hands, type Moment } from "./pet-work";
 import type { Mood } from "./types";
 
@@ -12,7 +13,8 @@ import type { Mood } from "./types";
 const INK = "#3A1204";
 const FUR = "var(--fur, #8A2A0B)"; // --fur: the fur colour the pet wears (see furStyle in pet-kit)
 const FUR_DARK = "var(--fur-dark, #6E1F07)";
-const NECK = { x: 100, y: 115, w: 78 }; // where a scarf goes
+const NECK = { x: 100, y: 115, w: 78 }; // where a scarf or bow tie goes
+const HAT = { x: 100, y: 50, w: 70, tilt: 0 }; // where a hat sits (see HeadAt in pet-wear)
 const TAN = "#D79563";
 const NOSE = "#190703";
 
@@ -97,8 +99,10 @@ export interface BearOptions {
   activity?: Activity;
   moment?: Moment;
   text?: string;
-  /** The colour of a scarf the pet wears (none = no scarf). */
+  /** What the pet wears at the neck (a scarf or bow tie id; none = nothing). */
   neck?: string;
+  /** What the pet wears on its head (a hat or crown id; none = nothing). */
+  head?: string;
 }
 
 export function bearSvg(mood: Mood, options: BearOptions = {}): SVGTemplateResult {
@@ -123,7 +127,7 @@ export function bearSvg(mood: Mood, options: BearOptions = {}): SVGTemplateResul
       <path d=${BODY} fill="none" stroke=${INK} stroke-width="4" stroke-linejoin="round"/>
       <g class="foot"><ellipse cx="72" cy="178" rx="19" ry="10" fill=${FUR} stroke=${INK} stroke-width="4"/><ellipse cx="72" cy="180" rx="10" ry="5" fill=${TAN}/></g>
       <g class="foot"><ellipse cx="128" cy="178" rx="19" ry="10" fill=${FUR} stroke=${INK} stroke-width="4"/><ellipse cx="128" cy="180" rx="10" ry="5" fill=${TAN}/></g>
-      ${scarfArt(options.neck, NECK)}
+      ${neckArt(options.neck, NECK)}
       <path d=${HEAD} fill=${FUR} stroke=${INK} stroke-width="4" stroke-linejoin="round"/>
       <path d="M60 70 C60 58 70 50 82 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.16"/>
       <ellipse cx="100" cy="96" rx="25" ry="19" fill=${TAN}/>
@@ -132,6 +136,7 @@ export function bearSvg(mood: Mood, options: BearOptions = {}): SVGTemplateResul
       <ellipse cx="94" cy="84" rx="4.5" ry="2" fill="#fff" opacity="0.8"/>
       ${moment === "wake" ? svg`<path d="M100 93 V98" stroke=${NOSE} stroke-width="3.2" stroke-linecap="round"/>` : mouth(mood)}
       ${sleepBubble(mood)}
+      ${bowArt(options.neck, NECK)} ${headArt(options.head, HAT)}
     </g>
     ${workFront(activity, HANDS)}
     ${activity ? svg`` : extras(mood, { z: [10, -30], tear: [-8, -68] })}

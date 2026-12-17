@@ -1669,7 +1669,29 @@
     "item_design_level_legendary": "Flèches, or",
     "item_design_egg": "Têtes de chat",
     "item_design_first_chore": "Porte-blocs",
-    "item_design_setup": "Fusées"
+    "item_design_setup": "Fusées",
+    "item_hat_beanie": "Bonnet en maille",
+    "item_hat_cap": "Casquette de baseball",
+    "item_hat_party": "Chapeau de fête",
+    "item_hat_beret": "Béret",
+    "item_hat_bow": "Nœud pour les cheveux",
+    "item_hat_straw": "Chapeau de paille",
+    "item_hat_headphones": "Casque audio",
+    "item_hat_flowers": "Couronne de fleurs",
+    "item_hat_chef": "Toque de chef",
+    "item_hat_tophat": "Haut-de-forme",
+    "item_hat_cowboy": "Chapeau de cowboy",
+    "item_hat_pirate": "Chapeau de pirate",
+    "item_hat_wizard": "Chapeau de magicien",
+    "item_hat_tophat_gold": "Haut-de-forme doré",
+    "item_crown_steps": "Couronne « Étapes »",
+    "item_crown_chores": "Couronne « Tâches »",
+    "item_crown_meals": "Couronne « Repas »",
+    "item_crown_streak": "Couronne « Série »",
+    "item_crown_level": "Couronne « Niveau »",
+    "item_bow_teal": "Nœud papillon turquoise",
+    "item_bow_red": "Nœud papillon rouge",
+    "item_bow_black": "Nœud papillon noir et or"
   },
   "inventory": {
     "inventory": "Inventaire",
@@ -1691,8 +1713,9 @@
     "pet_looks": "Ce que porte {name}",
     "fur": "Pelage",
     "neck": "Cou",
+    "head": "Tête",
     "own_colour": "Couleur naturelle",
-    "neck_default": "Par défaut"
+    "nothing": "Rien"
   },
   "news": {
     "title_badge": "Nouveau succès !",

@@ -1669,7 +1669,29 @@
     "item_design_level_legendary": "Pijlen, goud",
     "item_design_egg": "Kattenkoppen",
     "item_design_first_chore": "Klemborden",
-    "item_design_setup": "Raketten"
+    "item_design_setup": "Raketten",
+    "item_hat_beanie": "Gebreide muts",
+    "item_hat_cap": "Baseballpet",
+    "item_hat_party": "Feesthoedje",
+    "item_hat_beret": "Baret",
+    "item_hat_bow": "Haarstrik",
+    "item_hat_straw": "Strohoed",
+    "item_hat_headphones": "Koptelefoon",
+    "item_hat_flowers": "Bloemenkrans",
+    "item_hat_chef": "Koksmuts",
+    "item_hat_tophat": "Hoge hoed",
+    "item_hat_cowboy": "Cowboyhoed",
+    "item_hat_pirate": "Piratenhoed",
+    "item_hat_wizard": "Tovenaarshoed",
+    "item_hat_tophat_gold": "Gouden hoge hoed",
+    "item_crown_steps": "Kroon “Stappen”",
+    "item_crown_chores": "Kroon “Taken”",
+    "item_crown_meals": "Kroon “Maaltijden”",
+    "item_crown_streak": "Kroon “Reeks”",
+    "item_crown_level": "Kroon “Level”",
+    "item_bow_teal": "Turquoise vlinderdas",
+    "item_bow_red": "Rode vlinderdas",
+    "item_bow_black": "Zwarte vlinderdas met gouden rand"
   },
   "inventory": {
     "inventory": "Voorraad",
@@ -1691,8 +1713,9 @@
     "pet_looks": "Wat {name} draagt",
     "fur": "Vacht",
     "neck": "Hals",
+    "head": "Hoofd",
     "own_colour": "Eigen kleur",
-    "neck_default": "Standaard"
+    "nothing": "Niets"
   },
   "news": {
     "title_badge": "Nieuwe prestatie!",

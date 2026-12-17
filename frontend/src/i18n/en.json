@@ -1669,7 +1669,29 @@
     "item_design_level_legendary": "Arrows, gold",
     "item_design_egg": "Cat heads",
     "item_design_first_chore": "Clipboards",
-    "item_design_setup": "Rockets"
+    "item_design_setup": "Rockets",
+    "item_hat_beanie": "Knit beanie",
+    "item_hat_cap": "Baseball cap",
+    "item_hat_party": "Party hat",
+    "item_hat_beret": "Beret",
+    "item_hat_bow": "Hair bow",
+    "item_hat_straw": "Straw hat",
+    "item_hat_headphones": "Headphones",
+    "item_hat_flowers": "Flower crown",
+    "item_hat_chef": "Chef's hat",
+    "item_hat_tophat": "Top hat",
+    "item_hat_cowboy": "Cowboy hat",
+    "item_hat_pirate": "Pirate hat",
+    "item_hat_wizard": "Wizard hat",
+    "item_hat_tophat_gold": "Golden top hat",
+    "item_crown_steps": "Steps crown",
+    "item_crown_chores": "Chores crown",
+    "item_crown_meals": "Meals crown",
+    "item_crown_streak": "Streak crown",
+    "item_crown_level": "Level crown",
+    "item_bow_teal": "Teal bow tie",
+    "item_bow_red": "Red bow tie",
+    "item_bow_black": "Black and gold bow tie"
   },
   "inventory": {
     "inventory": "Inventory",
@@ -1691,8 +1713,9 @@
     "pet_looks": "What {name} wears",
     "fur": "Fur",
     "neck": "Neck",
+    "head": "Head",
     "own_colour": "Own color",
-    "neck_default": "Default"
+    "nothing": "Nothing"
   },
   "news": {
     "title_badge": "New achievement!",

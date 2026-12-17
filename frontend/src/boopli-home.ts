@@ -550,6 +550,7 @@ export class BoopliHome extends LitElement {
         ? html`<boopli-wait
             .label=${iv.via === "claude" ? t("common.asking_claude_this_takes_a_little") : iv.answers.length ? t("home.writing_the_notes") : t("common.thinking")}
             .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
+            .placed=${this.snapshot?.pet?.placed}
             .max=${waitSeconds(this.snapshot, iv.via)}
             @stop-waiting=${() => this._stopWaiting()}
           ></boopli-wait>`
@@ -631,6 +632,7 @@ export class BoopliHome extends LitElement {
         ? html`<boopli-wait
             .label=${tool.via === "claude" ? t("common.claude_is_looking_at_your_photos") : t("common.the_ai_is_looking_at_your")}
             .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
+            .placed=${this.snapshot?.pet?.placed}
             .max=${waitSeconds(this.snapshot, tool.via)}
             @stop-waiting=${() => this._stopWaiting()}
           ></boopli-wait>`

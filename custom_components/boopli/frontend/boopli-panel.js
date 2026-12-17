@@ -1802,7 +1802,29 @@ var Xe = {
 		item_design_level_legendary: "Pfeile, gold",
 		item_design_egg: "Katzenköpfe",
 		item_design_first_chore: "Klemmbretter",
-		item_design_setup: "Raketen"
+		item_design_setup: "Raketen",
+		item_hat_beanie: "Strickmütze",
+		item_hat_cap: "Baseballkappe",
+		item_hat_party: "Partyhut",
+		item_hat_beret: "Baskenmütze",
+		item_hat_bow: "Haarschleife",
+		item_hat_straw: "Strohhut",
+		item_hat_headphones: "Kopfhörer",
+		item_hat_flowers: "Blumenkranz",
+		item_hat_chef: "Kochmütze",
+		item_hat_tophat: "Zylinder",
+		item_hat_cowboy: "Cowboyhut",
+		item_hat_pirate: "Piratenhut",
+		item_hat_wizard: "Zauberhut",
+		item_hat_tophat_gold: "Goldener Zylinder",
+		item_crown_steps: "Krone „Schritte“",
+		item_crown_chores: "Krone „Aufgaben“",
+		item_crown_meals: "Krone „Mahlzeiten“",
+		item_crown_streak: "Krone „Serie“",
+		item_crown_level: "Krone „Level“",
+		item_bow_teal: "Türkise Fliege",
+		item_bow_red: "Rote Fliege",
+		item_bow_black: "Schwarze Fliege mit Goldrand"
 	},
 	inventory: {
 		inventory: "Inventar",
@@ -1824,8 +1846,9 @@ var Xe = {
 		pet_looks: "Was {name} trägt",
 		fur: "Fell",
 		neck: "Hals",
+		head: "Kopf",
 		own_colour: "Eigene Farbe",
-		neck_default: "Standard"
+		nothing: "Nichts"
 	},
 	news: {
 		title_badge: "Neuer Erfolg!",
@@ -3161,7 +3184,29 @@ var Xe = {
 		item_design_level_legendary: "Arrows, gold",
 		item_design_egg: "Cat heads",
 		item_design_first_chore: "Clipboards",
-		item_design_setup: "Rockets"
+		item_design_setup: "Rockets",
+		item_hat_beanie: "Knit beanie",
+		item_hat_cap: "Baseball cap",
+		item_hat_party: "Party hat",
+		item_hat_beret: "Beret",
+		item_hat_bow: "Hair bow",
+		item_hat_straw: "Straw hat",
+		item_hat_headphones: "Headphones",
+		item_hat_flowers: "Flower crown",
+		item_hat_chef: "Chef's hat",
+		item_hat_tophat: "Top hat",
+		item_hat_cowboy: "Cowboy hat",
+		item_hat_pirate: "Pirate hat",
+		item_hat_wizard: "Wizard hat",
+		item_hat_tophat_gold: "Golden top hat",
+		item_crown_steps: "Steps crown",
+		item_crown_chores: "Chores crown",
+		item_crown_meals: "Meals crown",
+		item_crown_streak: "Streak crown",
+		item_crown_level: "Level crown",
+		item_bow_teal: "Teal bow tie",
+		item_bow_red: "Red bow tie",
+		item_bow_black: "Black and gold bow tie"
 	},
 	inventory: {
 		inventory: "Inventory",
@@ -3183,8 +3228,9 @@ var Xe = {
 		pet_looks: "What {name} wears",
 		fur: "Fur",
 		neck: "Neck",
+		head: "Head",
 		own_colour: "Own color",
-		neck_default: "Default"
+		nothing: "Nothing"
 	},
 	news: {
 		title_badge: "New achievement!",
@@ -4520,7 +4566,29 @@ var Xe = {
 		item_design_level_legendary: "Flechas, dorado",
 		item_design_egg: "Cabezas de gato",
 		item_design_first_chore: "Portapapeles",
-		item_design_setup: "Cohetes"
+		item_design_setup: "Cohetes",
+		item_hat_beanie: "Gorro de punto",
+		item_hat_cap: "Gorra de béisbol",
+		item_hat_party: "Gorro de fiesta",
+		item_hat_beret: "Boina",
+		item_hat_bow: "Lazo para el pelo",
+		item_hat_straw: "Sombrero de paja",
+		item_hat_headphones: "Auriculares",
+		item_hat_flowers: "Corona de flores",
+		item_hat_chef: "Gorro de chef",
+		item_hat_tophat: "Sombrero de copa",
+		item_hat_cowboy: "Sombrero de vaquero",
+		item_hat_pirate: "Sombrero de pirata",
+		item_hat_wizard: "Sombrero de mago",
+		item_hat_tophat_gold: "Sombrero de copa dorado",
+		item_crown_steps: "Corona «Pasos»",
+		item_crown_chores: "Corona «Tareas»",
+		item_crown_meals: "Corona «Comidas»",
+		item_crown_streak: "Corona «Racha»",
+		item_crown_level: "Corona «Nivel»",
+		item_bow_teal: "Pajarita turquesa",
+		item_bow_red: "Pajarita roja",
+		item_bow_black: "Pajarita negra con borde dorado"
 	},
 	inventory: {
 		inventory: "Inventario",
@@ -4542,8 +4610,9 @@ var Xe = {
 		pet_looks: "Lo que lleva {name}",
 		fur: "Pelaje",
 		neck: "Cuello",
+		head: "Cabeza",
 		own_colour: "Color propio",
-		neck_default: "Predeterminado"
+		nothing: "Nada"
 	},
 	news: {
 		title_badge: "¡Nuevo logro!",
@@ -5879,7 +5948,29 @@ var Xe = {
 		item_design_level_legendary: "Flèches, or",
 		item_design_egg: "Têtes de chat",
 		item_design_first_chore: "Porte-blocs",
-		item_design_setup: "Fusées"
+		item_design_setup: "Fusées",
+		item_hat_beanie: "Bonnet en maille",
+		item_hat_cap: "Casquette de baseball",
+		item_hat_party: "Chapeau de fête",
+		item_hat_beret: "Béret",
+		item_hat_bow: "Nœud pour les cheveux",
+		item_hat_straw: "Chapeau de paille",
+		item_hat_headphones: "Casque audio",
+		item_hat_flowers: "Couronne de fleurs",
+		item_hat_chef: "Toque de chef",
+		item_hat_tophat: "Haut-de-forme",
+		item_hat_cowboy: "Chapeau de cowboy",
+		item_hat_pirate: "Chapeau de pirate",
+		item_hat_wizard: "Chapeau de magicien",
+		item_hat_tophat_gold: "Haut-de-forme doré",
+		item_crown_steps: "Couronne «\xA0Étapes\xA0»",
+		item_crown_chores: "Couronne «\xA0Tâches\xA0»",
+		item_crown_meals: "Couronne «\xA0Repas\xA0»",
+		item_crown_streak: "Couronne «\xA0Série\xA0»",
+		item_crown_level: "Couronne «\xA0Niveau\xA0»",
+		item_bow_teal: "Nœud papillon turquoise",
+		item_bow_red: "Nœud papillon rouge",
+		item_bow_black: "Nœud papillon noir et or"
 	},
 	inventory: {
 		inventory: "Inventaire",
@@ -5901,8 +5992,9 @@ var Xe = {
 		pet_looks: "Ce que porte {name}",
 		fur: "Pelage",
 		neck: "Cou",
+		head: "Tête",
 		own_colour: "Couleur naturelle",
-		neck_default: "Par défaut"
+		nothing: "Rien"
 	},
 	news: {
 		title_badge: "Nouveau succès\xA0!",
@@ -7238,7 +7330,29 @@ var Xe = {
 		item_design_level_legendary: "Pijlen, goud",
 		item_design_egg: "Kattenkoppen",
 		item_design_first_chore: "Klemborden",
-		item_design_setup: "Raketten"
+		item_design_setup: "Raketten",
+		item_hat_beanie: "Gebreide muts",
+		item_hat_cap: "Baseballpet",
+		item_hat_party: "Feesthoedje",
+		item_hat_beret: "Baret",
+		item_hat_bow: "Haarstrik",
+		item_hat_straw: "Strohoed",
+		item_hat_headphones: "Koptelefoon",
+		item_hat_flowers: "Bloemenkrans",
+		item_hat_chef: "Koksmuts",
+		item_hat_tophat: "Hoge hoed",
+		item_hat_cowboy: "Cowboyhoed",
+		item_hat_pirate: "Piratenhoed",
+		item_hat_wizard: "Tovenaarshoed",
+		item_hat_tophat_gold: "Gouden hoge hoed",
+		item_crown_steps: "Kroon “Stappen”",
+		item_crown_chores: "Kroon “Taken”",
+		item_crown_meals: "Kroon “Maaltijden”",
+		item_crown_streak: "Kroon “Reeks”",
+		item_crown_level: "Kroon “Level”",
+		item_bow_teal: "Turquoise vlinderdas",
+		item_bow_red: "Rode vlinderdas",
+		item_bow_black: "Zwarte vlinderdas met gouden rand"
 	},
 	inventory: {
 		inventory: "Voorraad",
@@ -7260,8 +7374,9 @@ var Xe = {
 		pet_looks: "Wat {name} draagt",
 		fur: "Vacht",
 		neck: "Hals",
+		head: "Hoofd",
 		own_colour: "Eigen kleur",
-		neck_default: "Standaard"
+		nothing: "Niets"
 	},
 	news: {
 		title_badge: "Nieuwe prestatie!",
@@ -8202,7 +8317,7 @@ function D(e) {
 }
 // src/time.ts
 function O() {
-	let e = new Intl.DateTimeFormat(A(), {
+	let e = new Intl.DateTimeFormat(Bn(), {
 		weekday: "short",
 		timeZone: "UTC"
 	});
@@ -8216,7 +8331,7 @@ function O() {
 		6
 	].map((t) => e.format(new Date(Date.UTC(2024, 0, 1 + t))));
 }
-function k(e, t) {
+function Ln(e, t) {
 	return new Intl.DateTimeFormat("en-GB", {
 		timeZone: t,
 		hour: "2-digit",
@@ -8224,7 +8339,7 @@ function k(e, t) {
 		hourCycle: "h23"
 	}).format(new Date(e));
 }
-function Ln(e, t) {
+function Rn(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
@@ -8233,28 +8348,28 @@ function Ln(e, t) {
 	}).formatToParts(e).reduce((e, t) => (e[t.type] = t.value, e), {});
 	return `${n.year}-${n.month}-${n.day}`;
 }
-function Rn(e) {
+function zn(e) {
 	let [t, n, r] = e.split("-").map(Number);
 	return Math.round(Date.UTC(t, n - 1, r) / 864e5);
 }
-function A() {
+function Bn() {
 	let e = vt();
 	return e === "en" || e === "fancy" || e === "pseudo" ? "en-GB" : e;
 }
-function zn(e, t, n) {
-	let r = new Date(e), i = Rn(Ln(r, n)) - Rn(Ln(new Date(t), n)), a = k(e, n);
-	return i === 0 ? x("time.today", { time: a }) : i === 1 ? x("time.tomorrow", { time: a }) : `${new Intl.DateTimeFormat(A(), {
+function Vn(e, t, n) {
+	let r = new Date(e), i = zn(Rn(r, n)) - zn(Rn(new Date(t), n)), a = Ln(e, n);
+	return i === 0 ? x("time.today", { time: a }) : i === 1 ? x("time.tomorrow", { time: a }) : `${new Intl.DateTimeFormat(Bn(), {
 		timeZone: n,
 		weekday: "short",
 		day: "numeric",
 		month: "short"
 	}).format(r)}, ${a}`;
 }
-function Bn(e, t, n) {
+function Hn(e, t, n) {
 	let r = new Date(e);
-	return !Number.isNaN(r.getTime()) && Ln(r, n) === Ln(new Date(t), n);
+	return !Number.isNaN(r.getTime()) && Rn(r, n) === Rn(new Date(t), n);
 }
-function Vn(e) {
+function Un(e) {
 	let t = Math.max(0, Math.round(e));
 	if (t < 1) return x("time.less_than_a_minute");
 	if (t < 60) return x("wizard.min", { m: t });
@@ -8264,14 +8379,14 @@ function Vn(e) {
 		m: r
 	});
 }
-function Hn(e, t) {
+function Wn(e, t) {
 	let n = (new Date(e).getTime() - t) / 6e4;
-	return n <= .5 ? x("time.any_moment_now") : x("time.in_duration", { duration: Vn(n) });
+	return n <= .5 ? x("time.any_moment_now") : x("time.in_duration", { duration: Un(n) });
 }
-function Un(e, t) {
-	return x("time.since", { time: k(e, t) });
+function Gn(e, t) {
+	return x("time.since", { time: Ln(e, t) });
 }
-function Wn(e) {
+function Kn(e) {
 	return e.length === 1 ? e[0] : e.length === 2 ? x("time.and_2", {
 		value: e[0],
 		value2: e[1]
@@ -8280,7 +8395,7 @@ function Wn(e) {
 		value: e[e.length - 1]
 	});
 }
-function Gn(e) {
+function qn(e) {
 	let t = [], n = 0;
 	for (; n < 7;) {
 		let r = e[String(n)] ?? [];
@@ -8297,14 +8412,14 @@ function Gn(e) {
 			from: a[n],
 			to: a[i]
 		});
-		t.push(`${o} ${Wn(r)}`), n = i + 1;
+		t.push(`${o} ${Kn(r)}`), n = i + 1;
 	}
 	return t.length ? t.join(", ") : x("time.no_days_yet");
 }
-function Kn(e) {
+function Jn(e) {
 	switch (e.type) {
 		case "none": return x("common.on_demand");
-		case "schedule": return Gn(e.days);
+		case "schedule": return qn(e.days);
 		case "every_n_days": return e.every_n_days === 1 ? x("time.every_day_after_you_finish_at", { time: e.time }) : x("time.days_after_you_finish_at", {
 			every_n_days: e.every_n_days,
 			time: e.time
@@ -8312,11 +8427,11 @@ function Kn(e) {
 	}
 }
 // src/boopli-away.ts
-function qn(e, t, n) {
-	let [r, i, a] = Ln(/* @__PURE__ */ new Date(), n).split("-").map(Number);
+function Yn(e, t, n) {
+	let [r, i, a] = Rn(/* @__PURE__ */ new Date(), n).split("-").map(Number);
 	return `${new Date(Date.UTC(r, i - 1, a + e)).toISOString().slice(0, 10)}T${String(t).padStart(2, "0")}:00`;
 }
-function Jn(e, t) {
+function Xn(e, t) {
 	let n = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
 		timeZone: t,
 		year: "numeric",
@@ -8328,14 +8443,14 @@ function Jn(e, t) {
 	}).formatToParts(new Date(e)).map((e) => [e.type, e.value]));
 	return `${n.year}-${n.month}-${n.day}T${n.hour}:${n.minute}`;
 }
-function Yn(e, t, n, r) {
-	let i = e.until ? x("away.until_2", { when: zn(e.until, t, n) }) : x("away.until_you_turn_it_off");
+function Zn(e, t, n, r) {
+	let i = e.until ? x("away.until_2", { when: Vn(e.until, t, n) }) : x("away.until_you_turn_it_off");
 	return r || !e.start ? i : x("away.from_2", {
-		when: zn(e.start, t, n),
+		when: Vn(e.start, t, n),
 		until: i
 	});
 }
-var Xn = class extends v {
+var Qn = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -8356,10 +8471,10 @@ var Xn = class extends v {
 		return this._changing;
 	}
 	constructor() {
-		super(), this._seeded = !1, this.nowMs = Date.now(), this._changing = !1, this._expanded = !1, this._later = !1, this._start = qn(1, 8, "UTC"), this._open = !1, this._until = qn(7, 18, "UTC"), this._keep = {}, this._busy = !1, this._error = "";
+		super(), this._seeded = !1, this.nowMs = Date.now(), this._changing = !1, this._expanded = !1, this._later = !1, this._start = Yn(1, 8, "UTC"), this._open = !1, this._until = Yn(7, 18, "UTC"), this._keep = {}, this._busy = !1, this._error = "";
 	}
 	willUpdate() {
-		!this._seeded && this.snapshot && (this._seeded = !0, this._start = qn(1, 8, this.snapshot.time_zone), this._until = qn(7, 18, this.snapshot.time_zone), this._seedKeep());
+		!this._seeded && this.snapshot && (this._seeded = !0, this._start = Yn(1, 8, this.snapshot.time_zone), this._until = Yn(7, 18, this.snapshot.time_zone), this._seedKeep());
 	}
 	_seedKeep() {
 		this._keep = Object.fromEntries(this._chores().map((e) => [e.id, e.keeps_going ?? !1]));
@@ -8369,7 +8484,7 @@ var Xn = class extends v {
 	}
 	_change(e) {
 		let t = this.snapshot?.time_zone ?? "UTC";
-		this._later = !!e.start && new Date(e.start).getTime() > Date.now(), e.start && (this._start = Jn(e.start, t)), this._open = !e.until, e.until && (this._until = Jn(e.until, t)), this._seedKeep(), this._error = "", this._changing = !0, this._expanded = !0;
+		this._later = !!e.start && new Date(e.start).getTime() > Date.now(), e.start && (this._start = Xn(e.start, t)), this._open = !e.until, e.until && (this._until = Xn(e.until, t)), this._seedKeep(), this._error = "", this._changing = !0, this._expanded = !0;
 	}
 	_toggle() {
 		let e = this._expanded || this._changing;
@@ -8402,7 +8517,7 @@ var Xn = class extends v {
 	_renderOn(e) {
 		let t = !!this.snapshot?.away_now, n = this.snapshot?.time_zone ?? "UTC";
 		return m`
-      <p>${Yn(e, this.nowMs, n, t)}</p>
+      <p>${Zn(e, this.nowMs, n, t)}</p>
       <p class="muted small">
         ${x(t ? "common.nothing_starts_and_nothing_nudges_you" : "common.boopli_carries_on_as_usual_until")}
       </p>
@@ -8480,7 +8595,7 @@ var Xn = class extends v {
     `;
 	}
 	render() {
-		let e = this.snapshot?.away, t = this.snapshot?.time_zone ?? "UTC", n = !!this.snapshot?.away_now, r = this._expanded || this._changing, i = e?.active ? `${x(n ? "away.on" : "away.planned")}: ${Yn(e, this.nowMs, t, n)}` : x("rung.off");
+		let e = this.snapshot?.away, t = this.snapshot?.time_zone ?? "UTC", n = !!this.snapshot?.away_now, r = this._expanded || this._changing, i = e?.active ? `${x(n ? "away.on" : "away.planned")}: ${Zn(e, this.nowMs, t, n)}` : x("rung.off");
 		return m`
       <div class="head-row">
         <button type="button" class="head" aria-expanded=${r} @click=${() => this._toggle()}>
@@ -8588,9 +8703,9 @@ var Xn = class extends v {
     `];
 	}
 };
-customElements.define("boopli-away", Xn);
+customElements.define("boopli-away", Qn);
 // src/today.ts
-function Zn(e, t) {
+function $n(e, t) {
 	let n = e.time_zone, r = e.runs.flatMap((e) => e.steps.filter((e) => e.status === "active").map((t) => ({
 		run: e,
 		step: t,
@@ -8598,7 +8713,7 @@ function Zn(e, t) {
 		total: e.steps.length
 	}))).sort((e, t) => (e.step.active_at ? Date.parse(e.step.active_at) : Infinity) - (t.step.active_at ? Date.parse(t.step.active_at) : Infinity))[0] ?? null, i = [...e.runs].sort((e, t) => Date.parse(e.started_at) - Date.parse(t.started_at)), a = (e, t) => !(r && r.run.id === e.id && r.step.step_id === t.step_id), o = (e) => {
 		let n = "";
-		return e.status === "active" ? n = x("common.ready_now_hint") : e.status === "waiting" && e.active_at ? n = Hn(e.active_at, t) : e.status === "waiting" && (e.wait_for ?? []).length > 0 ? n = x("today.waits_for_something_to_happen") : e.wait_minutes > 0 && (n = x("today.after_the_step_before", { duration: Vn(e.wait_minutes) })), {
+		return e.status === "active" ? n = x("common.ready_now_hint") : e.status === "waiting" && e.active_at ? n = Wn(e.active_at, t) : e.status === "waiting" && (e.wait_for ?? []).length > 0 ? n = x("today.waits_for_something_to_happen") : e.wait_minutes > 0 && (n = x("today.after_the_step_before", { duration: Un(e.wait_minutes) })), {
 			stepId: e.step_id,
 			title: e.title,
 			status: e.status,
@@ -8618,16 +8733,16 @@ function Zn(e, t) {
 		now: r,
 		ready: s,
 		groups: c,
-		dueToday: u.filter((e) => Bn(e.at, t, n)),
-		upcoming: u.filter((e) => !Bn(e.at, t, n) && Date.parse(e.at) > t)
+		dueToday: u.filter((e) => Hn(e.at, t, n)),
+		upcoming: u.filter((e) => !Hn(e.at, t, n) && Date.parse(e.at) > t)
 	};
 }
 // src/wall-night.ts
-function Qn(e) {
+function er(e) {
 	let t = /^\+?(\d+)\s*:\s*\+?(\d+)$/.exec(String(e).trim());
 	return !t || Number(t[1]) > 23 || Number(t[2]) > 59 ? NaN : Number(t[1]) * 60 + Number(t[2]);
 }
-function $n(e, t) {
+function tr(e, t) {
 	let n = new Intl.DateTimeFormat("en-GB", {
 		timeZone: t,
 		weekday: "short",
@@ -8648,115 +8763,115 @@ function $n(e, t) {
 		now: Number(n.hour) * 60 + Number(n.minute)
 	};
 }
-function er(e, t, n) {
+function nr(e, t, n) {
 	if (!e?.enabled) return !1;
-	let { day: r, now: i } = $n(t, n), a = e.days?.[String(r)];
+	let { day: r, now: i } = tr(t, n), a = e.days?.[String(r)];
 	if (!a) return !1;
-	let o = Qn(a.start), s = Qn(a.stop);
+	let o = er(a.start), s = er(a.stop);
 	return Number.isNaN(o) || Number.isNaN(s) ? !1 : i < o || i >= s;
 }
-function tr(e) {
+function rr(e) {
 	return `${String(Math.floor(e / 60)).padStart(2, "0")}:${String(e % 60).padStart(2, "0")}`;
 }
-function nr(e, t, n) {
-	if (!er(e, t, n)) return null;
-	let { day: r, now: i } = $n(t, n), a = e?.days?.[String(r)], o = a ? Qn(a.start) : NaN;
+function ir(e, t, n) {
+	if (!nr(e, t, n)) return null;
+	let { day: r, now: i } = tr(t, n), a = e?.days?.[String(r)], o = a ? er(a.start) : NaN;
 	if (!Number.isNaN(o) && i < o) return {
 		when: "today",
-		time: tr(o)
+		time: rr(o)
 	};
-	let s = e?.days?.[String((r + 1) % 7)], c = s ? Qn(s.start) : NaN;
+	let s = e?.days?.[String((r + 1) % 7)], c = s ? er(s.start) : NaN;
 	return Number.isNaN(c) ? {
 		when: "midnight",
 		time: ""
 	} : {
 		when: "tomorrow",
-		time: tr(c)
+		time: rr(c)
 	};
 }
-function rr(e) {
+function ar(e) {
 	return e.when === "today" ? x("common.quiet_hours_until", { time: e.time }) : e.when === "tomorrow" ? x("common.quiet_hours_until_tomorrow", { time: e.time }) : x("common.quiet_hours_until_midnight");
 }
 // src/room-art.ts
-var j = "#101010", ir = h`<svg viewBox="0 0 24 24" aria-hidden="true">
-  <path d="M12 3 L20 9 L12 21 L4 9 Z" fill="#5CE1E6" stroke=${j} stroke-width="2" stroke-linejoin="round"/>
+var k = "#101010", or = h`<svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 3 L20 9 L12 21 L4 9 Z" fill="#5CE1E6" stroke=${k} stroke-width="2" stroke-linejoin="round"/>
   <path d="M4 9 H20 M9 9 L12 3 L15 9 M9 9 L12 21 M15 9 L12 21" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" opacity="0.75"/>
   <path d="M7.4 7 L9.6 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
-</svg>`, ar = h`<svg viewBox="0 0 56 32" aria-hidden="true">
+</svg>`, sr = h`<svg viewBox="0 0 56 32" aria-hidden="true">
   <ellipse cx="28" cy="28" rx="22" ry="3" fill="#000" opacity="0.2"/>
-  <g stroke=${j} stroke-width="2.5" fill="#FFF1D6">
+  <g stroke=${k} stroke-width="2.5" fill="#FFF1D6">
     <circle cx="9" cy="14" r="5.5"/><circle cx="9" cy="23" r="5.5"/>
     <circle cx="47" cy="14" r="5.5"/><circle cx="47" cy="23" r="5.5"/>
   </g>
-  <rect x="10" y="12" width="36" height="12" rx="5" fill="#FFF1D6" stroke=${j} stroke-width="2.5"/>
+  <rect x="10" y="12" width="36" height="12" rx="5" fill="#FFF1D6" stroke=${k} stroke-width="2.5"/>
   <rect x="6" y="14.5" width="8" height="7" fill="#FFF1D6"/>
   <rect x="42" y="14.5" width="8" height="7" fill="#FFF1D6"/>
   <path d="M16 16 H36" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-</svg>`, or = h`<svg viewBox="0 0 48 36" aria-hidden="true">
+</svg>`, cr = h`<svg viewBox="0 0 48 36" aria-hidden="true">
   <ellipse cx="24" cy="32" rx="18" ry="3" fill="#000" opacity="0.2"/>
   <path d="M34 28 Q44 30 46 24 Q40 26 36 24" fill="none" stroke="#FF6FA5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="22" cy="19" r="12.5" fill="#FF6FA5" stroke=${j} stroke-width="2.5"/>
+  <circle cx="22" cy="19" r="12.5" fill="#FF6FA5" stroke=${k} stroke-width="2.5"/>
   <path d="M12 14 Q22 22 32 12 M10 20 Q22 28 34 18 M14 27 Q24 29 31 25" fill="none" stroke="#FFC2DA" stroke-width="2" stroke-linecap="round"/>
-</svg>`, sr = h`<svg viewBox="0 0 48 36" aria-hidden="true">
+</svg>`, lr = h`<svg viewBox="0 0 48 36" aria-hidden="true">
   <ellipse cx="24" cy="32" rx="18" ry="3" fill="#000" opacity="0.2"/>
   <g transform="rotate(-18 24 18)">
-    <path d="M12 18 Q12 6 24 5 Q36 6 36 18 Q36 31 24 31 Q12 31 12 18 Z" fill="#9A6A3F" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M12 18 Q12 6 24 5 Q36 6 36 18 Q36 31 24 31 Q12 31 12 18 Z" fill="#9A6A3F" stroke=${k} stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M13 12 Q18 15 24 12 Q30 15 35 12 M12 18 Q18 21 24 18 Q30 21 36 18 M13 24 Q18 27 24 24 Q30 27 35 24" fill="none" stroke="#C99663" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M24 5 L24 2" stroke=${j} stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M24 5 L24 2" stroke=${k} stroke-width="2.5" stroke-linecap="round"/>
   </g>
-</svg>`, cr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
+</svg>`, ur = h`<svg viewBox="0 0 48 40" aria-hidden="true">
   <ellipse cx="24" cy="36" rx="18" ry="3" fill="#000" opacity="0.2"/>
-  <path d="M10 14 Q6 32 14 34 H34 Q42 32 38 14 Z" fill="#F5B83D" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M9 14 H39 V9 H9 Z" fill="#8A5A2B" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M10 14 Q12 22 15 20 Q17 25 20 20 Q23 24 26 20 Q30 23 33 19 Q36 22 38 14 Z" fill="#E8961E" stroke=${j} stroke-width="1.8" stroke-linejoin="round"/>
-  <rect x="15" y="23" width="18" height="8" rx="3" fill="#FFF1D6" stroke=${j} stroke-width="1.6"/>
-  <path d="M24 30.4 C19 27 19 24.6 21.6 24.6 C23 24.6 24 25.6 24 26.4 C24 25.6 25 24.6 26.4 24.6 C29 24.6 29 27 24 30.4 Z" fill="#E8505B" stroke=${j} stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M10 14 Q6 32 14 34 H34 Q42 32 38 14 Z" fill="#F5B83D" stroke=${k} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M9 14 H39 V9 H9 Z" fill="#8A5A2B" stroke=${k} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M10 14 Q12 22 15 20 Q17 25 20 20 Q23 24 26 20 Q30 23 33 19 Q36 22 38 14 Z" fill="#E8961E" stroke=${k} stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="15" y="23" width="18" height="8" rx="3" fill="#FFF1D6" stroke=${k} stroke-width="1.6"/>
+  <path d="M24 30.4 C19 27 19 24.6 21.6 24.6 C23 24.6 24 25.6 24 26.4 C24 25.6 25 24.6 26.4 24.6 C29 24.6 29 27 24 30.4 Z" fill="#E8505B" stroke=${k} stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M13 20 Q12 28 15 31" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-</svg>`, lr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
+</svg>`, dr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
   <ellipse cx="24" cy="36" rx="16" ry="3" fill="#000" opacity="0.2"/>
-  <circle cx="24" cy="20" r="14" fill="#B98CFF" stroke=${j} stroke-width="2.5"/>
+  <circle cx="24" cy="20" r="14" fill="#B98CFF" stroke=${k} stroke-width="2.5"/>
   <path d="M14 14 Q24 8 34 14 M11 22 Q24 30 37 22 M18 9 L18 31 M30 9 L30 31" fill="none" stroke="#E6D4FF" stroke-width="1.6" opacity="0.7"/>
   <path d="M17 12 Q20 9 24 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
   <path d="M36 8 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2 z" fill="#FFE45C"/>
   <path d="M10 12 l.9 2 2 .9 -2 .9 -.9 2 -.9 -2 -2 -.9 2 -.9 z" fill="#fff"/>
-</svg>`, ur = h`<svg viewBox="0 0 44 52" aria-hidden="true">
-  <path d="M22 2 L6 10 M22 2 L38 10" fill="none" stroke=${j} stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-  <rect x="4" y="8" width="36" height="40" rx="3" fill="#C98A5A" stroke=${j} stroke-width="2.5"/>
-  <rect x="9" y="13" width="26" height="30" rx="1.5" fill="#BDE7FF" stroke=${j} stroke-width="1.8"/>
-  <circle cx="27" cy="21" r="4.6" fill="#FFE45C" stroke=${j} stroke-width="1.6"/>
-  <path d="M9 43 L9 34 Q16 26 22 34 Q28 28 35 35 L35 43 Z" fill="#6FCF7F" stroke=${j} stroke-width="1.8" stroke-linejoin="round"/>
-</svg>`, dr = h`<svg viewBox="0 0 44 44" aria-hidden="true">
-  <circle cx="22" cy="22" r="19" fill="#FFF1D6" stroke=${j} stroke-width="3"/>
-  <circle cx="22" cy="22" r="14.5" fill="#fff" stroke=${j} stroke-width="1.4"/>
-  <path d="M22 9 V12 M22 32 V35 M9 22 H12 M32 22 H35" stroke=${j} stroke-width="2" stroke-linecap="round"/>
-  <path d="M22 22 V14" stroke=${j} stroke-width="2.6" stroke-linecap="round"/>
+</svg>`, fr = h`<svg viewBox="0 0 44 52" aria-hidden="true">
+  <path d="M22 2 L6 10 M22 2 L38 10" fill="none" stroke=${k} stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <rect x="4" y="8" width="36" height="40" rx="3" fill="#C98A5A" stroke=${k} stroke-width="2.5"/>
+  <rect x="9" y="13" width="26" height="30" rx="1.5" fill="#BDE7FF" stroke=${k} stroke-width="1.8"/>
+  <circle cx="27" cy="21" r="4.6" fill="#FFE45C" stroke=${k} stroke-width="1.6"/>
+  <path d="M9 43 L9 34 Q16 26 22 34 Q28 28 35 35 L35 43 Z" fill="#6FCF7F" stroke=${k} stroke-width="1.8" stroke-linejoin="round"/>
+</svg>`, pr = h`<svg viewBox="0 0 44 44" aria-hidden="true">
+  <circle cx="22" cy="22" r="19" fill="#FFF1D6" stroke=${k} stroke-width="3"/>
+  <circle cx="22" cy="22" r="14.5" fill="#fff" stroke=${k} stroke-width="1.4"/>
+  <path d="M22 9 V12 M22 32 V35 M9 22 H12 M32 22 H35" stroke=${k} stroke-width="2" stroke-linecap="round"/>
+  <path d="M22 22 V14" stroke=${k} stroke-width="2.6" stroke-linecap="round"/>
   <path d="M22 22 L28 25" stroke="#E8505B" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="22" cy="22" r="2" fill=${j}/>
-</svg>`, fr = h`<svg viewBox="0 0 40 64" aria-hidden="true">
+  <circle cx="22" cy="22" r="2" fill=${k}/>
+</svg>`, mr = h`<svg viewBox="0 0 40 64" aria-hidden="true">
   <ellipse cx="20" cy="60" rx="15" ry="3" fill="#000" opacity="0.2"/>
-  <path d="M20 40 Q8 34 7 16 Q19 18 20 40 Z" fill="#4FB36B" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M20 40 Q32 34 33 14 Q21 16 20 40 Z" fill="#6FCF7F" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M20 40 Q15 24 20 6 Q26 24 20 40 Z" fill="#3E9E5B" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M9 40 H31 L28 58 H12 Z" fill="#E08A5B" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M8 40 H32 V45 H8 Z" fill="#F2A878" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-</svg>`, pr = h`<svg viewBox="0 0 48 28" aria-hidden="true">
-  <path d="M5 8 Q24 2 43 8 Q46 14 43 20 Q24 26 5 20 Q2 14 5 8 Z" fill="#FF8FB5" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="24" cy="14" r="2.2" fill="#FFE0EC" stroke=${j} stroke-width="1.4"/>
-  <path d="M24 14 L9 9 M24 14 L9 19 M24 14 L39 9 M24 14 L39 19" stroke=${j} stroke-width="1.2" opacity="0.35"/>
-</svg>`, mr = h`<svg viewBox="0 0 24 32" aria-hidden="true">
+  <path d="M20 40 Q8 34 7 16 Q19 18 20 40 Z" fill="#4FB36B" stroke=${k} stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M20 40 Q32 34 33 14 Q21 16 20 40 Z" fill="#6FCF7F" stroke=${k} stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M20 40 Q15 24 20 6 Q26 24 20 40 Z" fill="#3E9E5B" stroke=${k} stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M9 40 H31 L28 58 H12 Z" fill="#E08A5B" stroke=${k} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M8 40 H32 V45 H8 Z" fill="#F2A878" stroke=${k} stroke-width="2.5" stroke-linejoin="round"/>
+</svg>`, hr = h`<svg viewBox="0 0 48 28" aria-hidden="true">
+  <path d="M5 8 Q24 2 43 8 Q46 14 43 20 Q24 26 5 20 Q2 14 5 8 Z" fill="#FF8FB5" stroke=${k} stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="24" cy="14" r="2.2" fill="#FFE0EC" stroke=${k} stroke-width="1.4"/>
+  <path d="M24 14 L9 9 M24 14 L9 19 M24 14 L39 9 M24 14 L39 19" stroke=${k} stroke-width="1.2" opacity="0.35"/>
+</svg>`, gr = h`<svg viewBox="0 0 24 32" aria-hidden="true">
   <path d="M12 14 Q11 24 12 31" fill="none" stroke="#3E9E5B" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M12 24 Q5 22 4 17 Q10 17 12 24 Z" fill="#6FCF7F" stroke=${j} stroke-width="1.5" stroke-linejoin="round"/>
-  <g fill="#FFB3D1" stroke=${j} stroke-width="1.6">
+  <path d="M12 24 Q5 22 4 17 Q10 17 12 24 Z" fill="#6FCF7F" stroke=${k} stroke-width="1.5" stroke-linejoin="round"/>
+  <g fill="#FFB3D1" stroke=${k} stroke-width="1.6">
     <circle cx="12" cy="5" r="3.6"/><circle cx="18" cy="10" r="3.6"/><circle cx="6" cy="10" r="3.6"/><circle cx="9" cy="16" r="3.6"/><circle cx="15" cy="16" r="3.6"/>
   </g>
-  <circle cx="12" cy="11" r="3.4" fill="#FFE45C" stroke=${j} stroke-width="1.6"/>
-</svg>`, hr = {
+  <circle cx="12" cy="11" r="3.4" fill="#FFE45C" stroke=${k} stroke-width="1.6"/>
+</svg>`, _r = {
 	common: "#aeb4bc",
 	uncommon: "#7fcf8a",
 	rare: "#6aa8f0",
 	epic: "#b07fe0",
 	legendary: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)"
-}, gr = {
+}, vr = {
 	steps: () => "<ellipse cx='8' cy='16' rx='3.2' ry='4.4'/><circle cx='5.8' cy='9.6' r='1.2'/><circle cx='8.2' cy='8.8' r='1.2'/><circle cx='10.6' cy='9.6' r='1.2'/><ellipse cx='17' cy='11' rx='3.2' ry='4.4'/><circle cx='14.8' cy='4.6' r='1.2'/><circle cx='17.2' cy='3.8' r='1.2'/><circle cx='19.6' cy='4.6' r='1.2'/>",
 	chores: (e) => "<path d='M17 3 L20 6 L12.5 13.5 L9.5 10.5 Z'/><path d='M9.5 10.5 L12.5 13.5 L9 21.5 L2.5 15 Z'/><path d='M7 14.2 L9.4 16.6 M5 16.2 L7.3 18.4' stroke='" + e + "' stroke-width='1.3' stroke-linecap='round'/>",
 	meals: (e) => "<ellipse cx='9' cy='9' rx='7.2' ry='5.6' transform='rotate(45 9 9)'/><path d='M13.5 13.5 L18 18' stroke='#fff' stroke-width='2.8' stroke-linecap='round'/><circle cx='19' cy='17' r='2.1'/><circle cx='17' cy='19' r='2.1'/><path d='M5.2 8 Q6.6 5.2 9.8 5' fill='none' stroke='" + e + "' stroke-width='1.4' stroke-linecap='round'/>",
@@ -8765,92 +8880,92 @@ var j = "#101010", ir = h`<svg viewBox="0 0 24 24" aria-hidden="true">
 	egg: () => "<circle cx='12' cy='13.5' r='7.5'/><path d='M4.8 9.5 L5.4 2.2 L11 6.6 Z M19.2 9.5 L18.6 2.2 L13 6.6 Z'/>",
 	first_chore: (e) => "<rect x='4.5' y='4' width='15' height='18.5' rx='2.2'/><rect x='8.5' y='1.8' width='7' height='4.4' rx='1.2'/><path d='M8 11 H16 M8 15 H16 M8 19 H13' stroke='" + e + "' stroke-width='1.6' stroke-linecap='round'/>",
 	setup: (e) => "<path d='M12 1.5 C16.5 5 17.5 10.5 16 16.5 H8 C6.5 10.5 7.5 5 12 1.5 Z'/><path d='M8 12 L4 17.5 L8 16.5 Z M16 12 L20 17.5 L16 16.5 Z'/><path d='M10.4 18 L12 23 L13.6 18 Z'/><circle cx='12' cy='9' r='2' fill='" + e + "'/>"
-}, _r = {
+}, yr = {
 	egg: "#f4b183",
 	first_chore: "#7fc8bd",
 	setup: "#8f9cf0"
-}, vr = (e) => e.startsWith("#") ? e : "#d9a62e";
-function yr(e, t) {
-	let n = vr(t), r = gr[e](n), i = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='#fff' fill-opacity='0.78' transform='translate(2 2)'>" + r + "</g><g fill='#fff' fill-opacity='0.5' transform='translate(22 22) scale(0.7)'>" + r + "</g></svg>";
+}, br = (e) => e.startsWith("#") ? e : "#d9a62e";
+function xr(e, t) {
+	let n = br(t), r = vr[e](n), i = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='#fff' fill-opacity='0.78' transform='translate(2 2)'>" + r + "</g><g fill='#fff' fill-opacity='0.5' transform='translate(22 22) scale(0.7)'>" + r + "</g></svg>";
 	return "url(\"data:image/svg+xml," + encodeURIComponent(i) + "\") 0 0 / 38px 38px, " + t;
 }
-var br = {};
+var Sr = {};
 for (let e of [
 	"steps",
 	"chores",
 	"meals",
 	"streak",
 	"level"
-]) for (let [t, n] of Object.entries(hr)) br[`design_${e}_${t}`] = yr(e, n);
-for (let [e, t] of Object.entries(_r)) br[`design_${e}`] = yr(e, t);
+]) for (let [t, n] of Object.entries(_r)) Sr[`design_${e}_${t}`] = xr(e, n);
+for (let [e, t] of Object.entries(yr)) Sr[`design_${e}`] = xr(e, t);
 // src/pet-work.ts
-var M = "#101010", xr = {
+var A = "#101010", Cr = {
 	levelup: 2800,
 	wake: 2600,
 	tap: 700,
 	done: 1700
 };
-function Sr() {
+function wr() {
 	return h`
     <ellipse class="smudge" cx="26" cy="191" rx="20" ry="4.5" fill="#6B4A2E" opacity="0.85"/>
-    <g class="tub"><ellipse cx="24" cy="178" rx="22" ry="6" fill="#BFE9FF" stroke=${M} stroke-width="3"/></g>
-    <g transform="translate(198 144)"><g class="bagfall">${wr()}</g></g>`;
+    <g class="tub"><ellipse cx="24" cy="178" rx="22" ry="6" fill="#BFE9FF" stroke=${A} stroke-width="3"/></g>
+    <g transform="translate(198 144)"><g class="bagfall">${Er()}</g></g>`;
 }
-function Cr() {
+function Tr() {
 	return h`<g class="tub">
-    <path d="M2 178 Q4 199 24 199 Q44 199 46 178 Q24 187 2 178 Z" fill="#5B8DEF" stroke=${M} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M2 178 Q4 199 24 199 Q44 199 46 178 Q24 187 2 178 Z" fill="#5B8DEF" stroke=${A} stroke-width="3" stroke-linejoin="round"/>
     <path d="M9 186 Q10 193 18 195" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
-    <circle class="suds s1" cx="11" cy="177" r="5" fill="#fff" stroke=${M} stroke-width="1.6"/>
-    <circle class="suds s2" cx="22" cy="173" r="6.5" fill="#fff" stroke=${M} stroke-width="1.6"/>
-    <circle class="suds s3" cx="35" cy="176" r="5" fill="#fff" stroke=${M} stroke-width="1.6"/>
-    <circle class="suds s4" cx="28" cy="179" r="3.6" fill="#fff" stroke=${M} stroke-width="1.4"/>
+    <circle class="suds s1" cx="11" cy="177" r="5" fill="#fff" stroke=${A} stroke-width="1.6"/>
+    <circle class="suds s2" cx="22" cy="173" r="6.5" fill="#fff" stroke=${A} stroke-width="1.6"/>
+    <circle class="suds s3" cx="35" cy="176" r="5" fill="#fff" stroke=${A} stroke-width="1.6"/>
+    <circle class="suds s4" cx="28" cy="179" r="3.6" fill="#fff" stroke=${A} stroke-width="1.4"/>
   </g>`;
 }
-function wr() {
-	return h`<circle r="9" fill="#3F4A5A" stroke=${M} stroke-width="2.5"/>
-    <path d="M-4 -7 L0 -15 L4 -7 Z" fill="#3F4A5A" stroke=${M} stroke-width="2.2" stroke-linejoin="round"/>
+function Er() {
+	return h`<circle r="9" fill="#3F4A5A" stroke=${A} stroke-width="2.5"/>
+    <path d="M-4 -7 L0 -15 L4 -7 Z" fill="#3F4A5A" stroke=${A} stroke-width="2.2" stroke-linejoin="round"/>
     <path d="M-5 -2 Q-3 2 -5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.4"/>`;
 }
-function Tr(e) {
+function Dr(e) {
 	let t = e.shoulders?.l ?? [46, 150], n = e.shoulders?.r ?? [154, 150], r = e.armD?.l ?? "M46 150 Q28 160 22 180", i = e.armD?.r ?? "M154 150 Q168 158 170 176";
 	return h`
     <g class="arm armL" style="transform-origin:${t[0]}px ${t[1]}px">
-      <path d=${r} fill="none" stroke=${e.ink ?? M} stroke-width=${13 * e.thick} stroke-linecap="round"/>
+      <path d=${r} fill="none" stroke=${e.ink ?? A} stroke-width=${13 * e.thick} stroke-linecap="round"/>
       <path d=${r} fill="none" stroke=${e.color} stroke-width=${7 * e.thick} stroke-linecap="round"/>
-      <circle cx="22" cy="180" r=${7.5 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>
-      <g class="cloth"><rect x="10" y="177" width="24" height="14" rx="4" transform="rotate(-8 22 184)" fill="#FFD84D" stroke=${M} stroke-width="2.5"/>
+      <circle cx="22" cy="180" r=${7.5 * e.thick} fill=${e.color} stroke=${e.ink ?? A} stroke-width="3"/>
+      <g class="cloth"><rect x="10" y="177" width="24" height="14" rx="4" transform="rotate(-8 22 184)" fill="#FFD84D" stroke=${A} stroke-width="2.5"/>
         <path d="M14 184 Q22 181 30 184" fill="none" stroke="#fff" stroke-width="2" opacity="0.6"/></g>
       <g class="sock" transform="translate(22 174)">
-        <path d="M-5 -14 h10 v14 q0 8 -9 8 h-8 q-5 0 -5 -5 q0 -5 5 -5 h7 z" fill="#fff" stroke=${M} stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M-5 -14 h10 v14 q0 8 -9 8 h-8 q-5 0 -5 -5 q0 -5 5 -5 h7 z" fill="#fff" stroke=${A} stroke-width="2.2" stroke-linejoin="round"/>
         <path d="M-5 -9 h10 M-5 -5 h10" stroke="#E5484D" stroke-width="2"/>
       </g>
       <circle class="pop p1" cx="8" cy="172" r="4" fill="#fff" fill-opacity="0.5" stroke="#fff" stroke-width="1.6"/>
       <circle class="pop p2" cx="36" cy="170" r="3" fill="#fff" fill-opacity="0.5" stroke="#fff" stroke-width="1.6"/>
       <circle class="pop p3" cx="24" cy="164" r="5" fill="#fff" fill-opacity="0.5" stroke="#fff" stroke-width="1.6"/>
-      <path class="clean" d="M22 160 l2.4 5 5 2.4 -5 2.4 -2.4 5 -2.4 -5 -5 -2.4 5 -2.4 z" fill="#FFE45C" stroke=${M} stroke-width="1.2" stroke-linejoin="round"/>
+      <path class="clean" d="M22 160 l2.4 5 5 2.4 -5 2.4 -2.4 5 -2.4 -5 -5 -2.4 5 -2.4 z" fill="#FFE45C" stroke=${A} stroke-width="1.2" stroke-linejoin="round"/>
     </g>
     <g class="arm armR" style="transform-origin:${n[0]}px ${n[1]}px">
-      <path d=${i} fill="none" stroke=${e.ink ?? M} stroke-width=${13 * e.thick} stroke-linecap="round"/>
+      <path d=${i} fill="none" stroke=${e.ink ?? A} stroke-width=${13 * e.thick} stroke-linecap="round"/>
       <path d=${i} fill="none" stroke=${e.color} stroke-width=${7 * e.thick} stroke-linecap="round"/>
-      <circle cx="170" cy="177" r=${7.5 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>
-      <g class="bagarm" transform="translate(170 176)">${wr()}</g>
+      <circle cx="170" cy="177" r=${7.5 * e.thick} fill=${e.color} stroke=${e.ink ?? A} stroke-width="3"/>
+      <g class="bagarm" transform="translate(170 176)">${Er()}</g>
     </g>`;
 }
-function Er() {
-	return h`${Cr()}<g class="bin" transform="translate(184 160)">
-    <path d="M0 6 L26 6 L23 32 L3 32 Z" fill="#9AA7B5" stroke=${M} stroke-width="3" stroke-linejoin="round"/>
-    <path d="M8 11 L9 28 M13 11 V28 M18 11 L17 28" stroke=${M} stroke-width="1.6" opacity="0.45" stroke-linecap="round"/>
-    <g class="lid"><rect x="-2" y="0" width="30" height="7" rx="3" fill="#7D8A99" stroke=${M} stroke-width="2.5"/></g>
+function Or() {
+	return h`${Tr()}<g class="bin" transform="translate(184 160)">
+    <path d="M0 6 L26 6 L23 32 L3 32 Z" fill="#9AA7B5" stroke=${A} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M8 11 L9 28 M13 11 V28 M18 11 L17 28" stroke=${A} stroke-width="1.6" opacity="0.45" stroke-linecap="round"/>
+    <g class="lid"><rect x="-2" y="0" width="30" height="7" rx="3" fill="#7D8A99" stroke=${A} stroke-width="2.5"/></g>
   </g>`;
 }
-function Dr(e) {
-	let t = h`<circle class="hand h1" cx="68" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>
-    <circle class="hand h2" cx="132" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>`;
+function kr(e) {
+	let t = h`<circle class="hand h1" cx="68" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? A} stroke-width="3"/>
+    <circle class="hand h2" cx="132" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? A} stroke-width="3"/>`;
 	return h`
     ${e.typingBehind ? t : h``}
     <g class="laptop">
-      <rect x="56" y="184" width="88" height="7" rx="3.5" fill="#6B7486" stroke=${M} stroke-width="2.5"/>
-      <rect x="62" y="150" width="76" height="36" rx="6" fill="#3A4150" stroke=${M} stroke-width="3"/>
+      <rect x="56" y="184" width="88" height="7" rx="3.5" fill="#6B7486" stroke=${A} stroke-width="2.5"/>
+      <rect x="62" y="150" width="76" height="36" rx="6" fill="#3A4150" stroke=${A} stroke-width="3"/>
       <path d="M100 160 l2.6 5.4 5.9 .8 -4.3 4.1 1 5.9 -5.2 -2.8 -5.2 2.8 1 -5.9 -4.3 -4.1 5.9 -.8 z" fill="#8FA3BF" opacity="0.9"/>
     </g>
     ${e.typingBehind ? h`` : t}
@@ -8860,17 +8975,17 @@ function Dr(e) {
       <text class="c3" x="122" y="62">01</text>
     </g>`;
 }
-function Or(e) {
-	return e === "housework" ? Sr() : h``;
+function Ar(e) {
+	return e === "housework" ? wr() : h``;
 }
-function kr(e, t) {
-	return e === "housework" ? Tr(t) : h``;
+function jr(e, t) {
+	return e === "housework" ? Dr(t) : h``;
 }
-function Ar(e, t) {
-	return e === "housework" ? Er() : e === "typing" ? Dr(t) : h``;
+function Mr(e, t) {
+	return e === "housework" ? Or() : e === "typing" ? kr(t) : h``;
 }
-var jr = "M0 -9 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 z";
-function Mr(e, t, n = {}) {
+var Nr = "M0 -9 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 z";
+function Pr(e, t, n = {}) {
 	let r = n.mouth ?? [100, 153];
 	switch (e) {
 		case "levelup": return h`${[
@@ -8909,47 +9024,47 @@ function Mr(e, t, n = {}) {
 				-84,
 				"#7CFF5B"
 			]
-		].map(([e, t, n], r) => h`<g transform="translate(100 110)"><g class="burst" style="--dx:${e}px;--dy:${t}px;animation-delay:${.45 + r * .04}s"><path d=${jr} fill=${n} stroke=${M} stroke-width="1.6" stroke-linejoin="round"/></g></g>`)}
-      <g transform="translate(0 ${n.badgeDy ?? 0})"><g class="badge"><rect x="100" y="16" width="96" height="28" rx="14" fill="#FFD166" stroke=${M} stroke-width="3"/>
+		].map(([e, t, n], r) => h`<g transform="translate(100 110)"><g class="burst" style="--dx:${e}px;--dy:${t}px;animation-delay:${.45 + r * .04}s"><path d=${Nr} fill=${n} stroke=${A} stroke-width="1.6" stroke-linejoin="round"/></g></g>`)}
+      <g transform="translate(0 ${n.badgeDy ?? 0})"><g class="badge"><rect x="100" y="16" width="96" height="28" rx="14" fill="#FFD166" stroke=${A} stroke-width="3"/>
         <text x="148" y="35" text-anchor="middle">${t || x("pet_work.level_up")}</text></g></g>`;
 		case "done": return h`<path class="spark d1" d="M30 90 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFE45C"/>
         <path class="spark d2" d="M170 80 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFE45C"/>
         <g transform="translate(0 ${n.xpDy ?? 0})"><text class="xp" x="100" y="70" text-anchor="middle">${t}</text></g>`;
-		case "tap": return h`<g transform="translate(0 ${n.heartDy ?? 0})"><path class="heart" d="M100 70 c-6 -9 -18 -2 -10 8 l10 9 l10 -9 c8 -10 -4 -17 -10 -8 z" fill="#FF6B8A" stroke=${M} stroke-width="2" stroke-linejoin="round"/></g>`;
-		case "wake": return h`<ellipse class="yawn" cx=${r[0]} cy=${r[1]} rx="9" ry="11" fill=${M}/>
+		case "tap": return h`<g transform="translate(0 ${n.heartDy ?? 0})"><path class="heart" d="M100 70 c-6 -9 -18 -2 -10 8 l10 9 l10 -9 c8 -10 -4 -17 -10 -8 z" fill="#FF6B8A" stroke=${A} stroke-width="2" stroke-linejoin="round"/></g>`;
+		case "wake": return h`<ellipse class="yawn" cx=${r[0]} cy=${r[1]} rx="9" ry="11" fill=${A}/>
         <g transform="translate(${r[0] - 100} ${r[1] - 153})"><path class="yawn tongue" d="M93 160 Q100 152 107 160 Q100 168 93 160 Z" fill="#FF6B8A"/></g>`;
 		default: return h``;
 	}
 }
-var N = 12;
-function P(e, t) {
+var j = 12;
+function M(e, t) {
 	return `@keyframes ${e}{${t.map(([e, t]) => `${e}%{${t}}`).join("")}}`;
 }
-function Nr(e, t, n, r, i) {
+function Fr(e, t, n, r, i) {
 	let a = [], o = 0;
 	for (let s = e; s <= t + .001; s += n) a.push([Math.round(s * 100) / 100, o++ % 2 ? i : r]);
 	return a;
 }
-var F = "transform:translate(0px,0px) rotate(0deg)", Pr = [
-	[0, F],
-	...Nr(2, 30, 2, "transform:translate(-5px,0px) rotate(-8deg)", "transform:translate(8px,0px) rotate(8deg)"),
-	[32, F],
-	[34, F],
-	...Nr(36, 62, 3.4, "transform:translate(0px,-5px) rotate(0deg)", "transform:translate(0px,6px) rotate(0deg)"),
-	[64, F],
-	[100, F]
-], Fr = [
-	[0, `${F};opacity:0`],
-	[64, `${F};opacity:0`],
-	[66, `${F};opacity:1`],
-	[72, `${F};opacity:1`],
+var N = "transform:translate(0px,0px) rotate(0deg)", Ir = [
+	[0, N],
+	...Fr(2, 30, 2, "transform:translate(-5px,0px) rotate(-8deg)", "transform:translate(8px,0px) rotate(8deg)"),
+	[32, N],
+	[34, N],
+	...Fr(36, 62, 3.4, "transform:translate(0px,-5px) rotate(0deg)", "transform:translate(0px,6px) rotate(0deg)"),
+	[64, N],
+	[100, N]
+], Lr = [
+	[0, `${N};opacity:0`],
+	[64, `${N};opacity:0`],
+	[66, `${N};opacity:1`],
+	[72, `${N};opacity:1`],
 	[78, "transform:translate(14px,-4px) rotate(-62deg);opacity:1"],
 	[84, "transform:translate(14px,-4px) rotate(-62deg);opacity:1"],
-	[90, `${F};opacity:1`],
-	[98, `${F};opacity:1`],
-	[100, `${F};opacity:0`]
+	[90, `${N};opacity:1`],
+	[98, `${N};opacity:1`],
+	[100, `${N};opacity:0`]
 ];
-function Ir(e, t) {
+function Rr(e, t) {
 	return [
 		[0, "opacity:0"],
 		[Math.max(.1, e - 1), "opacity:0"],
@@ -8959,7 +9074,7 @@ function Ir(e, t) {
 		[100, "opacity:0"]
 	];
 }
-function Lr(e) {
+function zr(e) {
 	return [
 		[0, "opacity:0;transform:scale(0.3) translate(0px,0px)"],
 		[e, "opacity:0;transform:scale(0.3) translate(0px,0px)"],
@@ -8968,15 +9083,15 @@ function Lr(e) {
 		[100, "opacity:0;transform:scale(1.5) translate(0px,-9px)"]
 	];
 }
-var Rr = o`
+var Br = o`
   ${a([
-	P("arm-l", Pr),
-	P("arm-r", Fr),
-	P("vis-cloth", Ir(1, 31)),
-	P("vis-sock", Ir(35, 63)),
-	P("vis-bagarm", Ir(66, 79.5)),
-	P("vis-bin", Ir(63, 98)),
-	P("vis-tub", [
+	M("arm-l", Ir),
+	M("arm-r", Lr),
+	M("vis-cloth", Rr(1, 31)),
+	M("vis-sock", Rr(35, 63)),
+	M("vis-bagarm", Rr(66, 79.5)),
+	M("vis-bin", Rr(63, 98)),
+	M("vis-tub", [
 		[0, "opacity:0;transform:scale(0.6)"],
 		[32, "opacity:0;transform:scale(0.6)"],
 		[34, "opacity:1;transform:scale(1)"],
@@ -8984,7 +9099,7 @@ var Rr = o`
 		[66, "opacity:0;transform:scale(0.6)"],
 		[100, "opacity:0;transform:scale(0.6)"]
 	]),
-	P("vis-smudge", [
+	M("vis-smudge", [
 		[0, "opacity:0.85"],
 		[8, "opacity:0.85"],
 		[30, "opacity:0"],
@@ -8992,17 +9107,17 @@ var Rr = o`
 		[99, "opacity:0.85"],
 		[100, "opacity:0.85"]
 	]),
-	P("pop-1", Lr(4)),
-	P("pop-2", Lr(12)),
-	P("pop-3", Lr(20)),
-	P("clean-star", [
+	M("pop-1", zr(4)),
+	M("pop-2", zr(12)),
+	M("pop-3", zr(20)),
+	M("clean-star", [
 		[0, "opacity:0;transform:scale(0.2)"],
 		[59, "opacity:0;transform:scale(0.2)"],
 		[61, "opacity:1;transform:scale(1.1)"],
 		[64, "opacity:0;transform:scale(0.6)"],
 		[100, "opacity:0;transform:scale(0.2)"]
 	]),
-	P("bag-fall", [
+	M("bag-fall", [
 		[0, "opacity:0;transform:translateY(0px)"],
 		[79.4, "opacity:0;transform:translateY(0px)"],
 		[79.5, "opacity:1;transform:translateY(0px)"],
@@ -9010,7 +9125,7 @@ var Rr = o`
 		[84, "opacity:0;transform:translateY(24px)"],
 		[100, "opacity:0;transform:translateY(24px)"]
 	]),
-	P("lid", [
+	M("lid", [
 		[0, "transform:rotate(0deg)"],
 		[76, "transform:rotate(0deg)"],
 		[79, "transform:rotate(-38deg)"],
@@ -9018,14 +9133,14 @@ var Rr = o`
 		[89, "transform:rotate(0deg)"],
 		[100, "transform:rotate(0deg)"]
 	]),
-	P("look-work", [
+	M("look-work", [
 		[0, "transform:translateX(-4px)"],
 		[64, "transform:translateX(-4px)"],
 		[67, "transform:translateX(4px)"],
 		[98, "transform:translateX(4px)"],
 		[100, "transform:translateX(-4px)"]
 	]),
-	P("work-bounce", [
+	M("work-bounce", [
 		[0, "transform:scale(calc(1 + 0 * var(--k, 1)), calc(1 + 0 * var(--k, 1)))"],
 		[31, "transform:scale(calc(1 + 0 * var(--k, 1)), calc(1 + 0 * var(--k, 1)))"],
 		[33, "transform:scale(calc(1 + -0.05 * var(--k, 1)), calc(1 + 0.07 * var(--k, 1)))"],
@@ -9079,52 +9194,52 @@ var Rr = o`
 
   /* The housework routine: every part runs on the same 12 second loop. */
   .housework .armL {
-    animation: arm-l ${a(String(N))}s ease-in-out infinite;
+    animation: arm-l ${a(String(j))}s ease-in-out infinite;
   }
   .housework .armR {
-    animation: arm-r ${a(String(N))}s ease-in-out infinite;
+    animation: arm-r ${a(String(j))}s ease-in-out infinite;
   }
   .housework .cloth {
-    animation: vis-cloth ${a(String(N))}s linear infinite;
+    animation: vis-cloth ${a(String(j))}s linear infinite;
   }
   .housework .sock {
-    animation: vis-sock ${a(String(N))}s linear infinite;
+    animation: vis-sock ${a(String(j))}s linear infinite;
   }
   .housework .bagarm {
-    animation: vis-bagarm ${a(String(N))}s linear infinite;
+    animation: vis-bagarm ${a(String(j))}s linear infinite;
   }
   .housework .bin {
-    animation: vis-bin ${a(String(N))}s linear infinite;
+    animation: vis-bin ${a(String(j))}s linear infinite;
   }
   .housework .tub {
-    animation: vis-tub ${a(String(N))}s ease-out infinite;
+    animation: vis-tub ${a(String(j))}s ease-out infinite;
   }
   .housework .smudge {
-    animation: vis-smudge ${a(String(N))}s linear infinite;
+    animation: vis-smudge ${a(String(j))}s linear infinite;
   }
   .housework .pop.p1 {
-    animation: pop-1 ${a(String(N))}s linear infinite;
+    animation: pop-1 ${a(String(j))}s linear infinite;
   }
   .housework .pop.p2 {
-    animation: pop-2 ${a(String(N))}s linear infinite;
+    animation: pop-2 ${a(String(j))}s linear infinite;
   }
   .housework .pop.p3 {
-    animation: pop-3 ${a(String(N))}s linear infinite;
+    animation: pop-3 ${a(String(j))}s linear infinite;
   }
   .housework .clean {
-    animation: clean-star ${a(String(N))}s linear infinite;
+    animation: clean-star ${a(String(j))}s linear infinite;
   }
   .housework .bagfall {
-    animation: bag-fall ${a(String(N))}s linear infinite;
+    animation: bag-fall ${a(String(j))}s linear infinite;
   }
   .housework .lid {
-    animation: lid ${a(String(N))}s ease-in-out infinite;
+    animation: lid ${a(String(j))}s ease-in-out infinite;
   }
   .housework .eyes {
-    animation: look-work ${a(String(N))}s ease-in-out infinite;
+    animation: look-work ${a(String(j))}s ease-in-out infinite;
   }
   .housework .jelly {
-    animation: work-bounce ${a(String(N))}s ease-in-out infinite;
+    animation: work-bounce ${a(String(j))}s ease-in-out infinite;
   }
   .suds {
     transform-box: fill-box;
@@ -9263,7 +9378,7 @@ var Rr = o`
   }
   .badge text {
     font: 800 17px system-ui, sans-serif;
-    fill: ${a(M)};
+    fill: ${a(A)};
   }
   @keyframes badge {
     0% {
@@ -9308,7 +9423,7 @@ var Rr = o`
   .xp {
     font: 800 19px system-ui, sans-serif;
     fill: #fff;
-    stroke: ${a(M)};
+    stroke: ${a(A)};
     stroke-width: 4px;
     paint-order: stroke;
     animation: xp-rise 1.6s ease-out 1 both;
@@ -9416,52 +9531,52 @@ var Rr = o`
   .d2 {
     animation-delay: 0.2s;
   }
-`, zr = "#101010";
-function Br(e, t = {}) {
+`, Vr = "#101010";
+function Hr(e, t = {}) {
 	let n = t.z ?? [0, 0], r = t.tear ?? [0, 0];
 	switch (e) {
 		case "sleepy": return h`<g class="zzz" transform="translate(${n[0]} ${n[1]})"><text class="z z1" x="146" y="84">z</text><text class="z z2" x="158" y="64">z</text></g>`;
 		case "hibernating": return h`<g class="zzz slow" transform="translate(${n[0]} ${n[1]})"><text class="z z1" x="146" y="84">z</text><text class="z z2" x="158" y="64">z</text><text class="z z3" x="170" y="42">Z</text></g>`;
-		case "sad": return h`<g transform="translate(${r[0]} ${r[1]})"><path class="tear" d="M130 150 q-6 9 0 14 q6 -5 0 -14 z" fill="#5CC8FF" stroke=${zr} stroke-width="2" stroke-linejoin="round"/></g>`;
+		case "sad": return h`<g transform="translate(${r[0]} ${r[1]})"><path class="tear" d="M130 150 q-6 9 0 14 q6 -5 0 -14 z" fill="#5CC8FF" stroke=${Vr} stroke-width="2" stroke-linejoin="round"/></g>`;
 		case "happy": return h`<path class="spark s1" d="M26 84 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5 z" fill="#FFE45C"/>
         <path class="spark s2" d="M176 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFE45C"/>
         <path class="spark s3" d="M168 118 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2 z" fill="#fff"/>`;
 		default: return h``;
 	}
 }
-function I(e, t, n) {
+function P(e, t, n) {
 	let r = (e, t) => parseInt(e.slice(1 + t * 2, 3 + t * 2), 16), i = (i) => Math.round(r(e, i) + (r(t, i) - r(e, i)) * n).toString(16).padStart(2, "0");
 	return `#${i(0)}${i(1)}${i(2)}`;
 }
-function Vr(e) {
+function Ur(e) {
 	return [
 		["--fur", e],
-		["--fur-dark", I(e, "#000000", .22)],
-		["--fur-deep", I(e, "#000000", .5)],
-		["--fur-lt", I(e, "#ffffff", .3)],
-		["--fur-hi", I(e, "#ffffff", .7)],
-		["--fur-rim", I(e, "#ffffff", .35)],
-		["--fur-vest", I(e, "#ffffff", .1)],
-		["--fur-line", I(e, "#000000", .7)]
+		["--fur-dark", P(e, "#000000", .22)],
+		["--fur-deep", P(e, "#000000", .5)],
+		["--fur-lt", P(e, "#ffffff", .3)],
+		["--fur-hi", P(e, "#ffffff", .7)],
+		["--fur-rim", P(e, "#ffffff", .35)],
+		["--fur-vest", P(e, "#ffffff", .1)],
+		["--fur-line", P(e, "#000000", .7)]
 	].map(([e, t]) => `${e}:${t}`).join(";");
 }
-function Hr(e) {
+function Wr(e) {
 	let [t, n = ""] = e.split("|");
 	return {
 		color: t,
 		stripe: n
 	};
 }
-function Ur(e, t) {
+function Gr(e, t) {
 	if (!e) return h``;
-	let { color: n, stripe: r } = Hr(e), i = t.x - t.w / 2, a = t.x + t.w / 2, o = t.y, s = I(n, "#000000", .25);
+	let { color: n, stripe: r } = Wr(e), i = t.x - t.w / 2, a = t.x + t.w / 2, o = t.y, s = P(n, "#000000", .25);
 	return h`<g class="scarf">
-    <path d="M${t.x + t.w * .12} ${o + 8} L${t.x + t.w * .12 + 3} ${o + 30} L${t.x + t.w * .12 + 16} ${o + 27} L${t.x + t.w * .12 + 12} ${o + 5} Z" fill=${s} stroke=${zr} stroke-width="3" stroke-linejoin="round"/>
-    <path d="M${i} ${o - 6} Q${t.x} ${o + 10} ${a} ${o - 6} L${a - 2} ${o + 6} Q${t.x} ${o + 22} ${i + 2} ${o + 6} Z" fill=${n} stroke=${zr} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${t.x + t.w * .12} ${o + 8} L${t.x + t.w * .12 + 3} ${o + 30} L${t.x + t.w * .12 + 16} ${o + 27} L${t.x + t.w * .12 + 12} ${o + 5} Z" fill=${s} stroke=${Vr} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${i} ${o - 6} Q${t.x} ${o + 10} ${a} ${o - 6} L${a - 2} ${o + 6} Q${t.x} ${o + 22} ${i + 2} ${o + 6} Z" fill=${n} stroke=${Vr} stroke-width="3" stroke-linejoin="round"/>
     <path d="M${i + t.w * .28} ${o + 2} L${i + t.w * .3} ${o + 14} M${i + t.w * .5} ${o + 5} L${i + t.w * .5} ${o + 17} M${i + t.w * .72} ${o + 2} L${i + t.w * .7} ${o + 14}" fill="none" stroke=${r || "#fff"} stroke-width=${r ? 4 : 2.4} stroke-linecap="round" opacity=${r ? 1 : .55}/>
   </g>`;
 }
-var Wr = o`
+var Kr = o`
   .pet-art {
     width: 100%;
     height: 100%;
@@ -9760,7 +9875,270 @@ var Wr = o`
       transform: translate(8px, -16px) scale(1.1);
     }
   }
-`, L = "#101010", Gr = h`<svg viewBox="0 0 72 48" aria-hidden="true">
+`, F = "#101010";
+function qr(e, t, n, r) {
+	return h`<polygon points=${Array.from({ length: 10 }, (r, i) => {
+		let a = -Math.PI / 2 + i * Math.PI / 5, o = i % 2 ? n * .45 : n;
+		return `${(e + o * Math.cos(a)).toFixed(1)},${(t + o * Math.sin(a)).toFixed(1)}`;
+	}).join(" ")} fill=${r} stroke=${F} stroke-width="2.5" stroke-linejoin="round"/>`;
+}
+function Jr(e, t, n) {
+	return h`${Array.from({ length: 5 }, (r, i) => {
+		let a = -Math.PI / 2 + i * 2 * Math.PI / 5;
+		return h`<circle cx=${(e + 6.5 * Math.cos(a)).toFixed(1)} cy=${(t + 6.5 * Math.sin(a)).toFixed(1)} r="6" fill=${n} stroke=${F} stroke-width="2.5"/>`;
+	})}<circle cx=${e} cy=${t} r="4.5" fill="#FFE45C" stroke=${F} stroke-width="2"/>`;
+}
+function Yr(e, t, n, r) {
+	return h`<ellipse cx="0" cy="0" rx="56" ry="10" fill=${t} stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-32 -2 L-36 -78 L36 -78 L32 -2 Z" fill=${e} stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-78" rx="36" ry="7" fill=${n} stroke=${F} stroke-width="4"/>
+    <path d="M-33 -22 L33 -22 L32.5 -8 L-32.5 -8 Z" fill=${r} stroke=${F} stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-24 -70 L-22.5 -32" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.22"/>`;
+}
+var Xr = {
+	steps: h`<ellipse cx="-3.5" cy="-1.5" rx="2.6" ry="4.2" fill="#fff" transform="rotate(-12 -3.5 -1.5)"/><ellipse cx="3.5" cy="2.5" rx="2.6" ry="4.2" fill="#fff" transform="rotate(12 3.5 2.5)"/>`,
+	chores: h`<path d="M-6 0 L-2 4.5 L6.5 -5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+	meals: h`<path d="M-7.5 -1 H7.5 A7.5 6.5 0 0 1 -7.5 -1 Z" fill="#fff"/><path d="M-2 -4 q-2 -2 0 -4 M2.5 -4 q-2 -2 0 -4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,
+	streak: h`<path d="M0 -8 C4 -3 7 0 6 3.5 C5 7 2 8 0 8 C-2 8 -5 7 -6 3.5 C-7 0 -3 -2 -2 -6 C-1 -3 0 -2 1 -2 C1.5 -4 1 -6 0 -8 Z" fill="#fff"/>`,
+	level: h`<polygon points="0,-8 2.3,-2.7 8,-2.5 3.6,1.1 5,6.8 0,3.6 -5,6.8 -3.6,1.1 -8,-2.5 -2.3,-2.7" fill="#fff"/>`
+};
+function Zr(e, t, n, r, i) {
+	return h`<circle cx=${t} cy=${n} r=${r} fill=${i} stroke=${F} stroke-width="4"/>
+    <g transform="translate(${t} ${n}) scale(${(r / 12).toFixed(2)})">${Xr[e]}</g>`;
+}
+var I = (e, t, n, r, i = 3) => h`<circle cx=${e} cy=${t} r=${n} fill=${r} stroke=${F} stroke-width=${i}/>`, Qr = {
+	steps: h`<path d="M-40 -14 L-36 -52 L-27 -24 L-18 -58 L-9 -26 L0 -68 L9 -26 L18 -58 L27 -24 L36 -52 L40 -14 Z" fill="#F3C941" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${I(-36, -53, 4.5, "#4FB36B")}${I(-18, -59, 4.5, "#4FB36B")}${I(0, -69, 5, "#4FB36B")}${I(18, -59, 4.5, "#4FB36B")}${I(36, -53, 4.5, "#4FB36B")}
+    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#2F8F4E" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${Zr("steps", 0, -28, 12, "#4FB36B")}`,
+	chores: h`<path d="M-36 -14 C-36 -54 36 -54 36 -14 Z" fill="#3E6FD0" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-36 -14 C-34 -46 -10 -56 0 -56 C10 -56 34 -46 36 -14 M0 -14 V-56" fill="none" stroke=${F} stroke-width="11" stroke-linecap="round"/>
+    <path d="M-36 -14 C-34 -46 -10 -56 0 -56 C10 -56 34 -46 36 -14 M0 -14 V-56" fill="none" stroke="#F3C941" stroke-width="5" stroke-linecap="round"/>
+    ${I(0, -64, 8, "#F3C941", 4)}<path d="M0 -76 V-70 M-3 -73 H3" stroke=${F} stroke-width="3" stroke-linecap="round"/>
+    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#D9A62E" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${Zr("chores", 0, -8, 11, "#4F86E0")}`,
+	meals: h`<path d="M-40 -12 C-50 -40 -24 -50 -20 -28 C-18 -54 18 -54 20 -28 C24 -50 50 -40 40 -12 Z" fill="#F0A36B" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <rect x="-41" y="-16" width="82" height="18" rx="9" fill="#C8693A" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="-30" cy="-7" r="3.5" fill="#FFF6EA"/><circle cx="-18" cy="-7" r="3.5" fill="#FFF6EA"/><circle cx="18" cy="-7" r="3.5" fill="#FFF6EA"/><circle cx="30" cy="-7" r="3.5" fill="#FFF6EA"/>
+    ${Zr("meals", 0, -30, 12, "#F08A3C")}`,
+	streak: h`<path d="M-40 -10 C-50 -30 -38 -42 -30 -56 C-26 -42 -20 -38 -18 -32 C-18 -50 -8 -58 0 -74 C8 -58 18 -50 18 -32 C20 -38 26 -42 30 -56 C38 -42 50 -30 40 -10 Z" fill="#FF7A3C" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-26 -12 C-30 -24 -22 -30 -20 -38 C-16 -30 -10 -28 -8 -24 C-8 -36 -2 -42 0 -52 C2 -42 8 -36 8 -24 C10 -28 16 -30 20 -38 C22 -30 30 -24 26 -12 Z" fill="#FFD24A"/>
+    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#B8323C" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${I(-26, -7, 4, "#FFD24A", 2.5)}${I(26, -7, 4, "#FFD24A", 2.5)}
+    ${Zr("streak", 0, -7, 9, "#E8505B")}`,
+	level: h`<path d="M-40 -14 L-36 -40 L-20 -22 L0 -46 L20 -22 L36 -40 L40 -14 Z" fill="#D7DEE6" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-30 -18 L-33 -32" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    ${qr(0, -56, 15, "#F7D56A")}${qr(-37, -43, 8, "#B07FE0")}${qr(37, -43, 8, "#B07FE0")}
+    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#7A45B8" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${Zr("level", 0, -7, 9, "#B07FE0")}`
+}, $r = 1.2, ei = (e) => h`<g transform="scale(${$r})">${Qr[e]}</g>`, ti = {
+	hat_beanie: h`<circle cx="0" cy="-66" r="13" fill="#FFF3F3" stroke=${F} stroke-width="5"/>
+    <path d="M-44 0 C-46 -40 -26 -62 0 -62 C26 -62 46 -40 44 0 Z" fill="#E8505B" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-20 -8 C-22 -30 -14 -48 -6 -56 M20 -8 C22 -30 14 -48 6 -56" fill="none" stroke="#B83A44" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-50" y="-14" width="100" height="22" rx="10" fill="#C8404A" stroke=${F} stroke-width="5"/>
+    <path d="M-34 -9 V3 M-20 -9 V3 M-6 -9 V3 M8 -9 V3 M22 -9 V3 M36 -9 V3" stroke="#9E2E37" stroke-width="3" stroke-linecap="round"/>`,
+	hat_cap: h`<path d="M-42 2 C-44 -36 -22 -52 0 -52 C22 -52 44 -36 42 2 Z" fill="#3E7BD6" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0 -50 V0" stroke="#2C5CA6" stroke-width="3"/>
+    <circle cx="-17" cy="-24" r="8" fill="#fff" stroke=${F} stroke-width="3"/>
+    <path d="M16 -4 C40 -14 72 -10 86 2 C70 10 40 10 16 6 Z" fill="#2C5CA6" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="0" cy="-53" r="5" fill="#2C5CA6" stroke=${F} stroke-width="3"/>`,
+	hat_party: h`<path d="M-34 2 L8 -84 L34 2 Q0 12 -34 2 Z" fill="#FF7FB0" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="-12" cy="-14" r="6" fill="#FFE45C"/><circle cx="14" cy="-26" r="5" fill="#5CC8FF"/><circle cx="-1" cy="-46" r="5" fill="#FFE45C"/>
+    <circle cx="18" cy="-4" r="5" fill="#5CC8FF"/><circle cx="6" cy="-66" r="4" fill="#5CC8FF"/>
+    <circle cx="8" cy="-88" r="9" fill="#FFE45C" stroke=${F} stroke-width="4"/>`,
+	hat_beret: h`<path d="M-40 2 C-40 -18 40 -18 40 2 Z" fill="#2E3266" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="-6" cy="-16" rx="58" ry="18" transform="rotate(-8 -6 -16)" fill="#3A3F7A" stroke=${F} stroke-width="5"/>
+    <path d="M-40 -18 C-30 -28 -10 -32 10 -30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+    <path d="M-4 -33 q2 -10 9 -12" fill="none" stroke=${F} stroke-width="5" stroke-linecap="round"/>`,
+	hat_bow: h`<g transform="translate(30 6) rotate(18)">
+      <path d="M0 0 C-10 -22 -36 -20 -32 0 C-36 20 -10 22 0 0 Z" fill="#FF7FB0" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+      <path d="M0 0 C10 -22 36 -20 32 0 C36 20 10 22 0 0 Z" fill="#FF7FB0" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-20 -6 C-16 -10 -10 -10 -6 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+      <circle cx="0" cy="0" r="8" fill="#E05592" stroke=${F} stroke-width="4"/>
+    </g>`,
+	hat_straw: h`<ellipse cx="0" cy="-2" rx="74" ry="14" fill="#E9C46A" stroke=${F} stroke-width="5"/>
+    <path d="M-62 -2 Q-56 4 -48 6 M-30 9 Q-24 11 -16 11 M16 11 Q24 11 30 9 M48 6 Q56 4 62 -2" fill="none" stroke="#C9A24A" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M-34 -4 C-36 -40 -22 -50 0 -50 C22 -50 36 -40 34 -4 Z" fill="#F1D07E" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-35 -15 C-12 -9 12 -9 35 -15 L35 -4 C12 2 -12 2 -35 -4 Z" fill="#E8505B" stroke=${F} stroke-width="4" stroke-linejoin="round"/>`,
+	hat_headphones: h`<path d="M-72 40 C-76 -10 -40 -30 0 -30 C40 -30 76 -10 72 40" fill="none" stroke=${F} stroke-width="15" stroke-linecap="round"/>
+    <path d="M-72 40 C-76 -10 -40 -30 0 -30 C40 -30 76 -10 72 40" fill="none" stroke="#7A5CFF" stroke-width="7" stroke-linecap="round"/>
+    <rect x="-90" y="26" width="28" height="46" rx="12" fill="#7A5CFF" stroke=${F} stroke-width="5"/>
+    <rect x="62" y="26" width="28" height="46" rx="12" fill="#7A5CFF" stroke=${F} stroke-width="5"/>
+    <path d="M-82 36 V60 M82 36 V60" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
+	hat_flowers: h`<path d="M-54 0 Q0 -16 54 0" fill="none" stroke=${F} stroke-width="11" stroke-linecap="round"/>
+    <path d="M-54 0 Q0 -16 54 0" fill="none" stroke="#4FB36B" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="-33" cy="-1" rx="7" ry="4" fill="#4FB36B" stroke=${F} stroke-width="2" transform="rotate(-30 -33 -1)"/>
+    <ellipse cx="33" cy="-1" rx="7" ry="4" fill="#4FB36B" stroke=${F} stroke-width="2" transform="rotate(30 33 -1)"/>
+    ${Jr(-46, -3, "#FF7FB0")}${Jr(-22, -10, "#FFFFFF")}${Jr(0, -13, "#B07FE0")}${Jr(22, -10, "#FF9F5C")}${Jr(46, -3, "#FF7FB0")}`,
+	hat_chef: h`<path d="M-30 -16 C-56 -20 -58 -58 -32 -60 C-30 -84 -4 -90 6 -76 C20 -92 48 -80 40 -58 C62 -54 58 -20 30 -16 Z" fill="#FFFFFF" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-12 -18 V-42 M10 -18 V-44" stroke="#CFCFCF" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-34" y="-20" width="68" height="22" rx="4" fill="#F2F2F2" stroke=${F} stroke-width="5"/>`,
+	hat_tophat: Yr("#26262E", "#1E1E24", "#33333D", "#E8505B"),
+	hat_cowboy: h`<path d="M-34 -2 C-38 -30 -34 -56 -18 -58 C-8 -50 8 -50 18 -58 C34 -56 38 -30 34 -2 Z" fill="#B07A44" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-35 -15 Q0 -9 35 -15 L34.5 -5 Q0 1 -34.5 -5 Z" fill="#5A3A1E" stroke=${F} stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-80 -16 C-68 6 -30 8 0 8 C30 8 68 6 80 -16 C66 -3 40 -5 0 -5 C-40 -5 -66 -3 -80 -16 Z" fill="#9A6A3A" stroke=${F} stroke-width="5" stroke-linejoin="round"/>`,
+	hat_pirate: h`<path d="M-68 -2 C-60 -40 -30 -62 0 -62 C30 -62 60 -40 68 -2 C40 -12 -40 -12 -68 -2 Z" fill="#1E1E24" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-62 -8 C-40 -18 40 -18 62 -8" fill="none" stroke="#E0B040" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-12 -24 L12 -46 M12 -24 L-12 -46" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="0" cy="-38" r="10" fill="#fff"/><rect x="-5.5" y="-31" width="11" height="7" rx="2" fill="#fff"/>
+    <circle cx="-3.6" cy="-38" r="2.6" fill=${F}/><circle cx="3.6" cy="-38" r="2.6" fill=${F}/>`,
+	hat_wizard: h`<ellipse cx="0" cy="-2" rx="60" ry="12" fill="#4B2E8A" stroke=${F} stroke-width="5"/>
+    <path d="M-34 -6 C-24 -40 -6 -70 10 -92 C18 -102 32 -98 36 -88 C22 -86 16 -70 20 -50 C24 -30 30 -16 34 -6 Z" fill="#5B37A6" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${qr(-10, -28, 7, "#FFE45C")}${qr(12, -54, 5.5, "#FFE45C")}${qr(14, -18, 4.5, "#FFE45C")}
+    <path d="M-34 -8 Q0 2 34 -8" fill="none" stroke="#FFE45C" stroke-width="4" stroke-linecap="round"/>`,
+	hat_tophat_gold: Yr("#E8B830", "#C9961C", "#F7D56A", "#1E1E24"),
+	crown_steps: ei("steps"),
+	crown_chores: ei("chores"),
+	crown_meals: ei("meals"),
+	crown_streak: ei("streak"),
+	crown_level: ei("level")
+}, ni = Object.keys(ti), ri = {
+	hat_beanie: [
+		-56,
+		-84,
+		112,
+		96
+	],
+	hat_cap: [
+		-50,
+		-62,
+		140,
+		76
+	],
+	hat_party: [
+		-40,
+		-100,
+		80,
+		112
+	],
+	hat_beret: [
+		-68,
+		-50,
+		128,
+		58
+	],
+	hat_bow: [
+		-10,
+		-22,
+		80,
+		60
+	],
+	hat_straw: [
+		-80,
+		-56,
+		160,
+		72
+	],
+	hat_headphones: [
+		-96,
+		-44,
+		192,
+		122
+	],
+	hat_flowers: [
+		-62,
+		-26,
+		124,
+		34
+	],
+	hat_chef: [
+		-60,
+		-94,
+		120,
+		100
+	],
+	hat_tophat: [
+		-60,
+		-90,
+		120,
+		104
+	],
+	hat_cowboy: [
+		-84,
+		-64,
+		168,
+		76
+	],
+	hat_pirate: [
+		-72,
+		-66,
+		144,
+		72
+	],
+	hat_wizard: [
+		-62,
+		-104,
+		124,
+		120
+	],
+	hat_tophat_gold: [
+		-60,
+		-90,
+		120,
+		104
+	]
+}, ii = [
+	-60,
+	-96,
+	120,
+	104
+];
+function ai(e, t) {
+	let n = e ? ti[e] : void 0;
+	return n ? h`<g class="hat" transform="translate(${t.x} ${t.y}) rotate(${t.tilt}) scale(${t.w / 100})">${n}</g>` : h``;
+}
+function oi(e) {
+	return h`<svg viewBox=${(ri[e] ?? ii).join(" ")} aria-hidden="true">${ti[e] ?? h``}</svg>`;
+}
+var si = {
+	scarf_red: { scarf: "#E8505B" },
+	scarf_blue: { scarf: "#4F86E0" },
+	scarf_green: { scarf: "#4FB36B" },
+	scarf_striped: { scarf: "#F6E3B4|#3E6FD0" },
+	scarf_gold: { scarf: "#E8C45A" },
+	bow_teal: { bow: {
+		wing: "#1F9C7C",
+		edge: "#0E5C48",
+		knot: "#27B592"
+	} },
+	bow_red: { bow: {
+		wing: "#E8505B",
+		edge: "#8E2430",
+		knot: "#F07A82"
+	} },
+	bow_black: { bow: {
+		wing: "#1E1E24",
+		edge: "#C9961C",
+		knot: "#E8B830",
+		trim: "#E8B830"
+	} }
+}, ci = Object.keys(si);
+function li(e) {
+	return h`<path d="M0 0 L-20 -9 L-20 9 Z" fill=${e.wing} stroke=${e.edge} stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M0 0 L20 -9 L20 9 Z" fill=${e.wing} stroke=${e.edge} stroke-width="2.4" stroke-linejoin="round"/>
+    ${e.trim ? h`<path d="M-16 -5.5 L-16 5.5 M16 -5.5 L16 5.5" fill="none" stroke=${e.trim} stroke-width="2"/>` : h``}
+    <circle cx="0" cy="0" r="5" fill=${e.knot} stroke=${e.edge} stroke-width="2.4"/>`;
+}
+function ui(e, t) {
+	let n = e ? si[e] : void 0;
+	return n && "scarf" in n ? Gr(n.scarf, t) : h``;
+}
+function di(e, t) {
+	let n = e ? si[e] : void 0;
+	if (!n || !("bow" in n)) return h``;
+	let r = Math.min(1.5, Math.max(1.2, t.w / 45));
+	return h`<g class="bow" transform="translate(${t.x} ${t.y}) scale(${r.toFixed(3)})">${li(n.bow)}</g>`;
+}
+function fi(e) {
+	let t = si[e];
+	return t && "scarf" in t ? t.scarf : "";
+}
+function pi(e) {
+	let t = si[e];
+	return !t || !("bow" in t) ? "" : h`<svg viewBox="-24 -14 48 28" aria-hidden="true">${li(t.bow)}</svg>`;
+}
+// src/shop-art.ts
+var L = "#101010", mi = h`<svg viewBox="0 0 72 48" aria-hidden="true">
   <ellipse cx="36" cy="43.5" rx="31" ry="4" fill="#000" opacity="0.2"/>
   <path d="M7 19 Q8 43 36 43 Q64 43 65 19 Z" fill="#4FB0F2" stroke=${L} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M10 27 Q36 36 62 27 L60.5 33 Q36 41.5 11.5 33 Z" fill="#fff"/>
@@ -9771,7 +10149,7 @@ var Wr = o`
   <ellipse cx="36" cy="19.6" rx="23.5" ry="5.6" fill="#2F9BE8"/>
   <ellipse class="ripple" cx="36" cy="19.6" rx="7" ry="1.9" fill="none" stroke="#fff" stroke-width="1.4"/>
   <path d="M19 18.6 Q25 16.4 31 18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-</svg>`, Kr = h`<svg viewBox="0 0 72 48" aria-hidden="true">
+</svg>`, hi = h`<svg viewBox="0 0 72 48" aria-hidden="true">
   <ellipse cx="36" cy="43.5" rx="31" ry="4" fill="#000" opacity="0.2"/>
   <path d="M7 19 Q8 43 36 43 Q64 43 65 19 Z" fill="#F08A4B" stroke=${L} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M10 27 Q36 36 62 27 L60.5 33 Q36 41.5 11.5 33 Z" fill="#FFF1E2"/>
@@ -9789,18 +10167,18 @@ var Wr = o`
     <circle style="--i:5" cx="29" cy="20" r="3.2" fill="#C98A5A" stroke=${L} stroke-width="1.5"/>
     <circle style="--i:2" cx="43" cy="20.4" r="3.2" fill="#C98A5A" stroke=${L} stroke-width="1.5"/>
   </g>
-</svg>`, qr = (e) => h`<svg viewBox="0 0 28 20" aria-hidden="true" class="meal ${e ? "full" : "empty"}">
+</svg>`, gi = (e) => h`<svg viewBox="0 0 28 20" aria-hidden="true" class="meal ${e ? "full" : "empty"}">
   <path d="M3 8 Q4 18 14 18 Q24 18 25 8 Z" fill=${e ? "#F08A4B" : "none"} stroke=${e ? L : "currentColor"} stroke-width="2" stroke-linejoin="round" opacity=${e ? 1 : .55}/>
   <ellipse cx="14" cy="8" rx="11" ry="3.4" fill=${e ? "#7A4A2A" : "none"} stroke=${e ? L : "currentColor"} stroke-width="2" opacity=${e ? 1 : .55}/>
   ${e ? h`<circle cx="10.5" cy="6.4" r="2.2" fill="#C98A5A" stroke=${L} stroke-width="1.2"/><circle cx="16" cy="5.6" r="2.2" fill="#B6784A" stroke=${L} stroke-width="1.2"/><circle cx="19.5" cy="7.4" r="2" fill="#C98A5A" stroke=${L} stroke-width="1.2"/>` : ""}
-</svg>`, Jr = h`<svg viewBox="0 0 32 32" aria-hidden="true" class="coin-art">
+</svg>`, _i = h`<svg viewBox="0 0 32 32" aria-hidden="true" class="coin-art">
   <circle cx="16" cy="16" r="14" fill="#FFC83D" stroke=${L} stroke-width="2"/>
   <circle cx="16" cy="16" r="10.6" fill="none" stroke="#FFE59A" stroke-width="1.6"/>
   <path d="M16 6.8 C17.4 9.6 22.6 11.4 22.6 17.6 C22.6 21.6 19.8 24 16 24 C12.2 24 9.4 21.6 9.4 17.6 C9.4 11.4 14.6 9.6 16 6.8 Z" fill="#6BE04B" stroke=${L} stroke-width="1.6" stroke-linejoin="round"/>
   <circle cx="13.2" cy="17.6" r="1.3" fill=${L}/><circle cx="18.8" cy="17.6" r="1.3" fill=${L}/>
   <path d="M14 20.6 Q16 22.2 18 20.6" fill="none" stroke=${L} stroke-width="1.2" stroke-linecap="round"/>
   <path d="M12.6 12.8 Q13.4 11.2 14.8 10.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-</svg>`, Yr = () => m`<span class="coin" aria-hidden="true">${Jr}</span>`, Xr = h`<svg viewBox="0 0 120 64" aria-hidden="true">
+</svg>`, vi = () => m`<span class="coin" aria-hidden="true">${_i}</span>`, yi = h`<svg viewBox="0 0 120 64" aria-hidden="true">
   <ellipse cx="60" cy="58" rx="56" ry="5" fill="#000" opacity="0.2"/>
   <path d="M6 42 Q2 6 60 6 Q118 6 114 42 L114 52 Q60 64 6 52 Z" fill="#A98BFF" stroke=${L} stroke-width="3" stroke-linejoin="round"/>
   <path d="M14 34 Q18 14 60 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
@@ -9810,7 +10188,7 @@ var Wr = o`
   <ellipse cx="60" cy="42" rx="47" ry="13" fill="#E3D6FF" stroke=${L} stroke-width="2.5"/>
   <rect x="12" y="26" width="31" height="17" rx="8.5" fill="#FFF1B8" stroke=${L} stroke-width="2.5"/>
   <path d="M18 34 H37" stroke=${L} stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.4"/>
-</svg>`, Zr = h`<svg viewBox="0 0 120 64" aria-hidden="true">
+</svg>`, bi = h`<svg viewBox="0 0 120 64" aria-hidden="true">
   <g class="blanket">
     <path d="M18 38 Q24 33 30 38 Q36 33 42 38 Q48 33 54 38 Q60 33 66 38 Q72 33 78 38 Q84 33 90 38 Q96 33 102 38 L104 52 Q60 62 16 52 Z" fill="#FF9EC0" stroke=${L} stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M22 44 Q60 52 98 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
@@ -9818,14 +10196,14 @@ var Wr = o`
   </g>
   <path d="M8 44 Q60 60 112 44 Q118 56 104 60 Q60 68 16 60 Q2 56 8 44 Z" fill="#8B5CF6" stroke=${L} stroke-width="3" stroke-linejoin="round"/>
   <path d="M16 52 Q60 62 104 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
-</svg>`, R = (e, t, n) => h`<circle cx=${e} cy=${t} r="5.5" fill=${n} stroke=${L} stroke-width="2"/>`, Qr = h`<svg viewBox="0 0 48 48" aria-hidden="true">
+</svg>`, R = (e, t, n) => h`<circle cx=${e} cy=${t} r="5.5" fill=${n} stroke=${L} stroke-width="2"/>`, xi = h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="40" rx="18" ry="4" fill="#000" opacity="0.18"/>
   ${R(18, 33, "#C98A5A")}${R(29, 34, "#B6784A")}${R(24, 26, "#C98A5A")}
-</svg>`, $r = h`<svg viewBox="0 0 48 48" aria-hidden="true">
+</svg>`, Si = h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="41" rx="20" ry="4" fill="#000" opacity="0.18"/>
   ${R(13, 35, "#B6784A")}${R(24, 36, "#C98A5A")}${R(35, 35, "#B6784A")}
   ${R(18, 26, "#C98A5A")}${R(30, 26, "#B6784A")}${R(24, 17, "#C98A5A")}
-</svg>`, ei = h`<svg viewBox="0 0 48 48" aria-hidden="true">
+</svg>`, Ci = h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="43" rx="22" ry="4" fill="#000" opacity="0.18"/>
   <path d="M8 22 Q24 10 40 22 L43 42 H5 Z" fill="#FFB86B" stroke=${L} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M10 28 Q24 20 38 28" fill="none" stroke="#fff" stroke-width="2" opacity="0.6"/>
@@ -9834,11 +10212,11 @@ var Wr = o`
     <circle cx="-9" cy="-2.8" r="2.8" fill="#F6E3B4" stroke=${L} stroke-width="1.6"/><circle cx="-9" cy="2.8" r="2.8" fill="#F6E3B4" stroke=${L} stroke-width="1.6"/>
     <circle cx="9" cy="-2.8" r="2.8" fill="#F6E3B4" stroke=${L} stroke-width="1.6"/><circle cx="9" cy="2.8" r="2.8" fill="#F6E3B4" stroke=${L} stroke-width="1.6"/>
   </g>
-</svg>`, ti = (e) => h`<svg viewBox="0 0 48 48" aria-hidden="true">
+</svg>`, wi = (e) => h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="26" rx="21" ry="15" fill="#F4F1FF" stroke=${L} stroke-width="2.5"/>
   <ellipse cx="24" cy="26" rx="14" ry="9.5" fill="#E6E0FF" stroke=${L} stroke-width="1.5"/>
   <text x="24" y="31" text-anchor="middle" font-size="14" font-weight="700" fill=${L} font-family="sans-serif">${e}</text>
-</svg>`, ni = (e) => m`<span class="swatch" style="background:${e}"></span>`, ri = {
+</svg>`, Ti = (e) => m`<span class="swatch" style="background:${e}"></span>`, Ei = {
 	color_sky: "#9fd3f5",
 	pattern_dots: "radial-gradient(circle, rgba(255,255,255,0.85) 22%, transparent 24%) 0 0 / 18px 18px, #c7b3f0",
 	pattern_stripes: "repeating-linear-gradient(90deg, rgba(255,255,255,0.55) 0 8px, transparent 8px 16px), #f5a3b8",
@@ -9850,12 +10228,12 @@ var Wr = o`
 	color_blue: "#6aa8f0",
 	color_purple: "#b07fe0",
 	color_gold: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)",
-	...br
+	...Sr
 };
-function ii(e) {
-	return e && ri[e] || "";
+function Di(e) {
+	return e && Ei[e] || "";
 }
-var ai = {
+var Oi = {
 	"floor-1": {
 		l: "7%",
 		b: "3cqh",
@@ -9908,28 +10286,28 @@ var ai = {
 		pr: "14%",
 		pw: "22cqh"
 	}
-}, oi = [
+}, ki = [
 	{
 		id: "water_bowl",
-		art: m`${Gr}`,
+		art: m`${mi}`,
 		spot: "floor-1"
 	},
 	{
 		id: "food_bowl",
-		art: m`${Kr}`,
+		art: m`${hi}`,
 		spot: "floor-2",
 		role: "food"
 	},
 	{
 		id: "bed",
-		art: m`${Xr}`,
-		front: m`${Zr}`,
+		art: m`${yi}`,
+		front: m`${bi}`,
 		spot: "floor-right",
 		role: "bed"
 	},
 	{
 		id: "bowl_gem",
-		art: m`${ir}`,
+		art: m`${or}`,
 		attach: {
 			to: "food_bowl",
 			x: 37,
@@ -9939,52 +10317,52 @@ var ai = {
 	},
 	{
 		id: "dog_bone",
-		art: m`${ar}`,
+		art: m`${sr}`,
 		spot: "floor-gap",
 		species: "dog"
 	},
 	{
 		id: "toy_yarn",
-		art: m`${or}`,
+		art: m`${cr}`,
 		spot: "floor-gap",
 		species: "cat"
 	},
 	{
 		id: "toy_cone",
-		art: m`${sr}`,
+		art: m`${lr}`,
 		spot: "floor-gap",
 		species: "fox"
 	},
 	{
 		id: "toy_honey",
-		art: m`${cr}`,
+		art: m`${ur}`,
 		spot: "floor-gap",
 		species: "bear"
 	},
 	{
 		id: "toy_glitter",
-		art: m`${lr}`,
+		art: m`${dr}`,
 		spot: "floor-gap",
 		species: "slime"
 	},
 	{
 		id: "wall_picture",
-		art: m`${ur}`,
+		art: m`${fr}`,
 		spot: "wall-left"
 	},
 	{
 		id: "wall_clock",
-		art: m`${dr}`,
+		art: m`${pr}`,
 		spot: "wall-right"
 	},
 	{
 		id: "plant",
-		art: m`${fr}`,
+		art: m`${mr}`,
 		spot: "floor-plant"
 	},
 	{
 		id: "bed_pillow",
-		art: m`${pr}`,
+		art: m`${hr}`,
 		attach: {
 			to: "bed",
 			x: 52,
@@ -9994,7 +10372,7 @@ var ai = {
 	},
 	{
 		id: "bowl_flower",
-		art: m`${mr}`,
+		art: m`${gr}`,
 		attach: {
 			to: "water_bowl",
 			x: 62,
@@ -10002,7 +10380,7 @@ var ai = {
 			w: 24
 		}
 	}
-], si = {
+], Ai = {
 	fur_snow: "#F4F1EA",
 	fur_ginger: "#E39A52",
 	fur_cocoa: "#8A5A3C",
@@ -10011,21 +10389,17 @@ var ai = {
 	fur_charcoal: "#4A4A52",
 	fur_midnight: "#2F3C6B",
 	fur_gold: "#E8C45A"
-}, ci = {
-	scarf_red: "#E8505B",
-	scarf_blue: "#4F86E0",
-	scarf_green: "#4FB36B",
-	scarf_striped: "#F6E3B4|#3E6FD0",
-	scarf_gold: "#E8C45A"
 };
-function li(e) {
+function ji(e) {
+	let t = (e, t) => t && e.includes(t) ? t : "";
 	return {
-		fur: si[e?.fur ?? ""] ?? "",
-		neck: ci[e?.neck ?? ""] ?? ""
+		fur: Ai[e?.fur ?? ""] ?? "",
+		neck: t(ci, e?.neck),
+		head: t(ni, e?.head)
 	};
 }
-var ui = (e) => {
-	let { color: t, stripe: n } = Hr(e);
+var Mi = (e) => {
+	let { color: t, stripe: n } = Wr(e);
 	return h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <path d="M26 24 L28 44 L38 42 L35 22 Z" fill=${t} stroke=${L} stroke-width="2.5" stroke-linejoin="round" opacity="0.85"/>
   <path d="M6 14 Q24 32 42 14 L40 26 Q24 42 8 26 Z" fill=${t} stroke=${L} stroke-width="2.5" stroke-linejoin="round"/>
@@ -10033,39 +10407,47 @@ var ui = (e) => {
 </svg>`;
 };
 function z(e) {
-	let t = oi.find((t) => t.id === e);
+	let t = ki.find((t) => t.id === e);
 	if (t) return t.art;
-	if (si[e]) return ni(si[e]);
-	if (ci[e]) return m`${ui(ci[e])}`;
+	if (Ai[e]) return Ti(Ai[e]);
+	if (fi(e)) return m`${Mi(fi(e))}`;
+	let n = pi(e);
+	if (n) return m`${n}`;
+	if (ni.includes(e)) return m`${oi(e)}`;
 	switch (e) {
-		case "food_small": return m`${Qr}`;
-		case "food_medium": return m`${$r}`;
-		case "food_big": return m`${ei}`;
-		case "meal_4": return m`${ti(4)}`;
-		case "meal_5": return m`${ti(5)}`;
-		default: return ni(ri[e] ?? "var(--divider-color, #888)");
+		case "food_small": return m`${xi}`;
+		case "food_medium": return m`${Si}`;
+		case "food_big": return m`${Ci}`;
+		case "meal_4": return m`${wi(4)}`;
+		case "meal_5": return m`${wi(5)}`;
+		default: return Ti(Ei[e] ?? "var(--divider-color, #888)");
 	}
 }
-function di(e) {
+function Ni(e) {
 	return z(`food_${e}`);
 }
 function B(e) {
 	return x(`shop.item_${e}`);
 }
 // src/pet-bear.ts
-var fi = "#3A1204", V = "var(--fur, #8A2A0B)", pi = "var(--fur-dark, #6E1F07)", mi = {
+var Pi = "#3A1204", V = "var(--fur, #8A2A0B)", Fi = "var(--fur-dark, #6E1F07)", Ii = {
 	x: 100,
 	y: 115,
 	w: 78
-}, hi = "#D79563", H = "#190703", gi = {
+}, Li = {
+	x: 100,
+	y: 50,
+	w: 70,
+	tilt: 0
+}, Ri = "#D79563", H = "#190703", zi = {
 	l: "M54 130 C40 138 38 158 46 170",
 	r: "M146 130 C160 138 162 158 154 170"
 };
-function _i(e) {
-	return h`<path d=${e} fill="none" stroke=${fi} stroke-width="19.5" stroke-linecap="round"/>
+function Bi(e) {
+	return h`<path d=${e} fill="none" stroke=${Pi} stroke-width="19.5" stroke-linecap="round"/>
     <path d=${e} fill="none" stroke=${V} stroke-width="10.5" stroke-linecap="round"/>`;
 }
-var vi = {
+var Vi = {
 	color: V,
 	thick: 1.5,
 	shoulders: {
@@ -10078,8 +10460,8 @@ var vi = {
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, yi = "M54 182 C40 182 36 160 44 138 C52 118 74 110 100 110 C126 110 148 118 156 138 C164 160 160 182 146 182 Z", bi = "M52 80 C52 56 70 42 100 42 C130 42 148 56 148 80 C148 104 130 118 100 118 C70 118 52 104 52 80 Z";
-function xi(e) {
+}, Hi = "M54 182 C40 182 36 160 44 138 C52 118 74 110 100 110 C126 110 148 118 156 138 C164 160 160 182 146 182 Z", Ui = "M52 80 C52 56 70 42 100 42 C130 42 148 56 148 80 C148 104 130 118 100 118 C70 118 52 104 52 80 Z";
+function Wi(e) {
 	switch (e) {
 		case "happy": return h`<path d="M72 72 Q80 61 88 72" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M112 72 Q120 61 128 72" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>`;
@@ -10099,12 +10481,12 @@ function xi(e) {
       </g>`;
 	}
 }
-function Si(e) {
+function Gi(e) {
 	let t = e === "sad" || e === "hibernating" ? .4 : .75;
 	return h`<ellipse cx="66" cy="88" rx="6" ry="3.6" fill="#FF8FB0" opacity=${t}/>
     <ellipse cx="134" cy="88" rx="6" ry="3.6" fill="#FF8FB0" opacity=${t}/>`;
 }
-function Ci(e) {
+function Ki(e) {
 	let t = h`<path d="M100 93 V98" stroke=${H} stroke-width="3.2" stroke-linecap="round"/>`;
 	switch (e) {
 		case "happy": return h`${t}<path d="M90 98 Q100 118 110 98 Z" fill=${H} stroke=${H} stroke-width="3.2" stroke-linejoin="round"/>
@@ -10115,45 +10497,46 @@ function Ci(e) {
 		default: return h`${t}<path d="M91 98 Q100 108 109 98" fill="none" stroke=${H} stroke-width="3.6" stroke-linecap="round"/>`;
 	}
 }
-function wi(e) {
+function qi(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="112" cy="94" r="7" fill="#FFF1DD" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="109.5" cy="91.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function Ti(e, t = {}) {
+function Ji(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art bear ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
-      <clipPath id="bear-body-clip"><path d=${yi}/></clipPath>
+      <clipPath id="bear-body-clip"><path d=${Hi}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="62" ry="8" fill="#000" opacity="0.22"/>
-    ${Or(n)} ${kr(n, vi)}
+    ${Ar(n)} ${jr(n, Vi)}
     <g class="jelly">
-      <g class="ear earL"><circle cx="62" cy="48" r="17" fill=${V} stroke=${fi} stroke-width="4"/><circle cx="63" cy="49" r="9" fill=${hi}/></g>
-      <g class="ear earR"><circle cx="138" cy="48" r="17" fill=${V} stroke=${fi} stroke-width="4"/><circle cx="137" cy="49" r="9" fill=${hi}/></g>
-      ${n ? h`` : h`${_i(gi.l)}${_i(gi.r)}`}
-      <path d=${yi} fill=${V}/>
+      <g class="ear earL"><circle cx="62" cy="48" r="17" fill=${V} stroke=${Pi} stroke-width="4"/><circle cx="63" cy="49" r="9" fill=${Ri}/></g>
+      <g class="ear earR"><circle cx="138" cy="48" r="17" fill=${V} stroke=${Pi} stroke-width="4"/><circle cx="137" cy="49" r="9" fill=${Ri}/></g>
+      ${n ? h`` : h`${Bi(zi.l)}${Bi(zi.r)}`}
+      <path d=${Hi} fill=${V}/>
       <g clip-path="url(#bear-body-clip)">
-        <ellipse cx="100" cy="196" rx="86" ry="30" fill=${pi} opacity="0.55"/>
-        <ellipse cx="100" cy="152" rx="29" ry="32" fill=${hi}/>
+        <ellipse cx="100" cy="196" rx="86" ry="30" fill=${Fi} opacity="0.55"/>
+        <ellipse cx="100" cy="152" rx="29" ry="32" fill=${Ri}/>
       </g>
-      <path d=${yi} fill="none" stroke=${fi} stroke-width="4" stroke-linejoin="round"/>
-      <g class="foot"><ellipse cx="72" cy="178" rx="19" ry="10" fill=${V} stroke=${fi} stroke-width="4"/><ellipse cx="72" cy="180" rx="10" ry="5" fill=${hi}/></g>
-      <g class="foot"><ellipse cx="128" cy="178" rx="19" ry="10" fill=${V} stroke=${fi} stroke-width="4"/><ellipse cx="128" cy="180" rx="10" ry="5" fill=${hi}/></g>
-      ${Ur(t.neck, mi)}
-      <path d=${bi} fill=${V} stroke=${fi} stroke-width="4" stroke-linejoin="round"/>
+      <path d=${Hi} fill="none" stroke=${Pi} stroke-width="4" stroke-linejoin="round"/>
+      <g class="foot"><ellipse cx="72" cy="178" rx="19" ry="10" fill=${V} stroke=${Pi} stroke-width="4"/><ellipse cx="72" cy="180" rx="10" ry="5" fill=${Ri}/></g>
+      <g class="foot"><ellipse cx="128" cy="178" rx="19" ry="10" fill=${V} stroke=${Pi} stroke-width="4"/><ellipse cx="128" cy="180" rx="10" ry="5" fill=${Ri}/></g>
+      ${ui(t.neck, Ii)}
+      <path d=${Ui} fill=${V} stroke=${Pi} stroke-width="4" stroke-linejoin="round"/>
       <path d="M60 70 C60 58 70 50 82 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.16"/>
-      <ellipse cx="100" cy="96" rx="25" ry="19" fill=${hi}/>
-      ${Si(e)} ${xi(e)}
+      <ellipse cx="100" cy="96" rx="25" ry="19" fill=${Ri}/>
+      ${Gi(e)} ${Wi(e)}
       <rect x="88" y="80" width="24" height="14" rx="7" fill=${H}/>
       <ellipse cx="94" cy="84" rx="4.5" ry="2" fill="#fff" opacity="0.8"/>
-      ${r === "wake" ? h`<path d="M100 93 V98" stroke=${H} stroke-width="3.2" stroke-linecap="round"/>` : Ci(e)}
-      ${wi(e)}
+      ${r === "wake" ? h`<path d="M100 93 V98" stroke=${H} stroke-width="3.2" stroke-linecap="round"/>` : Ki(e)}
+      ${qi(e)}
+      ${di(t.neck, Ii)} ${ai(t.head, Li)}
     </g>
-    ${Ar(n, vi)}
-    ${n ? h`` : Br(e, {
+    ${Mr(n, Vi)}
+    ${n ? h`` : Hr(e, {
 		z: [10, -30],
 		tear: [-8, -68]
 	})}
-    ${Mr(r, t.text ?? "", {
+    ${Pr(r, t.text ?? "", {
 		mouth: [100, 106],
 		badgeDy: -16,
 		xpDy: -42,
@@ -10161,7 +10544,7 @@ function Ti(e, t = {}) {
 	})}
   </svg>`;
 }
-var Ei = o`
+var Yi = o`
   /* A bear is heavy: it only squashes a third as much as the slime. */
   .bear {
     --k: 0.3;
@@ -10194,13 +10577,18 @@ var Ei = o`
   .bear.sad .ear {
     animation: none;
   }
-`, Di = "var(--fur-rim, #8C78CC)", Oi = "#1B1133", ki = "var(--fur, #2F2054)", Ai = "var(--fur-dark, #170E2E)", ji = "var(--fur-vest, #3C2C70)", Mi = {
+`, Xi = "var(--fur-rim, #8C78CC)", Zi = "#1B1133", Qi = "var(--fur, #2F2054)", $i = "var(--fur-dark, #170E2E)", ea = "var(--fur-vest, #3C2C70)", ta = {
 	x: 100,
 	y: 121,
 	w: 52
-}, Ni = "#C4B6F0", U = "var(--fur-line, #C4B6F0)", Pi = "#D69AE8", Fi = "#1F9C7C", Ii = "#0E5C48", Li = {
+}, na = {
+	x: 100,
+	y: 54,
+	w: 68,
+	tilt: 0
+}, ra = "#C4B6F0", U = "var(--fur-line, #C4B6F0)", ia = "#D69AE8", aa = {
 	color: "var(--fur-deep, #2A1B4A)",
-	ink: Di,
+	ink: Xi,
 	thick: 1.4,
 	shoulders: {
 		l: [80, 130],
@@ -10212,8 +10600,8 @@ var Ei = o`
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, Ri = "M72 182 C66 162 68 134 80 120 C88 112 112 112 120 120 C132 134 134 162 128 182 Z", zi = "M54 78 C54 54 74 46 100 46 C126 46 146 54 146 78 C146 102 126 118 100 118 C74 118 54 102 54 78 Z", Bi = "M124 176 C168 184 182 156 164 144 C150 135 154 116 174 112";
-function Vi(e) {
+}, oa = "M72 182 C66 162 68 134 80 120 C88 112 112 112 120 120 C132 134 134 162 128 182 Z", sa = "M54 78 C54 54 74 46 100 46 C126 46 146 54 146 78 C146 102 126 118 100 118 C74 118 54 102 54 78 Z", ca = "M124 176 C168 184 182 156 164 144 C150 135 154 116 174 112";
+function la(e) {
 	switch (e) {
 		case "happy": return h`<path d="M71 84 Q80 71 89 84" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M111 84 Q120 71 129 84" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>`;
@@ -10222,21 +10610,21 @@ function Vi(e) {
 		case "hibernating": return h`<path d="M72 79 Q80 88 88 79" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M112 79 Q120 88 128 79" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>`;
 		case "sad": return h`<g class="eyes">
-          <g class="eye"><circle cx="80" cy="82" r="9.5" fill=${Ni}/><ellipse cx="80" cy="83" rx="5.4" ry="6.6" fill=${Oi}/><circle cx="78" cy="80" r="2.2" fill="#fff"/></g>
-          <g class="eye"><circle cx="120" cy="82" r="9.5" fill=${Ni}/><ellipse cx="120" cy="83" rx="5.4" ry="6.6" fill=${Oi}/><circle cx="118" cy="80" r="2.2" fill="#fff"/></g>
+          <g class="eye"><circle cx="80" cy="82" r="9.5" fill=${ra}/><ellipse cx="80" cy="83" rx="5.4" ry="6.6" fill=${Zi}/><circle cx="78" cy="80" r="2.2" fill="#fff"/></g>
+          <g class="eye"><circle cx="120" cy="82" r="9.5" fill=${ra}/><ellipse cx="120" cy="83" rx="5.4" ry="6.6" fill=${Zi}/><circle cx="118" cy="80" r="2.2" fill="#fff"/></g>
         </g>
         <path d="M69 69 L90 63" stroke=${U} stroke-width="3.4" stroke-linecap="round"/>
         <path d="M131 69 L110 63" stroke=${U} stroke-width="3.4" stroke-linecap="round"/>`;
 		default: return h`<g class="eyes look">
-        <g class="eye"><circle cx="80" cy="80" r="9.5" fill=${Ni}/><circle cx="80" cy="80" r="5" fill=${Oi}/><circle cx="82" cy="78" r="1.9" fill="#fff"/></g>
-        <g class="eye"><circle cx="120" cy="80" r="9.5" fill=${Ni}/><circle cx="120" cy="80" r="5" fill=${Oi}/><circle cx="122" cy="78" r="1.9" fill="#fff"/></g>
+        <g class="eye"><circle cx="80" cy="80" r="9.5" fill=${ra}/><circle cx="80" cy="80" r="5" fill=${Zi}/><circle cx="82" cy="78" r="1.9" fill="#fff"/></g>
+        <g class="eye"><circle cx="120" cy="80" r="9.5" fill=${ra}/><circle cx="120" cy="80" r="5" fill=${Zi}/><circle cx="122" cy="78" r="1.9" fill="#fff"/></g>
       </g>`;
 	}
 }
-function Hi(e) {
+function ua(e) {
 	let t = h`<path d="M100 95 V98" stroke=${U} stroke-width="2.8" stroke-linecap="round"/>`;
 	switch (e) {
-		case "happy": return h`${t}<path d="M91 99 Q100 114 109 99 Z" fill=${Oi} stroke=${U} stroke-width="2.8" stroke-linejoin="round"/>
+		case "happy": return h`${t}<path d="M91 99 Q100 114 109 99 Z" fill=${Zi} stroke=${U} stroke-width="2.8" stroke-linejoin="round"/>
         <path d="M95 106 Q100 101 105 106 Q100 111 95 106 Z" fill="#FF7FA3"/>`;
 		case "sleepy": return h`${t}<ellipse cx="100" cy="104" rx="3.2" ry="2.6" fill=${U}/>`;
 		case "sad": return h`${t}<path d="M92 107 Q100 99 108 107" fill="none" stroke=${U} stroke-width="3" stroke-linecap="round"/>`;
@@ -10244,62 +10632,60 @@ function Hi(e) {
 		default: return h`${t}<path d="M92 100 Q96 106 100 98 Q104 106 108 100" fill="none" stroke=${U} stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 	}
 }
-function Ui() {
+function da() {
 	return h`<g class="whiskers" fill="none" stroke=${U} stroke-width="2" stroke-linecap="round" opacity="0.85">
     <path d="M68 92 L34 84"/><path d="M68 97 L32 98"/><path d="M70 102 L38 112"/>
     <path d="M132 92 L166 84"/><path d="M132 97 L168 98"/><path d="M130 102 L162 112"/>
   </g>`;
 }
-function Wi(e) {
+function fa(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="113" cy="98" r="7" fill="#E9E0FF" fill-opacity="0.45" stroke="#fff" stroke-width="2"/><circle cx="110.5" cy="95.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function Gi(e, t = {}) {
+function pa(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art cat ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
       <linearGradient id="cat-fill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color=${ki}/>
-        <stop offset="1" stop-color=${Ai}/>
+        <stop offset="0" stop-color=${Qi}/>
+        <stop offset="1" stop-color=${$i}/>
       </linearGradient>
-      <clipPath id="cat-body-clip"><path d=${Ri}/></clipPath>
+      <clipPath id="cat-body-clip"><path d=${oa}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.3"/>
-    ${Or(n)} ${kr(n, Li)}
+    ${Ar(n)} ${jr(n, aa)}
     <g class="jelly">
       <g class="tail">
-        <path d=${Bi} fill="none" stroke=${Di} stroke-width="17" stroke-linecap="round"/>
-        <path d=${Bi} fill="none" stroke=${Oi} stroke-width="10.5" stroke-linecap="round"/>
+        <path d=${ca} fill="none" stroke=${Xi} stroke-width="17" stroke-linecap="round"/>
+        <path d=${ca} fill="none" stroke=${Zi} stroke-width="10.5" stroke-linecap="round"/>
       </g>
-      <g class="ear earL"><path d="M56 72 C52 52 52 36 56 22 C70 28 84 38 92 50 Z" fill="url(#cat-fill)" stroke=${Di} stroke-width="3.5" stroke-linejoin="round"/>
+      <g class="ear earL"><path d="M56 72 C52 52 52 36 56 22 C70 28 84 38 92 50 Z" fill="url(#cat-fill)" stroke=${Xi} stroke-width="3.5" stroke-linejoin="round"/>
         <path d="M63 58 C61 48 61 40 63 33 C70 37 77 42 81 48 Z" fill="#6E5AA8"/></g>
-      <g class="ear earR"><path d="M144 72 C148 52 148 36 144 22 C130 28 116 38 108 50 Z" fill="url(#cat-fill)" stroke=${Di} stroke-width="3.5" stroke-linejoin="round"/>
+      <g class="ear earR"><path d="M144 72 C148 52 148 36 144 22 C130 28 116 38 108 50 Z" fill="url(#cat-fill)" stroke=${Xi} stroke-width="3.5" stroke-linejoin="round"/>
         <path d="M137 58 C139 48 139 40 137 33 C130 37 123 42 119 48 Z" fill="#6E5AA8"/></g>
-      <path d=${Ri} fill="url(#cat-fill)"/>
+      <path d=${oa} fill="url(#cat-fill)"/>
       <g clip-path="url(#cat-body-clip)">
-        <path d="M86 116 L100 128 L114 116 L117 176 L83 176 Z" fill=${ji}/>
+        <path d="M86 116 L100 128 L114 116 L117 176 L83 176 Z" fill=${ea}/>
         <path d="M100 128 V176" stroke="#2A1C52" stroke-width="2.4"/>
         <ellipse cx="100" cy="198" rx="70" ry="22" fill="#000" opacity="0.25"/>
       </g>
-      <path d=${Ri} fill="none" stroke=${Di} stroke-width="3.5" stroke-linejoin="round"/>
-      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${ji} stroke=${Di} stroke-width="3.5"/>
-      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${ji} stroke=${Di} stroke-width="3.5"/>
-      ${Ur(t.neck, Mi)}
-      <path d=${zi} fill="url(#cat-fill)" stroke=${Di} stroke-width="3.5" stroke-linejoin="round"/>
+      <path d=${oa} fill="none" stroke=${Xi} stroke-width="3.5" stroke-linejoin="round"/>
+      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${ea} stroke=${Xi} stroke-width="3.5"/>
+      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${ea} stroke=${Xi} stroke-width="3.5"/>
+      ${ui(t.neck, ta)}
+      <path d=${sa} fill="url(#cat-fill)" stroke=${Xi} stroke-width="3.5" stroke-linejoin="round"/>
       <path d="M62 70 C62 60 70 54 82 52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.14"/>
-      ${Ui()} ${Vi(e)}
-      <path d="M94.5 89 L105.5 89 L100 96 Z" fill=${Pi} stroke=${Pi} stroke-width="2" stroke-linejoin="round"/>
-      ${r === "wake" ? h`<path d="M100 95 V98" stroke=${U} stroke-width="2.8" stroke-linecap="round"/>` : Hi(e)}
-      ${Wi(e)}
-      ${t.neck ? h`` : h`<g><path d="M100 121 L80 112 L80 130 Z" fill=${Fi} stroke=${Ii} stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M100 121 L120 112 L120 130 Z" fill=${Fi} stroke=${Ii} stroke-width="2.4" stroke-linejoin="round"/>
-        <circle cx="100" cy="121" r="5" fill="#27B592" stroke=${Ii} stroke-width="2.4"/></g>`}
+      ${da()} ${la(e)}
+      <path d="M94.5 89 L105.5 89 L100 96 Z" fill=${ia} stroke=${ia} stroke-width="2" stroke-linejoin="round"/>
+      ${r === "wake" ? h`<path d="M100 95 V98" stroke=${U} stroke-width="2.8" stroke-linecap="round"/>` : ua(e)}
+      ${fa(e)}
+      ${di(t.neck, ta)} ${ai(t.head, na)}
     </g>
-    ${Ar(n, Li)}
-    ${n ? h`` : Br(e, {
+    ${Mr(n, aa)}
+    ${n ? h`` : Hr(e, {
 		z: [10, -30],
 		tear: [-10, -62]
 	})}
-    ${Mr(r, t.text ?? "", {
+    ${Pr(r, t.text ?? "", {
 		mouth: [100, 106],
 		badgeDy: -18,
 		xpDy: -46,
@@ -10307,7 +10693,7 @@ function Gi(e, t = {}) {
 	})}
   </svg>`;
 }
-var Ki = o`
+var ma = o`
   /* A cat is graceful: it squashes a bit less than the slime. */
   .cat {
     --k: 0.4;
@@ -10385,12 +10771,17 @@ var Ki = o`
       transform: scaleY(1.12);
     }
   }
-`, W = "#2F2E5C", qi = "var(--fur, #F9A03B)", Ji = "var(--fur-dark, #E0821F)", Yi = {
+`, W = "#2F2E5C", ha = "var(--fur, #F9A03B)", ga = "var(--fur-dark, #E0821F)", _a = {
 	x: 100,
 	y: 116,
 	w: 58
-}, Xi = "#FFF4E2", Zi = "#9C6A57", Qi = "#B8826C", $i = "#FF8FA3", ea = "#FF6B8A", ta = {
-	color: qi,
+}, va = {
+	x: 100,
+	y: 48,
+	w: 72,
+	tilt: 0
+}, ya = "#FFF4E2", ba = "#9C6A57", xa = "#B8826C", Sa = "#FF8FA3", Ca = "#FF6B8A", wa = {
+	color: ha,
 	thick: 1.4,
 	shoulders: {
 		l: [80, 130],
@@ -10402,8 +10793,8 @@ var Ki = o`
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, na = "M122 185 C158 190 186 168 184 136 C183 108 154 98 141 115 C133 128 143 137 151 141 C156 147 150 163 137 167 C129 169 121 167 115 163 Z", ra = "M72 182 C66 160 68 130 78 116 C86 106 114 106 122 116 C132 130 134 160 128 182 Z", ia = "M50 80 C50 54 72 40 100 40 C128 40 150 54 150 80 C150 106 128 118 100 118 C72 118 50 106 50 80 Z", aa = "M51 82 Q100 62 149 82 C150 106 128 118 100 118 C72 118 50 106 51 82 Z";
-function oa(e) {
+}, Ta = "M122 185 C158 190 186 168 184 136 C183 108 154 98 141 115 C133 128 143 137 151 141 C156 147 150 163 137 167 C129 169 121 167 115 163 Z", Ea = "M72 182 C66 160 68 130 78 116 C86 106 114 106 122 116 C132 130 134 160 128 182 Z", Da = "M50 80 C50 54 72 40 100 40 C128 40 150 54 150 80 C150 106 128 118 100 118 C72 118 50 106 50 80 Z", Oa = "M51 82 Q100 62 149 82 C150 106 128 118 100 118 C72 118 50 106 51 82 Z";
+function ka(e) {
 	switch (e) {
 		case "happy": return h`<path d="M73 85 Q82 72 91 85" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M109 85 Q118 72 127 85" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>`;
@@ -10423,76 +10814,77 @@ function oa(e) {
       </g>`;
 	}
 }
-function sa(e) {
+function Aa(e) {
 	let t = e === "sad" || e === "hibernating" ? .55 : .9;
-	return h`<ellipse cx="65" cy="98" rx="10" ry="7" fill=${$i} opacity=${t}/>
-    <ellipse cx="135" cy="98" rx="10" ry="7" fill=${$i} opacity=${t}/>`;
+	return h`<ellipse cx="65" cy="98" rx="10" ry="7" fill=${Sa} opacity=${t}/>
+    <ellipse cx="135" cy="98" rx="10" ry="7" fill=${Sa} opacity=${t}/>`;
 }
-function ca(e) {
+function ja(e) {
 	let t = h`<path d="M100 97 V101" stroke=${W} stroke-width="3" stroke-linecap="round"/>`;
 	switch (e) {
 		case "happy": return h`${t}<path d="M88 101 Q100 122 112 101 Z" fill=${W} stroke=${W} stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M94 112 Q100 104 106 112 Q100 119 94 112 Z" fill=${ea}/>`;
+        <path d="M94 112 Q100 104 106 112 Q100 119 94 112 Z" fill=${Ca}/>`;
 		case "sleepy": return h`${t}<ellipse cx="100" cy="106" rx="3.6" ry="3" fill=${W}/>`;
 		case "sad": return h`${t}<path d="M91 110 Q100 101 109 110" fill="none" stroke=${W} stroke-width="3.6" stroke-linecap="round"/>`;
 		case "hibernating": return h`${t}<path d="M94 104 Q100 108 106 104" fill="none" stroke=${W} stroke-width="3.4" stroke-linecap="round"/>`;
 		default: return h`${t}<path d="M90 102 Q95 109 100 101 Q105 109 110 102" fill="none" stroke=${W} stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
 	}
 }
-function la(e) {
+function Ma(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="112" cy="97" r="7" fill="#FFF1DD" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="109.5" cy="94.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function ua(e, t = {}) {
+function Na(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art dog ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
-      <clipPath id="dog-body-clip"><path d=${ra}/></clipPath>
-      <clipPath id="dog-tail-clip"><path d=${na}/></clipPath>
-      <clipPath id="dog-head-clip"><path d=${ia}/></clipPath>
+      <clipPath id="dog-body-clip"><path d=${Ea}/></clipPath>
+      <clipPath id="dog-tail-clip"><path d=${Ta}/></clipPath>
+      <clipPath id="dog-head-clip"><path d=${Da}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.22"/>
-    ${Or(n)} ${kr(n, ta)}
+    ${Ar(n)} ${jr(n, wa)}
     <g class="jelly">
       <g class="tail">
-        <path d=${na} fill=${qi}/>
+        <path d=${Ta} fill=${ha}/>
         <g clip-path="url(#dog-tail-clip)">
-          <circle cx="158" cy="118" r="15" fill=${Xi}/>
-          <path d="M122 182 C150 182 168 168 170 150" fill="none" stroke=${Ji} stroke-width="8" opacity="0.45"/>
+          <circle cx="158" cy="118" r="15" fill=${ya}/>
+          <path d="M122 182 C150 182 168 168 170 150" fill="none" stroke=${ga} stroke-width="8" opacity="0.45"/>
         </g>
-        <path d=${na} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+        <path d=${Ta} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
       </g>
-      <g class="ear earL"><path d="M64 50 C44 40 24 56 26 86 C27 100 42 104 50 92 C58 80 66 66 64 50 Z" fill=${Zi} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M44 56 C34 62 32 78 36 90" fill="none" stroke=${Qi} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
-      <g class="ear earR"><path d="M136 50 C156 40 176 56 174 86 C173 100 158 104 150 92 C142 80 134 66 136 50 Z" fill=${Zi} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M156 56 C166 62 168 78 164 90" fill="none" stroke=${Qi} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
-      <path d=${ra} fill=${qi}/>
+      <g class="ear earL"><path d="M64 50 C44 40 24 56 26 86 C27 100 42 104 50 92 C58 80 66 66 64 50 Z" fill=${ba} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M44 56 C34 62 32 78 36 90" fill="none" stroke=${xa} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
+      <g class="ear earR"><path d="M136 50 C156 40 176 56 174 86 C173 100 158 104 150 92 C142 80 134 66 136 50 Z" fill=${ba} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M156 56 C166 62 168 78 164 90" fill="none" stroke=${xa} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
+      <path d=${Ea} fill=${ha}/>
       <g clip-path="url(#dog-body-clip)">
-        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${Ji} opacity="0.5"/>
-        <path d="M86 108 Q100 130 114 108 L118 170 Q100 178 82 170 Z" fill=${Xi}/>
+        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${ga} opacity="0.5"/>
+        <path d="M86 108 Q100 130 114 108 L118 170 Q100 178 82 170 Z" fill=${ya}/>
       </g>
-      <path d=${ra} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+      <path d=${Ea} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
       ${n ? h`` : h`<path d="M97 140 V178 M103 140 V178" stroke=${W} stroke-width="3" stroke-linecap="round"/>`}
       <ellipse cx="86" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${W} stroke-width="4"/>
       <ellipse cx="114" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${W} stroke-width="4"/>
-      ${Ur(t.neck, Yi)}
-      <path d=${ia} fill=${qi}/>
+      ${ui(t.neck, _a)}
+      <path d=${Da} fill=${ha}/>
       <g clip-path="url(#dog-head-clip)">
-        <path d=${aa} fill=${Xi}/>
+        <path d=${Oa} fill=${ya}/>
         <ellipse cx="100" cy="53" rx="7" ry="4" fill="#FFD9A0"/>
       </g>
-      <path d=${ia} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-      ${sa(e)} ${oa(e)}
+      <path d=${Da} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+      ${Aa(e)} ${ka(e)}
       <ellipse cx="100" cy="93" rx="6" ry="4.4" fill=${W}/>
       <ellipse cx="98" cy="91.6" rx="1.8" ry="1" fill="#fff" opacity="0.7"/>
-      ${r === "wake" ? h`<path d="M100 97 V101" stroke=${W} stroke-width="3" stroke-linecap="round"/>` : ca(e)}
-      ${la(e)}
+      ${r === "wake" ? h`<path d="M100 97 V101" stroke=${W} stroke-width="3" stroke-linecap="round"/>` : ja(e)}
+      ${Ma(e)}
+      ${di(t.neck, _a)} ${ai(t.head, va)}
     </g>
-    ${Ar(n, ta)}
-    ${n ? h`` : Br(e, {
+    ${Mr(n, wa)}
+    ${n ? h`` : Hr(e, {
 		z: [10, -30],
 		tear: [-8, -58]
 	})}
-    ${Mr(r, t.text ?? "", {
+    ${Pr(r, t.text ?? "", {
 		mouth: [100, 110],
 		badgeDy: -14,
 		xpDy: -42,
@@ -10500,7 +10892,7 @@ function ua(e, t = {}) {
 	})}
   </svg>`;
 }
-var da = o`
+var Pa = o`
   /* A puppy is lively: it squashes about half as much as the slime. */
   .dog {
     --k: 0.5;
@@ -10580,12 +10972,17 @@ var da = o`
       transform: rotate(9deg);
     }
   }
-`, G = "#3B2A3F", fa = "var(--fur, #F28A30)", pa = "var(--fur-dark, #D96E1B)", ma = {
+`, G = "#3B2A3F", Fa = "var(--fur, #F28A30)", Ia = "var(--fur-dark, #D96E1B)", La = {
 	x: 100,
 	y: 118,
 	w: 56
-}, ha = "#F6EDD6", ga = "#4B2E3A", _a = "#FF6B8A", va = {
-	color: fa,
+}, Ra = {
+	x: 100,
+	y: 52,
+	w: 66,
+	tilt: 0
+}, za = "#F6EDD6", Ba = "#4B2E3A", Va = "#FF6B8A", Ha = {
+	color: Fa,
 	thick: 1.4,
 	shoulders: {
 		l: [80, 130],
@@ -10597,8 +10994,8 @@ var da = o`
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, ya = "M70 182 C64 160 66 132 78 118 C86 108 114 108 122 118 C134 132 136 160 130 182 Z", ba = "M100 44 C124 44 146 52 154 68 L162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 L46 68 C54 52 76 44 100 44 Z", xa = "M38 90 C60 98 82 82 100 100 C118 82 140 98 162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 Z", Sa = "M120 186 C162 194 198 164 192 122 C188 92 170 74 154 84 C146 96 158 108 160 124 C162 148 146 166 120 168 Z";
-function Ca(e) {
+}, Ua = "M70 182 C64 160 66 132 78 118 C86 108 114 108 122 118 C134 132 136 160 130 182 Z", Wa = "M100 44 C124 44 146 52 154 68 L162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 L46 68 C54 52 76 44 100 44 Z", Ga = "M38 90 C60 98 82 82 100 100 C118 82 140 98 162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 Z", Ka = "M120 186 C162 194 198 164 192 122 C188 92 170 74 154 84 C146 96 158 108 160 124 C162 148 146 166 120 168 Z";
+function qa(e) {
 	switch (e) {
 		case "happy": return h`<path d="M70 84 Q78 72 86 84" fill="none" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M114 84 Q122 72 130 84" fill="none" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>`;
@@ -10618,75 +11015,76 @@ function Ca(e) {
       </g>`;
 	}
 }
-function wa(e) {
+function Ja(e) {
 	let t = e === "sad" || e === "hibernating" ? .4 : .7;
 	return h`<ellipse cx="66" cy="97" rx="7" ry="4.4" fill="#FFA08A" opacity=${t}/>
     <ellipse cx="134" cy="97" rx="7" ry="4.4" fill="#FFA08A" opacity=${t}/>`;
 }
-function Ta(e) {
+function Ya(e) {
 	let t = h`<path d="M100 109 V112" stroke=${G} stroke-width="3" stroke-linecap="round"/>`;
 	switch (e) {
 		case "happy": return h`${t}<path d="M92 112 Q100 126 108 112 Z" fill=${G} stroke=${G} stroke-width="3" stroke-linejoin="round"/>
-        <path d="M96 118 Q100 114 104 118 Q100 123 96 118 Z" fill=${_a}/>`;
+        <path d="M96 118 Q100 114 104 118 Q100 123 96 118 Z" fill=${Va}/>`;
 		case "sleepy": return h`${t}<ellipse cx="100" cy="117" rx="3.4" ry="2.8" fill=${G}/>`;
 		case "sad": return h`${t}<path d="M93 119 Q100 112 107 119" fill="none" stroke=${G} stroke-width="3.4" stroke-linecap="round"/>`;
 		case "hibernating": return h`${t}<path d="M95 115 Q100 119 105 115" fill="none" stroke=${G} stroke-width="3.2" stroke-linecap="round"/>`;
 		default: return h`${t}<path d="M92 114 Q96 120 100 112 Q104 120 108 114" fill="none" stroke=${G} stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
 	}
 }
-function Ea(e) {
+function Xa(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="113" cy="108" r="7" fill="#FFF1DD" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="110.5" cy="105.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function Da(e, t = {}) {
+function Za(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art fox ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
-      <clipPath id="fox-body-clip"><path d=${ya}/></clipPath>
-      <clipPath id="fox-head-clip"><path d=${ba}/></clipPath>
-      <clipPath id="fox-tail-clip"><path d=${Sa}/></clipPath>
+      <clipPath id="fox-body-clip"><path d=${Ua}/></clipPath>
+      <clipPath id="fox-head-clip"><path d=${Wa}/></clipPath>
+      <clipPath id="fox-tail-clip"><path d=${Ka}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.22"/>
-    ${Or(n)} ${kr(n, va)}
+    ${Ar(n)} ${jr(n, Ha)}
     <g class="jelly">
       <g class="tail">
-        <path d=${Sa} fill=${fa}/>
+        <path d=${Ka} fill=${Fa}/>
         <g clip-path="url(#fox-tail-clip)">
-          <circle cx="166" cy="86" r="20" fill=${ha}/>
-          <path d="M120 188 C166 196 200 164 194 122" fill="none" stroke=${pa} stroke-width="9" opacity="0.5"/>
+          <circle cx="166" cy="86" r="20" fill=${za}/>
+          <path d="M120 188 C166 196 200 164 194 122" fill="none" stroke=${Ia} stroke-width="9" opacity="0.5"/>
         </g>
-        <path d=${Sa} fill="none" stroke=${G} stroke-width="4" stroke-linejoin="round"/>
+        <path d=${Ka} fill="none" stroke=${G} stroke-width="4" stroke-linejoin="round"/>
       </g>
-      <g class="ear earL"><path d="M56 64 L50 18 C64 20 84 34 92 50 Z" fill=${fa} stroke=${G} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M60 54 L57 30 C66 34 76 42 80 50 Z" fill=${ga}/></g>
-      <g class="ear earR"><path d="M144 64 L150 18 C136 20 116 34 108 50 Z" fill=${fa} stroke=${G} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M140 54 L143 30 C134 34 124 42 120 50 Z" fill=${ga}/></g>
-      <path d=${ya} fill=${fa}/>
+      <g class="ear earL"><path d="M56 64 L50 18 C64 20 84 34 92 50 Z" fill=${Fa} stroke=${G} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M60 54 L57 30 C66 34 76 42 80 50 Z" fill=${Ba}/></g>
+      <g class="ear earR"><path d="M144 64 L150 18 C136 20 116 34 108 50 Z" fill=${Fa} stroke=${G} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M140 54 L143 30 C134 34 124 42 120 50 Z" fill=${Ba}/></g>
+      <path d=${Ua} fill=${Fa}/>
       <g clip-path="url(#fox-body-clip)">
-        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${pa} opacity="0.5"/>
-        <path d="M86 110 Q100 132 114 110 L118 170 Q100 178 82 170 Z" fill=${ha}/>
+        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${Ia} opacity="0.5"/>
+        <path d="M86 110 Q100 132 114 110 L118 170 Q100 178 82 170 Z" fill=${za}/>
       </g>
-      <path d=${ya} fill="none" stroke=${G} stroke-width="4" stroke-linejoin="round"/>
+      <path d=${Ua} fill="none" stroke=${G} stroke-width="4" stroke-linejoin="round"/>
       ${n ? h`` : h`<path d="M97 144 V166 M103 144 V166" stroke=${G} stroke-width="3" stroke-linecap="round"/>`}
-      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${ga} stroke=${G} stroke-width="4"/>
-      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${ga} stroke=${G} stroke-width="4"/>
-      ${Ur(t.neck, ma)}
-      <path d=${ba} fill=${fa}/>
+      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${Ba} stroke=${G} stroke-width="4"/>
+      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${Ba} stroke=${G} stroke-width="4"/>
+      ${ui(t.neck, La)}
+      <path d=${Wa} fill=${Fa}/>
       <g clip-path="url(#fox-head-clip)">
-        <path d=${xa} fill=${ha}/>
+        <path d=${Ga} fill=${za}/>
       </g>
-      <path d=${ba} fill="none" stroke=${G} stroke-width="4" stroke-linejoin="round"/>
-      ${wa(e)} ${Ca(e)}
+      <path d=${Wa} fill="none" stroke=${G} stroke-width="4" stroke-linejoin="round"/>
+      ${Ja(e)} ${qa(e)}
       <ellipse cx="100" cy="105" rx="6.4" ry="4.6" fill=${G}/>
       <ellipse cx="98" cy="103.4" rx="1.9" ry="1" fill="#fff" opacity="0.7"/>
-      ${r === "wake" ? h`<path d="M100 109 V112" stroke=${G} stroke-width="3" stroke-linecap="round"/>` : Ta(e)}
-      ${Ea(e)}
+      ${r === "wake" ? h`<path d="M100 109 V112" stroke=${G} stroke-width="3" stroke-linecap="round"/>` : Ya(e)}
+      ${Xa(e)}
+      ${di(t.neck, La)} ${ai(t.head, Ra)}
     </g>
-    ${Ar(n, va)}
-    ${n ? h`` : Br(e, {
+    ${Mr(n, Ha)}
+    ${n ? h`` : Hr(e, {
 		z: [14, -30],
 		tear: [-8, -60]
 	})}
-    ${Mr(r, t.text ?? "", {
+    ${Pr(r, t.text ?? "", {
 		mouth: [100, 118],
 		badgeDy: -16,
 		xpDy: -46,
@@ -10694,7 +11092,7 @@ function Da(e, t = {}) {
 	})}
   </svg>`;
 }
-var Oa = o`
+var Qa = o`
   /* A fox is light and quick: it squashes a bit less than the slime. */
   .fox {
     --k: 0.4;
@@ -10757,16 +11155,21 @@ var Oa = o`
       transform: rotate(6deg);
     }
   }
-`, K = "#101010", ka = {
+`, K = "#101010", $a = {
 	x: 100,
 	y: 167,
 	w: 96
-}, Aa = {
+}, eo = {
+	x: 100,
+	y: 80,
+	w: 68,
+	tilt: 0
+}, to = {
 	color: "var(--fur-lt, #4DFF2B)",
 	thick: 1,
 	typingBehind: !0
-}, ja = "M100 64 C106 64 108 70 114 73 C146 80 166 108 166 138 C166 164 146 182 118 182 L82 182 C54 182 34 164 34 138 C34 108 54 80 86 73 C92 70 94 64 100 64 Z";
-function Ma(e) {
+}, no = "M100 64 C106 64 108 70 114 73 C146 80 166 108 166 138 C166 164 146 182 118 182 L82 182 C54 182 34 164 34 138 C34 108 54 80 86 73 C92 70 94 64 100 64 Z";
+function ro(e) {
 	switch (e) {
 		case "happy": return h`<path d="M70 137 Q80 119 90 137" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>
         <path d="M110 137 Q120 119 130 137" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>`;
@@ -10786,12 +11189,12 @@ function Ma(e) {
       </g>`;
 	}
 }
-function Na(e) {
+function io(e) {
 	let t = e === "sad" || e === "hibernating" ? .45 : .85;
 	return h`<ellipse cx="61" cy="151" rx="7" ry="4.2" fill="#FF9EC0" opacity=${t}/>
     <ellipse cx="139" cy="151" rx="7" ry="4.2" fill="#FF9EC0" opacity=${t}/>`;
 }
-function Pa(e) {
+function ao(e) {
 	switch (e) {
 		case "happy": return h`<path d="M87 147 Q100 176 113 147 Z" fill=${K} stroke=${K} stroke-width="4" stroke-linejoin="round"/>
         <path d="M93 162 Q100 154 107 162 Q100 170 93 162 Z" fill="#FF6B8A"/>`;
@@ -10801,10 +11204,10 @@ function Pa(e) {
 		default: return h`<path d="M90 150 Q100 161 110 150" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>`;
 	}
 }
-function Fa(e) {
+function oo(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="113" cy="152" r="7" fill="#D8FFE2" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="110.5" cy="149.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function Ia(e, t = {}) {
+function so(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art slime ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
@@ -10814,13 +11217,13 @@ function Ia(e, t = {}) {
         <stop offset="0.62" stop-color="var(--fur, #39FF14)"/>
         <stop offset="1" stop-color="var(--fur-dark, #10B83A)"/>
       </radialGradient>
-      <clipPath id="slime-clip"><path d=${ja}/></clipPath>
+      <clipPath id="slime-clip"><path d=${no}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="58" ry="8" fill="#000" opacity="0.22"/>
     <ellipse class="puddle" cx="100" cy="184" rx="66" ry="9" fill="var(--fur, #39FF14)" opacity="0.35"/>
-    ${Or(n)} ${kr(n, Aa)}
+    ${Ar(n)} ${jr(n, to)}
     <g class="jelly">
-      <path class="body" d=${ja} fill="url(#slime-fill)"/>
+      <path class="body" d=${no} fill="url(#slime-fill)"/>
       <g clip-path="url(#slime-clip)">
         <ellipse cx="100" cy="196" rx="84" ry="34" fill="var(--fur-deep, #047A28)" opacity="0.38"/>
         <ellipse cx="160" cy="132" rx="14" ry="48" fill="#fff" opacity="0.13"/>
@@ -10828,21 +11231,22 @@ function Ia(e, t = {}) {
         <circle class="bubble b2" cx="132" cy="176" r="3" fill="#fff" fill-opacity="0.1" stroke="#fff" stroke-opacity="0.38" stroke-width="1.5"/>
         <circle class="bubble b3" cx="54" cy="172" r="4" fill="#fff" fill-opacity="0.1" stroke="#fff" stroke-opacity="0.38" stroke-width="1.6"/>
       </g>
-      <path class="body-line" d=${ja} fill="none" stroke=${K} stroke-width="5" stroke-linejoin="round"/>
+      <path class="body-line" d=${no} fill="none" stroke=${K} stroke-width="5" stroke-linejoin="round"/>
       <ellipse cx="76" cy="100" rx="17" ry="9" transform="rotate(-32 76 100)" fill="#fff" opacity="0.4"/>
       <path d="M50 128 C49 108 60 92 78 86" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
       <circle cx="49" cy="143" r="3.6" fill="#fff" opacity="0.65"/>
-      ${Na(e)} ${Ma(e)}
-      ${r === "wake" ? h`` : Pa(e)} ${Fa(e)}
-      ${Ur(t.neck, ka)}
+      ${io(e)} ${ro(e)}
+      ${r === "wake" ? h`` : ao(e)} ${oo(e)}
+      ${ui(t.neck, $a)}
+      ${di(t.neck, $a)} ${ai(t.head, eo)}
     </g>
-    ${Ar(n, Aa)}
-    ${n ? h`` : Br(e)}
-    ${Mr(r, t.text ?? "")}
+    ${Mr(n, to)}
+    ${n ? h`` : Hr(e)}
+    ${Pr(r, t.text ?? "")}
   </svg>`;
 }
 // src/pets.ts
-var La = () => [
+var co = () => [
 	{
 		kind: "slime",
 		label: x("pets.slime"),
@@ -10873,24 +11277,24 @@ var La = () => [
 		emoji: "🦊",
 		art: !0
 	}
-], Ra = [
+], lo = [
 	"happy",
 	"content",
 	"sleepy",
 	"sad",
 	"hibernating"
 ];
-function za(e) {
-	return La().find((t) => t.kind === e) ?? La()[0];
+function uo(e) {
+	return co().find((t) => t.kind === e) ?? co()[0];
 }
 // src/boopli-pet.ts
-var Ba = {
+var fo = {
 	happy: "✨",
 	content: "",
 	sleepy: "💤",
 	sad: "💧",
 	hibernating: "🌙💤"
-}, Va = class extends v {
+}, po = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -10900,6 +11304,7 @@ var Ba = {
 			hungry: { type: Boolean },
 			fur: { type: String },
 			neck: { type: String },
+			head: { type: String },
 			still: {
 				type: Boolean,
 				reflect: !0
@@ -10915,7 +11320,7 @@ var Ba = {
 	constructor() {
 		super(), this._momentTimer = 0, this._momentLeft = 0, this._momentSince = 0, this._onVisibility = () => {
 			this.toggleAttribute("paused", document.hidden), document.hidden ? this._momentTimer && (window.clearTimeout(this._momentTimer), this._momentTimer = 0, this._momentLeft = Math.max(0, this._momentLeft - (Date.now() - this._momentSince))) : this._playing && !this._momentTimer && this._startMomentTimer();
-		}, this._taps = [], this.kind = "slime", this.mood = "content", this.level = 1, this.away = !1, this.hungry = !1, this.fur = "", this.neck = "", this.still = !1, this.activity = "", this.moment = "", this.momentSeq = 0, this.momentText = "", this._playing = "", this._text = "";
+		}, this._taps = [], this.kind = "slime", this.mood = "content", this.level = 1, this.away = !1, this.hungry = !1, this.fur = "", this.neck = "", this.head = "", this.still = !1, this.activity = "", this.moment = "", this.momentSeq = 0, this.momentText = "", this._playing = "", this._text = "";
 	}
 	_startMomentTimer() {
 		this._momentSince = Date.now(), this._momentTimer = window.setTimeout(() => {
@@ -10935,17 +11340,18 @@ var Ba = {
 		e.has("momentSeq") && this.moment && this._play(this.moment, this.momentText);
 	}
 	async _play(e, t = "") {
-		window.clearTimeout(this._momentTimer), this._momentTimer = 0, this._playing = "", await this.updateComplete, this.offsetWidth, this._text = t, this._playing = e, this._momentLeft = xr[e], document.hidden || this._startMomentTimer();
+		window.clearTimeout(this._momentTimer), this._momentTimer = 0, this._playing = "", await this.updateComplete, this.offsetWidth, this._text = t, this._playing = e, this._momentLeft = Cr[e], document.hidden || this._startMomentTimer();
 	}
 	_art() {
-		let e = za(this.kind), t = {
+		let e = uo(this.kind), t = {
 			activity: this.activity,
 			moment: this._playing,
 			text: this._text,
-			neck: this.neck || void 0
+			neck: this.neck || void 0,
+			head: this.head || void 0
 		};
-		return e.art && e.kind === "slime" ? Ia(this.mood, t) : e.art && e.kind === "bear" ? Ti(this.mood, t) : e.art && e.kind === "dog" ? ua(this.mood, t) : e.art && e.kind === "cat" ? Gi(this.mood, t) : e.art && e.kind === "fox" ? Da(this.mood, t) : m`<span class="emoji" aria-hidden="true">${e.emoji}</span>
-      <span class="badge" aria-hidden="true">${this.away ? "🧳" : Ba[this.mood]}</span>`;
+		return e.art && e.kind === "slime" ? so(this.mood, t) : e.art && e.kind === "bear" ? Ji(this.mood, t) : e.art && e.kind === "dog" ? Na(this.mood, t) : e.art && e.kind === "cat" ? pa(this.mood, t) : e.art && e.kind === "fox" ? Za(this.mood, t) : m`<span class="emoji" aria-hidden="true">${e.emoji}</span>
+      <span class="badge" aria-hidden="true">${this.away ? "🧳" : fo[this.mood]}</span>`;
 	}
 	_tap() {
 		!this._playing && !this.still && this._play("tap");
@@ -10962,7 +11368,7 @@ var Ba = {
 		let e = this._showHunger;
 		return m`<div
       class="pet ${this.mood} ${e ? "hungry" : ""}"
-      style=${this.fur ? Vr(this.fur) : ""}
+      style=${this.fur ? Ur(this.fur) : ""}
       role="img"
       aria-label=${e ? x("pet.your_pet_is", { mood: x("pet.mood_hungry") }) : x("pet.your_pet_is", { mood: x(`pet.mood_${this.mood}`) })}
       @click=${() => this._tap()}
@@ -10975,12 +11381,12 @@ var Ba = {
 	}
 	static {
 		this.styles = [
-			Wr,
-			Ei,
-			Ki,
-			da,
-			Oa,
-			Rr,
+			Kr,
+			Yi,
+			ma,
+			Pa,
+			Qa,
+			Br,
 			o`
       :host {
         display: block;
@@ -11101,14 +11507,14 @@ var Ba = {
 		];
 	}
 };
-customElements.define("boopli-pet", Va);
+customElements.define("boopli-pet", po);
 // src/boopli-stage.ts
-var Ha = "#101010", Ua = h`<svg viewBox="0 0 50 50" aria-hidden="true">
-  <path d="M17 17 V11 Q17 7 21 7 H29 Q33 7 33 11 V17" fill="none" stroke=${Ha} stroke-width="3" stroke-linecap="round"/>
-  <rect x="5" y="16" width="40" height="30" rx="6" fill="#FF8A3D" stroke=${Ha} stroke-width="3"/>
-  <path d="M17 16 V46 M33 16 V46" stroke=${Ha} stroke-width="2.5" opacity="0.55"/>
-  <rect x="22" y="28" width="6" height="5" rx="1.5" fill="#FFD166" stroke=${Ha} stroke-width="2"/>
-</svg>`, Wa = class extends v {
+var mo = "#101010", ho = h`<svg viewBox="0 0 50 50" aria-hidden="true">
+  <path d="M17 17 V11 Q17 7 21 7 H29 Q33 7 33 11 V17" fill="none" stroke=${mo} stroke-width="3" stroke-linecap="round"/>
+  <rect x="5" y="16" width="40" height="30" rx="6" fill="#FF8A3D" stroke=${mo} stroke-width="3"/>
+  <path d="M17 16 V46 M33 16 V46" stroke=${mo} stroke-width="2.5" opacity="0.55"/>
+  <rect x="22" y="28" width="6" height="5" rx="1.5" fill="#FFD166" stroke=${mo} stroke-width="2"/>
+</svg>`, go = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -11151,7 +11557,7 @@ var Ha = "#101010", Ua = h`<svg viewBox="0 0 50 50" aria-hidden="true">
         title=${x("stage.open_the_shop")}
         @click=${() => this._open("open-shop")}
       >
-        ${Yr()}<span class="n">${this.blubs}</span>
+        ${vi()}<span class="n">${this.blubs}</span>
       </button>
       <button
         type="button"
@@ -11174,7 +11580,7 @@ var Ha = "#101010", Ua = h`<svg viewBox="0 0 50 50" aria-hidden="true">
 			max: this.mealsMax
 		})}
       >
-        ${Array.from({ length: this.mealsMax }, (e, t) => qr(t >= this.mealsEaten))}
+        ${Array.from({ length: this.mealsMax }, (e, t) => gi(t >= this.mealsEaten))}
       </span>
     </div>` : _;
 	}
@@ -11203,7 +11609,7 @@ var Ha = "#101010", Ua = h`<svg viewBox="0 0 50 50" aria-hidden="true">
 		this._clearFeed(), this._feed = "", document.removeEventListener("visibilitychange", this._onVisibility), super.disconnectedCallback();
 	}
 	_items() {
-		let e = oi.filter((e) => this.owned.includes(e.id) && (!e.species || e.species === this.kind));
+		let e = ki.filter((e) => this.owned.includes(e.id) && (!e.species || e.species === this.kind));
 		return e.filter((t) => !t.attach || e.some((e) => e.id === t.attach?.to));
 	}
 	_attachments(e, t) {
@@ -11222,12 +11628,12 @@ var Ha = "#101010", Ua = h`<svg viewBox="0 0 50 50" aria-hidden="true">
 		].filter(([, e]) => e).map(([e, t]) => `--${e}:${t}`).join(";");
 	}
 	render() {
-		let e = this._items(), t = li(this.placed), n = e.find((e) => e.role === "bed"), r = e.find((e) => e.role === "food"), i = !!n, a = n?.spot ? ai[n.spot] : void 0, o = r?.spot ? ai[r.spot] : void 0, s = e.filter((e) => e.spot), c = [
+		let e = this._items(), t = ji(this.placed), n = e.find((e) => e.role === "bed"), r = e.find((e) => e.role === "food"), i = !!n, a = n?.spot ? Oi[n.spot] : void 0, o = r?.spot ? Oi[r.spot] : void 0, s = e.filter((e) => e.spot), c = [
 			a?.sleep && `--sleep:${a.sleep}`,
 			a?.psleep && `--psleep:${a.psleep}`,
 			o?.stand && `--stand:${o.stand}`,
 			o?.pstand && `--pstand:${o.pstand}`
-		], l = ii(this.placed.wall), u = ii(this.placed.floor), d = this.away ? "hibernating" : this.mood, f = this.away ? "" : this.activity, ee = i && !f && (d === "sleepy" || d === "hibernating"), te = ee && d === "hibernating", ne = this._feed ? `feed-${this._feed}` : "";
+		], l = Di(this.placed.wall), u = Di(this.placed.floor), d = this.away ? "hibernating" : this.mood, f = this.away ? "" : this.activity, ee = i && !f && (d === "sleepy" || d === "hibernating"), te = ee && d === "hibernating", ne = this._feed ? `feed-${this._feed}` : "";
 		return m`<div
       class="scene ${ee ? "sleeping" : ""} ${te ? "deep" : ""} ${ne} ${ee || f ? "stays" : ""}"
       style=${[l && `background:${l}`, ...c].filter(Boolean).join(";")}
@@ -11236,7 +11642,7 @@ var Ha = "#101010", Ua = h`<svg viewBox="0 0 50 50" aria-hidden="true">
     >
       <div class="floor" style=${u ? `background:${u}` : ""}></div>
       ${this._renderControls()}
-      ${s.map((t) => m`<div class="prop item role-${t.role ?? "none"}" style=${this._spotStyle(ai[t.spot])}>${t.art}${this._attachments(e, t.id)}</div>`)}
+      ${s.map((t) => m`<div class="prop item role-${t.role ?? "none"}" style=${this._spotStyle(Oi[t.spot])}>${t.art}${this._attachments(e, t.id)}</div>`)}
       <div class="actor">
         <boopli-pet
           .kind=${this.kind}
@@ -11246,14 +11652,15 @@ var Ha = "#101010", Ua = h`<svg viewBox="0 0 50 50" aria-hidden="true">
           .hungry=${this.hungry}
           .fur=${t.fur}
           .neck=${t.neck}
+          .head=${t.head}
           .activity=${f}
           .moment=${this.moment}
           .momentSeq=${this.momentSeq}
           .momentText=${this.momentText}
         ></boopli-pet>
       </div>
-      ${s.map((e) => e.front ? m`<div class="prop item front role-${e.role ?? "none"}" style=${this._spotStyle(ai[e.spot])}>${e.front}</div>` : _)}
-      ${this.away ? m`<div class="prop suitcase">${Ua}</div>` : _}
+      ${s.map((e) => e.front ? m`<div class="prop item front role-${e.role ?? "none"}" style=${this._spotStyle(Oi[e.spot])}>${e.front}</div>` : _)}
+      ${this.away ? m`<div class="prop suitcase">${ho}</div>` : _}
     </div>`;
 	}
 	static {
@@ -11530,9 +11937,9 @@ var Ha = "#101010", Ua = h`<svg viewBox="0 0 50 50" aria-hidden="true">
     `];
 	}
 };
-customElements.define("boopli-stage", Wa);
+customElements.define("boopli-stage", go);
 // src/modal-styles.ts
-var Ga = o`
+var _o = o`
   dialog {
     --wood: color-mix(in srgb, #a8743c 30%, var(--card-background-color, #1c1c1c));
     --wood-dark: color-mix(in srgb, #5b3a17 65%, var(--card-background-color, #1c1c1c));
@@ -11863,7 +12270,7 @@ var Ga = o`
       padding: 0 10px;
     }
   }
-`, Ka = [
+`, vo = [
 	{
 		id: "food",
 		icon: "bowl-mix-outline",
@@ -11886,7 +12293,11 @@ var Ga = o`
 		id: "pet",
 		icon: "paw-outline",
 		title: () => x("shop.for_your_pet"),
-		kinds: ["fur", "wear"]
+		kinds: [
+			"fur",
+			"wear",
+			"head"
+		]
 	},
 	{
 		id: "upgrades",
@@ -11894,8 +12305,8 @@ var Ga = o`
 		title: () => x("shop.upgrades"),
 		kinds: ["upgrade"]
 	}
-], qa = (e, t) => Number(e.locked !== "") - Number(t.locked !== "") || e.min_level - t.min_level || e.price - t.price;
-function Ja(e, t) {
+], yo = (e, t) => Number(e.locked !== "") - Number(t.locked !== "") || e.min_level - t.min_level || e.price - t.price;
+function bo(e, t) {
 	if (e !== "looks") return [{
 		title: "",
 		items: [...t].sort((e, t) => e.price - t.price)
@@ -11904,11 +12315,11 @@ function Ja(e, t) {
 	return [
 		{
 			title: x("shop.section_colors"),
-			items: t.filter((e) => e.kind === "color").sort(qa)
+			items: t.filter((e) => e.kind === "color").sort(yo)
 		},
 		{
 			title: x("shop.section_patterns"),
-			items: t.filter((e) => e.kind === "pattern" && !n(e)).sort(qa)
+			items: t.filter((e) => e.kind === "pattern" && !n(e)).sort(yo)
 		},
 		{
 			title: x("shop.section_designs"),
@@ -11916,7 +12327,7 @@ function Ja(e, t) {
 		}
 	].filter((e) => e.items.length);
 }
-var Ya = class extends v {
+var xo = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -11978,7 +12389,7 @@ var Ya = class extends v {
     >
       ${e.locked === "" ? _ : m`<span class="lock">${D("lock-outline")}</span>`}
       <span class="pic">${z(e.id)}</span>
-      <span class="tag">${Yr()} ${e.price}</span>
+      <span class="tag">${vi()} ${e.price}</span>
     </button>`;
 	}
 	_detail(e) {
@@ -12001,12 +12412,12 @@ var Ya = class extends v {
 		})}
         @click=${() => this._buy(t)}
       >
-        ${x("shop.buy")} ${Yr()} ${t.price}
+        ${x("shop.buy")} ${vi()} ${t.price}
       </button>
     </div>`;
 	}
 	render() {
-		let e = this.pet, t = e ? Ka.map((t) => ({
+		let e = this.pet, t = e ? vo.map((t) => ({
 			...t,
 			items: e.items.filter((e) => t.kinds.includes(e.kind) && (!e.owned || e.kind === "food"))
 		})).filter((e) => e.items.length) : [], n = t.find((e) => e.id === this._cat) ?? t[0];
@@ -12020,7 +12431,7 @@ var Ya = class extends v {
       ${e ? m`<div class="win">
             <div class="head">
               <h3>${D("store-outline")} ${x("shop.shop")}</h3>
-              <span class="wallet" title=${x("shop.your_blubs")}>${Yr()} ${x("shop.n_blubs", { count: e.blubs })}</span>
+              <span class="wallet" title=${x("shop.your_blubs")}>${vi()} ${x("shop.n_blubs", { count: e.blubs })}</span>
               <button type="button" class="shopbtn" aria-label=${x("inventory.inventory")} @click=${() => this._toInventory()}>${D("bag-personal-outline")}<span class="lbl">${x("inventory.inventory")}</span></button>
               <button type="button" class="close" aria-label=${x("common.close")} @click=${() => this._close()}>✕</button>
             </div>
@@ -12039,7 +12450,7 @@ var Ya = class extends v {
             <div class="body">
               ${this._note ? m`<p class="muted note" role="status">${this._note}</p>` : _}
               ${this._error ? m`<p class="error note" role="alert">${this._error}</p>` : _}
-              ${n ? Ja(n.id, n.items).map((t) => t.title ? m`<div class="group"><h4>${t.title}</h4><div class="slots">${t.items.map((t) => this._slot(t, e))}</div></div>` : m`<div class="slots">${t.items.map((t) => this._slot(t, e))}</div>`) : _}
+              ${n ? bo(n.id, n.items).map((t) => t.title ? m`<div class="group"><h4>${t.title}</h4><div class="slots">${t.items.map((t) => this._slot(t, e))}</div></div>` : m`<div class="slots">${t.items.map((t) => this._slot(t, e))}</div>`) : _}
             </div>
             ${this._detail(e)}
           </div>` : _}
@@ -12048,7 +12459,7 @@ var Ya = class extends v {
 	static {
 		this.styles = [
 			w,
-			Ga,
+			_o,
 			o`
       .cat span {
         white-space: nowrap;
@@ -12057,13 +12468,13 @@ var Ya = class extends v {
 		];
 	}
 };
-customElements.define("boopli-shop", Ya);
+customElements.define("boopli-shop", xo);
 // src/boopli-inventory.ts
-var Xa = [
+var So = [
 	"small",
 	"medium",
 	"big"
-], Za = {
+], Co = {
 	wall: {
 		kinds: ["color", "pattern"],
 		title: () => x("inventory.wall"),
@@ -12082,9 +12493,14 @@ var Xa = [
 	neck: {
 		kinds: ["wear"],
 		title: () => x("inventory.neck"),
-		none: () => x("inventory.neck_default")
+		none: () => x("inventory.nothing")
+	},
+	head: {
+		kinds: ["head"],
+		title: () => x("inventory.head"),
+		none: () => x("inventory.nothing")
 	}
-}, Qa = (e) => e in Za, $a = class extends v {
+}, wo = (e) => e in Co, To = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -12154,7 +12570,7 @@ var Xa = [
     </button>`;
 	}
 	_food(e) {
-		let t = e.meals_today >= e.meals_max, n = Xa.some((t) => (e.food[t] ?? 0) > 0);
+		let t = e.meals_today >= e.meals_max, n = So.some((t) => (e.food[t] ?? 0) > 0);
 		return m`<div class="group">
       <h4>${x("inventory.food")}</h4>
       <p class="muted meals">
@@ -12164,28 +12580,32 @@ var Xa = [
 		})}
       </p>
       <div class="slots">
-        ${Xa.map((t) => {
+        ${So.map((t) => {
 			let n = e.food[t] ?? 0;
-			return this._slot(`food:${t}`, `${B(`food_${t}`)} · ${x("inventory.n_in_stock", { count: n })}`, di(t), n, n <= 0);
+			return this._slot(`food:${t}`, `${B(`food_${t}`)} · ${x("inventory.n_in_stock", { count: n })}`, Ni(t), n, n <= 0);
 		})}
       </div>
       ${n ? _ : m`<p class="muted">${x("inventory.no_food_yet")}</p>`}
     </div>`;
 	}
 	_paint(e, t, n) {
-		let r = e.items.filter((e) => Za[t].kinds.includes(e.kind) && e.owned), i = e.placed[t] ?? "";
+		let r = e.items.filter((e) => Co[t].kinds.includes(e.kind) && e.owned), i = e.placed[t] ?? "";
 		return m`<div class="group">
       <h4>${n}</h4>
       <div class="slots" role="group" aria-label=${n}>
-        ${this._slot(`${t}:`, this._inUse(Za[t].none(), i === ""), m`<span class="swatch plain"></span>`, i === "" ? "✓" : "")}
+        ${this._slot(`${t}:`, this._inUse(Co[t].none(), i === ""), m`<span class="swatch plain"></span>`, i === "" ? "✓" : "")}
         ${r.map((e) => this._slot(`${t}:${e.id}`, this._inUse(B(e.id), i === e.id), z(e.id), i === e.id ? "✓" : ""))}
       </div>
     </div>`;
 	}
 	_petLooks(e) {
-		let t = ["fur", "neck"].filter((t) => e.items.some((e) => Za[t].kinds.includes(e.kind) && e.owned));
+		let t = [
+			"fur",
+			"neck",
+			"head"
+		].filter((t) => e.items.some((e) => Co[t].kinds.includes(e.kind) && e.owned));
 		return t.length ? m`<div class="group"><h4>${x("inventory.pet_looks", { name: e.name })}</h4></div>
-      ${t.map((t) => this._paint(e, t, Za[t].title()))}` : _;
+      ${t.map((t) => this._paint(e, t, Co[t].title()))}` : _;
 	}
 	_room(e) {
 		let t = e.items.filter((e) => e.owned && e.kind === "extra"), n = e.items.some((e) => (e.kind === "color" || e.kind === "pattern") && e.owned);
@@ -12205,7 +12625,7 @@ var Xa = [
 		if (t === "food") {
 			let t = r, n = e.items.find((e) => e.food === t), i = e.food[t] ?? 0, a = e.meals_today >= e.meals_max;
 			return m`<div class="detail">
-        <span class="dpic">${di(t)}</span>
+        <span class="dpic">${Ni(t)}</span>
         <span class="dtext">
           <div class="dname">${B(`food_${t}`)}</div>
           <div class="dnote">${x("inventory.fed_xp", { xp: n?.xp ?? 0 })} · ${x("inventory.n_in_stock", { count: i })}</div>
@@ -12213,13 +12633,13 @@ var Xa = [
         <button type="button" class="go" ?disabled=${a || i <= 0 || this._busy} @click=${() => this._feed(t, n)}>${x("inventory.feed")}</button>
       </div>`;
 		}
-		if (Qa(t)) {
-			let n = (e.placed[t] ?? "") === r, i = r ? B(r) : Za[t].none();
+		if (wo(t)) {
+			let n = (e.placed[t] ?? "") === r, i = r ? B(r) : Co[t].none();
 			return m`<div class="detail">
         <span class="dpic">${r ? z(r) : m`<span class="swatch plain"></span>`}</span>
         <span class="dtext">
           <div class="dname">${i}</div>
-          <div class="dnote">${Za[t].title()}</div>
+          <div class="dnote">${Co[t].title()}</div>
         </span>
         <button type="button" class="go" ?disabled=${n || this._busy} @click=${() => this._place(t, r)}>
           ${x(n ? "inventory.in_use" : "inventory.use")}
@@ -12258,7 +12678,7 @@ var Xa = [
 	static {
 		this.styles = [
 			w,
-			Ga,
+			_o,
 			o`
       .meals {
         margin: 0 0 6px;
@@ -12267,37 +12687,37 @@ var Xa = [
 		];
 	}
 };
-customElements.define("boopli-inventory", $a);
+customElements.define("boopli-inventory", To);
 // src/achievements.ts
-var eo = [
+var Eo = [
 	"common",
 	"uncommon",
 	"rare",
 	"epic",
 	"legendary"
-], to = {
+], Do = {
 	common: "#aeb4bc",
 	uncommon: "#7fcf8a",
 	rare: "#6aa8f0",
 	epic: "#b07fe0",
 	legendary: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)"
-}, no = {
+}, Oo = {
 	common: "linear-gradient(140deg, #fbfcfd 0%, #c3c9d0 24%, #7f8790 52%, #dfe3e7 74%, #9aa1a9 100%)",
 	uncommon: "linear-gradient(140deg, #e4fbe8 0%, #8fdc9b 24%, #3f9b56 52%, #b4efbe 74%, #55b46b 100%)",
 	rare: "linear-gradient(140deg, #e3efff 0%, #84b6f6 24%, #3a73c4 52%, #a9cdfa 74%, #4f8be0 100%)",
 	epic: "linear-gradient(140deg, #f1e4ff 0%, #bc92ea 24%, #7a45b8 52%, #d2b3f4 74%, #9560d0 100%)",
 	legendary: "linear-gradient(140deg, #fff6c2 0%, #f6cf55 22%, #b2801a 50%, #f9e286 72%, #c89322 100%)"
-}, ro = [
+}, ko = [
 	"steps",
 	"chores",
 	"meals",
 	"streak",
 	"level"
-], io = [
+], Ao = [
 	"egg",
 	"first_chore",
 	"setup"
-], ao = {
+], jo = {
 	steps: "shoe-print",
 	chores: "broom",
 	meals: "food-drumstick",
@@ -12306,9 +12726,9 @@ var eo = [
 	egg: "cat",
 	first_chore: "clipboard-plus",
 	setup: "rocket-launch"
-}, oo = (e, t) => e.includes(t);
-function so(e) {
-	if (oo(io, e)) return {
+}, Mo = (e, t) => e.includes(t);
+function No(e) {
+	if (Mo(Ao, e)) return {
 		id: e,
 		series: "",
 		tier: ""
@@ -12316,23 +12736,23 @@ function so(e) {
 	let t = e.lastIndexOf("_");
 	if (t < 1) return null;
 	let n = e.slice(0, t), r = e.slice(t + 1);
-	return !oo(ro, n) || !oo(eo, r) ? null : {
+	return !Mo(ko, n) || !Mo(Eo, r) ? null : {
 		id: e,
 		series: n,
 		tier: r
 	};
 }
-function co(e) {
-	return ao[e] ?? "star";
+function Po(e) {
+	return jo[e] ?? "star";
 }
-function lo(e) {
+function Fo(e) {
 	return e.tier ? x(`news.badge_${e.tier}`, { series: x(`news.series_${e.series}`) }) : x(`news.single_${e.id}`);
 }
-function uo(e) {
+function Io(e) {
 	return e.tier ? x(`news.joke_${e.tier}`) : x(`news.joke_${e.id}`);
 }
 // src/boopli-news.ts
-var fo = class extends v {
+var Lo = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -12347,7 +12767,7 @@ var fo = class extends v {
 		return this.pet?.news?.celebrated_level ?? this.pet?.level ?? 1;
 	}
 	_badges() {
-		return (this.pet?.news?.achievements ?? []).map(so).filter((e) => e !== null).sort((e, t) => eo.indexOf(t.tier || "common") - eo.indexOf(e.tier || "common"));
+		return (this.pet?.news?.achievements ?? []).map(No).filter((e) => e !== null).sort((e, t) => Eo.indexOf(t.tier || "common") - Eo.indexOf(e.tier || "common"));
 	}
 	_levelUp() {
 		return !!this.pet && this.pet.level > this._levelFrom;
@@ -12381,7 +12801,7 @@ var fo = class extends v {
 		if (!e || this.hold || this._key() === this._closedKey) return _;
 		let t = this._badges(), n = this._levelUp();
 		if (!n && t.length === 0) return _;
-		let r = this._unlocks(), i = n && t.length ? x("news.title_both") : x(n ? "news.title_level" : "news.title_badge"), a = t.length ? uo(t[0]) : x(`news.level_joke_${e.level % 3}`);
+		let r = this._unlocks(), i = n && t.length ? x("news.title_both") : x(n ? "news.title_level" : "news.title_badge"), a = t.length ? Io(t[0]) : x(`news.level_joke_${e.level % 3}`);
 		return m`<dialog
       aria-label=${i}
       @cancel=${(e) => {
@@ -12395,8 +12815,8 @@ var fo = class extends v {
               <span class="what">${x("news.level_reached", { level: e.level })}</span>
             </li>` : _}
         ${t.map((e) => m`<li>
-            <span class="medal ${e.tier ? `t-${e.tier}` : ""}" style="background:${no[e.tier || "legendary"]}" aria-hidden="true">${D(co(e.series || e.id))}</span>
-            <span class="what">${lo(e)}</span>
+            <span class="medal ${e.tier ? `t-${e.tier}` : ""}" style="background:${Oo[e.tier || "legendary"]}" aria-hidden="true">${D(Po(e.series || e.id))}</span>
+            <span class="what">${Fo(e)}</span>
           </li>`)}
       </ul>
       <p class="joke">${a}</p>
@@ -12543,14 +12963,14 @@ var fo = class extends v {
   `;
 	}
 };
-customElements.define("boopli-news", fo);
+customElements.define("boopli-news", Lo);
 // src/boopli-egg.ts
-var po = 30, mo = 1.5, ho = .55, go = 6.1, _o = 60 / 140, vo = 260, yo = 227, bo = new URL("./easter-egg.mp3", "" + import.meta.url).href, xo = new URL("./easter-egg-intro.webm", "" + import.meta.url).href, So = new URL("./easter-egg-loop.webm", "" + import.meta.url).href, Co = 12;
-function wo() {
+var Ro = 30, zo = 1.5, Bo = .55, Vo = 6.1, Ho = 60 / 140, Uo = 260, Wo = 227, Go = new URL("./easter-egg.mp3", "" + import.meta.url).href, Ko = new URL("./easter-egg-intro.webm", "" + import.meta.url).href, qo = new URL("./easter-egg-loop.webm", "" + import.meta.url).href, Jo = 12;
+function Yo() {
 	let e = navigator.userAgent, t = /iPhone|iPad|iPod/.test(e) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, n = /safari/i.test(e) && !/chrome|chromium|crios|fxios|edg|android/i.test(e);
 	return t || n;
 }
-var To = class extends v {
+var Xo = class extends v {
 	static {
 		this.properties = {
 			_muted: { state: !0 },
@@ -12562,15 +12982,15 @@ var To = class extends v {
 		super(), this._started = 0, this._lastHop = -1, this._hasSound = !1, this._over = !1, this._muted = !1, this._cat = !1, this._note = !1;
 	}
 	connectedCallback() {
-		if (super.connectedCallback(), wo()) {
-			this._note = !0, this._noteTimer = window.setTimeout(() => this._stop(!0), Co * 1e3);
+		if (super.connectedCallback(), Yo()) {
+			this._note = !0, this._noteTimer = window.setTimeout(() => this._stop(!0), Jo * 1e3);
 			return;
 		}
 		let e = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1;
 		this._cat = !e && document.createElement("video").canPlayType("video/webm; codecs=\"vp9\"") !== "", this._started = performance.now();
 		try {
-			let e = new Audio(bo);
-			e.volume = ho, e.muted = this._muted, this._audio = e, e.play().then(() => this._hasSound = !0, () => void 0);
+			let e = new Audio(Go);
+			e.volume = Bo, e.muted = this._muted, this._audio = e, e.play().then(() => this._hasSound = !0, () => void 0);
 		} catch {}
 		this.dispatchEvent(new CustomEvent("egg-started", {
 			bubbles: !0,
@@ -12588,18 +13008,18 @@ var To = class extends v {
 		e && e.play().catch(() => void 0);
 		let i = !1;
 		if (n) {
-			let e = (window.innerWidth - vo) / 2, t = (window.innerHeight - yo) / 2;
+			let e = (window.innerWidth - Uo) / 2, t = (window.innerHeight - Wo) / 2;
 			n.style.transform = `translate(${e}px, ${t}px) scale(1)`;
 		}
 		let a = () => {
-			let o = this._time(), s = po - o, c = Math.max(0, Math.min(1, s / mo));
-			if (r && (r.style.opacity = String(c)), this._audio && (this._audio.volume = ho * c), s <= 0) this._stop(!0);
+			let o = this._time(), s = Ro - o, c = Math.max(0, Math.min(1, s / zo));
+			if (r && (r.style.opacity = String(c)), this._audio && (this._audio.volume = Bo * c), s <= 0) this._stop(!0);
 			else {
-				if (e && t && !i && (this._hasSound && Math.abs(e.currentTime - o) > .15 && (e.currentTime = o), (e.ended || e.currentTime >= e.duration - .04) && (i = !0, t.hidden = !1, t.play().catch(() => void 0), e.hidden = !0)), n && o >= go) {
-					let e = Math.floor((o - go) / _o);
+				if (e && t && !i && (this._hasSound && Math.abs(e.currentTime - o) > .15 && (e.currentTime = o), (e.ended || e.currentTime >= e.duration - .04) && (i = !0, t.hidden = !1, t.play().catch(() => void 0), e.hidden = !0)), n && o >= Vo) {
+					let e = Math.floor((o - Vo) / Ho);
 					if (e !== this._lastHop) {
 						this._lastHop = e;
-						let t = .75 + Math.random() * .7, r = vo * t, i = yo * t, a = Math.random() * Math.max(1, window.innerWidth - r), o = Math.random() * Math.max(1, window.innerHeight - i);
+						let t = .75 + Math.random() * .7, r = Uo * t, i = Wo * t, a = Math.random() * Math.max(1, window.innerWidth - r), o = Math.random() * Math.max(1, window.innerHeight - i);
 						n.style.transform = `translate(${a}px, ${o}px) scale(${t})`;
 					}
 				}
@@ -12625,8 +13045,8 @@ var To = class extends v {
         <button type="button" class="ctl" aria-label=${x("common.close")} @click=${() => this._stop(!0)}>✕</button>
       </div>` : m`${this._cat ? m`<div class="egg-layer" aria-hidden="true">
             <div class="egg-cat">
-              <video class="intro" src=${xo} muted playsinline preload="auto"></video>
-              <video class="loop" src=${So} muted playsinline loop preload="auto" hidden></video>
+              <video class="intro" src=${Ko} muted playsinline preload="auto"></video>
+              <video class="loop" src=${qo} muted playsinline loop preload="auto" hidden></video>
             </div>
           </div>` : ""}
       <div class="controls">
@@ -12713,7 +13133,7 @@ var To = class extends v {
   `;
 	}
 };
-customElements.define("boopli-egg", To);
+customElements.define("boopli-egg", Xo);
 // src/helpers.ts
 function q(e) {
 	return e?.access ?? {
@@ -12723,12 +13143,12 @@ function q(e) {
 		all: !0
 	};
 }
-var Eo = "amzn_sfx_scifi_alarm_01", Do = "amzn_sfx_doorbell_chime_01", Oo = [
+var Zo = "amzn_sfx_scifi_alarm_01", Qo = "amzn_sfx_doorbell_chime_01", $o = [
 	"siren",
 	"switch",
 	"input_boolean",
 	"script"
-], ko = {
+], es = {
 	start: "07:00",
 	stop: "22:00"
 };
@@ -12739,7 +13159,7 @@ function J(e, t) {
 function Y(e, t, n = []) {
 	return Object.keys(e?.states ?? {}).filter((e) => t.includes(e.split(".")[0]) && !n.includes(e)).sort((t, n) => J(e, t).localeCompare(J(e, n)));
 }
-function Ao(e, t, n) {
+function ts(e, t, n) {
 	let r;
 	return r = t === "alexa_media" ? Object.keys(e?.services?.notify ?? {}).filter((e) => e.startsWith("alexa_media_") && e !== "alexa_media").sort().map((e) => ({
 		value: e,
@@ -12755,7 +13175,7 @@ function Ao(e, t, n) {
 		label: x("speakers.not_found", { current: n })
 	}), r;
 }
-function jo(e) {
+function ns(e) {
 	return {
 		entity_id: e,
 		mode: "blink",
@@ -12770,13 +13190,13 @@ function jo(e) {
 		start_at: 1
 	};
 }
-function Mo(e) {
+function rs(e) {
 	return {
 		entity_id: e,
 		cue: {
 			enabled: !0,
 			kind: "alexa",
-			sound: Do,
+			sound: Qo,
 			start_at: 1,
 			seconds: 30,
 			repeat_s: 5
@@ -12791,21 +13211,21 @@ function Mo(e) {
 		alarm: {
 			enabled: !0,
 			kind: "alexa",
-			sound: Eo,
+			sound: Zo,
 			start_at: 4,
 			seconds: 30,
 			repeat_s: 5
 		}
 	};
 }
-function No(e) {
+function is(e) {
 	return {
 		entity_id: e,
 		seconds: 30,
 		start_at: 4
 	};
 }
-function Po(e) {
+function as(e) {
 	let t = parseInt(e.replace("#", ""), 16);
 	return [
 		t >> 16 & 255,
@@ -12813,24 +13233,24 @@ function Po(e) {
 		t & 255
 	];
 }
-function Fo(e) {
+function os(e) {
 	return "#" + e.map((e) => e.toString(16).padStart(2, "0")).join("");
 }
 function X(e) {
 	return e.replace("mobile_app_", "");
 }
-var Io = () => ({
+var ss = () => ({
 	normal: x("helpers.level_normal"),
 	high: x("helpers.level_high"),
 	alarm: x("helpers.level_alarm"),
 	alarm_max: x("helpers.level_alarm_max")
-}), Lo = () => ({
+}), cs = () => ({
 	quiet: x("common.quiet"),
 	one: x("helpers.one_nudge"),
 	escalating: x("helpers.escalating"),
 	persistent: x("helpers.persistent")
 });
-function Ro(e, t) {
+function ls(e, t) {
 	let n = e?.states[t]?.attributes?.supported_color_modes;
 	return !Array.isArray(n) || n.some((e) => [
 		"rgb",
@@ -12840,14 +13260,14 @@ function Ro(e, t) {
 		"hs"
 	].includes(String(e)));
 }
-function zo() {
+function us() {
 	try {
 		return crypto.randomUUID().replace(/-/g, "").slice(0, 12);
 	} catch {
 		return Math.random().toString(16).slice(2, 14).padEnd(12, "0");
 	}
 }
-function Bo(e, t) {
+function ds(e, t) {
 	let n = {
 		one: "standard_one",
 		escalating: "standard_escalating",
@@ -12863,14 +13283,14 @@ function Z(e) {
 	}[e.id];
 	return t && e.name === t[0] ? t[1]() : e.name;
 }
-function Vo(e, t) {
+function fs(e, t) {
 	if (e.startsWith("ladder:")) {
 		let n = t?.find((t) => `ladder:${t.id}` === e);
 		return n ? Z(n) : x("chore_editor.a_ladder_that_is_gone");
 	}
-	return Lo()[e] ?? e;
+	return cs()[e] ?? e;
 }
-function Ho(e) {
+function ps(e) {
 	if (!e.enabled) return x("helpers.off_boopli_nudges_at_any_time");
 	let t = [], n = 0;
 	for (; n < 7;) {
@@ -12888,16 +13308,16 @@ function Ho(e) {
 	}
 	return x("helpers.nudges_allowed", { hours: t.join(", ") });
 }
-function Uo(e) {
+function ms(e) {
 	let t = e.speech.route === "tts" ? x("helpers.tts_voice") : e.speech.route === "alexa_devices" ? x("helpers.alexa_devices") : x("helpers.alexa_media_player");
 	return e.speech.target && e.speech.enabled ? x("helpers.speaks", { kind: t }) : x("helpers.no_speaking_device_yet", { kind: t });
 }
-function Wo(e) {
+function hs(e) {
 	return e.mode === "indicator" ? x("helpers.status_light_stays_on") : x("helpers.blinks");
 }
 // src/boopli-today.ts
-var Go = 6, Ko = 200;
-function qo(e, t) {
+var gs = 6, _s = 200;
+function vs(e, t) {
 	if (!t.group) return null;
 	let n = e.steps.filter((e) => e.group === t.group), r = e.steps.some((e) => e.group !== t.group && e.status !== "done");
 	return {
@@ -12906,7 +13326,7 @@ function qo(e, t) {
 		canPark: r
 	};
 }
-function Jo(e) {
+function ys(e) {
 	return e.away ? x("today.is_resting_while_you_are_away", { name: e.name }) : {
 		happy: x("today.nice_you_got_things_done_today"),
 		content: x("today.ready_when_you_are"),
@@ -12915,7 +13335,7 @@ function Jo(e) {
 		hibernating: x("today.is_curled_up_resting_until_you", { name: e.name })
 	}[e.mood];
 }
-var Yo = class extends v {
+var bs = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -13044,7 +13464,7 @@ var Yo = class extends v {
 			xp: e.xp_in_level,
 			xp_needed: e.xp_for_level
 		})}</div>
-          <div class="small">${Jo(e)}</div>
+          <div class="small">${ys(e)}</div>
           ${r ? m`<div class="small muted meals">${x("common.is_full_for_today", { name: e.name })}</div>` : _}
         </div>
       </section>
@@ -13111,7 +13531,7 @@ var Yo = class extends v {
 		this._quest && e && !e.open && e.showModal();
 	}
 	_renderTrail(e) {
-		let t = e.done / e.total * 100, n = Math.min(94, Math.max(6, t)), r = e.total <= 6, i = li(this.snapshot?.pet?.placed);
+		let t = e.done / e.total * 100, n = Math.min(94, Math.max(6, t)), r = e.total <= 6, i = ji(this.snapshot?.pet?.placed);
 		return m`<div class="trail">
       <div
         class="track"
@@ -13130,6 +13550,7 @@ var Yo = class extends v {
           .mood=${"happy"}
           .fur=${i.fur}
           .neck=${i.neck}
+          .head=${i.head}
         ></boopli-pet>
         <span class="flag">${D("flag-checkered")}</span>
       </div>
@@ -13255,7 +13676,7 @@ var Yo = class extends v {
       <div class="away-icon" aria-hidden="true">${D("bag-suitcase")}</div>
       <div class="away-text">
         <div class="away-title">${x(n ? "today.away_mode_is_on" : "today.away_mode_is_planned")}</div>
-        <div class="away-when">${Yn(t, this.nowMs, e, n)}</div>
+        <div class="away-when">${Zn(t, this.nowMs, e, n)}</div>
         <div class="away-note">
           ${x(n ? "common.nothing_starts_and_nothing_nudges_you" : "common.boopli_carries_on_as_usual_until")}
         </div>
@@ -13274,8 +13695,8 @@ var Yo = class extends v {
     </section>`;
 	}
 	_renderQuiet(e) {
-		let t = nr(this.snapshot?.settings?.quiet_hours, this.nowMs || Date.now(), e);
-		return t ? m`<div class="quiet-line" role="status">${D("weather-night")}<span>${rr(t)}</span></div>` : _;
+		let t = ir(this.snapshot?.settings?.quiet_hours, this.nowMs || Date.now(), e);
+		return t ? m`<div class="quiet-line" role="status">${D("weather-night")}<span>${ar(t)}</span></div>` : _;
 	}
 	_renderQuestions() {
 		return (this.snapshot?.runs ?? []).filter((e) => e.questions_open && (e.questions ?? []).length > 0).map((e) => m`<section class="card now ask">
@@ -13373,7 +13794,7 @@ var Yo = class extends v {
       ${e.dueToday.map((e) => m`<div class="group">
           <div class="row">
             <span class="group-name">${e.chore.name}</span>
-            <span class="hint">${x("today.at", { time: k(e.at, t) })}</span>
+            <span class="hint">${x("today.at", { time: Ln(e.at, t) })}</span>
           </div>
         </div>`)}
     </section>`;
@@ -13387,7 +13808,7 @@ var Yo = class extends v {
       ${n.map((e) => m`<div class="group">
           <div class="row">
             <span class="group-name">${e.chore.name}</span>
-            <span class="hint">${zn(e.at, this.nowMs, t)}</span>
+            <span class="hint">${Vn(e.at, this.nowMs, t)}</span>
           </div>
         </div>`)}
       ${e.upcoming.length > n.length ? m`<div class="muted small more">${x("today.and_more_in_the_chores_tab", { count: e.upcoming.length - n.length })}</div>` : _}
@@ -13404,7 +13825,7 @@ var Yo = class extends v {
           <div class="part-name">${e.name}</div>
           <div class="muted small">
             ${x("common.steps_count", { count: e.steps.length })} ·
-            ${e.next_due ? x("today.comes_back", { when: zn(e.next_due, this.nowMs, t) }) : x("today.waiting_until_you_start_it")}
+            ${e.next_due ? x("today.comes_back", { when: Vn(e.next_due, this.nowMs, t) }) : x("today.waiting_until_you_start_it")}
           </div>
           ${this._park?.choreId === e.id ? this._renderParkAsk() : m`<div class="part-actions">
                 <button class="primary" ?disabled=${this._busy} @click=${() => this._partAction(() => an(this.hass, e.id))}>
@@ -13428,9 +13849,9 @@ var Yo = class extends v {
 	_renderDone() {
 		let e = this.snapshot;
 		if (!e) return _;
-		let t = e.time_zone, n = e.history.filter((e) => Bn(e.ts, this.nowMs, t)), r = new Set(n.filter((e) => e.kind === "chore_done").map((e) => e.run_id)), i = n.filter((e) => e.kind === "step_done").reverse();
+		let t = e.time_zone, n = e.history.filter((e) => Hn(e.ts, this.nowMs, t)), r = new Set(n.filter((e) => e.kind === "chore_done").map((e) => e.run_id)), i = n.filter((e) => e.kind === "step_done").reverse();
 		if (i.length === 0) return _;
-		let a = i.slice(0, Go), o = i.length - a.length, s = e.history.length >= Ko && Bn(e.history[0].ts, this.nowMs, t), c = /* @__PURE__ */ new Set();
+		let a = i.slice(0, gs), o = i.length - a.length, s = e.history.length >= _s && Hn(e.history[0].ts, this.nowMs, t), c = /* @__PURE__ */ new Set();
 		return m`
       <section class="sec sec-done soft">
         <span class="mark" aria-hidden="true">${D("check-all")}</span>
@@ -13442,7 +13863,7 @@ var Yo = class extends v {
               <span class="donei ${n ? "auto" : ""}" title=${x(n ? "today.done_by_itself" : "common.done")}>${D(n ? "home-automation" : "check")}</span>
               <span class=${i ? "fin" : ""}>${e.chore_name}: ${e.step_title}</span>
             </span>
-            <span class="hint">${n && e.reason ? `${e.reason}, ` : ""}${k(e.ts, t)}${i ? m` <span class="fin-flag" aria-hidden="true">${D("flag-checkered")}</span>` : _}</span>
+            <span class="hint">${n && e.reason ? `${e.reason}, ` : ""}${Ln(e.ts, t)}${i ? m` <span class="fin-flag" aria-hidden="true">${D("flag-checkered")}</span>` : _}</span>
           </div>`;
 		})}
         ${o > 0 ? m`<div class="muted small more">${x("today.and_n_more", { count: s ? `${o}+` : o })}</div>` : _}
@@ -13451,7 +13872,7 @@ var Yo = class extends v {
 	}
 	render() {
 		if (!this.snapshot) return m`<p class="muted">${x("common.loading")}</p>`;
-		let e = this.snapshot.time_zone, t = Zn(this.snapshot, this.nowMs), n = this.snapshot.chores.length > 0, r = this.snapshot.setup?.status;
+		let e = this.snapshot.time_zone, t = $n(this.snapshot, this.nowMs), n = this.snapshot.chores.length > 0, r = this.snapshot.setup?.status;
 		return m`
       ${this._renderAway(e)}
       ${this._renderQuiet(e)}
@@ -13485,7 +13906,7 @@ var Yo = class extends v {
               <h2>${t.now.step.title}</h2>
               ${t.now.total > 1 ? this._renderTrail(t.now) : _}
               ${(() => {
-			let e = qo(t.now.run, t.now.step);
+			let e = vs(t.now.run, t.now.step);
 			return e && e.total > 1 ? m`<div class="muted small">${x("today.step_of_2", {
 				group: t.now.step.group ?? "",
 				min: Math.min(e.done + 1, e.total),
@@ -13493,14 +13914,14 @@ var Yo = class extends v {
 			})}</div>` : _;
 		})()}
               ${t.now.step.active_at ? m`<div class="muted small">
-                    ${Un(t.now.step.active_at, e)}
+                    ${Gn(t.now.step.active_at, e)}
                   </div>` : _}
               ${t.now.step.snoozed_until && Date.parse(t.now.step.snoozed_until) > this.nowMs ? m`<div class="muted small">
-                    ${x("today.snoozed_until", { time: k(t.now.step.snoozed_until, e) })}
+                    ${x("today.snoozed_until", { time: Ln(t.now.step.snoozed_until, e) })}
                   </div>` : _}
               ${t.now.step.on_it_until ? m`<div class="in-progress">
-                    ${D("check-circle")} ${x("today.in_progress")}${t.now.step.on_it_since ? m` ${x("today.since", { time: k(t.now.step.on_it_since, e) })}` : _}
-                    <span class="muted small">${x("today.boopli_checks_in_at", { time: k(t.now.step.on_it_until, e) })}</span>
+                    ${D("check-circle")} ${x("today.in_progress")}${t.now.step.on_it_since ? m` ${x("today.since", { time: Ln(t.now.step.on_it_since, e) })}` : _}
+                    <span class="muted small">${x("today.boopli_checks_in_at", { time: Ln(t.now.step.on_it_until, e) })}</span>
                   </div>` : _}
               <div class="now-buttons">
                 <button
@@ -13531,7 +13952,7 @@ var Yo = class extends v {
                   ${x("today.snooze_for", { minutes: this.snapshot.settings.snooze_minutes })}
                 </button>
               </div>
-              ${qo(t.now.run, t.now.step)?.canPark ? this._park && this._park.runId === t.now.run.id ? this._renderParkAsk() : m`<button
+              ${vs(t.now.run, t.now.step)?.canPark ? this._park && this._park.runId === t.now.run.id ? this._renderParkAsk() : m`<button
                   class="link later-btn"
                   ?disabled=${this._busy}
                   @click=${() => this._openPark({
@@ -14358,9 +14779,9 @@ var Yo = class extends v {
     `];
 	}
 };
-customElements.define("boopli-today", Yo);
+customElements.define("boopli-today", bs);
 // src/boopli-triggers.ts
-var Xo = {
+var xs = {
 	binary_sensor: ["on", "off"],
 	switch: ["on", "off"],
 	input_boolean: ["on", "off"],
@@ -14369,15 +14790,15 @@ var Xo = {
 	lock: ["locked", "unlocked"],
 	person: ["home", "not_home"],
 	device_tracker: ["home", "not_home"]
-}, Zo = [
+}, Ss = [
 	"event",
 	"input_button",
 	"button"
 ];
-function Qo(e) {
+function Cs(e) {
 	return e.state ? "state" : e.above !== null && e.below !== null ? "between" : e.below === null ? e.above === null ? "state" : "above" : "below";
 }
-function $o(e) {
+function ws(e) {
 	return {
 		kind: e,
 		entity_id: "",
@@ -14390,7 +14811,7 @@ function $o(e) {
 		press: ""
 	};
 }
-var es = class extends v {
+var Ts = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -14432,7 +14853,7 @@ var es = class extends v {
 		} : n));
 	}
 	_add(e) {
-		this._emit([...this.triggers, $o(e)]);
+		this._emit([...this.triggers, ws(e)]);
 	}
 	_remove(e) {
 		this._cancelScan(), this._emit(this.triggers.filter((t, n) => n !== e));
@@ -14487,7 +14908,7 @@ var es = class extends v {
 		}
 	}
 	_renderState(e, t) {
-		let n = e.entity_id.split(".")[0], r = this.hass?.states[e.entity_id], i = Xo[n] ?? [], a = Qo(e);
+		let n = e.entity_id.split(".")[0], r = this.hass?.states[e.entity_id], i = xs[n] ?? [], a = Cs(e);
 		return m`
       <div class="field">
         <label>${x("triggers.which_entity")}</label>
@@ -14646,7 +15067,7 @@ var es = class extends v {
         ${this._entityIds().map((e) => m`<option value=${e}>${this._friendly(e)}</option>`)}
       </datalist>
       <datalist id="buttons-list">
-        ${this._entityIds(Zo).map((e) => m`<option value=${e}>${this._friendly(e)}</option>`)}
+        ${this._entityIds(Ss).map((e) => m`<option value=${e}>${this._friendly(e)}</option>`)}
       </datalist>
       ${this.triggers.length === 0 ? m`<div class="muted small">
             ${x(this.purpose === "wait" ? "triggers.add_a_condition_that_makes_this_step_ready" : "triggers.nothing_yet_only_you_finish_this")}
@@ -14738,13 +15159,13 @@ var es = class extends v {
     `];
 	}
 };
-customElements.define("boopli-triggers", es);
+customElements.define("boopli-triggers", Ts);
 // src/boopli-picture.ts
-var ts = /\.(jpe?g|png|gif)$/i, ns = /^camera\.[a-z0-9_]+$/;
-function rs(e) {
-	return ns.test(e) && !ts.test(e);
+var Es = /\.(jpe?g|png|gif)$/i, Ds = /^camera\.[a-z0-9_]+$/;
+function Os(e) {
+	return Ds.test(e) && !Es.test(e);
 }
-var is = class extends v {
+var ks = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -14758,7 +15179,7 @@ var is = class extends v {
 		super(), this._timer = 0, this._seq = 0, this._seeded = !1, this._emitted = null, this.value = "", this._mode = "none", this._src = "", this._note = "";
 	}
 	willUpdate(e) {
-		this._seeded ? e.has("value") && this.value && this.value !== this._emitted && (this._mode = rs(this.value) ? "camera" : "file") : (this._seeded = !0, this._mode = this.value ? rs(this.value) ? "camera" : "file" : "none"), e.has("value") && this._preview();
+		this._seeded ? e.has("value") && this.value && this.value !== this._emitted && (this._mode = Os(this.value) ? "camera" : "file") : (this._seeded = !0, this._mode = this.value ? Os(this.value) ? "camera" : "file" : "none"), e.has("value") && this._preview();
 	}
 	disconnectedCallback() {
 		window.clearTimeout(this._timer), super.disconnectedCallback();
@@ -14781,7 +15202,7 @@ var is = class extends v {
 			if (this._mode === "camera") {
 				let e = this.hass?.states[t]?.attributes?.entity_picture;
 				typeof e == "string" && e ? this._src = e : this._note = x("picture.this_camera_gives_no_picture_right");
-			} else ts.test(t) ? this._timer = window.setTimeout(async () => {
+			} else Es.test(t) ? this._timer = window.setTimeout(async () => {
 				try {
 					let n = await this.hass?.callWS({
 						type: "media_source/resolve_media",
@@ -14796,7 +15217,7 @@ var is = class extends v {
 		}
 	}
 	render() {
-		let e = Y(this.hass, ["camera"]), t = e.length > 0 || rs(this.value);
+		let e = Y(this.hass, ["camera"]), t = e.length > 0 || Os(this.value);
 		return m`
       <div class="row">
         <span class="muted small">${x("picture.picture_in_the_phone_notification_optional")}</span>
@@ -14878,9 +15299,9 @@ var is = class extends v {
     `];
 	}
 };
-customElements.define("boopli-picture", is);
+customElements.define("boopli-picture", ks);
 // src/boopli-schedule-days.ts
-var as = [
+var As = [
 	0,
 	1,
 	2,
@@ -14888,13 +15309,13 @@ var as = [
 	4,
 	5,
 	6
-], os = 6;
-function ss(e) {
+], js = 6;
+function Ms(e) {
 	if (e.length === 0) return "09:00";
 	let [t, n] = e[e.length - 1].split(":").map(Number);
 	return `${String(Math.min(23, (t || 0) + 4)).padStart(2, "0")}:${String(n || 0).padStart(2, "0")}`;
 }
-var cs = class extends v {
+var Ns = class extends v {
 	static {
 		this.properties = {
 			days: { attribute: !1 },
@@ -14925,7 +15346,7 @@ var cs = class extends v {
 		n && this._setDay(e, this._times(e).map((e, r) => r === t ? n : e));
 	}
 	_shownDays() {
-		return this.onlyActive ? as.filter((e) => this._times(e).length > 0) : as;
+		return this.onlyActive ? As.filter((e) => this._times(e).length > 0) : As;
 	}
 	render() {
 		let e = this._shownDays();
@@ -14939,7 +15360,7 @@ var cs = class extends v {
                   <input
                     type="checkbox"
                     .checked=${a}
-                    @change=${(e) => this._setDay(t, e.target.checked ? [ss([])] : [])}
+                    @change=${(e) => this._setDay(t, e.target.checked ? [Ms([])] : [])}
                   />
                   ${x("schedule_days.runs")}
                 </label>`}
@@ -14963,7 +15384,7 @@ var cs = class extends v {
                             ✕
                           </button>` : _}
                     </span>`)}
-                  ${r.length < os ? m`<button type="button" class="chip" @click=${() => this._setDay(t, [...r, ss(r)])}>${x("schedule_days.time")}</button>` : _}
+                  ${r.length < js ? m`<button type="button" class="chip" @click=${() => this._setDay(t, [...r, Ms(r)])}>${x("schedule_days.time")}</button>` : _}
                 </div>` : m`<span class="muted small">${x("schedule_days.no_run_this_day")}</span>`}
             ${i === null ? _ : m`<button
                   type="button"
@@ -15038,9 +15459,9 @@ var cs = class extends v {
     `];
 	}
 };
-customElements.define("boopli-schedule-days", cs);
+customElements.define("boopli-schedule-days", Ns);
 // src/boopli-schedule-wizard.ts
-var ls = {
+var Ps = {
 	none: ["how", "done"],
 	schedule: [
 		"how",
@@ -15055,14 +15476,14 @@ var ls = {
 		"preview",
 		"done"
 	]
-}, us = () => ({
+}, Fs = () => ({
 	how: x("schedule_wizard.how_often"),
 	days: x("schedule_wizard.which_days"),
 	times: x("schedule_wizard.what_time_on_each_day"),
 	interval: x("schedule_wizard.every_how_many_days"),
 	preview: x("schedule_wizard.the_next_runs"),
 	done: x("common.all_set")
-}), ds = () => [
+}), Is = () => [
 	{
 		value: "none",
 		label: x("common.on_demand"),
@@ -15078,7 +15499,7 @@ var ls = {
 		label: x("schedule_wizard.every_few_days_after_i_finish"),
 		text: x("schedule_wizard.it_comes_back_a_number_of")
 	}
-], fs = [
+], Ls = [
 	0,
 	1,
 	2,
@@ -15086,7 +15507,7 @@ var ls = {
 	4,
 	5,
 	6
-], ps = class extends v {
+], Rs = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15108,7 +15529,7 @@ var ls = {
 		!this._draft && this.repeat && (this._before = structuredClone(this.repeat), this._draft = structuredClone(this.repeat));
 	}
 	get _steps() {
-		return ls[this._draft?.type ?? "none"];
+		return Ps[this._draft?.type ?? "none"];
 	}
 	get _step() {
 		return this._steps[Math.min(this._index, this._steps.length - 1)];
@@ -15125,7 +15546,7 @@ var ls = {
 		(t[String(e)] ?? []).length > 0 ? delete t[String(e)] : t[String(e)] = ["09:00"], this._patch({ days: t });
 	}
 	_activeDays() {
-		return fs.filter((e) => (this._draft?.days[String(e)] ?? []).length > 0);
+		return Ls.filter((e) => (this._draft?.days[String(e)] ?? []).length > 0);
 	}
 	async _next() {
 		if (!this.hass || !this._draft || this._busy) return;
@@ -15166,7 +15587,7 @@ var ls = {
 	_renderHow(e) {
 		return m`
       <p>${this.choreName ? S("schedule_wizard.how_often_should_named", { chore: this.choreName }) : x("schedule_wizard.how_often_should_this_chore")}</p>
-      ${ds().map((t) => m`<label class="inline option">
+      ${Is().map((t) => m`<label class="inline option">
           <input
             type="radio"
             name="how"
@@ -15182,7 +15603,7 @@ var ls = {
 		return m`
       <p>${x("schedule_wizard.tap_the_days_it_should_come")}</p>
       <div class="chips">
-        ${fs.map((e) => m`<button
+        ${Ls.map((e) => m`<button
             type="button"
             class="chip big ${t.includes(e) ? "on" : ""}"
             aria-pressed=${t.includes(e)}
@@ -15195,7 +15616,7 @@ var ls = {
         <button
           type="button"
           class="chip"
-          @click=${() => this._patch({ days: Object.fromEntries(fs.map((t) => [String(t), e.days[String(t)]?.length ? e.days[String(t)] : ["09:00"]])) })}
+          @click=${() => this._patch({ days: Object.fromEntries(Ls.map((t) => [String(t), e.days[String(t)]?.length ? e.days[String(t)] : ["09:00"]])) })}
         >
           ${x("schedule_wizard.every_day")}
         </button>
@@ -15254,7 +15675,7 @@ var ls = {
       <p>
         ${e.type === "every_n_days" ? x("schedule_wizard.the_first_time_and_then_every") : x("schedule_wizard.this_is_when_it_comes_up")}
       </p>
-      ${t.length === 0 ? m`<p class="muted">${x("schedule_wizard.nothing_is_scheduled")}</p>` : m`<ul>${t.map((e) => m`<li>${zn(e, n, this.timeZone)}</li>`)}</ul>`}
+      ${t.length === 0 ? m`<p class="muted">${x("schedule_wizard.nothing_is_scheduled")}</p>` : m`<ul>${t.map((e) => m`<li>${Vn(e, n, this.timeZone)}</li>`)}</ul>`}
       ${e.type === "every_n_days" ? m`<p class="muted small">${x("schedule_wizard.after_that_days_after_you_finish", {
 			count: e.every_n_days,
 			every_n_days: e.every_n_days,
@@ -15263,7 +15684,7 @@ var ls = {
     `;
 	}
 	_renderDone(e) {
-		let t = this._before ? Kn(this._before) : "", n = Kn(e), r = JSON.stringify(this._before) === JSON.stringify(e);
+		let t = this._before ? Jn(this._before) : "", n = Jn(e), r = JSON.stringify(this._before) === JSON.stringify(e);
 		return m`
       <p>${this.choreName ? S("schedule_wizard.what_changed_for_named", { chore: this.choreName }) : S("schedule_wizard.what_changed_for_this_chore")}</p>
       ${r ? m`<p class="muted">${x("schedule_wizard.nothing_changed", { after: n })}</p>` : m`<ul><li>${x("schedule_wizard.schedule_changed", {
@@ -15295,7 +15716,7 @@ var ls = {
           <div class="rail-title">${this.choreName ? x("schedule_wizard.schedule_named", { chore: this.choreName }) : x("schedule_wizard.schedule")}</div>
           ${t.map((e, t) => m`<div class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}">
               <span class="mark">${t < this._index ? "✓" : t + 1}</span>
-              <span>${us()[e]}</span>
+              <span>${Fs()[e]}</span>
             </div>`)}
         </nav>
         <section class="card main">
@@ -15307,7 +15728,7 @@ var ls = {
             <button type="button" class="link" @click=${() => this._cancel()}>${x("common.close")}</button>
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / t.length * 100}%"></div></div>
-          <h2>${us()[n]}</h2>
+          <h2>${Fs()[n]}</h2>
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -15488,18 +15909,19 @@ var ls = {
     `];
 	}
 };
-customElements.define("boopli-schedule-wizard", ps);
+customElements.define("boopli-schedule-wizard", Rs);
 // src/boopli-wait.ts
-var ms = 30;
-function hs(e) {
+var zs = 30;
+function Bs(e) {
 	let t = Math.max(0, Math.round(e));
 	return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 }
-var gs = class extends v {
+var Vs = class extends v {
 	static {
 		this.properties = {
 			label: { type: String },
 			pet: { type: String },
+			placed: { attribute: !1 },
 			max: { type: Number },
 			stoppable: { type: Boolean },
 			_elapsed: { state: !0 },
@@ -15511,7 +15933,7 @@ var gs = class extends v {
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._since = Date.now(), this._elapsed = 0, this._timer = window.setInterval(() => {
-			this._elapsed = (Date.now() - this._since) / 1e3, !this._eggShown && this._elapsed >= ms && (this._eggShown = !0, this._egg = !0);
+			this._elapsed = (Date.now() - this._since) / 1e3, !this._eggShown && this._elapsed >= zs && (this._eggShown = !0, this._egg = !0);
 		}, 500);
 	}
 	disconnectedCallback() {
@@ -15522,11 +15944,11 @@ var gs = class extends v {
 		return e < 20 ? x("wait.this_usually_takes_under_a_minute") : e < 60 ? x("wait.still_working_free_models_can_be") : e < this.max * .85 ? x("wait.still_working_this_one_is_slow") : x("wait.nearly_at_the_limit_if_there");
 	}
 	render() {
-		let e = Math.min(1, this._elapsed / Math.max(1, this.max));
+		let e = Math.min(1, this._elapsed / Math.max(1, this.max)), t = ji(this.placed);
 		return m`<div class="wait" role="status" aria-live="polite">
       ${this._egg ? m`<boopli-egg @egg-done=${() => this._egg = !1}></boopli-egg>` : _}
       <div class="head">
-        ${this.pet && za(this.pet).art ? m`<span class="typist"><boopli-pet kind=${this.pet} activity="typing"></boopli-pet></span>` : m`<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`}
+        ${this.pet && uo(this.pet).art ? m`<span class="typist"><boopli-pet kind=${this.pet} .fur=${t.fur} .neck=${t.neck} .head=${t.head} activity="typing"></boopli-pet></span>` : m`<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`}
         <span class="label">${this.label}</span>
       </div>
       <div
@@ -15540,8 +15962,8 @@ var gs = class extends v {
         <div class="fill" style="width:${e * 100}%"></div>
       </div>
       <div class="time">
-        <span>${x("wait.so_far", { time: hs(this._elapsed) })}</span>
-        <span>${x("wait.gives_up_after", { time: hs(this.max) })}</span>
+        <span>${x("wait.so_far", { time: Bs(this._elapsed) })}</span>
+        <span>${x("wait.gives_up_after", { time: Bs(this.max) })}</span>
       </div>
       <div class="hint">${this._hint()}</div>
       ${this.stoppable ? m`<button type="button" class="link" @click=${() => this.dispatchEvent(new CustomEvent("stop-waiting", {
@@ -15650,10 +16072,10 @@ var gs = class extends v {
   `;
 	}
 };
-customElements.define("boopli-wait", gs);
+customElements.define("boopli-wait", Vs);
 // src/photos.ts
-var _s = 8e5;
-async function vs(e) {
+var Hs = 8e5;
+async function Us(e) {
 	let t = URL.createObjectURL(e);
 	try {
 		let e = await new Promise((e, n) => {
@@ -15669,7 +16091,7 @@ async function vs(e) {
 			a.width = Math.max(1, Math.round(e.naturalWidth * i)), a.height = Math.max(1, Math.round(e.naturalHeight * i));
 			let o = a.getContext("2d");
 			if (!o) throw Error(x("photos.this_browser_cannot_prepare_photos"));
-			if (o.drawImage(e, 0, 0, a.width, a.height), n = a.toDataURL("image/jpeg", r), n.length <= _s) break;
+			if (o.drawImage(e, 0, 0, a.width, a.height), n = a.toDataURL("image/jpeg", r), n.length <= Hs) break;
 		}
 		return n;
 	} finally {
@@ -15677,7 +16099,7 @@ async function vs(e) {
 	}
 }
 // src/boopli-breakdown.ts
-var ys = () => [
+var Ws = () => [
 	{
 		value: "small",
 		letter: x("breakdown.letter_small"),
@@ -15696,11 +16118,11 @@ var ys = () => [
 		label: x("breakdown.big_hard_or_long"),
 		blubs: 20
 	}
-], bs = {
+], Gs = {
 	small: 10,
 	medium: 15,
 	big: 20
-}, xs = 20, Ss = 50, Cs = class extends v {
+}, Ks = 20, qs = 50, Js = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15830,7 +16252,7 @@ var ys = () => [
 		this._error = "", this._looking = !0;
 		try {
 			let n = [];
-			for (let r of Array.from(e).slice(0, t)) n.push(await vs(r));
+			for (let r of Array.from(e).slice(0, t)) n.push(await Us(r));
 			this._photos = [...this._photos, ...n], e.length > t && (this._error = x("breakdown.up_to_photos_the_rest_were", { max_photos: 4 }));
 		} catch (e) {
 			this._error = C(e);
@@ -15888,6 +16310,7 @@ var ys = () => [
       ${this._sending ? m`<boopli-wait
             .label=${this._lookVia === "claude" ? x("common.claude_is_looking_at_your_photos") : x("common.the_ai_is_looking_at_your")}
             .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
+            .placed=${this.snapshot?.pet?.placed}
             .max=${Pn(this.snapshot, this._lookVia)}
             @stop-waiting=${() => this._stopLooking()}
           ></boopli-wait>` : this._looking ? m`<div class="muted" role="status">${x("breakdown.preparing")}</div>` : m`<div class="actions">
@@ -15993,7 +16416,7 @@ var ys = () => [
 		let n = ++this._askId;
 		if (await this._guess(), n !== this._askId) return;
 		let r = await this._ask(() => It(this.hass, this._task.trim(), this.kind, this._answers, this._notes, this._rooms, this._scene, t), this._questions.length ? "interview" : "task");
-		r && (this._steps = r.steps.slice(0, Ss), this._checks = this.kind === "recurring" ? r.questions ?? [] : [], r.summary && !this._notes.includes(r.summary) && (this._notes = [this._notes, r.summary].filter(Boolean).join("\n")), this._phase = "review");
+		r && (this._steps = r.steps.slice(0, qs), this._checks = this.kind === "recurring" ? r.questions ?? [] : [], r.summary && !this._notes.includes(r.summary) && (this._notes = [this._notes, r.summary].filter(Boolean).join("\n")), this._phase = "review");
 	}
 	_patchStep(e, t) {
 		this._steps = this._steps.map((n, r) => r === e ? {
@@ -16011,7 +16434,7 @@ var ys = () => [
 		this._steps = this._steps.filter((t, n) => n !== e);
 	}
 	_add(e) {
-		if (this._steps.length >= Ss) return;
+		if (this._steps.length >= qs) return;
 		let t = this._steps[e]?.group ?? "", n = [...this._steps];
 		n.splice(e + 1, 0, {
 			title: "",
@@ -16167,12 +16590,13 @@ var ys = () => [
 		return m`<boopli-wait
       .label=${this._via === "claude" ? x("common.asking_claude_this_takes_a_little") : this._answers.length || this._steps.length ? x("breakdown.writing_the_steps") : x("common.thinking")}
       .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
+      .placed=${this.snapshot?.pet?.placed}
       .max=${Pn(this.snapshot, this._via)}
       @stop-waiting=${() => this._stopWaiting()}
     ></boopli-wait>`;
 	}
 	_blubs() {
-		return this._steps.reduce((e, t) => e + bs[t.size], 0) + xs;
+		return this._steps.reduce((e, t) => e + Gs[t.size], 0) + Ks;
 	}
 	_renderStep(e, t) {
 		return m`
@@ -16187,7 +16611,7 @@ var ys = () => [
           @input=${(e) => this._patchStep(t, { title: e.target.value })}
         />
         <span class="sizes" role="group" aria-label=${x("breakdown.size")}>
-          ${ys().map((n) => m`<button
+          ${Ws().map((n) => m`<button
               type="button"
               class="chip size ${e.size === n.value ? "on" : ""}"
               title=${x("breakdown.blubs", {
@@ -16204,7 +16628,7 @@ var ys = () => [
         <span class="tools">
           <button type="button" aria-label=${x("ladders.move_up")} ?disabled=${t === 0} @click=${() => this._move(t, -1)}>↑</button>
           <button type="button" aria-label=${x("ladders.move_down")} ?disabled=${t === this._steps.length - 1} @click=${() => this._move(t, 1)}>↓</button>
-          <button type="button" aria-label=${x("breakdown.add_a_step_after_this")} ?disabled=${this._steps.length >= Ss} @click=${() => this._add(t)}>+</button>
+          <button type="button" aria-label=${x("breakdown.add_a_step_after_this")} ?disabled=${this._steps.length >= qs} @click=${() => this._add(t)}>+</button>
           <button type="button" aria-label=${x("common.remove")} @click=${() => this._remove(t)}>✕</button>
         </span>
       </div>
@@ -16241,7 +16665,7 @@ var ys = () => [
       ${this._renderChecks()}
       <div class="steps">${e.map((e, t) => this._renderStep(e, t))}</div>
       <div class="inline-actions">
-        <button type="button" ?disabled=${e.length >= Ss} @click=${() => this._add(e.length - 1)}>${x("breakdown.add_a_step")}</button>
+        <button type="button" ?disabled=${e.length >= qs} @click=${() => this._add(e.length - 1)}>${x("breakdown.add_a_step")}</button>
         <button type="button" ?disabled=${this._busy} @click=${() => this._loadSteps()}>${x("breakdown.try_again")}</button>
         ${T(this.snapshot) && E(this.snapshot) ? m`<button type="button" ?disabled=${this._busy} @click=${() => this._loadSteps("claude")}>
               ${D("creation")} ${x("breakdown.ask_claude_instead")}
@@ -16607,12 +17031,12 @@ var ys = () => [
     `];
 	}
 };
-customElements.define("boopli-breakdown", Cs);
+customElements.define("boopli-breakdown", Js);
 // src/boopli-chore-editor.ts
-var ws = 8, Ts = () => [{
+var Ys = 8, Xs = () => [{
 	value: "quiet",
 	label: x("chore_editor.quiet_only_shown_in_boopli_no")
-}], Es = () => [
+}], Zs = () => [
 	{
 		minutes: 0,
 		label: x("chore_editor.no_wait")
@@ -16633,7 +17057,7 @@ var ws = 8, Ts = () => [{
 		minutes: 180,
 		label: x("chore_editor.wait_h", { n: 3 })
 	}
-], Ds = () => [
+], Qs = () => [
 	{
 		value: "none",
 		label: x("chore_editor.on_demand_i_start_it")
@@ -16646,7 +17070,7 @@ var ws = 8, Ts = () => [{
 		value: "every_n_days",
 		label: x("chore_editor.every_n_days_after_i_finish")
 	}
-], Os = Object.fromEntries([
+], $s = Object.fromEntries([
 	0,
 	1,
 	2,
@@ -16654,7 +17078,7 @@ var ws = 8, Ts = () => [{
 	4,
 	5,
 	6
-].map((e) => [String(e), ["09:00"]])), ks = class extends v {
+].map((e) => [String(e), ["09:00"]])), ec = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -16761,7 +17185,7 @@ var ws = 8, Ts = () => [{
 		})), o = [...n, ...(e.questions ?? []).map((e) => ({
 			...e,
 			id: i.get(e.id) ?? e.id
-		}))].slice(0, ws), s = this.draft.steps.filter((e) => e.title.trim() !== ""), c = t ? [...s, ...a] : a;
+		}))].slice(0, Ys), s = this.draft.steps.filter((e) => e.title.trim() !== ""), c = t ? [...s, ...a] : a;
 		this._update({
 			steps: c.slice(0, 50),
 			notes: e.notes,
@@ -16770,7 +17194,7 @@ var ws = 8, Ts = () => [{
 	}
 	_addQuestion() {
 		let e = [...this.draft.questions ?? []];
-		e.length >= ws || (e.push({
+		e.length >= Ys || (e.push({
 			id: `q${Math.random().toString(36).slice(2, 8)}`,
 			text: ""
 		}), this._update({ questions: e }));
@@ -16854,14 +17278,14 @@ var ws = 8, Ts = () => [{
           id="repeat"
           .value=${e.type}
           @change=${(t) => {
-			let n = t.target.value, r = n === "schedule" && Object.keys(e.days).length === 0 ? Os : e.days;
+			let n = t.target.value, r = n === "schedule" && Object.keys(e.days).length === 0 ? $s : e.days;
 			this._updateRepeat({
 				type: n,
 				days: r
 			});
 		}}
         >
-          ${Ds().map((t) => m`<option value=${t.value} ?selected=${t.value === e.type}>${t.label}</option>`)}
+          ${Qs().map((t) => m`<option value=${t.value} ?selected=${t.value === e.type}>${t.label}</option>`)}
         </select>
       </div>
       ${e.type === "schedule" ? m`<div class="field">
@@ -16870,7 +17294,7 @@ var ws = 8, Ts = () => [{
               .days=${e.days}
               @days-change=${(e) => this._updateRepeat({ days: e.detail })}
             ></boopli-schedule-days>
-            <div class="muted small summary">${Kn(e)}</div>
+            <div class="muted small summary">${Jn(e)}</div>
           </div>` : _}
       ${e.type === "every_n_days" ? m`<div class="field">
               <label for="n">${x("chore_editor.number_of_days")}</label>
@@ -16956,7 +17380,7 @@ var ws = 8, Ts = () => [{
             ${(t.wait_for ?? []).length > 0 ? x("chore_editor.longest_it_waits_0_as_long") : x("chore_editor.wait_before_this_step")}
           </span>
           <div class="chips">
-            ${Es().map((n) => m`<button
+            ${Zs().map((n) => m`<button
                 type="button"
                 class="chip ${t.wait_minutes === n.minutes ? "on" : ""}"
                 @click=${() => this._updateStep(e, { wait_minutes: n.minutes })}
@@ -17066,34 +17490,34 @@ var ws = 8, Ts = () => [{
           <label for="style">${x("chore_editor.how_should_boopli_nudge_you")}</label>
           <select
             id="style"
-            .value=${Bo(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
+            .value=${ds(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
             @change=${(e) => this._update({ nudge_style: e.target.value })}
           >
-            ${[...Ts(), ...(this.snapshot?.settings?.ladders ?? []).map((e) => ({
+            ${[...Xs(), ...(this.snapshot?.settings?.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: e.id.startsWith("standard_") ? Z(e) : x("chore_editor.my_own_ladder", { name: e.name })
 		}))].map((t) => m`<option
                 value=${t.value}
-                ?selected=${t.value === Bo(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
+                ?selected=${t.value === ds(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
               >
                 ${t.label}
               </option>`)}
             ${(e.nudge_style ?? this.defaultStyle).startsWith("ladder:") && !(this.snapshot?.settings?.ladders ?? []).some((t) => `ladder:${t.id}` === (e.nudge_style ?? this.defaultStyle)) ? m`<option value=${e.nudge_style ?? this.defaultStyle} selected>${x("chore_editor.a_ladder_that_is_gone")}</option>` : _}
           </select>
         </div>
-        ${(this.snapshot?.settings?.lights ?? []).some((e) => Ro(this.hass, e.entity_id)) ? m`<div class="field">
+        ${(this.snapshot?.settings?.lights ?? []).some((e) => ls(this.hass, e.entity_id)) ? m`<div class="field">
           <label for="lightcolor">${x("chore_editor.light_color_for_this_chore_optional")}</label>
           <div class="colorrow">
             <input
               id="lightcolor"
               type="color"
               class="swatch"
-              .value=${e.light_color ? Fo(e.light_color) : Fo(this.snapshot?.settings?.lights?.[0]?.color ?? [
+              .value=${e.light_color ? os(e.light_color) : os(this.snapshot?.settings?.lights?.[0]?.color ?? [
 			255,
 			90,
 			0
 		])}
-              @input=${(e) => this._update({ light_color: Po(e.target.value) })}
+              @input=${(e) => this._update({ light_color: as(e.target.value) })}
             />
             <button type="button" class="chip" ?disabled=${!e.light_color} @click=${() => this._update({ light_color: void 0 })}>
               ${x("chore_editor.use_the_lights_own_color")}
@@ -17144,7 +17568,7 @@ var ws = 8, Ts = () => [{
               />
               <button type="button" aria-label=${x("chore_editor.remove_this_question")} @click=${() => this._removeQuestion(e.id)}>✕</button>
             </div>`)}
-          <button type="button" ?disabled=${(e.questions ?? []).length >= ws} @click=${() => this._addQuestion()}>
+          <button type="button" ?disabled=${(e.questions ?? []).length >= Ys} @click=${() => this._addQuestion()}>
             ${x("chore_editor.add_a_question")}
           </button>
         </details>
@@ -17383,21 +17807,21 @@ var ws = 8, Ts = () => [{
     `];
 	}
 };
-customElements.define("boopli-chore-editor", ks);
+customElements.define("boopli-chore-editor", ec);
 // src/templates.ts
-function As(e) {
-	let t = new Set(e), n = Ms().map((e) => e.draft.name), r = wt(() => Ms().map((e) => e.draft.name));
+function tc(e) {
+	let t = new Set(e), n = rc().map((e) => e.draft.name), r = wt(() => rc().map((e) => e.draft.name));
 	return (e) => {
 		let i = n.indexOf(e);
 		return t.has(e) || i >= 0 && r.some((e) => t.has(e[i]));
 	};
 }
-var js = {
+var nc = {
 	type: "none",
 	time: "09:00",
 	every_n_days: 1,
 	days: {}
-}, Ms = () => [
+}, rc = () => [
 	{
 		label: x("templates.dishwasher"),
 		draft: {
@@ -17406,7 +17830,7 @@ var js = {
 			enabled: !0,
 			one_off: !1,
 			repeat: {
-				...js,
+				...nc,
 				days: {}
 			},
 			steps: [
@@ -17437,7 +17861,7 @@ var js = {
 			enabled: !0,
 			one_off: !1,
 			repeat: {
-				...js,
+				...nc,
 				days: {}
 			},
 			steps: [
@@ -17506,7 +17930,7 @@ var js = {
 		}
 	}
 ];
-function Ns() {
+function ic() {
 	return {
 		name: "",
 		where: "home",
@@ -17525,7 +17949,7 @@ function Ns() {
 	};
 }
 // src/boopli-chores.ts
-var Ps = class extends v {
+var ac = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -17699,7 +18123,7 @@ var Ps = class extends v {
 		let e = this.snapshot.time_zone, t = new Set(this.snapshot.runs.map((e) => e.chore_id)), n = [...this.snapshot.chores].sort((e, t) => e.name.localeCompare(t.name)), r = q(this.snapshot).all;
 		return m`
       ${r ? m`<div class="toolbar">
-        <button class="primary" @click=${() => this._editing = Ns()}>
+        <button class="primary" @click=${() => this._editing = ic()}>
           ${D("plus")} ${x("chores.new_chore")}
         </button>
         <button
@@ -17715,7 +18139,7 @@ var Ps = class extends v {
 
       ${r ? m`<div class="templates">
         <span class="muted small">${x("chores.start_from_a_template")}</span>
-        ${Ms().map((e) => m`<button
+        ${rc().map((e) => m`<button
             class="chip"
             @click=${() => this._editing = structuredClone(e.draft)}
           >
@@ -17731,11 +18155,11 @@ var Ps = class extends v {
                 <div class="chore-main">
                   <div class="name">${n.name}</div>
                   <div class="muted small">
-                    ${Kn(n.repeat)} · ${n.where === "home" ? x("chore_editor.home_only") : x("chores.anywhere")}
+                    ${Jn(n.repeat)} · ${n.where === "home" ? x("chore_editor.home_only") : x("chores.anywhere")}
                     · ${x("common.steps_count", { count: n.steps.length })}
                   </div>
                   <div class=${t.has(n.id) ? "status live" : "muted small status"}>
-                    ${t.has(n.id) ? m`${D("progress-clock")} ${x("chores.in_progress")}` : n.enabled && n.next_due ? x("chores.next", { when: zn(n.next_due, this.nowMs, e) }) : n.repeat.type === "none" ? "" : x("chores.not_scheduled")}
+                    ${t.has(n.id) ? m`${D("progress-clock")} ${x("chores.in_progress")}` : n.enabled && n.next_due ? x("chores.next", { when: Vn(n.next_due, this.nowMs, e) }) : n.repeat.type === "none" ? "" : x("chores.not_scheduled")}
                   </div>
                 </div>
                 <div class="chore-actions">
@@ -17828,12 +18252,12 @@ var Ps = class extends v {
     `];
 	}
 };
-customElements.define("boopli-chores", Ps);
+customElements.define("boopli-chores", ac);
 // node_modules/lit-html/directive-helpers.js
-var { I: Fs } = Ge, Is = (e) => e.strings === void 0, Ls = {}, Rs = (e, t = Ls) => e._$AH = t, zs = nt(class extends rt {
+var { I: oc } = Ge, sc = (e) => e.strings === void 0, cc = {}, lc = (e, t = cc) => e._$AH = t, uc = nt(class extends rt {
 	constructor(e) {
 		if (super(e), e.type !== tt.PROPERTY && e.type !== tt.ATTRIBUTE && e.type !== tt.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-		if (!Is(e)) throw Error("`live` bindings can only contain a single expression");
+		if (!sc(e)) throw Error("`live` bindings can only contain a single expression");
 	}
 	render(e) {
 		return e;
@@ -17846,9 +18270,9 @@ var { I: Fs } = Ge, Is = (e) => e.strings === void 0, Ls = {}, Rs = (e, t = Ls) 
 		} else if (e.type === tt.BOOLEAN_ATTRIBUTE) {
 			if (!!t === n.hasAttribute(r)) return g;
 		} else if (e.type === tt.ATTRIBUTE && n.getAttribute(r) === t + "") return g;
-		return Rs(e), t;
+		return lc(e), t;
 	}
-}), Bs = [
+}), dc = [
 	[
 		"amzn_sfx_scifi_alarm_01",
 		"Scifi Alarm (1)",
@@ -17931,21 +18355,21 @@ var { I: Fs } = Ge, Is = (e) => e.strings === void 0, Ls = {}, Rs = (e, t = Ls) 
 	id: e,
 	name: t,
 	seconds: n
-})), Vs = new Set(Bs.map((e) => e.id)), Hs = (e) => {
+})), fc = new Set(dc.map((e) => e.id)), pc = (e) => {
 	let t = e.id.replace(/^amzn_sfx_/, "");
 	return Ot(`common.alexa_snd_${t}`) ? x(`common.alexa_snd_${t}`) : e.name;
-}, Us = (e, t) => e.localeCompare(t, A(), { numeric: !0 });
-function Ws(e, t, n) {
-	let r = Vs.has(e), i = Bs.map((e) => ({
+}, mc = (e, t) => e.localeCompare(t, Bn(), { numeric: !0 });
+function hc(e, t, n) {
+	let r = fc.has(e), i = dc.map((e) => ({
 		...e,
-		label: Hs(e)
-	})).sort((e, t) => Us(e.label, t.label));
+		label: pc(e)
+	})).sort((e, t) => mc(e.label, t.label));
 	return m`
     <label class="num wide">
       ${x("common.alexa_sound_which")}
       <select @change=${(e) => t(e.target.value)}>
-        ${r ? _ : m`<option value="" .selected=${zs(!0)} disabled>${x(e ? "common.alexa_sound_own_in_use" : "common.alexa_sound_pick")}</option>`}
-        ${i.map((t) => m`<option value=${t.id} .selected=${zs(t.id === e)}>${t.label} · ${t.seconds.toFixed(1)} s</option>`)}
+        ${r ? _ : m`<option value="" .selected=${uc(!0)} disabled>${x(e ? "common.alexa_sound_own_in_use" : "common.alexa_sound_pick")}</option>`}
+        ${i.map((t) => m`<option value=${t.id} .selected=${uc(t.id === e)}>${t.label} · ${t.seconds.toFixed(1)} s</option>`)}
       </select>
     </label>
     ${n ? m`<div class="soundtest">
@@ -17955,18 +18379,18 @@ function Ws(e, t, n) {
   `;
 }
 // src/boopli-speakers.ts
-var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
+var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
 	"siren",
 	"switch",
 	"input_boolean",
 	"script"
-], Js = () => [{
+], yc = () => [{
 	value: "alexa",
 	label: x("common.alexa_sound")
 }, {
 	value: "file",
 	label: x("common.file_in_my_media_folder")
-}], Ys = () => [
+}], bc = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -17979,7 +18403,7 @@ var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], Xs = class extends v {
+], xc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -18081,7 +18505,7 @@ var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
 			cue: {
 				enabled: !0,
 				kind: n ? "alexa" : "bundled",
-				sound: n ? Ks : "ding",
+				sound: n ? _c : "ding",
 				start_at: 1,
 				seconds: 30,
 				repeat_s: 5
@@ -18089,7 +18513,7 @@ var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
 			alarm: {
 				enabled: !0,
 				kind: n ? "alexa" : "bundled",
-				sound: n ? Gs : "alarm",
+				sound: n ? gc : "alarm",
 				start_at: 4,
 				seconds: 30,
 				repeat_s: 5
@@ -18170,7 +18594,7 @@ var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
 		let e = new Set(this._sounds().map((e) => e.name.toLowerCase())), t = this._sounds().length + 1;
 		for (; e.has(x("speakers.sound", { n: t }).toLowerCase());) t++;
 		this._patch({ sounds: [...this._sounds(), {
-			id: zo(),
+			id: us(),
 			name: x("speakers.sound", { n: t }),
 			kind: "alexa",
 			sound: ""
@@ -18204,10 +18628,10 @@ var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
       <label class="num wide">
         ${x("common.sound_type")}
         <select .value=${e} @change=${(e) => r(e.target.value)}>
-          ${Js().map((t) => m`<option value=${t.value} ?selected=${t.value === e}>${t.label}</option>`)}
+          ${yc().map((t) => m`<option value=${t.value} ?selected=${t.value === e}>${t.label}</option>`)}
         </select>
       </label>
-      ${e === "alexa" ? Ws(t, i, a) : m`<label class="num wide">
+      ${e === "alexa" ? hc(t, i, a) : m`<label class="num wide">
             ${x("speakers.file_for_example_boopli_mp3", { example: n })}
             <input type="text" .value=${t} placeholder=${`boopli/${n}.mp3`} @change=${(e) => i(e.target.value.trim())} />
           </label>`}
@@ -18265,7 +18689,7 @@ var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
     </label>`;
 	}
 	_speakerBody(e) {
-		let t = e.speech, n = e.entity_id, r = t.route !== "tts", i = this._targets(t.route, t.target), a = Ys().find((e) => e.value === t.route)?.label ?? t.route, o = i.find((e) => e.value === t.target)?.label ?? x("speakers.no_device_chosen_yet"), s = !!this._open["spk:" + n], c = [
+		let t = e.speech, n = e.entity_id, r = t.route !== "tts", i = this._targets(t.route, t.target), a = bc().find((e) => e.value === t.route)?.label ?? t.route, o = i.find((e) => e.value === t.target)?.label ?? x("speakers.no_device_chosen_yet"), s = !!this._open["spk:" + n], c = [
 			...t.route === "alexa_media" ? [{
 				level: "speech_chime",
 				label: x("speakers.test_announcement")
@@ -18301,7 +18725,7 @@ var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
                 <label class="num wide">
                   ${x("speakers.what_kind_of_speaker")}
                   <select aria-label=${x("speakers.what_kind_of_speaker")} @change=${(e) => this._setRoute(n, e.target.value)}>
-                    ${Ys().map((e) => m`<option value=${e.value} ?selected=${e.value === t.route}>${e.label}</option>`)}
+                    ${bc().map((e) => m`<option value=${e.value} ?selected=${e.value === t.route}>${e.label}</option>`)}
                   </select>
                 </label>
                 <label class="num wide">
@@ -18523,7 +18947,7 @@ var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
 		}
 	}
 	_renderDevices(e) {
-		let t = e.alarm_devices.map((e) => e.entity_id), n = this._ids(qs, t);
+		let t = e.alarm_devices.map((e) => e.entity_id), n = this._ids(vc, t);
 		return m`
       <section class="card">
         <h2>${D("bell-ring-outline")} ${x("speakers.alarm_devices")}</h2>
@@ -18836,9 +19260,9 @@ var Gs = "amzn_sfx_scifi_alarm_01", Ks = "amzn_sfx_doorbell_chime_01", qs = [
     `];
 	}
 };
-customElements.define("boopli-speakers", Xs);
+customElements.define("boopli-speakers", xc);
 // src/boopli-rung.ts
-var Zs = 1, Qs = 720, $s = () => [
+var Sc = 1, Cc = 720, wc = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -18856,7 +19280,7 @@ var Zs = 1, Qs = 720, $s = () => [
 		label: x("rung.max_volume")
 	}
 ];
-function ec(e, t = []) {
+function Tc(e, t = []) {
 	let n = [], r = e.speech?.route !== "tts", i = (e) => !!e?.sound && (e.kind !== "alexa" || r);
 	i(e.cue) && n.push({
 		value: "cue",
@@ -18877,7 +19301,7 @@ function ec(e, t = []) {
 		label: x("rung.alarm")
 	}), n;
 }
-var tc = class extends v {
+var Ec = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -18936,10 +19360,10 @@ var tc = class extends v {
 	_setGap(e) {
 		let t = Math.round(Number(e.value));
 		if (e.value.trim() === "" || Number.isNaN(t)) {
-			e.value = String(this.rung?.gap ?? Zs);
+			e.value = String(this.rung?.gap ?? Sc);
 			return;
 		}
-		let n = Math.min(Qs, Math.max(Zs, t));
+		let n = Math.min(Cc, Math.max(Sc, t));
 		e.value = String(n), this._change((e) => e.gap = n);
 	}
 	render() {
@@ -18951,8 +19375,8 @@ var tc = class extends v {
             ${x("rung.wait")}
             <input
               type="number"
-              min=${Zs}
-              max=${Qs}
+              min=${Sc}
+              max=${Cc}
               .value=${String(t.gap)}
               aria-label=${x("ladders.minutes_before_nudge", { n })}
               @change=${(e) => this._setGap(e.target)}
@@ -18973,7 +19397,7 @@ var tc = class extends v {
               @change=${(t) => this._setPhone(e.service, t.target.value)}
             >
               <option value="" ?selected=${!t.phones[e.service]}>${x("rung.off")}</option>
-              ${$s().map((n) => m`<option value=${n.value} ?selected=${t.phones[e.service] === n.value}>${n.label}</option>`)}
+              ${wc().map((n) => m`<option value=${n.value} ?selected=${t.phones[e.service] === n.value}>${n.label}</option>`)}
             </select>
           </label>`)}
         ${e.lights.map((e) => {
@@ -18994,7 +19418,7 @@ var tc = class extends v {
                 <option value="own" ?selected=${r?.mode === ""}>${x("rung.as_set_for_the_light")}</option>
               </select>
             </label>
-            ${r && Ro(this.hass, e.entity_id) ? m`<div class="dev colorrow">
+            ${r && ls(this.hass, e.entity_id) ? m`<div class="dev colorrow">
                   <span>${x("settings.color")}</span>
                   <input
                     type="color"
@@ -19003,8 +19427,8 @@ var tc = class extends v {
 				name: i,
 				n
 			})}
-                    .value=${Fo(r.color ?? e.color)}
-                    @input=${(t) => this._setLightColor(e.entity_id, Po(t.target.value))}
+                    .value=${os(r.color ?? e.color)}
+                    @input=${(t) => this._setLightColor(e.entity_id, as(t.target.value))}
                   />
                   <button type="button" class="chip" ?disabled=${!r.color} @click=${() => this._setLightColor(e.entity_id, null)}>
                     ${x("rung.use_the_normal_color")}
@@ -19013,7 +19437,7 @@ var tc = class extends v {
           </div>`;
 		})}
         ${e.speakers.map((r) => {
-			let i = ec(r, e.sounds), a = t.speakers[r.entity_id], o = J(this.hass, r.entity_id);
+			let i = Tc(r, e.sounds), a = t.speakers[r.entity_id], o = J(this.hass, r.entity_id);
 			return m`<label class="dev">
             <span>${D("volume-high")} ${o}</span>
             <select
@@ -19120,16 +19544,16 @@ var tc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-rung", tc);
+customElements.define("boopli-rung", Ec);
 // src/boopli-ladders.ts
-var nc = 30, rc = 12, ic = 1, ac = 720, oc = 40, sc = () => [{
+var Dc = 30, Oc = 12, kc = 1, Ac = 720, jc = 40, Mc = () => [{
 	value: "quiet",
 	label: x("ladders.quiet_no_nudges")
 }];
-function cc(e) {
+function Nc(e) {
 	return structuredClone(e);
 }
-var lc = class extends v {
+var Pc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -19174,7 +19598,7 @@ var lc = class extends v {
 	}
 	_add() {
 		let e = this.settings;
-		if (!e || this._ladders.length >= nc) return;
+		if (!e || this._ladders.length >= Dc) return;
 		let t = {
 			gap: 5,
 			phones: Object.fromEntries(e.phones.map((e) => [e.service, e.level])),
@@ -19182,7 +19606,7 @@ var lc = class extends v {
 			speakers: {},
 			alarms: []
 		}, n = {
-			id: zo(),
+			id: us(),
 			name: this._uniqueName(x("ladders.my_ladder")),
 			rungs: [t],
 			repeat_last: !1
@@ -19198,9 +19622,9 @@ var lc = class extends v {
 	}
 	_addRung(e) {
 		this._edit(e, (e) => {
-			if (e.rungs.length >= rc) return;
+			if (e.rungs.length >= Oc) return;
 			let t = e.rungs[e.rungs.length - 1];
-			e.rungs.push(t ? cc(t) : {
+			e.rungs.push(t ? Nc(t) : {
 				gap: 5,
 				phones: {},
 				lights: {},
@@ -19211,7 +19635,7 @@ var lc = class extends v {
 	}
 	_duplicateRung(e, t) {
 		this._edit(e, (e) => {
-			e.rungs.length >= rc || e.rungs.splice(t + 1, 0, cc(e.rungs[t]));
+			e.rungs.length >= Oc || e.rungs.splice(t + 1, 0, Nc(e.rungs[t]));
 		});
 	}
 	_removeRung(e, t) {
@@ -19232,12 +19656,12 @@ var lc = class extends v {
 			r && (n.value = String(r.gap));
 			return;
 		}
-		let i = Math.min(ac, Math.max(ic, r));
+		let i = Math.min(Ac, Math.max(kc, r));
 		n.value = String(i), this._editRung(e, t, (e) => e.gap = i);
 	}
 	_who(e) {
 		let t = [];
-		for (let [n, r] of Object.entries(e.phones)) t.push(`${X(n)} (${Io()[r] ?? r})`);
+		for (let [n, r] of Object.entries(e.phones)) t.push(`${X(n)} (${ss()[r] ?? r})`);
 		for (let [n, r] of Object.entries(e.lights)) {
 			let e = r.mode === "indicator" ? x("ladders.how_status_light") : r.mode === "blink" ? x("ladders.how_blink") : "";
 			t.push(`${J(this.hass, n)}${e ? ` (${e}${r.color ? x("ladders.how_own_color") : ""})` : ""}`);
@@ -19248,7 +19672,7 @@ var lc = class extends v {
 				t.push(x("ladders.not_set_up_any_more", { device: J(this.hass, n) }));
 				continue;
 			}
-			let i = ec(e, this.settings?.sounds).find((e) => e.value === r)?.label ?? r;
+			let i = Tc(e, this.settings?.sounds).find((e) => e.value === r)?.label ?? r;
 			t.push(`${J(this.hass, n)} (${i.toLowerCase()})`);
 		}
 		for (let n of e.alarms) t.push(x("ladders.alarm", { device: J(this.hass, n) }));
@@ -19271,8 +19695,8 @@ var lc = class extends v {
               ${x(n === 0 ? "ladders.right_away_then_repeats_every" : "rung.wait")}
               <input
                 type="number"
-                min=${ic}
-                max=${ac}
+                min=${kc}
+                max=${Ac}
                 .value=${String(t.gap)}
                 aria-label=${x("ladders.minutes_before_nudge", { n: n + 1 })}
                 @change=${(t) => this._setGap(e.id, n, t.target)}
@@ -19284,7 +19708,7 @@ var lc = class extends v {
           @click=${() => this._moveRung(e.id, n, -1)}>↑</button>
         <button class="chip" title=${x("ladders.move_down")} aria-label=${x("ladders.move_nudge_down", { n: n + 1 })} ?disabled=${n === e.rungs.length - 1}
           @click=${() => this._moveRung(e.id, n, 1)}>↓</button>
-        <button class="chip" title=${x("ladders.copy_this_nudge")} aria-label=${x("ladders.copy_nudge", { n: n + 1 })} ?disabled=${e.rungs.length >= rc}
+        <button class="chip" title=${x("ladders.copy_this_nudge")} aria-label=${x("ladders.copy_nudge", { n: n + 1 })} ?disabled=${e.rungs.length >= Oc}
           @click=${() => this._duplicateRung(e.id, n)}>⧉</button>
         <button class="chip" title=${x("ladders.remove_this_nudge")} aria-label=${x("ladders.remove_nudge", { n: n + 1 })} ?disabled=${!r}
           @click=${() => this._removeRung(e.id, n)}>✕</button>
@@ -19304,17 +19728,17 @@ var lc = class extends v {
         <label for="name-${e.id}">${x("common.name")}</label>
         <input
           id="name-${e.id}"
-          maxlength=${oc}
+          maxlength=${jc}
           .value=${Z(e)}
           @input=${(t) => this._edit(e.id, (e) => e.name = t.target.value)}
         />
       </div>
       ${e.rungs.map((t, n) => this._renderRung(e, t, n))}
       <div class="row">
-        <button ?disabled=${e.rungs.length >= rc} @click=${() => this._addRung(e.id)}>${x("ladders.add_a_nudge")}</button>
+        <button ?disabled=${e.rungs.length >= Oc} @click=${() => this._addRung(e.id)}>${x("ladders.add_a_nudge")}</button>
         <span class="muted small">${x("ladders.of", {
 			count: e.rungs.length,
-			max_nudges: rc
+			max_nudges: Oc
 		})}</span>
       </div>
       <div class="field">
@@ -19348,12 +19772,12 @@ var lc = class extends v {
           id="default-style"
           @change=${(e) => this._patch(t, { default_style: e.target.value })}
         >
-          ${sc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.default_style}>${t.label}</option>`)}
+          ${Mc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.default_style}>${t.label}</option>`)}
           ${t.map((t) => m`<option value=${`ladder:${t.id}`} ?selected=${`ladder:${t.id}` === e.default_style}>
               ${Z(t) || x("ladders.no_name")}
 
             </option>`)}
-          ${e.default_style.startsWith("ladder:") && !t.some((t) => `ladder:${t.id}` === e.default_style) ? m`<option value=${e.default_style} selected>${Vo(e.default_style, t)}</option>` : _}
+          ${e.default_style.startsWith("ladder:") && !t.some((t) => `ladder:${t.id}` === e.default_style) ? m`<option value=${e.default_style} selected>${fs(e.default_style, t)}</option>` : _}
         </select>
       </div>
       ${t.length === 0 ? m`<p class="muted">${x("ladders.no_ladders_yet_the_built_in")}</p>` : t.map((e) => {
@@ -19373,7 +19797,7 @@ var lc = class extends v {
 		})}
       ${this._note ? m`<div class="error" role="alert">${this._note}</div>` : _}
       <div class="row">
-        <button class="primary" ?disabled=${t.length >= nc} @click=${() => this._add()}>${x("ladders.new_ladder")}</button>
+        <button class="primary" ?disabled=${t.length >= Dc} @click=${() => this._add()}>${x("ladders.new_ladder")}</button>
       </div>
     </section>`;
 	}
@@ -19470,9 +19894,9 @@ var lc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-ladders", lc);
+customElements.define("boopli-ladders", Pc);
 // src/boopli-pet-picker.ts
-var uc = class extends v {
+var Fc = class extends v {
 	static {
 		this.properties = {
 			value: { type: String },
@@ -19490,19 +19914,19 @@ var uc = class extends v {
 		}));
 	}
 	_key(e, t) {
-		let n = La().length - 1, r = t;
+		let n = co().length - 1, r = t;
 		if (e.key === "ArrowRight" || e.key === "ArrowDown") r = t === n ? 0 : t + 1;
 		else if (e.key === "ArrowLeft" || e.key === "ArrowUp") r = t === 0 ? n : t - 1;
 		else if (e.key === "Home") r = 0;
 		else if (e.key === "End") r = n;
 		else return;
-		e.preventDefault(), this._pick(La()[r].kind), (this.shadowRoot?.querySelectorAll("button.choice")[r])?.focus();
+		e.preventDefault(), this._pick(co()[r].kind), (this.shadowRoot?.querySelectorAll("button.choice")[r])?.focus();
 	}
 	render() {
-		let e = za(this.value);
+		let e = uo(this.value);
 		return m`
       <div class="grid" role="radiogroup" aria-label=${x("common.your_pet")}>
-        ${La().map((t, n) => m`<button
+        ${co().map((t, n) => m`<button
             type="button"
             role="radio"
             class="choice ${t.kind === e.kind ? "on" : ""}"
@@ -19517,7 +19941,7 @@ var uc = class extends v {
           </button>`)}
       </div>
       ${this.moods ? m`<div class="moods" aria-label=${x("pet_picker.in_every_mood", { label: e.label })}>
-            ${Ra.map((t) => m`<div class="mood">
+            ${lo.map((t) => m`<div class="mood">
                 <span class="pic"><boopli-pet .kind=${e.kind} .mood=${t} still></boopli-pet></span>
                 <span class="small muted">${t}</span>
               </div>`)}
@@ -19585,9 +20009,9 @@ var uc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-pet-picker", uc);
+customElements.define("boopli-pet-picker", Fc);
 // src/boopli-pet-preview.ts
-var dc = () => [
+var Ic = () => [
 	{
 		value: "levelup",
 		label: x("pet_preview.level_up")
@@ -19604,7 +20028,7 @@ var dc = () => [
 		value: "done",
 		label: x("pet_preview.step_done")
 	}
-], fc = () => [
+], Lc = () => [
 	{
 		value: "",
 		label: x("pet_preview.nothing")
@@ -19617,7 +20041,7 @@ var dc = () => [
 		value: "typing",
 		label: x("pet_preview.typing")
 	}
-], pc = class extends v {
+], Rc = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -19649,7 +20073,7 @@ var dc = () => [
 		return m`<button type="button" class="chip ${t ? "on" : ""}" aria-pressed=${t} @click=${n}>${e}</button>`;
 	}
 	render() {
-		let e = za(this.kind);
+		let e = uo(this.kind);
 		return m`
       <button type="button" class="open" @click=${() => this._open()}>${x("pet_preview.preview_your_pet")}</button>
       <dialog
@@ -19682,18 +20106,18 @@ var dc = () => [
 
           <div class="group">
             <div class="label">${x("pet_preview.mood")}</div>
-            <div class="chips">${Ra.map((e) => this._chip(x(`pet.mood_${e}`), this._mood === e, () => this._mood = e))}</div>
+            <div class="chips">${lo.map((e) => this._chip(x(`pet.mood_${e}`), this._mood === e, () => this._mood = e))}</div>
           </div>
           <div class="group">
             <div class="label">${x("pet_preview.busy_with")}</div>
             <div class="chips">
-              ${fc().map((e) => this._chip(e.label, this._activity === e.value, () => this._activity = e.value))}
+              ${Lc().map((e) => this._chip(e.label, this._activity === e.value, () => this._activity = e.value))}
             </div>
           </div>
           <div class="group">
             <div class="label">${x("pet_preview.moments_they_play_once")}</div>
             <div class="chips">
-              ${dc().map((e) => m`<button type="button" class="chip" @click=${() => this._play(e.value)}>${e.label}</button>`)}
+              ${Ic().map((e) => m`<button type="button" class="chip" @click=${() => this._play(e.value)}>${e.label}</button>`)}
             </div>
           </div>
           <div class="group row">
@@ -19816,9 +20240,9 @@ var dc = () => [
     `];
 	}
 };
-customElements.define("boopli-pet-preview", pc);
+customElements.define("boopli-pet-preview", Rc);
 // src/diff.ts
-function mc(e, t, n) {
+function zc(e, t, n) {
 	let r = new Map(e.map((e) => [n(e), e])), i = new Map(t.map((e) => [n(e), e]));
 	return {
 		added: [...i].filter(([e]) => !r.has(e)).map(([, e]) => e),
@@ -19829,7 +20253,7 @@ function mc(e, t, n) {
 		}))
 	};
 }
-function hc(e, t, n, r) {
+function Bc(e, t, n, r) {
 	let i = [];
 	return t.enabled !== n.enabled && i.push(x("diff.sound_state", {
 		name: e,
@@ -19852,14 +20276,14 @@ function hc(e, t, n, r) {
 		after: n.repeat_s
 	}))), i;
 }
-function gc(e, t) {
-	let n = [...hc(x("diff.sound_ding"), e.cue, t.cue, !1), ...hc(x("diff.sound_alarm"), e.alarm, t.alarm, !0)];
+function Vc(e, t) {
+	let n = [...Bc(x("diff.sound_ding"), e.cue, t.cue, !1), ...Bc(x("diff.sound_alarm"), e.alarm, t.alarm, !0)];
 	return e.speech.enabled !== t.speech.enabled && n.push(x("diff.speech_state", { state: t.speech.enabled ? x("common.state_on") : x("common.state_off") })), t.speech.enabled && ((e.speech.target !== t.speech.target || e.speech.route !== t.speech.route) && n.push(x("diff.speech_goes_to", { target: t.speech.target || x("diff.nothing") })), e.speech.start_at !== t.speech.start_at && n.push(x("diff.speech_starts_at_nudge", {
 		before: e.speech.start_at,
 		after: t.speech.start_at
 	}))), n;
 }
-function _c(e, t, n) {
+function Hc(e, t, n) {
 	let r = (e) => J(n, e), i = [];
 	e.pet_name !== t.pet_name && i.push(x("diff.pet_name", {
 		before: e.pet_name,
@@ -19871,15 +20295,15 @@ function _c(e, t, n) {
 		before: e.accent || x("diff.the_pets_own"),
 		after: t.accent || x("diff.the_pets_own")
 	}));
-	let a = mc(e.phones, t.phones, (e) => e.service);
+	let a = zc(e.phones, t.phones, (e) => e.service);
 	a.added.forEach((e) => i.push(x("diff.phone_added", {
 		phone: X(e.service),
-		level: Io()[e.level] ?? e.level
+		level: ss()[e.level] ?? e.level
 	}))), a.removed.forEach((e) => i.push(x("diff.phone_removed", { phone: X(e.service) }))), a.kept.forEach(({ before: e, after: t }) => {
 		e.level !== t.level && i.push(x("diff.level", {
 			phone: X(t.service),
-			before: Io()[e.level],
-			after: Io()[t.level]
+			before: ss()[e.level],
+			after: ss()[t.level]
 		})), e.start_at !== t.start_at && i.push(x("diff.starts_at_nudge_2", {
 			phone: X(t.service),
 			before: e.start_at,
@@ -19913,8 +20337,8 @@ function _c(e, t, n) {
 		before: e.check_in_minutes ?? 30,
 		after: t.check_in_minutes ?? 30
 	})), e.default_style !== t.default_style && i.push(x("diff.default_style", {
-		before: Vo(e.default_style, e.ladders),
-		after: Vo(t.default_style, t.ladders)
+		before: fs(e.default_style, e.ladders),
+		after: fs(t.default_style, t.ladders)
 	}));
 	let c = new Map((e.sounds ?? []).map((e) => [e.id, e.name])), l = new Map((t.sounds ?? []).map((e) => [e.id, e.name]));
 	for (let [e, t] of l) c.has(e) || i.push(x("diff.sound_added", { label: t }));
@@ -19923,7 +20347,7 @@ function _c(e, t, n) {
 		let t = (e.sounds ?? []).find((e) => e.id === n.id);
 		t && (t.name !== n.name || t.kind !== n.kind || t.sound !== n.sound) && i.push(x("diff.sound_changed", { name: n.name }));
 	}
-	let u = mc(e.boards ?? [], t.boards ?? [], (e) => e.id);
+	let u = zc(e.boards ?? [], t.boards ?? [], (e) => e.id);
 	u.added.forEach((e) => i.push(x("diff.wall_board_added_tiles", {
 		name: e.name,
 		count: e.tiles.length
@@ -19943,7 +20367,7 @@ function _c(e, t, n) {
 			t: t.tiles
 		}) && i.push(x("diff.wall_board_changed", { name: t.name }));
 	});
-	let d = mc(e.ladders ?? [], t.ladders ?? [], (e) => e.id);
+	let d = zc(e.ladders ?? [], t.ladders ?? [], (e) => e.id);
 	d.added.forEach((e) => i.push(x("diff.nudge_ladder_added_nudges", {
 		name: Z(e),
 		count: e.rungs.length
@@ -19959,13 +20383,13 @@ function _c(e, t, n) {
 			x: t.repeat_last
 		}) && i.push(x("diff.nudge_ladder_changed", { name: Z(t) }));
 	});
-	let f = mc(e.lights, t.lights, (e) => e.entity_id);
+	let f = zc(e.lights, t.lights, (e) => e.entity_id);
 	f.added.forEach((e) => i.push(x("diff.reminder_light_added", {
 		name: r(e.entity_id),
-		light: Wo(e)
+		light: hs(e)
 	}))), f.removed.forEach((e) => i.push(x("diff.reminder_light_removed", { name: r(e.entity_id) }))), f.kept.forEach(({ before: e, after: t }) => {
 		let n = r(t.entity_id);
-		e.mode !== t.mode && i.push(`${n}: ${Wo(e)} → ${Wo(t)}`), e.color.join() !== t.color.join() && i.push(x("diff.color_changed", { n })), e.blink_ms !== t.blink_ms && i.push(x("diff.blink_length_ms", {
+		e.mode !== t.mode && i.push(`${n}: ${hs(e)} → ${hs(t)}`), e.color.join() !== t.color.join() && i.push(x("diff.color_changed", { n })), e.blink_ms !== t.blink_ms && i.push(x("diff.blink_length_ms", {
 			n,
 			before: e.blink_ms,
 			after: t.blink_ms
@@ -19983,12 +20407,12 @@ function _c(e, t, n) {
 			after: t.start_at
 		}));
 	});
-	let ee = mc(e.speakers, t.speakers, (e) => e.entity_id);
-	ee.added.forEach((e) => i.push(x("diff.speaker_added", { name: r(e.entity_id) }))), ee.removed.forEach((e) => i.push(x("diff.speaker_removed", { name: r(e.entity_id) }))), ee.kept.forEach(({ before: e, after: t }) => gc(e, t).forEach((e) => i.push(`${r(t.entity_id)}: ${e}`))), e.speech_template !== t.speech_template && i.push(x("diff.spoken_sentence", {
+	let ee = zc(e.speakers, t.speakers, (e) => e.entity_id);
+	ee.added.forEach((e) => i.push(x("diff.speaker_added", { name: r(e.entity_id) }))), ee.removed.forEach((e) => i.push(x("diff.speaker_removed", { name: r(e.entity_id) }))), ee.kept.forEach(({ before: e, after: t }) => Vc(e, t).forEach((e) => i.push(`${r(t.entity_id)}: ${e}`))), e.speech_template !== t.speech_template && i.push(x("diff.spoken_sentence", {
 		before: e.speech_template,
 		after: t.speech_template
 	}));
-	let te = mc(e.alarm_devices, t.alarm_devices, (e) => e.entity_id);
+	let te = zc(e.alarm_devices, t.alarm_devices, (e) => e.entity_id);
 	if (te.added.forEach((e) => i.push(x("diff.alarm_device_added", { name: r(e.entity_id) }))), te.removed.forEach((e) => i.push(x("diff.alarm_device_removed", { name: r(e.entity_id) }))), te.kept.forEach(({ before: e, after: t }) => {
 		e.seconds !== t.seconds && i.push(x("diff.on_for_s", {
 			name: r(t.entity_id),
@@ -20029,7 +20453,7 @@ function _c(e, t, n) {
 	return i;
 }
 // src/boopli-backup.ts
-var vc = 8388608, yc = ".adhd", bc = () => ({
+var Uc = 8388608, Wc = ".adhd", Gc = () => ({
 	settings: {
 		title: x("common.settings"),
 		text: x("backup.devices_timing_nudge_ladders_wall_boards")
@@ -20047,11 +20471,11 @@ var vc = 8388608, yc = ".adhd", bc = () => ({
 		text: x("backup.your_pets_level_and_xp_and")
 	}
 });
-function xc() {
+function Kc() {
 	let e = /* @__PURE__ */ new Date(), t = (e) => String(e).padStart(2, "0");
 	return `${e.getFullYear()}-${t(e.getMonth() + 1)}-${t(e.getDate())}`;
 }
-var Sc = class extends v {
+var qc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -20084,7 +20508,7 @@ var Sc = class extends v {
 	}
 	async _download(e) {
 		if (!this.hass) return null;
-		let t = await Mt(this.hass, e), n = `boopli-backup-${xc()}${yc}`, r = URL.createObjectURL(new Blob([JSON.stringify(t, null, 2)], { type: "application/octet-stream" })), i = document.createElement("a");
+		let t = await Mt(this.hass, e), n = `boopli-backup-${Kc()}${Wc}`, r = URL.createObjectURL(new Blob([JSON.stringify(t, null, 2)], { type: "application/octet-stream" })), i = document.createElement("a");
 		return i.href = r, i.download = n, document.body.appendChild(i), i.click(), i.remove(), window.setTimeout(() => URL.revokeObjectURL(r), 1e4), n;
 	}
 	async _export() {
@@ -20116,7 +20540,7 @@ var Sc = class extends v {
 	async _choose(e) {
 		let t = e.target.files?.[0];
 		if (!t || !this.hass) return;
-		if (this._error = "", this._failure = "", this._file = null, this._preview = null, this._copyName = "", t.size > vc) {
+		if (this._error = "", this._failure = "", this._file = null, this._preview = null, this._copyName = "", t.size > Uc) {
 			this._error = x("backup.this_file_is_too_big_to");
 			return;
 		}
@@ -20151,7 +20575,7 @@ var Sc = class extends v {
 			try {
 				let e = await Pt(this.hass, this._file.data, this._parts);
 				this._done = [
-					x("backup.imported_list", { list: e.imported.map((e) => bc()[e].title.toLowerCase()).join(", ") }),
+					x("backup.imported_list", { list: e.imported.map((e) => Gc()[e].title.toLowerCase()).join(", ") }),
 					...e.imported.includes("chores") ? [x("backup.chores_set_up_now", { count: e.chores })] : [],
 					...e.runs_ended ? [x("backup.runs_ended_with_replaced", { count: e.runs_ended })] : []
 				];
@@ -20165,15 +20589,15 @@ var Sc = class extends v {
 	_renderParts(e, t) {
 		let n = (e) => t ? e === "settings" ? x("backup.wall_boards_and_text", {
 			count: t.boards,
-			text: bc()[e].text
+			text: Gc()[e].text
 		}) : e === "chores" ? x("backup.count_chores", { count: t.chores }) : e === "home" ? x("backup.count_rooms", { count: t.rooms }) : x("backup.level_things_done_on_record", {
 			level: t.level,
 			history: t.history
-		}) : bc()[e].text;
+		}) : Gc()[e].text;
 		return m`<div class="parts" role="group" aria-label=${x("backup.what_to_include")}>
       ${jt.filter((t) => e.includes(t)).map((e) => m`<label class="part">
           <input type="checkbox" .checked=${this._parts.includes(e)} ?disabled=${this._busy} @change=${(t) => this._toggle(e, t.target.checked)} />
-          <span><b>${bc()[e].title}</b><br /><span class="muted small">${n(e)}</span></span>
+          <span><b>${Gc()[e].title}</b><br /><span class="muted small">${n(e)}</span></span>
         </label>`)}
     </div>`;
 	}
@@ -20181,7 +20605,7 @@ var Sc = class extends v {
 		let e = this.snapshot?.settings, t = this._preview?.settings;
 		if (!e || !t || !this._parts.includes("settings")) return [];
 		try {
-			return _c(e, t, this.hass);
+			return Hc(e, t, this.hass);
 		} catch {
 			return null;
 		}
@@ -20192,7 +20616,7 @@ var Sc = class extends v {
       <p>${x("backup.save_your_setup_to_one_file")}</p>
       ${this._renderParts([...jt])}
       <p class="muted small">
-        ${S("backup.the_file_ends_in_and_is", { extension: yc })}
+        ${S("backup.the_file_ends_in_and_is", { extension: Wc })}
       </p>
       <div class="foot">
         <button class="primary" ?disabled=${this._busy || !this._parts.length} @click=${() => this._export()}>${this._busy ? x("common.saving") : x("backup.download_backup")}</button>
@@ -20205,8 +20629,8 @@ var Sc = class extends v {
 		return m`
       <h2>${D("content-save-outline")} ${x("common.import_a_backup")}</h2>
       <div class="field">
-        <label for="file">${x("backup.choose_a_backup_file", { extension: yc })}</label>
-        <input id="file" type="file" accept="${yc},.json,application/json" ?disabled=${this._busy} @change=${(e) => void this._choose(e)} />
+        <label for="file">${x("backup.choose_a_backup_file", { extension: Wc })}</label>
+        <input id="file" type="file" accept="${Wc},.json,application/json" ?disabled=${this._busy} @change=${(e) => void this._choose(e)} />
       </div>
       ${e && this._file ? m`
             <p class="muted small">
@@ -20362,9 +20786,9 @@ var Sc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-backup", Sc);
+customElements.define("boopli-backup", qc);
 // src/boopli-claude-guide.ts
-var Cc = class extends v {
+var Jc = class extends v {
 	static {
 		this.properties = {
 			snapshot: { attribute: !1 },
@@ -20452,9 +20876,9 @@ var Cc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-claude-guide", Cc);
+customElements.define("boopli-claude-guide", Jc);
 // src/boopli-claude.ts
-var wc = class extends v {
+var Yc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -20630,15 +21054,15 @@ var wc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-claude", wc);
+customElements.define("boopli-claude", Yc);
 // src/accent.ts
-var Tc = {
+var Xc = {
 	slime: "#5ee05a",
 	bear: "#d79563",
 	dog: "#f5b544",
 	fox: "#f28a30",
 	cat: "#a894e8"
-}, Ec = () => [
+}, Zc = () => [
 	{
 		name: x("accent.green"),
 		hex: "#5ee05a"
@@ -20671,45 +21095,45 @@ var Tc = {
 		name: x("accent.gold"),
 		hex: "#f5b544"
 	}
-], Dc = /^#[0-9a-f]{6}$/i;
-function Oc(e) {
-	return typeof e == "string" && Dc.test(e);
+], Qc = /^#[0-9a-f]{6}$/i;
+function $c(e) {
+	return typeof e == "string" && Qc.test(e);
 }
-function kc(e, t) {
-	return Oc(t) ? t.toLowerCase() : Tc[e ?? "slime"] ?? Tc.slime;
+function el(e, t) {
+	return $c(t) ? t.toLowerCase() : Xc[e ?? "slime"] ?? Xc.slime;
 }
-function Ac(e) {
+function tl(e) {
 	return [
 		1,
 		3,
 		5
 	].map((t) => parseInt(e.slice(t, t + 2), 16));
 }
-function jc(e) {
-	let [t, n, r] = Ac(e).map((e) => {
+function nl(e) {
+	let [t, n, r] = tl(e).map((e) => {
 		let t = e / 255;
 		return t <= .03928 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
 	});
 	return .2126 * t + .7152 * n + .0722 * r;
 }
-function Mc(e) {
-	let t = jc(e), n = (t + .05) / (jc("#14210f") + .05), r = 1.05 / (t + .05);
+function rl(e) {
+	let t = nl(e), n = (t + .05) / (nl("#14210f") + .05), r = 1.05 / (t + .05);
 	return Math.max(n, r) < 4.5 ? "#000000" : n >= r ? "#14210f" : "#ffffff";
 }
-function Nc(e) {
-	let [t, n, r] = Ac(e).map((e) => Math.round(e * .62));
+function il(e) {
+	let [t, n, r] = tl(e).map((e) => Math.round(e * .62));
 	return `#${[
 		t,
 		n,
 		r
 	].map((e) => e.toString(16).padStart(2, "0")).join("")}`;
 }
-function Pc(e, t, n) {
-	let r = kc(t, n);
-	e.style.setProperty("--boopli-accent", r), e.style.setProperty("--boopli-accent-ink", Mc(r)), e.style.setProperty("--boopli-accent-deep", Nc(r));
+function al(e, t, n) {
+	let r = el(t, n);
+	e.style.setProperty("--boopli-accent", r), e.style.setProperty("--boopli-accent-ink", rl(r)), e.style.setProperty("--boopli-accent-deep", il(r));
 }
 // src/boopli-settings.ts
-var Fc = "@address", Ic = () => ({
+var ol = "@address", sl = () => ({
 	phone: {
 		icon: "cellphone",
 		title: x("settings.phone"),
@@ -20803,7 +21227,7 @@ var Fc = "@address", Ic = () => ({
 		title: x("settings.language"),
 		keys: []
 	}
-}), Lc = () => [
+}), cl = () => [
 	{
 		title: x("settings.devices"),
 		areas: [
@@ -20833,7 +21257,7 @@ var Fc = "@address", Ic = () => ({
 			"language"
 		]
 	}
-], Rc = Lc().flatMap((e) => e.areas), zc = () => [
+], ll = cl().flatMap((e) => e.areas), ul = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -20850,16 +21274,16 @@ var Fc = "@address", Ic = () => ({
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], Bc = () => [{
+], dl = () => [{
 	value: "blink",
 	label: x("rung.blink")
 }, {
 	value: "indicator",
 	label: x("settings.indicator_lamp_on_until_done")
-}], Vc = {
+}], fl = {
 	start: "07:00",
 	stop: "22:00"
-}, Hc = class extends v {
+}, pl = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -20886,7 +21310,7 @@ var Fc = "@address", Ic = () => ({
 		super(), this._justSaved = !1, this._lastDirty = !1, this._flashTimer = 0, this._addLight = "", this._busy = !1, this._message = "", this._languageNote = "", this._error = "", this._notes = {}, this._modal = "", this._flash = "", this._defaults = null, this._aiNote = "", this._claudeOpen = !1, this._accessBusy = !1, this._accessError = "", this._accessOpen = !1, this._backup = "";
 	}
 	willUpdate() {
-		this._draft && Pc(this, this._draft.pet_kind, this._draft.accent);
+		this._draft && al(this, this._draft.pet_kind, this._draft.accent);
 		let e = this.snapshot?.settings;
 		if (e) {
 			if (!this._draft || !this._base) this._base = structuredClone(e), this._draft = structuredClone(e);
@@ -21064,7 +21488,7 @@ var Fc = "@address", Ic = () => ({
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(O().map((e, t) => [String(t), { ...Vc }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries(O().map((e, t) => [String(t), { ...fl }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -21117,7 +21541,7 @@ var Fc = "@address", Ic = () => ({
                     .value=${n?.level ?? "normal"}
                     @change=${(e) => this._setPhoneLevel(t, e.target.value)}
                   >
-                    ${zc().map((e) => m`<option value=${e.value} ?selected=${e.value === (n?.level ?? "normal")}>${e.label}</option>`)}
+                    ${ul().map((e) => m`<option value=${e.value} ?selected=${e.value === (n?.level ?? "normal")}>${e.label}</option>`)}
                   </select>
                   <button @click=${() => this._testPhone(t)}>${x("common.test")}</button>
                 </div>
@@ -21148,9 +21572,9 @@ var Fc = "@address", Ic = () => ({
                 .value=${e.mode}
                 @change=${(e) => this._setLightMode(n, e.target.value)}
               >
-                ${Bc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.mode}>${t.label}</option>`)}
+                ${dl().map((t) => m`<option value=${t.value} ?selected=${t.value === e.mode}>${t.label}</option>`)}
               </select>
-              ${Ro(this.hass, n) ? m`<input
+              ${ls(this.hass, n) ? m`<input
                     type="color"
                     class="swatch"
                     aria-label=${x("settings.color")}
@@ -21242,7 +21666,7 @@ var Fc = "@address", Ic = () => ({
                       <input
                         type="checkbox"
                         .checked=${r === null}
-                        @change=${(e) => this._setDay(n, e.target.checked ? null : { ...Vc })}
+                        @change=${(e) => this._setDay(n, e.target.checked ? null : { ...fl })}
                       />
                       ${x("common.no_limit")}
                     </label>
@@ -21323,7 +21747,7 @@ var Fc = "@address", Ic = () => ({
     `;
 	}
 	_renderAccent(e) {
-		let t = kc(e.pet_kind, ""), n = Oc(e.accent) ? e.accent.toLowerCase() : "", r = (e) => this._set({ accent: e });
+		let t = el(e.pet_kind, ""), n = $c(e.accent) ? e.accent.toLowerCase() : "", r = (e) => this._set({ accent: e });
 		return m`<div class="field">
       <label id="accent-label">${x("settings.accent_colour")}</label>
       <div class="swatches" role="group" aria-labelledby="accent-label">
@@ -21337,7 +21761,7 @@ var Fc = "@address", Ic = () => ({
         >
           ${x("settings.pets_colour")}
         </button>
-        ${Ec().map((e) => m`<button
+        ${Zc().map((e) => m`<button
             type="button"
             class="acc dot ${n === e.hex ? "on" : ""}"
             style="--sw:${e.hex}"
@@ -21551,14 +21975,14 @@ var Fc = "@address", Ic = () => ({
 	_summary(e, t) {
 		let n = (e) => J(this.hass, e);
 		switch (e) {
-			case "phone": return t.phones.length ? t.phones.map((e) => `${X(e.service)}: ${Io()[e.level] ?? e.level}`) : [x("settings.no_phone_set_up_yet")];
-			case "lights": return t.lights.length ? t.lights.map((e) => `${n(e.entity_id)}: ${Wo(e)}`) : [x("settings.no_reminder_lights_yet")];
-			case "speakers": return t.speakers.length ? t.speakers.map((e) => `${n(e.entity_id)}: ${Uo(e)}`) : [x("settings.no_speakers_yet")];
+			case "phone": return t.phones.length ? t.phones.map((e) => `${X(e.service)}: ${ss()[e.level] ?? e.level}`) : [x("settings.no_phone_set_up_yet")];
+			case "lights": return t.lights.length ? t.lights.map((e) => `${n(e.entity_id)}: ${hs(e)}`) : [x("settings.no_reminder_lights_yet")];
+			case "speakers": return t.speakers.length ? t.speakers.map((e) => `${n(e.entity_id)}: ${ms(e)}`) : [x("settings.no_speakers_yet")];
 			case "alarms": return t.alarm_devices.length ? t.alarm_devices.map((e) => x("settings.on_for_s", {
 				name: n(e.entity_id),
 				seconds: e.seconds
 			})) : [x("settings.no_alarm_devices_yet")];
-			case "quiet": return [Ho(t.quiet_hours)];
+			case "quiet": return [ps(t.quiet_hours)];
 			case "timing": return [
 				x("settings.snooze_minutes", { snooze_minutes: t.snooze_minutes }),
 				x("settings.still_on_it_after_minutes", { value: t.check_in_minutes ?? 30 }),
@@ -21567,7 +21991,7 @@ var Fc = "@address", Ic = () => ({
 			case "ladders": {
 				let e = t.ladders ?? [];
 				return [
-					x("settings.new_chores", { style: Vo(t.default_style, e) }),
+					x("settings.new_chores", { style: fs(t.default_style, e) }),
 					...e.map((e) => x("settings.ladder_nudges", {
 						name: Z(e),
 						count: e.rungs.length
@@ -21590,8 +22014,8 @@ var Fc = "@address", Ic = () => ({
 			case "presence": return [t.presence_entity ? n(t.presence_entity) : x("settings.not_set_boopli_assumes_you_are")];
 			case "pet": return [x("settings.the", {
 				pet_name: t.pet_name,
-				value: za(t.pet_kind).label
-			}), Oc(t.accent) ? x("settings.accent_colour_2", { value: t.accent.toLowerCase() }) : x("settings.accent_colour_your_pets_own")];
+				value: uo(t.pet_kind).label
+			}), $c(t.accent) ? x("settings.accent_colour_2", { value: t.accent.toLowerCase() }) : x("settings.accent_colour_your_pets_own")];
 			case "backup": return [x("settings.save_your_whole_setup_to_one")];
 			case "language":
 			case "access": return [];
@@ -21599,7 +22023,7 @@ var Fc = "@address", Ic = () => ({
 		}
 	}
 	_renderLanguageCard() {
-		let e = Ic().language, t = mt(), n = [...yt(), ct], r = new URLSearchParams(location.search).get("lang") ?? "", i = r ? Fc : t;
+		let e = sl().language, t = mt(), n = [...yt(), ct], r = new URLSearchParams(location.search).get("lang") ?? "", i = r ? ol : t;
 		return m`<section id="card-language" class="card area">
       <div class="card-head">
         <span class="card-icon">${D(e.icon)}</span>
@@ -21612,7 +22036,7 @@ var Fc = "@address", Ic = () => ({
           .value=${i}
           @change=${(e) => {
 			let t = e.target, n = t.value;
-			if (n === Fc) return;
+			if (n === ol) return;
 			if (this.renderRoot.querySelector("boopli-away")?.editing) {
 				t.value = i, this._languageNote = x("settings.language_save_first");
 				return;
@@ -21625,7 +22049,7 @@ var Fc = "@address", Ic = () => ({
 			r.searchParams.delete("lang"), history.replaceState(null, "", r), location.reload();
 		}}
         >
-          ${r ? m`<option value=${Fc} selected>${x("settings.language_from_address", { code: r })}</option>` : _}
+          ${r ? m`<option value=${ol} selected>${x("settings.language_from_address", { code: r })}</option>` : _}
           <option value="" ?selected=${i === ""}>${x("settings.language_same_as_home_assistant")}</option>
           ${n.map((e) => m`<option value=${e} ?selected=${i === e}>${xt(e)}</option>`)}
         </select>
@@ -21637,7 +22061,7 @@ var Fc = "@address", Ic = () => ({
 		return e === "backup" || e === "access" ? q(this.snapshot).admin : !0;
 	}
 	_renderAccessCard() {
-		let e = Ic().access, t = q(this.snapshot).level, n = [
+		let e = sl().access, t = q(this.snapshot).level, n = [
 			{
 				value: 1,
 				label: x("settings.access_use"),
@@ -21685,7 +22109,7 @@ var Fc = "@address", Ic = () => ({
                     <input
                       type="radio"
                       name="access"
-                      .checked=${zs(t === e.value)}
+                      .checked=${uc(t === e.value)}
                       ?disabled=${this._accessBusy}
                       @change=${() => void this._setAccess(e.value)}
                     />
@@ -21713,7 +22137,7 @@ var Fc = "@address", Ic = () => ({
 	_card(e, t) {
 		if (e === "language") return this._renderLanguageCard();
 		if (e === "access") return this._renderAccessCard();
-		let n = Ic()[e], r = this._changed(...n.keys);
+		let n = sl()[e], r = this._changed(...n.keys);
 		return m`<section id="card-${e}" class="card area ${e === "pet" ? "accented" : ""} ${r ? "changed" : ""} ${this._flash === e ? "flash" : ""}">
       <div class="card-head">
         <span class="card-icon">${D(n.icon)}</span>
@@ -21723,7 +22147,7 @@ var Fc = "@address", Ic = () => ({
         </h3>
       </div>
       <div class="summary">
-        ${this._summary(e, t).map((n) => m`<div class=${this._dimLines().includes(n) ? "muted" : ""}>${e === "pet" && Oc(t.accent) && n === this._summary(e, t)[1] ? m`<span class="accent-dot"></span>` : _}${n}</div>`)}
+        ${this._summary(e, t).map((n) => m`<div class=${this._dimLines().includes(n) ? "muted" : ""}>${e === "pet" && $c(t.accent) && n === this._summary(e, t)[1] ? m`<span class="accent-dot"></span>` : _}${n}</div>`)}
       </div>
       <div class="buttons">
         ${e === "backup" ? m`<button type="button" class="textlink" aria-label=${x("common.export_a_backup")} @click=${() => this._backup = "export"}>${x("settings.export")}</button>
@@ -21780,7 +22204,7 @@ var Fc = "@address", Ic = () => ({
 		}
 	}
 	_renderModal(e) {
-		let t = this._modal ? Ic()[this._modal] : null;
+		let t = this._modal ? sl()[this._modal] : null;
 		return m`<dialog
       aria-labelledby="win-title"
       @cancel=${(e) => {
@@ -21818,12 +22242,12 @@ var Fc = "@address", Ic = () => ({
 	}
 	_renderSaveBar() {
 		if (!this._isDirty()) return _;
-		let e = Rc.filter((e) => this._changed(...Ic()[e].keys));
+		let e = ll.filter((e) => this._changed(...sl()[e].keys));
 		return m`${this._error && !this._modal ? m`<div class="error" role="alert">${this._error}</div>` : _}
       <div class="savebar" role="status">
         <div class="where">
           <b aria-hidden="true">●</b> ${x("settings.unsaved_changes_in")}
-          ${e.map((e) => m`<button type="button" class="chip where-chip" @click=${() => this._show(e)}>${Ic()[e].title}</button>`)}
+          ${e.map((e) => m`<button type="button" class="chip where-chip" @click=${() => this._show(e)}>${sl()[e].title}</button>`)}
         </div>
         <span class="spacer"></span>
         <button class="primary" ?disabled=${this._busy} @click=${() => this._save()}>${x("common.save")}</button>
@@ -21836,7 +22260,7 @@ var Fc = "@address", Ic = () => ({
       <section class="card away-card ${this.snapshot?.away?.active ? "on" : ""}">
         <boopli-away .hass=${this.hass} .snapshot=${this.snapshot}></boopli-away>
       </section>
-      ${Lc().map((t) => m`<h2 class="group">${t.title}</h2>
+      ${cl().map((t) => m`<h2 class="group">${t.title}</h2>
           <div class="cards">${t.areas.filter((e) => this._shown(e)).map((t) => this._card(t, e))}</div>`)}
       <p class="muted small">
         ${x("settings.want_to_do_all_of_it")}
@@ -22355,13 +22779,13 @@ var Fc = "@address", Ic = () => ({
     `];
 	}
 };
-customElements.define("boopli-settings", Hc);
+customElements.define("boopli-settings", pl);
 // src/boopli-home.ts
-var Uc = 2e3;
-function Wc() {
+var ml = 2e3;
+function hl() {
 	return `r${Math.random().toString(36).slice(2, 10)}`;
 }
-var Gc = class extends v {
+var gl = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -22433,7 +22857,7 @@ var Gc = class extends v {
 		e && this._draft && (this._draft = {
 			...this._draft,
 			rooms: [...this._draft.rooms, {
-				id: Wc(),
+				id: hl(),
 				name: e,
 				area_id: "",
 				notes: "",
@@ -22508,7 +22932,7 @@ var Gc = class extends v {
 		this._patchTool({ working: !0 });
 		try {
 			let t = [];
-			for (let r of Array.from(e).slice(0, n)) t.push(await vs(r));
+			for (let r of Array.from(e).slice(0, n)) t.push(await Us(r));
 			let i = this._tool;
 			if (i?.kind !== "photos" || i.roomId !== r) return;
 			this._patchTool({ photos: [...i.photos, ...t] }), e.length > n && (this._error = x("home.up_to_photos_per_room_the", { max_photos: 4 }));
@@ -22631,12 +23055,12 @@ var Gc = class extends v {
 		if (e?.kind !== "flat" || !this._draft) return;
 		let t = [...this._draft.rooms], n = 0;
 		for (let r of e.items) {
-			let e = r.notes.trim().slice(0, Uc);
+			let e = r.notes.trim().slice(0, ml);
 			r.on && e && (n += 1, r.id && t.some((e) => e.id === r.id) ? t = t.map((t) => t.id === r.id ? {
 				...t,
 				notes: e
 			} : t) : t.push({
-				id: Wc(),
+				id: hl(),
 				name: r.name,
 				area_id: "",
 				notes: e,
@@ -22725,7 +23149,7 @@ var Gc = class extends v {
 	}
 	_acceptNotes() {
 		let e = this._iv;
-		e && (this._patchRoom(e.roomId, { notes: e.result.trim().slice(0, Uc) }), this._iv = null);
+		e && (this._patchRoom(e.roomId, { notes: e.result.trim().slice(0, ml) }), this._iv = null);
 	}
 	_renderQuestion(e, t, n) {
 		let r = n.picked[t] ?? [];
@@ -22767,6 +23191,7 @@ var Gc = class extends v {
       ${e.phase === "working" ? m`<boopli-wait
             .label=${e.via === "claude" ? x("common.asking_claude_this_takes_a_little") : e.answers.length ? x("home.writing_the_notes") : x("common.thinking")}
             .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
+            .placed=${this.snapshot?.pet?.placed}
             .max=${Pn(this.snapshot, e.via)}
             @stop-waiting=${() => this._stopWaiting()}
           ></boopli-wait>` : _}
@@ -22831,6 +23256,7 @@ var Gc = class extends v {
       ${e.sending ? m`<boopli-wait
             .label=${e.via === "claude" ? x("common.claude_is_looking_at_your_photos") : x("common.the_ai_is_looking_at_your")}
             .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
+            .placed=${this.snapshot?.pet?.placed}
             .max=${Pn(this.snapshot, e.via)}
             @stop-waiting=${() => this._stopWaiting()}
           ></boopli-wait>` : m`
@@ -22988,7 +23414,7 @@ var Gc = class extends v {
         id="n-${e.id}"
         class="notes"
         rows="5"
-        maxlength=${Uc}
+        maxlength=${ml}
         placeholder=${x("home.for_example_dishwasher_is_under_the")}
         .value=${e.notes}
         @input=${(t) => this._patchRoom(e.id, { notes: t.target.value })}
@@ -23417,15 +23843,15 @@ var Gc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-home", Gc);
+customElements.define("boopli-home", gl);
 // src/boopli-badges.ts
-var Kc = {
+var _l = {
 	steps: "#4f9cf0",
 	chores: "#2fc4a4",
 	meals: "#f2a03d",
 	streak: "#f0614a",
 	level: "#a46bf0"
-}, qc = "#e0a84a", Jc = class extends v {
+}, vl = "#e0a84a", yl = class extends v {
 	static {
 		this.properties = { snapshot: { attribute: !1 } };
 	}
@@ -23434,7 +23860,7 @@ var Kc = {
 		return m`<li class="medal-box ${t ? "got" : ""} ${n ? "next" : ""}" title=${a}>
       <span
         class="medal t-${e}"
-        style=${t ? `background:${no[e]}` : ""}
+        style=${t ? `background:${Oo[e]}` : ""}
         role="img"
         aria-label=${`${a}${t ? `, ${x("badges.earned")}` : ""}`}
         >${D(i)}</span
@@ -23445,7 +23871,7 @@ var Kc = {
 	render() {
 		let e = this.snapshot?.pet, t = e?.badges;
 		if (!e || !t) return m`<p class="muted">${x("common.loading")}</p>`;
-		let n = new Set(e.achievements ?? []), r = t.singles.filter((e) => n.has(e.id) || e.id !== "egg"), i = t.series.reduce((e, t) => e + t.targets.length, 0) + r.length, a = t.series.reduce((e, t) => e + t.targets.filter((e, r) => n.has(`${t.id}_${eo[r]}`)).length, 0) + r.filter((e) => n.has(e.id)).length;
+		let n = new Set(e.achievements ?? []), r = t.singles.filter((e) => n.has(e.id) || e.id !== "egg"), i = t.series.reduce((e, t) => e + t.targets.length, 0) + r.length, a = t.series.reduce((e, t) => e + t.targets.filter((e, r) => n.has(`${t.id}_${Eo[r]}`)).length, 0) + r.filter((e) => n.has(e.id)).length;
 		return m`
       <h2>${x("badges.title")}</h2>
       <p class="intro muted">${x("badges.intro")}</p>
@@ -23465,8 +23891,8 @@ var Kc = {
       </section>
       <div class="series">
         ${t.series.map((e) => {
-			let r = t.counts[e.stat] ?? 0, i = (t) => n.has(`${e.id}_${eo[t]}`), a = e.targets.findIndex((e, t) => !i(t)), o = a === -1 ? void 0 : e.targets[a], s = e.targets.filter((e, t) => i(t)).length, c = s > 0 ? eo[Math.max(...e.targets.map((e, t) => i(t) ? t : -1))] : "", l = a > 0 ? e.targets[a - 1] : 0, u = o === void 0 ? 100 : Math.max(0, Math.min(100, (r - l) / (o - l) * 100)), d = co(e.id), f = a === -1 ? to.legendary : to[eo[a]];
-			return m`<section class="card top-${c}" style=${`--hue:${Kc[e.id] ?? qc}`}>
+			let r = t.counts[e.stat] ?? 0, i = (t) => n.has(`${e.id}_${Eo[t]}`), a = e.targets.findIndex((e, t) => !i(t)), o = a === -1 ? void 0 : e.targets[a], s = e.targets.filter((e, t) => i(t)).length, c = s > 0 ? Eo[Math.max(...e.targets.map((e, t) => i(t) ? t : -1))] : "", l = a > 0 ? e.targets[a - 1] : 0, u = o === void 0 ? 100 : Math.max(0, Math.min(100, (r - l) / (o - l) * 100)), d = Po(e.id), f = a === -1 ? Do.legendary : Do[Eo[a]];
+			return m`<section class="card top-${c}" style=${`--hue:${_l[e.id] ?? vl}`}>
             <span class="mark" aria-hidden="true">${D(d)}</span>
             <div class="head">
               <span class="seal" aria-hidden="true">${D(d)}</span>
@@ -23477,7 +23903,7 @@ var Kc = {
               <span class="count">${r}</span>
             </div>
             <ul class="medals">
-              ${e.targets.map((e, t) => this._medal(eo[t], i(t), t === a, e, d))}
+              ${e.targets.map((e, t) => this._medal(Eo[t], i(t), t === a, e, d))}
             </ul>
             <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(u)} aria-label=${x(`news.series_${e.id}`)}>
               <div class="fill" style=${`width:${u}%;background:${f}`}></div>
@@ -23499,8 +23925,8 @@ var Kc = {
       <ul class="singles">
         ${r.map((e) => {
 			let t = n.has(e.id);
-			return m`<li class=${t ? "got" : ""} style=${`--hue:${qc}`}>
-            <span class="medal small" style=${t ? `background:${no.legendary}` : ""} aria-hidden="true">${D(co(e.id))}</span>
+			return m`<li class=${t ? "got" : ""} style=${`--hue:${vl}`}>
+            <span class="medal small" style=${t ? `background:${Oo.legendary}` : ""} aria-hidden="true">${D(Po(e.id))}</span>
             <span>${x(t ? `news.single_${e.id}` : `badges.hint_${e.id}`)}</span>
           </li>`;
 		})}
@@ -23871,7 +24297,7 @@ var Kc = {
     `];
 	}
 };
-customElements.define("boopli-badges", Jc);
+customElements.define("boopli-badges", yl);
 // src/wall-tile.ts
 var Q = class extends v {
 	static {
@@ -23981,14 +24407,14 @@ var Q = class extends v {
     color: var(--error-color, #db4437);
     font-size: clamp(12px, 3.2cqw, 18px);
   }
-`, Yc = class extends Q {
+`, bl = class extends Q {
 	render() {
-		let e = this.snapshot?.time_zone, t = new Date(this.nowMs || Date.now()), n = new Intl.DateTimeFormat(A(), {
+		let e = this.snapshot?.time_zone, t = new Date(this.nowMs || Date.now()), n = new Intl.DateTimeFormat(Bn(), {
 			timeZone: e,
 			hour: "2-digit",
 			minute: "2-digit",
 			hour12: this.text("format", "24h") === "12h"
-		}).format(t), r = new Intl.DateTimeFormat(A(), {
+		}).format(t), r = new Intl.DateTimeFormat(Bn(), {
 			timeZone: e,
 			weekday: "long",
 			day: "numeric",
@@ -24005,9 +24431,9 @@ var Q = class extends v {
 		this.styles = [$, o``];
 	}
 };
-customElements.define("wall-tile-clock", Yc);
+customElements.define("wall-tile-clock", bl);
 // src/wall-tile-pet.ts
-var Xc = class extends Q {
+var xl = class extends Q {
 	render() {
 		let e = this.snapshot?.pet;
 		if (!e) return m`<div class="center muted normal">${x("common.loading")}</div>`;
@@ -24049,9 +24475,9 @@ var Xc = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-pet", Xc);
+customElements.define("wall-tile-pet", xl);
 // src/wall-tile-due.ts
-var Zc = class extends Q {
+var Sl = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -24076,7 +24502,7 @@ var Zc = class extends Q {
 	}
 	render() {
 		if (!this.snapshot) return m`<div class="center muted normal">${x("common.loading")}</div>`;
-		let e = Zn(this.snapshot, this.nowMs).now;
+		let e = $n(this.snapshot, this.nowMs).now;
 		if (!e) return m`<div class="center"><div><div class="big">${x("wall_tile_due.all_clear")}</div><div class="normal muted">${x("wall_tile_due.nothing_is_due_right_now")}</div></div></div>`;
 		let { run: t, step: n } = e, r = !!n.on_it_until;
 		return m`<div class="due">
@@ -24145,12 +24571,12 @@ var Zc = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-due-now", Zc);
+customElements.define("wall-tile-due-now", Sl);
 // src/wall-tile-next.ts
-var Qc = class extends Q {
+var Cl = class extends Q {
 	render() {
 		if (!this.snapshot) return m`<div class="center muted normal">${x("common.loading")}</div>`;
-		let e = this.snapshot.time_zone, t = Zn(this.snapshot, this.nowMs), n = [
+		let e = this.snapshot.time_zone, t = $n(this.snapshot, this.nowMs), n = [
 			...t.ready.flatMap((e) => e.steps.map((t) => ({
 				title: `${e.run.chore_name}: ${t.title}`,
 				when: x("common.ready_now_hint")
@@ -24161,11 +24587,11 @@ var Qc = class extends Q {
 			}))),
 			...t.dueToday.map((t) => ({
 				title: t.chore.name,
-				when: x("wall_tile_next.at_time", { time: k(t.at, e) })
+				when: x("wall_tile_next.at_time", { time: Ln(t.at, e) })
 			})),
 			...t.upcoming.map((t) => ({
 				title: t.chore.name,
-				when: zn(t.at, this.nowMs, e)
+				when: Vn(t.at, this.nowMs, e)
 			}))
 		].slice(0, this.num("count", 3));
 		return m`<div class="label">${x("wall_tile_next.coming_up")}</div>
@@ -24190,9 +24616,9 @@ var Qc = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-coming-up", Qc);
+customElements.define("wall-tile-coming-up", Cl);
 // src/wall-tile-entity.ts
-var $c = {
+var wl = {
 	light: ["homeassistant", "toggle"],
 	switch: ["homeassistant", "toggle"],
 	input_boolean: ["homeassistant", "toggle"],
@@ -24204,7 +24630,7 @@ var $c = {
 	scene: ["scene", "turn_on"],
 	button: ["button", "press"],
 	input_button: ["input_button", "press"]
-}, el = {
+}, Tl = {
 	light: "lightbulb-outline",
 	switch: "power-plug-outline",
 	input_boolean: "toggle-switch-outline",
@@ -24219,9 +24645,9 @@ var $c = {
 	button: "gesture-tap-button",
 	person: "account-outline",
 	media_player: "speaker"
-}, tl = class extends Q {
+}, El = class extends Q {
 	_tap() {
-		let e = this.text("entity_id"), t = $c[e.split(".")[0]];
+		let e = this.text("entity_id"), t = wl[e.split(".")[0]];
 		if (this.preview || !this.hass?.callService || !t || this.text("tap", "toggle") !== "toggle") return;
 		let [n, r] = t;
 		this.hass.callService(n, r, { entity_id: e });
@@ -24229,7 +24655,7 @@ var $c = {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_entity.pick_an_entity_in_the_board")}</div>`;
-		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = $c[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D(el[n] ?? "shape-outline")}</div>
+		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = wl[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D(Tl[n] ?? "shape-outline")}</div>
       <div>
         <div class="label">${r}</div>
         <div class="big">${t ? `${t.state}${i}` : x("wall_tile_entity.not_found")}</div>
@@ -24276,9 +24702,9 @@ var $c = {
     `];
 	}
 };
-customElements.define("wall-tile-entity", tl);
+customElements.define("wall-tile-entity", El);
 // src/wall-tile-weather.ts
-var nl = {
+var Dl = {
 	"clear-night": "weather-night",
 	cloudy: "weather-cloudy",
 	exceptional: "alert-outline",
@@ -24294,7 +24720,7 @@ var nl = {
 	sunny: "weather-sunny",
 	windy: "weather-windy",
 	"windy-variant": "weather-windy-variant"
-}, rl = class extends Q {
+}, Ol = class extends Q {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_weather.pick_a_weather_entity_in_the")}</div>`;
@@ -24302,7 +24728,7 @@ var nl = {
 		if (!t) return m`<div class="center muted normal">${x("wall_tile_weather.weather_not_found")}</div>`;
 		let n = t.attributes, r = n.temperature === void 0 ? "" : `${n.temperature}${n.temperature_unit ?? "°"}`, i = n.humidity === void 0 ? "" : x("wall_tile_weather.humidity", { percent: n.humidity });
 		return m`<div class="w">
-      <div class="huge sky">${D(nl[t.state] ?? "thermometer")}</div>
+      <div class="huge sky">${D(Dl[t.state] ?? "thermometer")}</div>
       <div>
         <div class="big">${r}</div>
         <div class="normal">${t.state.replace(/-/g, " ")}</div>
@@ -24331,9 +24757,9 @@ var nl = {
     `];
 	}
 };
-customElements.define("wall-tile-weather", rl);
+customElements.define("wall-tile-weather", Ol);
 // src/wall-tile-calendar.ts
-function il(e, t) {
+function kl(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
@@ -24348,7 +24774,7 @@ function il(e, t) {
 		time: `${n.hour}:${n.minute}`
 	};
 }
-var al = 6e5, ol = 7, sl = class extends Q {
+var Al = 6e5, jl = 7, Ml = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -24360,7 +24786,7 @@ var al = 6e5, ol = 7, sl = class extends Q {
 		super(), this._loadedFor = "", this._seq = 0, this._events = [], this._error = "";
 	}
 	connectedCallback() {
-		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), al);
+		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), Al);
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), window.clearInterval(this._timer);
@@ -24376,7 +24802,7 @@ var al = 6e5, ol = 7, sl = class extends Q {
 		}
 		if (!this.hass?.callApi || !e && this._loadedFor === t) return;
 		this._loadedFor !== t && (this._events = [], this._error = ""), this._loadedFor = t;
-		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + ol * 864e5);
+		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + jl * 864e5);
 		try {
 			let e = await this.hass.callApi("GET", `calendars/${t}?start=${encodeURIComponent(r.toISOString())}&end=${encodeURIComponent(i.toISOString())}`);
 			if (n !== this._seq) return;
@@ -24394,7 +24820,7 @@ var al = 6e5, ol = 7, sl = class extends Q {
 				}
 				let n = Date.parse(e.start.dateTime);
 				if (Number.isNaN(n)) return null;
-				let { day: r } = il(n, a);
+				let { day: r } = kl(n, a);
 				return {
 					title: t,
 					at: n,
@@ -24410,13 +24836,13 @@ var al = 6e5, ol = 7, sl = class extends Q {
 		let t = this.snapshot?.time_zone, n = (e) => {
 			let t = /* @__PURE__ */ new Date(`${e}T12:00:00Z`);
 			return t.setUTCDate(t.getUTCDate() + 1), t.toISOString().slice(0, 10);
-		}, r = il(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(A(), {
+		}, r = kl(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(Bn(), {
 			timeZone: "UTC",
 			weekday: "short",
 			day: "numeric",
 			month: "short"
 		}).format(/* @__PURE__ */ new Date(`${i}T12:00:00Z`));
-		return e.allDay ? a : `${a} ${new Intl.DateTimeFormat(A(), {
+		return e.allDay ? a : `${a} ${new Intl.DateTimeFormat(Bn(), {
 			timeZone: t,
 			hour: "2-digit",
 			minute: "2-digit",
@@ -24425,7 +24851,7 @@ var al = 6e5, ol = 7, sl = class extends Q {
 	}
 	render() {
 		if (!this.text("entity_id")) return m`<div class="center muted normal">${x("wall_tile_calendar.pick_a_calendar_in_the_board")}</div>`;
-		let e = il(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
+		let e = kl(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
 		return m`<div class="label">${x("wall_tile_calendar.calendar")}</div>
       ${this._error ? m`<div class="error">${this._error}</div>` : t.length ? t.map((e) => m`<div class="row normal"><span class="t">${e.title}</span><span class="muted small">${this._when(e)}</span></div>`) : m`<div class="normal muted">${x("wall_tile_calendar.nothing_in_the_next_week")}</div>`}`;
 	}
@@ -24448,9 +24874,9 @@ var al = 6e5, ol = 7, sl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-calendar", sl);
+customElements.define("wall-tile-calendar", Ml);
 // src/wall-tile-camera.ts
-var cl = class extends Q {
+var Nl = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -24491,9 +24917,9 @@ var cl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-camera", cl);
+customElements.define("wall-tile-camera", Nl);
 // src/wall-tile-note.ts
-var ll = class extends Q {
+var Pl = class extends Q {
 	render() {
 		let e = this.text("text").trim();
 		return e ? m`<div class="center"><div class=${this.flag("big") ? "big" : "normal"}>${e}</div></div>` : m`<div class="center muted normal">${x("wall_tile_note.write_a_note_in_the_board")}</div>`;
@@ -24502,18 +24928,18 @@ var ll = class extends Q {
 		this.styles = [$, o`.center div { white-space: pre-line; }`];
 	}
 };
-customElements.define("wall-tile-note", ll);
+customElements.define("wall-tile-note", Pl);
 // src/wall-layout.ts
-function ul(e, t) {
+function Fl(e, t) {
 	return e.x < t.x + t.w && t.x < e.x + e.w && e.y < t.y + t.h && t.y < e.y + e.h;
 }
-function dl(e) {
+function Il(e) {
 	return e.reduce((e, t) => Math.max(e, t.y + t.h), 0);
 }
-function fl(e) {
+function Ll(e) {
 	return e.reduce((e, t) => Math.max(e, t.x + t.w), 0);
 }
-function pl(e, t, n = "") {
+function Rl(e, t, n = "") {
 	let r = e.map((e) => ({
 		...e,
 		options: e.options
@@ -24522,7 +24948,7 @@ function pl(e, t, n = "") {
 	let o = r.filter((e) => e !== a).sort((e, t) => e.y - t.y || e.x - t.x);
 	for (let e of o) {
 		for (;;) {
-			let t = i.filter((t) => ul(t, e));
+			let t = i.filter((t) => Fl(t, e));
 			if (!t.length) break;
 			e.y = Math.max(...t.map((e) => e.y + e.h));
 		}
@@ -24531,9 +24957,9 @@ function pl(e, t, n = "") {
 	}
 	return r;
 }
-function ml(e, t, n, r, i) {
+function zl(e, t, n, r, i) {
 	r = Math.min(r, t);
-	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => ul({
+	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => Fl({
 		x: n,
 		y: a,
 		w: r,
@@ -24544,7 +24970,7 @@ function ml(e, t, n, r, i) {
 	};
 	return null;
 }
-function hl(e, t) {
+function Bl(e, t) {
 	return t === 2 ? e.map((e) => ({
 		...e,
 		x: e.x * 2,
@@ -24560,7 +24986,7 @@ function hl(e, t) {
 	}));
 }
 // src/wall-tiles.ts
-var gl = () => [
+var Vl = () => [
 	{
 		type: "clock",
 		label: x("wall_tiles.clock"),
@@ -24723,20 +25149,20 @@ var gl = () => [
 			default: !1
 		}]
 	}
-], _l = { due_now: [3, 2] };
-function vl(e) {
-	return gl().find((t) => t.type === e);
+], Hl = { due_now: [3, 2] };
+function Ul(e) {
+	return Vl().find((t) => t.type === e);
 }
-function yl(e, t = [], n = 16, r = 9) {
-	let i = vl(e), a = {};
+function Wl(e, t = [], n = 16, r = 9) {
+	let i = Ul(e), a = {};
 	for (let e of i?.options ?? []) a[e.key] = e.default;
-	let [o, s] = _l[e] ?? [1, 1];
+	let [o, s] = Hl[e] ?? [1, 1];
 	if (n < o || r < s) return null;
 	let c = Math.max(o, Math.min(Math.round((i?.defaultW ?? 2) * n / 16), n)), l = Math.max(s, Math.min(Math.round((i?.defaultH ?? 2) * r / 9), r));
 	for (;;) {
-		let i = ml(t, n, r, c, l);
+		let i = zl(t, n, r, c, l);
 		if (i) return {
-			id: zo(),
+			id: us(),
 			type: e,
 			...i,
 			w: c,
@@ -24747,19 +25173,19 @@ function yl(e, t = [], n = 16, r = 9) {
 		(c >= l ? c > o : l <= s) ? --c : --l;
 	}
 }
-function bl(e = 16, t = 9) {
-	let n = yl("clock", [], e, t), r = yl("due_now", [n], e, t);
+function Gl(e = 16, t = 9) {
+	let n = Wl("clock", [], e, t), r = Wl("due_now", [n], e, t);
 	return r ? [n, r] : [n];
 }
-function xl(e, t) {
+function Kl(e, t) {
 	let n = e ?? [], r = t.trim().toLowerCase();
 	return r && n.find((e) => e.name.toLowerCase() === r || e.id === t) || n[0];
 }
-function Sl(e) {
+function ql(e) {
 	return `${location.origin}${location.pathname}?wall=${encodeURIComponent(e.name)}`;
 }
 // src/boopli-wizard.ts
-var Cl = {
+var Jl = {
 	first: [
 		"welcome",
 		"phone",
@@ -24808,13 +25234,13 @@ var Cl = {
 	],
 	ladders: ["lad_start", "done"],
 	wall: ["wall_start", "done"]
-}, wl = [
+}, Yl = [
 	"spk_pick",
 	"spk_ding",
 	"spk_speech",
 	"spk_alarm",
 	"alarm_devices"
-], Tl = () => ({
+], Xl = () => ({
 	first: x("wizard.first_setup"),
 	phone: x("wizard.phone_setup"),
 	quiet: x("wizard.quiet_hours_setup"),
@@ -24827,7 +25253,7 @@ var Cl = {
 	ai: x("wizard.ai_help_setup"),
 	ladders: x("common.nudge_it_your_way"),
 	wall: x("common.wall_board")
-}), El = 10, Dl = 30, Ol = () => ({
+}), Zl = 10, Ql = 30, $l = () => ({
 	welcome: x("wizard.welcome"),
 	phone: x("wizard.your_phone"),
 	phone_detail: x("wizard.phone_details"),
@@ -24859,16 +25285,16 @@ var Cl = {
 	lad_delete: x("wizard.delete_a_ladder"),
 	wall_start: x("wizard.which_board"),
 	done: x("common.all_set")
-}), kl = [
+}), eu = [
 	"phone_detail",
 	"lights_detail",
 	"spk_when",
 	"alarm_detail"
-], Al = () => [{
+], tu = () => [{
 	value: "quiet",
 	label: x("common.quiet"),
 	text: x("wizard.only_shown_in_boopli_never_nudges")
-}], jl = () => [
+}], nu = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -24885,7 +25311,7 @@ var Cl = {
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], Ml = () => [
+], ru = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -24898,7 +25324,7 @@ var Cl = {
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], Nl = () => [
+], iu = () => [
 	{
 		value: "alexa",
 		label: x("common.alexa_sound")
@@ -24911,7 +25337,7 @@ var Cl = {
 		value: "bundled",
 		label: x("speakers.built_in_sound")
 	}
-], Pl = [
+], au = [
 	0,
 	1,
 	2,
@@ -24919,7 +25345,7 @@ var Cl = {
 	4,
 	5,
 	6
-], Fl = class extends v {
+], ou = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -24955,16 +25381,16 @@ var Cl = {
 	}
 	willUpdate() {
 		if (this._started || !this.snapshot) return;
-		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = Cl[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
+		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = Jl[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
 		let e = this.startAt;
-		if (this._first && wl.includes(e)) {
+		if (this._first && Yl.includes(e)) {
 			let e = this._steps.indexOf("speaker_gate");
-			this._steps.splice(e + 1, 0, ...wl);
+			this._steps.splice(e + 1, 0, ...Yl);
 		}
 		let t = this._steps.indexOf(e);
 		this._index = t >= 0 ? t : 0;
-		let n = As(this.snapshot.chores.map((e) => e.name));
-		this._picked = Ms().filter((e) => !n(e.draft.name)).map((e) => e.label), this.snapshot.settings.speakers.length === 1 && (this._speaker = this.snapshot.settings.speakers[0].entity_id), this._enter();
+		let n = tc(this.snapshot.chores.map((e) => e.name));
+		this._picked = rc().filter((e) => !n(e.draft.name)).map((e) => e.label), this.snapshot.settings.speakers.length === 1 && (this._speaker = this.snapshot.settings.speakers[0].entity_id), this._enter();
 	}
 	_set(e) {
 		this._draft &&= {
@@ -25053,7 +25479,7 @@ var Cl = {
 					...this._steps.slice(this._index + 1)
 				]), this._rungAt(this._nudgesBefore(this._index + 1))), t === "gate" && (this._steps = [
 					...this._steps.slice(0, this._index + 1),
-					...wl,
+					...Yl,
 					...this._steps.slice(this._index + 1)
 				]);
 				let n = Math.max(0, Math.min(this._index + e, this._steps.length - 1));
@@ -25091,7 +25517,7 @@ var Cl = {
 			this._busy = !0, this._error = "";
 			try {
 				if (await kt(this.hass, this._draft), this._first) {
-					for (let e of Ms().filter((e) => this._picked.includes(e.label))) await tn(this.hass, {
+					for (let e of rc().filter((e) => this._picked.includes(e.label))) await tn(this.hass, {
 						...e.draft,
 						repeat: {
 							type: "none",
@@ -25144,15 +25570,15 @@ var Cl = {
 		}
 		let n = this._boardName.trim();
 		if (!n) throw Error(x("wizard.give_the_new_board_a_name"));
-		if (t.length >= El) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: El }));
+		if (t.length >= Zl) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: Zl }));
 		if (t.some((e) => e.name.toLowerCase() === n.toLowerCase())) throw Error(x("wizard.there_is_already_a_board_called", { name: n }));
 		let r = {
-			id: zo(),
+			id: us(),
 			name: n,
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: bl(16, 9)
+			tiles: Gl(16, 9)
 		};
 		this._boardId = r.id, this._boardPick = r.id, this._set({ boards: [...t, r] });
 	}
@@ -25188,7 +25614,7 @@ var Cl = {
 				];
 				return;
 			}
-			if (e.length >= Dl) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Dl }));
+			if (e.length >= Ql) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Ql }));
 			this._ladderId = "", this._ladderName = "", this._steps = [
 				"lad_start",
 				"lad_name",
@@ -25251,8 +25677,8 @@ var Cl = {
 			}));
 			return;
 		}
-		if ((e.ladders ?? []).length >= Dl) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Dl }));
-		let n = zo();
+		if ((e.ladders ?? []).length >= Ql) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Ql }));
+		let n = us();
 		this._ladderId = n, this._createdId = n, this._set({ ladders: [...e.ladders ?? [], {
 			id: n,
 			name: t,
@@ -25278,7 +25704,7 @@ var Cl = {
 		}));
 	}
 	_title(e, t) {
-		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : Ol()[e];
+		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : $l()[e];
 	}
 	_renderLadStart(e) {
 		let t = e.ladders ?? [], n = t.length === 0, r = t.filter((e) => !e.id.startsWith("standard_")), i = (e, t, n, r = !1) => m`<label class="inline option">
@@ -25292,7 +25718,7 @@ var Cl = {
       <span><b>${t}</b> <span class="muted small">${n}</span></span>
     </label>`;
 		return m`
-      ${i("create", x("wizard.create_a_ladder"), t.length >= Dl ? x("wizard.you_have_ladders_the_most", { max_ladders: Dl }) : x("wizard.a_new_list_of_nudges"), t.length >= Dl)}
+      ${i("create", x("wizard.create_a_ladder"), t.length >= Ql ? x("wizard.you_have_ladders_the_most", { max_ladders: Ql }) : x("wizard.a_new_list_of_nudges"), t.length >= Ql)}
       ${i("edit", x("wizard.edit_a_ladder"), x(n ? "wizard.you_have_no_ladders_yet" : "wizard.change_its_name_its_nudges_or"), n)}
       ${i("delete", x("wizard.delete_a_ladder"), r.length === 0 ? x("wizard.only_your_own_ladders_can_be") : x("wizard.remove_one_of_your_own_that"), r.length === 0)}
       ${this._ladderAction !== "create" && !n ? m`<div class="field">
@@ -25407,7 +25833,7 @@ var Cl = {
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(Pl.map((e) => [String(e), { ...ko }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries(au.map((e) => [String(e), { ...es }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -25433,7 +25859,7 @@ var Cl = {
 		let e = this._draft.quiet_hours, t = e.days[0] ?? null;
 		this._set({ quiet_hours: {
 			...e,
-			days: Object.fromEntries(Pl.map((e) => [String(e), t ? { ...t } : null]))
+			days: Object.fromEntries(au.map((e) => [String(e), t ? { ...t } : null]))
 		} });
 	}
 	async _try(e, t) {
@@ -25533,7 +25959,7 @@ var Cl = {
 			level: n.target.value
 		} : e) })}
               >
-                ${jl().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
+                ${nu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
               </select>
             </label>
             <button type="button" @click=${() => this._try(`phone:${t.service}`, () => Zt(this.hass, t))}>${x("wizard.send_a_test")}</button>
@@ -25558,7 +25984,7 @@ var Cl = {
       </label>
       ${t.enabled ? m`
             <div class="days">
-              ${Pl.map((e) => {
+              ${au.map((e) => {
 			let n = t.days[String(e)] ?? null;
 			return m`<div class="dayrow">
                   <span class="dayname">${O()[e]}</span>
@@ -25566,7 +25992,7 @@ var Cl = {
                     <input
                       type="checkbox"
                       .checked=${n === null}
-                      @change=${(t) => this._setDay(e, t.target.checked ? null : { ...ko })}
+                      @change=${(t) => this._setDay(e, t.target.checked ? null : { ...es })}
                     />
                     ${x("common.no_limit")}
                   </label>
@@ -25621,7 +26047,7 @@ var Cl = {
         </div>
       </div>
       <p>${x("wizard.how_should_new_chores_nudge_you")}</p>
-      ${[...Al(), ...(e.ladders ?? []).map((e) => ({
+      ${[...tu(), ...(e.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: Z(e),
 			text: m`
@@ -25653,7 +26079,7 @@ var Cl = {
                     .checked=${!!n}
                     @change=${(n) => {
 				let r = n.target.checked, i = e.lights.filter((e) => e.entity_id !== t);
-				this._set({ lights: r ? [...i, jo(t)] : i });
+				this._set({ lights: r ? [...i, ns(t)] : i });
 			}}
                   />
                   ${this._fn(t)}
@@ -25694,9 +26120,9 @@ var Cl = {
 			} : e) });
 			return m`<div class="choice col">
             <b>${this._fn(t.entity_id)}</b>
-            ${Ro(this.hass, t.entity_id) ? m`<label class="num">
+            ${ls(this.hass, t.entity_id) ? m`<label class="num">
                   ${x("settings.color")}
-                  <input type="color" class="swatch" .value=${Fo(t.color)} @input=${(e) => n({ color: Po(e.target.value) })} />
+                  <input type="color" class="swatch" .value=${os(t.color)} @input=${(e) => n({ color: as(e.target.value) })} />
                 </label>` : m`<span class="muted small">${x("wizard.this_light_only_goes_on_and")}</span>`}
             ${t.mode === "blink" ? m`${this._numField(x("wizard.blink_length_ms"), t.blink_ms, 100, 3e4, (e) => n({ blink_ms: e }), 100)}
                 ${this._numField(x("wizard.number_of_blinks"), t.repeats, 1, 5, (e) => n({ repeats: e }))}
@@ -25732,12 +26158,12 @@ var Cl = {
                   name="speaker"
                   .checked=${this._speaker === t}
                   @change=${() => {
-				this._speaker = t, n || this._set({ speakers: [...e.speakers, Mo(t)] });
+				this._speaker = t, n || this._set({ speakers: [...e.speakers, rs(t)] });
 			}}
                 />
                 <span>
                   ${this._fn(t)}
-                  ${n ? m`<span class="muted small">${S("wizard.set_up", { speaker: Uo(n) })}</span>` : _}
+                  ${n ? m`<span class="muted small">${S("wizard.set_up", { speaker: ms(n) })}</span>` : _}
                 </span>
               </label>`;
 		})}
@@ -25768,10 +26194,10 @@ var Cl = {
 			kind: t.target.value,
 			sound: t.target.value === "bundled" ? e === "cue" ? "ding" : "alarm" : ""
 		})}>
-                ${Nl().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
+                ${iu().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
               </select>
             </label>
-            ${i.kind === "alexa" ? Ws(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
+            ${i.kind === "alexa" ? hc(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
                     ${x("wizard.file_in_the_media_folder_or")}
                     <input .value=${i.sound} @input=${(t) => this._patchSound(e, { sound: t.target.value })} />
                   </label>
@@ -25790,7 +26216,7 @@ var Cl = {
 				...t.speech,
 				...e
 			}
-		})), i = Ao(this.hass, n.route, n.target);
+		})), i = ts(this.hass, n.route, n.target);
 		return m`
       <p>${x("wizard.the_speaker_says_the_step_out")}</p>
       ${m`<div class="fields">
@@ -25816,7 +26242,7 @@ var Cl = {
 			}));
 		}}
               >
-                ${Ml().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
+                ${ru().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
               </select>
             </label>
             <label class="num">
@@ -25865,7 +26291,7 @@ var Cl = {
 		}
 	}
 	_renderAlarmDevices(e) {
-		let t = Y(this.hass, Oo, e.alarm_devices.map((e) => e.entity_id));
+		let t = Y(this.hass, $o, e.alarm_devices.map((e) => e.entity_id));
 		return m`
       <p>
         ${x("wizard.optional_a_siren_switch_or_script")}
@@ -25887,7 +26313,7 @@ var Cl = {
           type="button"
           ?disabled=${!this._addDevice}
           @click=${() => {
-			this._set({ alarm_devices: [...e.alarm_devices, No(this._addDevice)] }), this._addDevice = "";
+			this._set({ alarm_devices: [...e.alarm_devices, is(this._addDevice)] }), this._addDevice = "";
 		}}
         >
           ${x("common.add")}
@@ -25930,13 +26356,13 @@ var Cl = {
     `;
 	}
 	_renderChores() {
-		let e = As((this.snapshot?.chores ?? []).map((e) => e.name));
+		let e = tc((this.snapshot?.chores ?? []).map((e) => e.name));
 		return m`
       <p>
         ${x("wizard.some_chores_to_start_with_untick")}
       </p>
       <div class="list">
-        ${Ms().map((t) => {
+        ${rc().map((t) => {
 			let n = e(t.draft.name);
 			return m`<label class="inline option">
             <input
@@ -26079,13 +26505,13 @@ var Cl = {
 		})));
 	}
 	_renderDone(e) {
-		let t = this._baseline ? _c(this._baseline, e, this.hass) : [], n = Ms().filter((e) => this._picked.includes(e.label)).map((e) => e.draft.name);
+		let t = this._baseline ? Hc(this._baseline, e, this.hass) : [], n = rc().filter((e) => this._picked.includes(e.label)).map((e) => e.draft.name);
 		return this._first && n.length && t.push(x("wizard.chores_added", { join: n.join(", ") })), m`
       <p>${S(this._first ? "wizard.what_changed_before_setup" : "wizard.what_changed_in_setup")}</p>
       ${t.length === 0 ? m`<p class="muted">${x("wizard.nothing_changed")}</p>` : m`<ul>${t.map((e) => m`<li>${e}</li>`)}</ul>`}
       ${this.wizard === "wall" && this._board() ? m`<p>${x("wizard.next_put_the_tiles_where_you")}</p>
             <p><button type="button" class="primary" ?disabled=${this._busy} @click=${() => this._editOnWall()}>${x("wizard.edit_it_on_the_wall")}</button></p>
-            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: Sl(this._board()) })}</p>` : _}
+            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: ql(this._board()) })}</p>` : _}
       <p class="muted small">
         ${x("wizard.everything_can_be_changed_again_in")}
       </p>
@@ -26134,7 +26560,7 @@ var Cl = {
 		return m`
       <div class="shell">
         <nav class="rail" aria-label=${x("common.steps")}>
-          <div class="rail-title">${Tl()[this.wizard]}</div>
+          <div class="rail-title">${Xl()[this.wizard]}</div>
           ${this._steps.map((e, t) => m`<button
               type="button"
               class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}"
@@ -26157,7 +26583,7 @@ var Cl = {
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / this._steps.length * 100}%"></div></div>
           <h2>${this._title(t, this._index)}</h2>
-          ${kl.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
+          ${eu.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -26491,25 +26917,25 @@ var Cl = {
     `];
 	}
 };
-customElements.define("boopli-wizard", Fl);
+customElements.define("boopli-wizard", ou);
 // node_modules/lit-html/static.js
-var Il = Symbol.for(""), Ll = (e) => {
-	if (e?.r === Il) return e?._$litStatic$;
-}, Rl = (e) => ({
+var su = Symbol.for(""), cu = (e) => {
+	if (e?.r === su) return e?._$litStatic$;
+}, lu = (e) => ({
 	_$litStatic$: e,
-	r: Il
-}), zl = /* @__PURE__ */ new Map(), Bl = ((e) => (t, ...n) => {
+	r: su
+}), uu = /* @__PURE__ */ new Map(), du = ((e) => (t, ...n) => {
 	let r = n.length, i, a, o = [], s = [], c, l = 0, u = !1;
 	for (; l < r;) {
-		for (c = t[l]; l < r && (a = n[l], (i = Ll(a)) !== void 0);) c += i + t[++l], u = !0;
+		for (c = t[l]; l < r && (a = n[l], (i = cu(a)) !== void 0);) c += i + t[++l], u = !0;
 		l !== r && s.push(a), o.push(c), l++;
 	}
 	if (l === r && o.push(t[r]), u) {
 		let e = o.join("$$lit$$");
-		(t = zl.get(e)) === void 0 && (o.raw = o, zl.set(e, t = o)), n = s;
+		(t = uu.get(e)) === void 0 && (o.raw = o, uu.set(e, t = o)), n = s;
 	}
 	return e(t, ...n);
-})(m), Vl = 3e4, Hl = class extends v {
+})(m), fu = 3e4, pu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -26532,7 +26958,7 @@ var Il = Symbol.for(""), Ll = (e) => {
 		super(), this._onVisible = () => {
 			document.visibilityState === "visible" && this._keepAwake();
 		}, this._wake = () => {
-			this._awakeUntil = Date.now() + Vl, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
+			this._awakeUntil = Date.now() + fu, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
 		}, this._down = (e) => {
 			if (!this.pickable || e.button > 0 || this._drag) return;
 			let t = e.target, n = t.dataset?.id, r = this._board();
@@ -26568,7 +26994,7 @@ var Il = Symbol.for(""), Ll = (e) => {
 				...i,
 				w: Math.max(1, Math.min(r.cx - i.x + 1, r.cols - i.x)),
 				h: Math.max(1, Math.min(r.cy - i.y + 1, r.rows - i.y))
-			}, o = pl(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
+			}, o = Rl(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
 			o && (this._live = o);
 		}, this._up = (e) => {
 			let t = this._drag;
@@ -26611,7 +27037,7 @@ var Il = Symbol.for(""), Ll = (e) => {
 		} catch {}
 	}
 	_board() {
-		return this.board ?? xl(this.snapshot?.settings?.boards, this.boardName);
+		return this.board ?? Kl(this.snapshot?.settings?.boards, this.boardName);
 	}
 	render() {
 		let e = this._board();
@@ -26620,23 +27046,23 @@ var Il = Symbol.for(""), Ll = (e) => {
 			bubbles: !0,
 			composed: !0
 		}))}>✕</button></div>`}`;
-		let t = this.snapshot.time_zone, n = !this.preview && !!Zn(this.snapshot, this.nowMs).now, r = !this.preview && e.night !== "off" && er(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t) && !n && Date.now() >= this._awakeUntil, i = !this.preview && this.hass?.connected === !1, a = !this.preview && this.snapshot.away_now ? this.snapshot.away : null, o = this.preview ? null : nr(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t), s = r && e.night === "black", c = o && !r && e.night !== "off" ? x(n ? "wall.awake_because_a_step_is_due" : "wall.awake_for_a_moment_after_a_tap") : "";
+		let t = this.snapshot.time_zone, n = !this.preview && !!$n(this.snapshot, this.nowMs).now, r = !this.preview && e.night !== "off" && nr(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t) && !n && Date.now() >= this._awakeUntil, i = !this.preview && this.hass?.connected === !1, a = !this.preview && this.snapshot.away_now ? this.snapshot.away : null, o = this.preview ? null : ir(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t), s = r && e.night === "black", c = o && !r && e.night !== "off" ? x(n ? "wall.awake_because_a_step_is_due" : "wall.awake_for_a_moment_after_a_tap") : "";
 		return m`<div class="wall ${r ? `night-${e.night}` : ""}" @pointerdown=${this._wake}>
-      ${a ? m`<div class="away" role="status">${D("bag-suitcase")} <b>${x("wall.away_mode_is_on")}</b> <span>${Yn(a, this.nowMs, t, !0)}</span></div>` : _}
-      ${o && !s ? m`<div class="quiet" role="status">${D("weather-night")} <b>${rr(o)}</b>${c ? m` <span>${c}</span>` : _}</div>` : _}
+      ${a ? m`<div class="away" role="status">${D("bag-suitcase")} <b>${x("wall.away_mode_is_on")}</b> <span>${Zn(a, this.nowMs, t, !0)}</span></div>` : _}
+      ${o && !s ? m`<div class="quiet" role="status">${D("weather-night")} <b>${ar(o)}</b>${c ? m` <span>${c}</span>` : _}</div>` : _}
       <div class="stage">
       <div class="grid" style="--cols:${e.columns};--rows:${e.rows}" @pointerdown=${this._down} @pointermove=${this._move} @pointerup=${this._up} @pointercancel=${this._cancel}>
         ${this.pickable ? this._ghosts(e) : _}
-        ${(this._live ?? e.tiles).filter((e) => !!vl(e.type)).map((e) => m`<div
+        ${(this._live ?? e.tiles).filter((e) => !!Ul(e.type)).map((e) => m`<div
               class="cell ${this.selectedId === e.id ? "selected" : ""} ${this._drag?.id === e.id ? "dragging" : ""}"
               style="--x:${e.x};--y:${e.y};--w:${e.w};--h:${e.h}"
-            >${Bl`<${Rl(`wall-tile-${e.type.replace(/_/g, "-")}`)}
+            >${du`<${lu(`wall-tile-${e.type.replace(/_/g, "-")}`)}
               .hass=${this.hass}
               .snapshot=${this.snapshot}
               .nowMs=${this.nowMs}
               .options=${e.options}
               .preview=${this.preview}
-            ></${Rl(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
+            ></${lu(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
                   <span class="handle" data-id=${e.id} data-resize title=${x("wall.drag_to_resize")}></span>
                   <button type="button" class="del" aria-label=${x("wall.remove_this_tile")} title=${x("wall.remove_this_tile")} @click=${() => this.dispatchEvent(new CustomEvent("tile-remove", {
 			detail: e.id,
@@ -26645,7 +27071,7 @@ var Il = Symbol.for(""), Ll = (e) => {
 		}))}>✕</button>` : _}</div>`)}
       </div>
       </div>
-      ${s ? m`<div class="black"><div>${this._time(t)}</div>${o ? m`<small>${rr(o)}</small>` : _}</div>` : _}
+      ${s ? m`<div class="black"><div>${this._time(t)}</div>${o ? m`<small>${ar(o)}</small>` : _}</div>` : _}
       ${i ? m`<div class="down" role="status">${x("wall.reconnecting_to_home_assistant")}</div>` : _}
       ${this.preview ? _ : m`<div class="controls">
             ${this.canEdit ? m`<button type="button" aria-label=${x("wall.edit_this_board")} title=${x("wall.edit_this_board")} @click=${() => this.dispatchEvent(new CustomEvent("wall-edit", {
@@ -26691,7 +27117,7 @@ var Il = Symbol.for(""), Ll = (e) => {
 		};
 	}
 	_time(e) {
-		return new Intl.DateTimeFormat(A(), {
+		return new Intl.DateTimeFormat(Bn(), {
 			timeZone: e,
 			hour: "2-digit",
 			minute: "2-digit",
@@ -26910,9 +27336,9 @@ var Il = Symbol.for(""), Ll = (e) => {
   `;
 	}
 };
-customElements.define("boopli-wall", Hl);
+customElements.define("boopli-wall", pu);
 // src/boopli-wall-edit.ts
-var Ul = 10, Wl = 30, Gl = 40, Kl = [
+var mu = 10, hu = 30, gu = 40, _u = [
 	"sensor",
 	"binary_sensor",
 	"light",
@@ -26929,11 +27355,11 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 	"automation",
 	"person",
 	"media_player"
-], ql = () => [
+], vu = () => [
 	["dim", x("wall_edit.dim_the_screen")],
 	["black", x("wall_edit.black_with_a_small_clock")],
 	["off", x("wall_edit.keep_as_it_is")]
-], Jl = () => [
+], yu = () => [
 	[
 		"window",
 		x("wall_edit.this_window"),
@@ -26949,10 +27375,10 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 		x("wall_edit.upright"),
 		x("wall_edit.a_tablet_hung_upright_9_16")
 	]
-], Yl = {
+], bu = {
 	wide: [1280, 720],
 	tall: [720, 1280]
-}, Xl = class extends v {
+}, xu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -26987,7 +27413,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 		let e = this.snapshot.settings.boards ?? [];
 		if (this._boards && (this._dirty || JSON.stringify(e) === this._base)) return;
 		let t = structuredClone(e), n = this._boards ? this._id : "";
-		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || xl(t, this.boardName)?.id || t[0]?.id || "";
+		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || Kl(t, this.boardName)?.id || t[0]?.id || "";
 	}
 	_merged(e) {
 		let t = this._boards ?? [], n = new Map(JSON.parse(this._base).map((e) => [e.id, e])), r = new Map([...n].map(([e, t]) => [e, JSON.stringify(t)])), i = new Map(t.map((e) => [e.id, e])), a = [];
@@ -27033,7 +27459,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 		return this._cur?.tiles.find((e) => e.id === this._sel);
 	}
 	_screen() {
-		return this._view === "window" ? this._win : Yl[this._view];
+		return this._view === "window" ? this._win : bu[this._view];
 	}
 	_edit(e) {
 		let t = this._cur;
@@ -27050,7 +27476,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 	_pick(e) {
 		this._sel = e.detail;
 		let t = this._cur?.tiles.find((t) => t.id === e.detail)?.type ?? "";
-		this._modal = vl(t)?.options.length ? "tile" : "";
+		this._modal = Ul(t)?.options.length ? "tile" : "";
 	}
 	_uniqueName(e) {
 		let t = new Set((this._boards ?? []).map((e) => e.name.toLowerCase()));
@@ -27060,14 +27486,14 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 		return `${e} ${n}`;
 	}
 	_newBoard() {
-		if (!this._boards || this._boards.length >= Ul) return;
+		if (!this._boards || this._boards.length >= mu) return;
 		let e = {
-			id: zo(),
+			id: us(),
 			name: this._uniqueName(x("wall_edit.my_board")),
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: bl(16, 9)
+			tiles: Gl(16, 9)
 		};
 		this._boards = [...this._boards, e], this._id = e.id, this._sel = "";
 	}
@@ -27078,12 +27504,12 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 	_addTile(e) {
 		let t = this._cur;
 		if (!t) return;
-		if (t.tiles.length >= Wl) {
-			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: Wl }), this._modal = "";
+		if (t.tiles.length >= hu) {
+			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: hu }), this._modal = "";
 			return;
 		}
-		let n = yl(e, t.tiles, t.columns, t.rows);
-		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = vl(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
+		let n = Wl(e, t.tiles, t.columns, t.rows);
+		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = Ul(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
 	}
 	_remove(e = this._sel) {
 		this._edit((t) => t.tiles = t.tiles.filter((t) => t.id !== e)), e === this._sel && (this._sel = ""), this._modal = "";
@@ -27094,7 +27520,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 	_resize(e, t) {
 		let n = this._cur, r = this._tile;
 		if (!n || !r) return;
-		let i = pl(n.tiles.map((i) => i.id === r.id ? {
+		let i = Rl(n.tiles.map((i) => i.id === r.id ? {
 			...i,
 			w: Math.max(1, Math.min(e, n.columns - i.x)),
 			h: Math.max(1, Math.min(t, n.rows - i.y))
@@ -27107,7 +27533,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 			columns: e,
 			rows: t
 		};
-		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = fl(n.tiles), o = dl(n.tiles);
+		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = Ll(n.tiles), o = Il(n.tiles);
 		return r < a || i < o ? (this._error = x("wall_edit.some_tiles_reach_to_column_and", {
 			columns: a,
 			rows: o
@@ -27124,7 +27550,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 	_scaleGrid(e) {
 		let t = this._cur;
 		if (!t) return;
-		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = hl(t.tiles, n);
+		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = Bl(t.tiles, n);
 		!Number.isInteger(r) || !Number.isInteger(i) || r < 2 || i < 2 || r > 32 || i > 18 ? this._error = e ? x("wall_edit.by_is_the_finest_grid", {
 			columns_max: 32,
 			rows_max: 18
@@ -27189,7 +27615,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 				this._setOption(t.key, e);
 			});
 			case "entity": {
-				let i = Y(this.hass, t.domains ?? Kl), a = `dl-${e.id}-${t.key}`;
+				let i = Y(this.hass, t.domains ?? _u), a = `dl-${e.id}-${t.key}`;
 				return m`<div class="field"><label for=${r}>${t.label}</label>
           <input id=${r} list=${a} placeholder=${x("wall_edit.start_typing_a_name")} .value=${String(n)}
             @change=${(e) => this._setOption(t.key, e.target.value.trim())} />
@@ -27197,13 +27623,13 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
           ${n && !this.hass?.states[String(n)] ? m`<div class="error small">${x("wall_edit.was_not_found", { value: String(n) })}</div>` : _}</div>`;
 			}
 			default: return m`<div class="field"><label for=${r}>${t.label}</label>
-          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${Gl} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
+          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${gu} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
 		}
 	}
 	_renderTileModal(e) {
 		let t = this._tile;
 		if (!t) return _;
-		let n = vl(t.type);
+		let n = Ul(t.type);
 		return m`
       <div class="mhead"><h2>${D(n?.icon ?? "shape-outline")} ${n?.label ?? t.type}</h2></div>
       ${n?.options.length ? m`<div class="opts">${n.options.map((e) => this._renderField(t, e))}</div>` : _}
@@ -27223,7 +27649,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
       <div class="mhead"><h2>${D("monitor-dashboard")} ${x("wall_edit.this_board")}</h2></div>
       <div class="field">
         <label for="bname">${x("common.name")}</label>
-        <input id="bname" maxlength=${Gl} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
+        <input id="bname" maxlength=${gu} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
       </div>
       <div class="srow">
         ${this._numField("bcols", x("wall_edit.columns"), e.columns, 2, 32, (t) => this._setGrid(t, e.rows).columns)}
@@ -27238,13 +27664,13 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
       <div class="field">
         <label for="bnight">${x("wall_edit.at_night")}</label>
         <select id="bnight" @change=${(e) => this._edit((t) => t.night = e.target.value)}>
-          ${ql().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
+          ${vu().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
         </select>
       </div>
       <p class="muted small">${x("wall_edit.night_is_when_quiet_hours_are")}</p>
-      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: Sl(e) })}</p>
+      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: ql(e) })}</p>
       <div class="mfoot">
-        <button ?disabled=${(this._boards?.length ?? 0) >= Ul} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
+        <button ?disabled=${(this._boards?.length ?? 0) >= mu} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
         <button class="danger" ?disabled=${(this._boards?.length ?? 0) < 2} @click=${() => this._deleteBoard()}>${x("wall_edit.delete_this_board")}</button>
         <span class="spacer"></span>
         <button class="primary" @click=${() => this._modal = ""}>${x("common.done")}</button>
@@ -27255,7 +27681,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
 		return m`
       <div class="mhead"><h2>${x("wall_edit.add_a_tile")}</h2></div>
       <div class="adds" role="group" aria-label=${x("wall_edit.add_a_tile_2")}>
-        ${gl().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
+        ${Vl().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
       </div>
       <div class="mfoot"><span class="spacer"></span><button @click=${() => this._modal = ""}>${x("common.cancel")}</button></div>
     `;
@@ -27278,7 +27704,7 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
           <button @click=${() => this._modal = "board"}>${D("cog-outline")} ${x("wall_edit.board")}</button>
           <button @click=${() => this._modal = "add"}>${x("wall_edit.add_tile")}</button>
           <div class="views" role="group" aria-label=${x("wall_edit.show_it_as")}>
-            ${Jl().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
+            ${yu().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
           </div>
           <span class="hint muted small">${x("wall_edit.drag_to_move_drag_the_corner")}</span>
           <span class="spacer"></span>
@@ -27549,15 +27975,15 @@ var Ul = 10, Wl = 30, Gl = 40, Kl = [
   `;
 	}
 };
-customElements.define("boopli-wall-edit", Xl);
+customElements.define("boopli-wall-edit", xu);
 // src/boopli-panel.ts
-var Zl = new URL("./slime.png", "" + import.meta.url).href, Ql = () => ({
+var Su = new URL("./slime.png", "" + import.meta.url).href, Cu = () => ({
 	today: x("wall_tile_calendar.today"),
 	chores: x("common.chores"),
 	badges: x("badges.title"),
 	home: x("panel.my_home"),
 	settings: x("common.settings")
-}), $l = class extends v {
+}), wu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -27652,7 +28078,7 @@ var Zl = new URL("./slime.png", "" + import.meta.url).href, Ql = () => ({
 	}
 	_tabs() {
 		let e = q(this._snapshot);
-		return Object.keys(Ql()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
+		return Object.keys(Cu()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
 	}
 	_dropRevoked() {
 		let e = q(this._snapshot), t = !1;
@@ -27706,7 +28132,7 @@ var Zl = new URL("./slime.png", "" + import.meta.url).href, Ql = () => ({
 	willUpdate(e) {
 		if (e.has("hass") && this.hass && _t(this.hass.language), e.has("_snapshot")) {
 			let e = this._snapshot?.settings;
-			Pc(this, e?.pet_kind, e?.accent);
+			al(this, e?.pet_kind, e?.accent);
 		}
 	}
 	updated() {
@@ -27749,7 +28175,7 @@ var Zl = new URL("./slime.png", "" + import.meta.url).href, Ql = () => ({
 		if (!e?.active || (this._tab === "today" || this._tab === "settings") && !this._wizard && !this._breakdown) return _;
 		let t = !!this._snapshot?.away_now, n = this._snapshot?.time_zone ?? "UTC";
 		return m`<div class="away-bar" role="status">
-      <span>${D("bag-suitcase")} <b>${x(t ? "wall.away_mode_is_on" : "panel.away_mode_is_planned")}</b> ${Yn(e, this._nowMs, n, t)}</span>
+      <span>${D("bag-suitcase")} <b>${x(t ? "wall.away_mode_is_on" : "panel.away_mode_is_planned")}</b> ${Zn(e, this._nowMs, n, t)}</span>
       ${q(this._snapshot).all ? m`<button type="button" @click=${() => this._selectTab("settings")}>${x(t ? "panel.back_now" : "away.change")}</button>` : _}
     </div>`;
 	}
@@ -27791,7 +28217,7 @@ var Zl = new URL("./slime.png", "" + import.meta.url).href, Ql = () => ({
 		return m`
       <header>
         ${this.narrow ? m`<button class="menu" aria-label=${x("panel.open_sidebar")} @click=${this._toggleSidebar}>${D("menu")}</button>` : _}
-        <img class="logo" src=${Zl} alt="" width="32" height="32" />
+        <img class="logo" src=${Su} alt="" width="32" height="32" />
         <h1>${x("wizard.boopli")}</h1>
         ${this._snapshot?.version ? m`<span class="ver">${x("panel.version", { version: this._snapshot.version })}</span>` : _}
         <nav>
@@ -27799,12 +28225,12 @@ var Zl = new URL("./slime.png", "" + import.meta.url).href, Ql = () => ({
               class="tab ${t === e && !this._wizard ? "on" : ""}"
               @click=${() => this._selectTab(e)}
             >
-              ${Ql()[e]}
+              ${Cu()[e]}
               ${n[e] ? m`<span class="dot" title=${x("panel.unsaved_changes")} aria-label=${x("panel.unsaved_changes")}></span>` : _}
             </button>`)}
         </nav>
         <span class="grow"></span>
-        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(xl(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
+        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(Kl(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
       </header>
       ${this._renderAwayBar()}
       <main
@@ -28012,5 +28438,5 @@ var Zl = new URL("./slime.png", "" + import.meta.url).href, Ql = () => ({
     `];
 	}
 };
-customElements.define("boopli-panel", $l);
-export { $l as BoopliPanel };
+customElements.define("boopli-panel", wu);
+export { wu as BoopliPanel };
