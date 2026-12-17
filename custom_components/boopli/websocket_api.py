@@ -895,7 +895,7 @@ def ws_shop_buy(
 def ws_shop_place(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
-    """Put an owned colour or pattern on the wall or the floor of the room ("" empties the place)."""
+    """Put an owned item in a place: the room's wall or floor, or the pet's fur, neck or head ("" empties the place)."""
     manager = _manager(hass)
     if manager is None:
         _not_loaded(connection, msg)
