@@ -1,4 +1,5 @@
 import { LitElement, html, css, nothing } from "lit";
+import { unlockHint } from "./achievements";
 import { errorMessage, shopBuy } from "./api";
 import { icon } from "./icon";
 import { modalStyles } from "./modal-styles";
@@ -12,7 +13,7 @@ const GROUPS: { id: string; icon: string; title: () => string; kinds: ShopItem["
   { id: "food", icon: "bowl-mix-outline", title: () => t("shop.food"), kinds: ["food"] },
   { id: "room", icon: "sofa-outline", title: () => t("shop.for_the_room"), kinds: ["extra"] },
   { id: "looks", icon: "palette-outline", title: () => t("shop.wall_and_floor"), kinds: ["color", "pattern"] },
-  { id: "pet", icon: "paw-outline", title: () => t("shop.for_your_pet"), kinds: ["fur", "wear"] },
+  { id: "pet", icon: "paw-outline", title: () => t("shop.for_your_pet"), kinds: ["fur", "wear", "head"] },
   { id: "upgrades", icon: "arrow-up-bold-circle-outline", title: () => t("shop.upgrades"), kinds: ["upgrade"] },
 ];
 
@@ -116,7 +117,7 @@ export class BoopliShop extends LitElement {
   /** Why an item cannot be bought right now, in words ("" = it can). */
   private _why(item: ShopItem, pet: Pet): string {
     if (item.locked === "level") return t("shop.from_level", { level: item.min_level });
-    if (item.locked === "achievement") return t("shop.needs_an_achievement");
+    if (item.locked === "achievement") return unlockHint(item.achievement, pet.badges);
     if (item.locked === "requires") return t("shop.needs_something_first");
     if (item.price > pet.blubs) return t("shop.not_enough_blubs_yet");
     return "";

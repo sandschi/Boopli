@@ -725,7 +725,7 @@ class BoopliManager:
         self._shop_change()
 
     def place(self, place: str, item_id: str) -> None:
-        """Put an owned colour or pattern on the wall or the floor ("" empties the place)."""
+        """Put an owned item on the wall, the floor, or the pet's fur, neck or head ("" empties the place)."""
         try:
             engine.place_item(self.progress, place, item_id)
         except engine.ShopError as err:

@@ -413,6 +413,7 @@ export class BoopliToday extends LitElement {
           .mood=${"happy"}
           .fur=${look.fur}
           .neck=${look.neck}
+          .head=${look.head}
         ></boopli-pet>
         <span class="flag">${icon("flag-checkered")}</span>
       </div>

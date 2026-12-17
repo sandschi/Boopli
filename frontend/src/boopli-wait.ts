@@ -2,6 +2,8 @@ import { LitElement, html, css, nothing } from "lit";
 import "./boopli-egg";
 import "./boopli-pet";
 import { petInfo } from "./pets";
+import { petLook } from "./shop-art";
+import type { Pet } from "./types";
 import { t } from "./i18n";
 
 const EGG_AFTER_SECONDS = 30; // the Easter egg shows up once a wait has lasted this long
@@ -24,6 +26,7 @@ export class BoopliWait extends LitElement {
   static properties = {
     label: { type: String },
     pet: { type: String },
+    placed: { attribute: false },
     max: { type: Number },
     stoppable: { type: Boolean },
     _elapsed: { state: true },
@@ -32,6 +35,7 @@ export class BoopliWait extends LitElement {
 
   declare label: string;
   declare pet: string; // the pet's kind: "slime" types on a laptop while you wait; empty = just the dots
+  declare placed?: Pet["placed"]; // what the pet wears (fur, neck, head), so the typing pet looks as it does everywhere
   declare max: number; // seconds Boopli waits at most
   declare stoppable: boolean;
   declare _elapsed: number;
@@ -79,11 +83,12 @@ export class BoopliWait extends LitElement {
 
   render() {
     const used = Math.min(1, this._elapsed / Math.max(1, this.max));
+    const look = petLook(this.placed);
     return html`<div class="wait" role="status" aria-live="polite">
       ${this._egg ? html`<boopli-egg @egg-done=${() => (this._egg = false)}></boopli-egg>` : nothing}
       <div class="head">
         ${this.pet && petInfo(this.pet).art
-          ? html`<span class="typist"><boopli-pet kind=${this.pet} activity="typing"></boopli-pet></span>`
+          ? html`<span class="typist"><boopli-pet kind=${this.pet} .fur=${look.fur} .neck=${look.neck} .head=${look.head} activity="typing"></boopli-pet></span>`
           : html`<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`}
         <span class="label">${this.label}</span>
       </div>

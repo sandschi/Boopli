@@ -350,6 +350,45 @@ def test_the_pet_wears_a_fur_colour_and_a_scarf_in_its_own_places(monkeypatch):
     assert engine.Progress.from_dict(engine.to_dict(p)).placed == {"fur": "fur_test"}
 
 
+def test_a_hat_goes_on_the_head_and_a_bow_tie_at_the_neck():
+    p = engine.Progress(blubs=1000)
+    engine.buy_item(p, "hat_beanie", 1)
+    engine.buy_item(p, "bow_teal", 1)
+    engine.buy_item(p, "scarf_red", 2)
+    engine.place_item(p, "head", "hat_beanie")
+    engine.place_item(p, "neck", "bow_teal")
+    assert p.placed == {"head": "hat_beanie", "neck": "bow_teal"}
+    # a bow tie and a scarf share the neck: one replaces the other
+    engine.place_item(p, "neck", "scarf_red")
+    assert p.placed == {"head": "hat_beanie", "neck": "scarf_red"}
+    # a hat does not fit the neck, a scarf not the head
+    for place, item in (("neck", "hat_beanie"), ("head", "scarf_red"), ("head", "bow_teal"), ("wall", "hat_beanie")):
+        with pytest.raises(engine.ShopError):
+            engine.place_item(p, place, item)
+    engine.place_item(p, "head", "")
+    assert p.placed == {"neck": "scarf_red"}
+    # the head survives saving and loading
+    p.placed["head"] = "hat_beanie"
+    assert engine.Progress.from_dict(engine.to_dict(p)).placed == {"neck": "scarf_red", "head": "hat_beanie"}
+
+
+def test_hats_come_with_the_level_and_a_crown_only_with_its_legendary_achievement():
+    p = engine.Progress(blubs=1000)
+    assert engine.item_locked(p, engine.SHOP_BY_ID["hat_wizard"], 17) == "level"
+    assert engine.item_locked(p, engine.SHOP_BY_ID["hat_wizard"], 18) == ""
+    crown = engine.SHOP_BY_ID["crown_streak"]
+    assert crown.kind == engine.KIND_HEAD and crown.achievement == "streak_legendary"
+    # no level opens a crown: only its own achievement
+    assert engine.item_locked(p, crown, 99) == "achievement"
+    p.achievements.append("streak_epic")
+    assert engine.item_locked(p, crown, 99) == "achievement"
+    p.achievements.append("streak_legendary")
+    assert engine.item_locked(p, crown, 1) == ""
+    engine.buy_item(p, "crown_streak", 1)
+    engine.place_item(p, "head", "crown_streak")
+    assert p.placed == {"head": "crown_streak"}
+
+
 # --- mood ------------------------------------------------------------------
 
 
@@ -512,12 +551,18 @@ def test_every_item_that_hangs_on_an_achievement_names_one_that_exists():
     assert all(i.achievement in known for i in bound)
 
 
-def test_every_achievement_unlocks_exactly_one_design_and_nothing_else_does():
+def test_every_achievement_unlocks_one_design_and_each_legendary_tier_a_crown_too():
     bound = [i for i in engine.SHOP_ITEMS if i.achievement]
+    designs = [i for i in bound if i.id.startswith("design_")]
+    crowns = [i for i in bound if i.id.startswith("crown_")]
+    assert len(designs) + len(crowns) == len(bound)  # nothing else hangs on an achievement
     # 5 series x 5 tiers and the three one-offs, one design each, for the wall and the floor
-    assert len(bound) == len(engine.ACHIEVEMENTS) == 28
-    assert {i.achievement for i in bound} == {a.id for a in engine.ACHIEVEMENTS}
-    assert all(i.kind == engine.KIND_PATTERN and i.id.startswith("design_") and not i.min_level > 1 for i in bound)
+    assert len(designs) == len(engine.ACHIEVEMENTS) == 28
+    assert {i.achievement for i in designs} == {a.id for a in engine.ACHIEVEMENTS}
+    assert all(i.kind == engine.KIND_PATTERN and not i.min_level > 1 for i in designs)
+    # one crown for each series, on its legendary tier, worn on the head
+    assert {i.achievement for i in crowns} == {engine.achievement_id(s, engine.TIER_LEGENDARY) for s, _stat, _t in engine.SERIES}
+    assert all(i.kind == engine.KIND_HEAD and i.price == engine.CROWN_PRICE and not i.min_level > 1 for i in crowns)
     assert [i.price for i in bound if i.id.startswith("design_steps_")] == list(engine.DESIGN_PRICES)
     # the plain wall colours are level items now, not achievement items
     plain = [i for i in engine.SHOP_ITEMS if i.kind == engine.KIND_COLOR]
@@ -532,7 +577,7 @@ def test_every_level_from_1_to_20_unlocks_something():
 
 def test_gold_items_that_hang_on_no_achievement_sit_at_the_gold_level():
     gold = [i for i in engine.SHOP_ITEMS if "gold" in i.id and not i.achievement]
-    assert {i.id for i in gold} == {"color_gold", "scarf_gold", "fur_gold"}
+    assert {i.id for i in gold} == {"color_gold", "scarf_gold", "fur_gold", "hat_tophat_gold"}
     assert all(i.min_level == engine.GOLD_LEVEL for i in gold)
 
 

@@ -715,7 +715,7 @@ class Progress:
     food: dict[str, int] = field(default_factory=dict)  # food size -> how many are in the inventory
     fed: dict[str, int] = field(default_factory=dict)  # local date -> meals that day
     owned: list[str] = field(default_factory=list)  # ids of the shop items bought
-    placed: dict[str, str] = field(default_factory=dict)  # place ("wall", "floor", "fur", "neck": see PLACE_KINDS) -> item id
+    placed: dict[str, str] = field(default_factory=dict)  # place ("wall", "floor", "fur", "neck", "head": see PLACE_KINDS) -> item id
     achievements: list[str] = field(default_factory=list)  # ids of the achievements reached (never removed)
     stats: dict[str, int] = field(default_factory=dict)  # what the household has done so far: STAT_* -> how often
     streak: int = 0  # days in a row with a finished step, up to streak_day
@@ -1067,16 +1067,18 @@ KIND_PATTERN = "pattern"  # a pattern for the wall or the floor
 KIND_FOOD = "food"  # bought again and again, kept as a stock, fed to the pet
 KIND_UPGRADE = "upgrade"  # works as soon as it is bought (see EFFECT_MEALS)
 KIND_FUR = "fur"  # a fur colour for the pet
-KIND_WEAR = "wear"  # something the pet wears (a scarf)
-ITEM_KINDS = (KIND_EXTRA, KIND_COLOR, KIND_PATTERN, KIND_FOOD, KIND_UPGRADE, KIND_FUR, KIND_WEAR)
+KIND_WEAR = "wear"  # something the pet wears at the neck (a scarf, a bow tie)
+KIND_HEAD = "head"  # something the pet wears on its head (a hat, a crown)
+ITEM_KINDS = (KIND_EXTRA, KIND_COLOR, KIND_PATTERN, KIND_FOOD, KIND_UPGRADE, KIND_FUR, KIND_WEAR, KIND_HEAD)
 # Where an owned item can be put, and which kinds of item fit there. A new place (a hat, say) is one more row.
 PLACE_KINDS: dict[str, tuple[str, ...]] = {
     "wall": (KIND_COLOR, KIND_PATTERN),
     "floor": (KIND_COLOR, KIND_PATTERN),
     "fur": (KIND_FUR,),
     "neck": (KIND_WEAR,),
+    "head": (KIND_HEAD,),
 }
-ROOM_PLACES = tuple(PLACE_KINDS)  # the places (the room's wall and floor, and the pet's own fur and neck)
+ROOM_PLACES = tuple(PLACE_KINDS)  # the places (the room's wall and floor, and the pet's own fur, neck and head)
 EFFECT_MEALS = "meals"  # one more meal per day before the pet is full
 
 # Food sizes: what it costs in Blubs and what it gives in XP.
@@ -1110,6 +1112,7 @@ class ShopItem:
 GOLD_LEVEL = 20  # the level of every gold item that does not hang on an achievement
 DESIGN_PRICES = (20, 20, 30, 40, 150)  # a design of an achievement series, one price for each tier (in the order of TIERS)
 ONE_OFF_DESIGN_PRICE = 60  # the design of a one-off achievement
+CROWN_PRICE = 150  # the crown of a series (unlocked by its legendary achievement)
 
 SHOP_ITEMS: tuple[ShopItem, ...] = (
     ShopItem("water_bowl", KIND_EXTRA, 30, min_level=1),
@@ -1154,6 +1157,29 @@ SHOP_ITEMS: tuple[ShopItem, ...] = (
     ShopItem("fur_midnight", KIND_FUR, 120, min_level=19),
     ShopItem("scarf_gold", KIND_WEAR, 200, min_level=GOLD_LEVEL),
     ShopItem("fur_gold", KIND_FUR, 200, min_level=GOLD_LEVEL),
+    # Hats and bow ties (issue #54): a hat for the head at many levels, a bow tie at the neck (instead of a scarf).
+    ShopItem("hat_beanie", KIND_HEAD, 30, min_level=1),
+    ShopItem("bow_teal", KIND_WEAR, 20, min_level=1),
+    ShopItem("hat_cap", KIND_HEAD, 40, min_level=3),
+    ShopItem("hat_party", KIND_HEAD, 50, min_level=4),
+    ShopItem("bow_red", KIND_WEAR, 40, min_level=5),
+    ShopItem("hat_beret", KIND_HEAD, 50, min_level=6),
+    ShopItem("hat_bow", KIND_HEAD, 40, min_level=7),
+    ShopItem("hat_straw", KIND_HEAD, 60, min_level=8),
+    ShopItem("hat_headphones", KIND_HEAD, 70, min_level=9),
+    ShopItem("hat_flowers", KIND_HEAD, 70, min_level=11),
+    ShopItem("hat_chef", KIND_HEAD, 70, min_level=12),
+    ShopItem("bow_black", KIND_WEAR, 70, min_level=13),  # black with gold edges (not a gold item: no "gold" in the id)
+    ShopItem("hat_tophat", KIND_HEAD, 90, min_level=14),
+    ShopItem("hat_cowboy", KIND_HEAD, 90, min_level=15),
+    ShopItem("hat_pirate", KIND_HEAD, 100, min_level=16),
+    ShopItem("hat_wizard", KIND_HEAD, 120, min_level=18),
+    ShopItem("hat_tophat_gold", KIND_HEAD, 200, min_level=GOLD_LEVEL),
+    # A crown for each series, unlocked by its legendary achievement and by nothing else.
+    *(
+        ShopItem(f"crown_{series}", KIND_HEAD, CROWN_PRICE, achievement=achievement_id(series, TIER_LEGENDARY))
+        for series, _stat, _targets in SERIES
+    ),
     # One design for each tier of each series (a pattern of the series in the colour of the tier) and one for
     # each one-off. Each is unlocked by its own achievement and by nothing else; it fits the wall and the floor.
     *(
@@ -1229,9 +1255,10 @@ def buy_item(progress: Progress, item_id: str, level: int, kind: str = "") -> Sh
 
 
 def place_item(progress: Progress, place: str, item_id: str) -> None:
-    """Put an owned item in a place (the wall, the floor, the pet's fur or neck), or empty the place with "". Raises ShopError.
+    """Put an owned item in a place (the wall, the floor, the pet's fur, neck or head), or empty the place with "". Raises ShopError.
 
-    Which items fit a place is PLACE_KINDS: colours and patterns on the wall and the floor, a fur colour on the fur, a scarf at the neck.
+    Which items fit a place is PLACE_KINDS: colours and patterns on the wall and the floor, a fur colour on the fur, a scarf
+    or a bow tie at the neck, a hat or a crown on the head.
     """
     if place not in ROOM_PLACES:
         raise ShopError(Msg("That is not a place in the room."))
