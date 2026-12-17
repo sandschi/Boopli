@@ -37,7 +37,7 @@ A household that is new to Blubs, or that had a pet before Blubs existed, starts
 
 ## The shop
 
-Select the **Blubs** field at the top left of the pet's room to open the shop. It sells food (again and again), things for the room, colors and patterns for the wall and the floor, things for your pet to wear, and upgrades. A thing you bought is gone from the shop and waits in your inventory. A thing you cannot buy yet says why: from level 3, for example, or that it needs an achievement. The field turns green when something new is unlocked and you have enough Blubs for it. That is the only sign, nothing blinks. Choose an item in the shop to see what it does, then press **Buy** at the bottom. The button at the top takes you to the inventory.
+Select the **Blubs** field at the top left of the pet's room to open the shop. It sells food (again and again), things for the room, colors and patterns for the wall and the floor, things for your pet to wear, and upgrades. A thing you bought is gone from the shop and waits in your inventory. If you cannot buy something yet, the shop shows which level or achievement you need. For badges, it also shows the goal. You might see *From level 3* or *Unlocked by the gold Streak badge: 50 days in a row.* The field turns green when something new is unlocked and you have enough Blubs for it. That is the only sign, nothing blinks. Choose an item in the shop to see what it does, then press **Buy** at the bottom. The button at the top takes you to the inventory.
 
 - **Water bowl** (level 1), **food bowl** (level 2) and **bed** (level 3) appear in the room as soon as you buy them.
 - **A color and a pattern** can be put on the wall or the floor.

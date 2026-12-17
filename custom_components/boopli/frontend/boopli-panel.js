@@ -1729,6 +1729,24 @@ var Xe = {
 		is_yours: "Du hast jetzt „{item}“.",
 		from_level: "Ab Level {level}",
 		needs_an_achievement: "Mit einem Erfolg freischalten",
+		needs_badge_common: "Dafür brauchst du das graue Abzeichen „{series}“: {goal}.",
+		needs_badge_uncommon: "Dafür brauchst du das grüne Abzeichen „{series}“: {goal}.",
+		needs_badge_rare: "Dafür brauchst du das blaue Abzeichen „{series}“: {goal}.",
+		needs_badge_epic: "Dafür brauchst du das lila Abzeichen „{series}“: {goal}.",
+		needs_badge_legendary: "Dafür brauchst du das goldene Abzeichen „{series}“: {goal}.",
+		goal_steps_one: "{count} Schritt erledigen",
+		goal_steps_other: "{count} Schritte erledigen",
+		goal_chores_one: "{count} Aufgabe erledigen",
+		goal_chores_other: "{count} Aufgaben erledigen",
+		goal_meals_one: "deinem Haustier {count} Mahlzeit geben",
+		goal_meals_other: "deinem Haustier {count} Mahlzeiten geben",
+		goal_streak_one: "{count} Tag",
+		goal_streak_other: "{count} Tage in Folge",
+		goal_level_one: "Level {count} erreichen",
+		goal_level_other: "Level {count} erreichen",
+		needs_egg: "Das schaltest du mit einem geheimen Erfolg frei.",
+		needs_first_chore: "Das schaltest du frei, wenn du deine allererste Aufgabe erstellst.",
+		needs_setup: "Das schaltest du frei, wenn du Boopli fertig eingerichtet hast.",
 		needs_something_first: "Dafür brauchst du erst einen anderen Gegenstand",
 		not_enough_blubs_yet: "Dafür fehlen noch Blubs",
 		buy_item_for: "„{item}“ für {price} Blubs kaufen",
@@ -3111,6 +3129,24 @@ var Xe = {
 		is_yours: "You now have {item}.",
 		from_level: "From level {level}",
 		needs_an_achievement: "Unlocked by an achievement",
+		needs_badge_common: "Unlocked by the grey {series} badge: {goal}.",
+		needs_badge_uncommon: "Unlocked by the green {series} badge: {goal}.",
+		needs_badge_rare: "Unlocked by the blue {series} badge: {goal}.",
+		needs_badge_epic: "Unlocked by the purple {series} badge: {goal}.",
+		needs_badge_legendary: "Unlocked by the gold {series} badge: {goal}.",
+		goal_steps_one: "finish {count} step",
+		goal_steps_other: "finish {count} steps",
+		goal_chores_one: "finish {count} chore",
+		goal_chores_other: "finish {count} chores",
+		goal_meals_one: "feed your pet {count} meal",
+		goal_meals_other: "feed your pet {count} meals",
+		goal_streak_one: "{count} day",
+		goal_streak_other: "{count} days in a row",
+		goal_level_one: "reach level {count}",
+		goal_level_other: "reach level {count}",
+		needs_egg: "Unlocked by a secret achievement.",
+		needs_first_chore: "Unlocked when you create your very first chore.",
+		needs_setup: "Unlocked when you finish setting up Boopli.",
 		needs_something_first: "Needs another item first",
 		not_enough_blubs_yet: "Not enough Blubs yet",
 		buy_item_for: "Buy {item} for {price} Blubs",
@@ -4493,6 +4529,24 @@ var Xe = {
 		is_yours: "Ya tienes «{item}».",
 		from_level: "A partir del nivel {level}",
 		needs_an_achievement: "Se desbloquea con un logro",
+		needs_badge_common: "Se desbloquea con la insignia gris «{series}»: {goal}.",
+		needs_badge_uncommon: "Se desbloquea con la insignia verde «{series}»: {goal}.",
+		needs_badge_rare: "Se desbloquea con la insignia azul «{series}»: {goal}.",
+		needs_badge_epic: "Se desbloquea con la insignia morada «{series}»: {goal}.",
+		needs_badge_legendary: "Se desbloquea con la insignia dorada «{series}»: {goal}.",
+		goal_steps_one: "completa {count} paso",
+		goal_steps_other: "completa {count} pasos",
+		goal_chores_one: "completa {count} tarea",
+		goal_chores_other: "completa {count} tareas",
+		goal_meals_one: "dale {count} comida a tu mascota",
+		goal_meals_other: "dale {count} comidas a tu mascota",
+		goal_streak_one: "{count} día",
+		goal_streak_other: "{count} días seguidos",
+		goal_level_one: "alcanza el nivel {count}",
+		goal_level_other: "alcanza el nivel {count}",
+		needs_egg: "Se desbloquea con un logro secreto.",
+		needs_first_chore: "Se desbloquea cuando creas tu primera tarea.",
+		needs_setup: "Se desbloquea cuando terminas de configurar Boopli.",
 		needs_something_first: "Primero necesitas otro objeto",
 		not_enough_blubs_yet: "Aún te faltan Blubs",
 		buy_item_for: "Comprar «{item}» por {price} Blubs",
@@ -5875,6 +5929,24 @@ var Xe = {
 		is_yours: "Tu as maintenant «\xA0{item}\xA0».",
 		from_level: "À partir du niveau {level}",
 		needs_an_achievement: "À débloquer avec un succès",
+		needs_badge_common: "Il te faut l’insigne gris «\xA0{series}\xA0»\xA0: {goal}.",
+		needs_badge_uncommon: "Il te faut l’insigne vert «\xA0{series}\xA0»\xA0: {goal}.",
+		needs_badge_rare: "Il te faut l’insigne bleu «\xA0{series}\xA0»\xA0: {goal}.",
+		needs_badge_epic: "Il te faut l’insigne violet «\xA0{series}\xA0»\xA0: {goal}.",
+		needs_badge_legendary: "Il te faut l’insigne doré «\xA0{series}\xA0»\xA0: {goal}.",
+		goal_steps_one: "termine {count} étape",
+		goal_steps_other: "termine {count} étapes",
+		goal_chores_one: "termine {count} tâche",
+		goal_chores_other: "termine {count} tâches",
+		goal_meals_one: "donne {count} repas à ton animal",
+		goal_meals_other: "donne {count} repas à ton animal",
+		goal_streak_one: "{count} jour",
+		goal_streak_other: "{count} jours d’affilée",
+		goal_level_one: "atteins le niveau {count}",
+		goal_level_other: "atteins le niveau {count}",
+		needs_egg: "Tu débloques cet objet grâce à un succès secret.",
+		needs_first_chore: "Tu débloques cet objet quand tu crées ta toute première tâche.",
+		needs_setup: "Tu débloques cet objet quand tu as fini de configurer Boopli.",
 		needs_something_first: "Il te faut d’abord un autre objet",
 		not_enough_blubs_yet: "Il te manque des Blubs",
 		buy_item_for: "Acheter «\xA0{item}\xA0» pour {price} Blubs",
@@ -7257,6 +7329,24 @@ var Xe = {
 		is_yours: "Je hebt nu “{item}”.",
 		from_level: "Vanaf level {level}",
 		needs_an_achievement: "Speel dit vrij met een prestatie",
+		needs_badge_common: "Je hebt de grijze medaille voor “{series}” nodig: {goal}.",
+		needs_badge_uncommon: "Je hebt de groene medaille voor “{series}” nodig: {goal}.",
+		needs_badge_rare: "Je hebt de blauwe medaille voor “{series}” nodig: {goal}.",
+		needs_badge_epic: "Je hebt de paarse medaille voor “{series}” nodig: {goal}.",
+		needs_badge_legendary: "Je hebt de gouden medaille voor “{series}” nodig: {goal}.",
+		goal_steps_one: "rond {count} stap af",
+		goal_steps_other: "rond {count} stappen af",
+		goal_chores_one: "rond {count} taak af",
+		goal_chores_other: "rond {count} taken af",
+		goal_meals_one: "geef je huisdier {count} maaltijd",
+		goal_meals_other: "geef je huisdier {count} maaltijden",
+		goal_streak_one: "{count} dag",
+		goal_streak_other: "{count} dagen op rij",
+		goal_level_one: "bereik level {count}",
+		goal_level_other: "bereik level {count}",
+		needs_egg: "Je speelt dit vrij met een geheime prestatie.",
+		needs_first_chore: "Je speelt dit vrij als je je allereerste taak aanmaakt.",
+		needs_setup: "Je speelt dit vrij als je klaar bent met het instellen van Boopli.",
 		needs_something_first: "Je hebt eerst iets anders nodig",
 		not_enough_blubs_yet: "Je hebt nog niet genoeg Blubs",
 		buy_item_for: "Koop “{item}” voor {price} Blubs",
@@ -10430,25 +10520,25 @@ function B(e) {
 	return x(`shop.item_${e}`);
 }
 // src/pet-bear.ts
-var Pi = "#3A1204", V = "var(--fur, #8A2A0B)", Fi = "var(--fur-dark, #6E1F07)", Ii = {
+var Pi = "#3A1204", Fi = "var(--fur, #8A2A0B)", Ii = "var(--fur-dark, #6E1F07)", Li = {
 	x: 100,
 	y: 115,
 	w: 78
-}, Li = {
+}, Ri = {
 	x: 100,
 	y: 50,
 	w: 70,
 	tilt: 0
-}, Ri = "#D79563", H = "#190703", zi = {
+}, zi = "#D79563", V = "#190703", Bi = {
 	l: "M54 130 C40 138 38 158 46 170",
 	r: "M146 130 C160 138 162 158 154 170"
 };
-function Bi(e) {
+function Vi(e) {
 	return h`<path d=${e} fill="none" stroke=${Pi} stroke-width="19.5" stroke-linecap="round"/>
-    <path d=${e} fill="none" stroke=${V} stroke-width="10.5" stroke-linecap="round"/>`;
+    <path d=${e} fill="none" stroke=${Fi} stroke-width="10.5" stroke-linecap="round"/>`;
 }
-var Vi = {
-	color: V,
+var Hi = {
+	color: Fi,
 	thick: 1.5,
 	shoulders: {
 		l: [54, 130],
@@ -10460,78 +10550,78 @@ var Vi = {
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, Hi = "M54 182 C40 182 36 160 44 138 C52 118 74 110 100 110 C126 110 148 118 156 138 C164 160 160 182 146 182 Z", Ui = "M52 80 C52 56 70 42 100 42 C130 42 148 56 148 80 C148 104 130 118 100 118 C70 118 52 104 52 80 Z";
-function Wi(e) {
+}, Ui = "M54 182 C40 182 36 160 44 138 C52 118 74 110 100 110 C126 110 148 118 156 138 C164 160 160 182 146 182 Z", Wi = "M52 80 C52 56 70 42 100 42 C130 42 148 56 148 80 C148 104 130 118 100 118 C70 118 52 104 52 80 Z";
+function Gi(e) {
 	switch (e) {
-		case "happy": return h`<path d="M72 72 Q80 61 88 72" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M112 72 Q120 61 128 72" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>`;
-		case "sleepy": return h`<path d="M73 70 Q80 74 87 70" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M113 70 Q120 74 127 70" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>`;
-		case "hibernating": return h`<path d="M73 68 Q80 76 87 68" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M113 68 Q120 76 127 68" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "happy": return h`<path d="M72 72 Q80 61 88 72" fill="none" stroke=${V} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M112 72 Q120 61 128 72" fill="none" stroke=${V} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "sleepy": return h`<path d="M73 70 Q80 74 87 70" fill="none" stroke=${V} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M113 70 Q120 74 127 70" fill="none" stroke=${V} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "hibernating": return h`<path d="M73 68 Q80 76 87 68" fill="none" stroke=${V} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M113 68 Q120 76 127 68" fill="none" stroke=${V} stroke-width="4.5" stroke-linecap="round"/>`;
 		case "sad": return h`<g class="eyes">
-          <g class="eye"><ellipse cx="80" cy="72" rx="5.6" ry="7" fill=${H}/><circle cx="78.2" cy="68.8" r="2.1" fill="#fff"/><circle cx="82" cy="75" r="1" fill="#fff"/></g>
-          <g class="eye"><ellipse cx="120" cy="72" rx="5.6" ry="7" fill=${H}/><circle cx="118.2" cy="68.8" r="2.1" fill="#fff"/><circle cx="122" cy="75" r="1" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="80" cy="72" rx="5.6" ry="7" fill=${V}/><circle cx="78.2" cy="68.8" r="2.1" fill="#fff"/><circle cx="82" cy="75" r="1" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="120" cy="72" rx="5.6" ry="7" fill=${V}/><circle cx="118.2" cy="68.8" r="2.1" fill="#fff"/><circle cx="122" cy="75" r="1" fill="#fff"/></g>
         </g>
-        <path d="M71 61 L88 55" stroke=${H} stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M129 61 L112 55" stroke=${H} stroke-width="3.4" stroke-linecap="round"/>`;
+        <path d="M71 61 L88 55" stroke=${V} stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M129 61 L112 55" stroke=${V} stroke-width="3.4" stroke-linecap="round"/>`;
 		default: return h`<g class="eyes look">
-        <g class="eye"><circle cx="80" cy="70" r="5.6" fill=${H}/><circle cx="78.2" cy="67.8" r="1.9" fill="#fff"/></g>
-        <g class="eye"><circle cx="120" cy="70" r="5.6" fill=${H}/><circle cx="118.2" cy="67.8" r="1.9" fill="#fff"/></g>
+        <g class="eye"><circle cx="80" cy="70" r="5.6" fill=${V}/><circle cx="78.2" cy="67.8" r="1.9" fill="#fff"/></g>
+        <g class="eye"><circle cx="120" cy="70" r="5.6" fill=${V}/><circle cx="118.2" cy="67.8" r="1.9" fill="#fff"/></g>
       </g>`;
 	}
 }
-function Gi(e) {
+function Ki(e) {
 	let t = e === "sad" || e === "hibernating" ? .4 : .75;
 	return h`<ellipse cx="66" cy="88" rx="6" ry="3.6" fill="#FF8FB0" opacity=${t}/>
     <ellipse cx="134" cy="88" rx="6" ry="3.6" fill="#FF8FB0" opacity=${t}/>`;
 }
-function Ki(e) {
-	let t = h`<path d="M100 93 V98" stroke=${H} stroke-width="3.2" stroke-linecap="round"/>`;
+function qi(e) {
+	let t = h`<path d="M100 93 V98" stroke=${V} stroke-width="3.2" stroke-linecap="round"/>`;
 	switch (e) {
-		case "happy": return h`${t}<path d="M90 98 Q100 118 110 98 Z" fill=${H} stroke=${H} stroke-width="3.2" stroke-linejoin="round"/>
+		case "happy": return h`${t}<path d="M90 98 Q100 118 110 98 Z" fill=${V} stroke=${V} stroke-width="3.2" stroke-linejoin="round"/>
         <path d="M95 108 Q100 102 105 108 Q100 113 95 108 Z" fill="#FF6B8A"/>`;
-		case "sleepy": return h`${t}<ellipse cx="100" cy="104" rx="3.8" ry="3.2" fill=${H}/>`;
-		case "sad": return h`${t}<path d="M92 107 Q100 98 108 107" fill="none" stroke=${H} stroke-width="3.6" stroke-linecap="round"/>`;
-		case "hibernating": return h`${t}<path d="M94 101 Q100 105 106 101" fill="none" stroke=${H} stroke-width="3.4" stroke-linecap="round"/>`;
-		default: return h`${t}<path d="M91 98 Q100 108 109 98" fill="none" stroke=${H} stroke-width="3.6" stroke-linecap="round"/>`;
+		case "sleepy": return h`${t}<ellipse cx="100" cy="104" rx="3.8" ry="3.2" fill=${V}/>`;
+		case "sad": return h`${t}<path d="M92 107 Q100 98 108 107" fill="none" stroke=${V} stroke-width="3.6" stroke-linecap="round"/>`;
+		case "hibernating": return h`${t}<path d="M94 101 Q100 105 106 101" fill="none" stroke=${V} stroke-width="3.4" stroke-linecap="round"/>`;
+		default: return h`${t}<path d="M91 98 Q100 108 109 98" fill="none" stroke=${V} stroke-width="3.6" stroke-linecap="round"/>`;
 	}
 }
-function qi(e) {
+function Ji(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="112" cy="94" r="7" fill="#FFF1DD" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="109.5" cy="91.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function Ji(e, t = {}) {
+function Yi(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art bear ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
-      <clipPath id="bear-body-clip"><path d=${Hi}/></clipPath>
+      <clipPath id="bear-body-clip"><path d=${Ui}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="62" ry="8" fill="#000" opacity="0.22"/>
-    ${Ar(n)} ${jr(n, Vi)}
+    ${Ar(n)} ${jr(n, Hi)}
     <g class="jelly">
-      <g class="ear earL"><circle cx="62" cy="48" r="17" fill=${V} stroke=${Pi} stroke-width="4"/><circle cx="63" cy="49" r="9" fill=${Ri}/></g>
-      <g class="ear earR"><circle cx="138" cy="48" r="17" fill=${V} stroke=${Pi} stroke-width="4"/><circle cx="137" cy="49" r="9" fill=${Ri}/></g>
-      ${n ? h`` : h`${Bi(zi.l)}${Bi(zi.r)}`}
-      <path d=${Hi} fill=${V}/>
+      <g class="ear earL"><circle cx="62" cy="48" r="17" fill=${Fi} stroke=${Pi} stroke-width="4"/><circle cx="63" cy="49" r="9" fill=${zi}/></g>
+      <g class="ear earR"><circle cx="138" cy="48" r="17" fill=${Fi} stroke=${Pi} stroke-width="4"/><circle cx="137" cy="49" r="9" fill=${zi}/></g>
+      ${n ? h`` : h`${Vi(Bi.l)}${Vi(Bi.r)}`}
+      <path d=${Ui} fill=${Fi}/>
       <g clip-path="url(#bear-body-clip)">
-        <ellipse cx="100" cy="196" rx="86" ry="30" fill=${Fi} opacity="0.55"/>
-        <ellipse cx="100" cy="152" rx="29" ry="32" fill=${Ri}/>
+        <ellipse cx="100" cy="196" rx="86" ry="30" fill=${Ii} opacity="0.55"/>
+        <ellipse cx="100" cy="152" rx="29" ry="32" fill=${zi}/>
       </g>
-      <path d=${Hi} fill="none" stroke=${Pi} stroke-width="4" stroke-linejoin="round"/>
-      <g class="foot"><ellipse cx="72" cy="178" rx="19" ry="10" fill=${V} stroke=${Pi} stroke-width="4"/><ellipse cx="72" cy="180" rx="10" ry="5" fill=${Ri}/></g>
-      <g class="foot"><ellipse cx="128" cy="178" rx="19" ry="10" fill=${V} stroke=${Pi} stroke-width="4"/><ellipse cx="128" cy="180" rx="10" ry="5" fill=${Ri}/></g>
-      ${ui(t.neck, Ii)}
-      <path d=${Ui} fill=${V} stroke=${Pi} stroke-width="4" stroke-linejoin="round"/>
+      <path d=${Ui} fill="none" stroke=${Pi} stroke-width="4" stroke-linejoin="round"/>
+      <g class="foot"><ellipse cx="72" cy="178" rx="19" ry="10" fill=${Fi} stroke=${Pi} stroke-width="4"/><ellipse cx="72" cy="180" rx="10" ry="5" fill=${zi}/></g>
+      <g class="foot"><ellipse cx="128" cy="178" rx="19" ry="10" fill=${Fi} stroke=${Pi} stroke-width="4"/><ellipse cx="128" cy="180" rx="10" ry="5" fill=${zi}/></g>
+      ${ui(t.neck, Li)}
+      <path d=${Wi} fill=${Fi} stroke=${Pi} stroke-width="4" stroke-linejoin="round"/>
       <path d="M60 70 C60 58 70 50 82 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.16"/>
-      <ellipse cx="100" cy="96" rx="25" ry="19" fill=${Ri}/>
-      ${Gi(e)} ${Wi(e)}
-      <rect x="88" y="80" width="24" height="14" rx="7" fill=${H}/>
+      <ellipse cx="100" cy="96" rx="25" ry="19" fill=${zi}/>
+      ${Ki(e)} ${Gi(e)}
+      <rect x="88" y="80" width="24" height="14" rx="7" fill=${V}/>
       <ellipse cx="94" cy="84" rx="4.5" ry="2" fill="#fff" opacity="0.8"/>
-      ${r === "wake" ? h`<path d="M100 93 V98" stroke=${H} stroke-width="3.2" stroke-linecap="round"/>` : Ki(e)}
-      ${qi(e)}
-      ${di(t.neck, Ii)} ${ai(t.head, Li)}
+      ${r === "wake" ? h`<path d="M100 93 V98" stroke=${V} stroke-width="3.2" stroke-linecap="round"/>` : qi(e)}
+      ${Ji(e)}
+      ${di(t.neck, Li)} ${ai(t.head, Ri)}
     </g>
-    ${Mr(n, Vi)}
+    ${Mr(n, Hi)}
     ${n ? h`` : Hr(e, {
 		z: [10, -30],
 		tear: [-8, -68]
@@ -10544,7 +10634,7 @@ function Ji(e, t = {}) {
 	})}
   </svg>`;
 }
-var Yi = o`
+var Xi = o`
   /* A bear is heavy: it only squashes a third as much as the slime. */
   .bear {
     --k: 0.3;
@@ -10577,18 +10667,18 @@ var Yi = o`
   .bear.sad .ear {
     animation: none;
   }
-`, Xi = "var(--fur-rim, #8C78CC)", Zi = "#1B1133", Qi = "var(--fur, #2F2054)", $i = "var(--fur-dark, #170E2E)", ea = "var(--fur-vest, #3C2C70)", ta = {
+`, Zi = "var(--fur-rim, #8C78CC)", Qi = "#1B1133", $i = "var(--fur, #2F2054)", ea = "var(--fur-dark, #170E2E)", ta = "var(--fur-vest, #3C2C70)", na = {
 	x: 100,
 	y: 121,
 	w: 52
-}, na = {
+}, ra = {
 	x: 100,
 	y: 54,
 	w: 68,
 	tilt: 0
-}, ra = "#C4B6F0", U = "var(--fur-line, #C4B6F0)", ia = "#D69AE8", aa = {
+}, ia = "#C4B6F0", H = "var(--fur-line, #C4B6F0)", aa = "#D69AE8", oa = {
 	color: "var(--fur-deep, #2A1B4A)",
-	ink: Xi,
+	ink: Zi,
 	thick: 1.4,
 	shoulders: {
 		l: [80, 130],
@@ -10600,87 +10690,87 @@ var Yi = o`
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, oa = "M72 182 C66 162 68 134 80 120 C88 112 112 112 120 120 C132 134 134 162 128 182 Z", sa = "M54 78 C54 54 74 46 100 46 C126 46 146 54 146 78 C146 102 126 118 100 118 C74 118 54 102 54 78 Z", ca = "M124 176 C168 184 182 156 164 144 C150 135 154 116 174 112";
-function la(e) {
+}, sa = "M72 182 C66 162 68 134 80 120 C88 112 112 112 120 120 C132 134 134 162 128 182 Z", ca = "M54 78 C54 54 74 46 100 46 C126 46 146 54 146 78 C146 102 126 118 100 118 C74 118 54 102 54 78 Z", la = "M124 176 C168 184 182 156 164 144 C150 135 154 116 174 112";
+function ua(e) {
 	switch (e) {
-		case "happy": return h`<path d="M71 84 Q80 71 89 84" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M111 84 Q120 71 129 84" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>`;
-		case "sleepy": return h`<path d="M72 81 Q80 86 88 81" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M112 81 Q120 86 128 81" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>`;
-		case "hibernating": return h`<path d="M72 79 Q80 88 88 79" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M112 79 Q120 88 128 79" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "happy": return h`<path d="M71 84 Q80 71 89 84" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M111 84 Q120 71 129 84" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "sleepy": return h`<path d="M72 81 Q80 86 88 81" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M112 81 Q120 86 128 81" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "hibernating": return h`<path d="M72 79 Q80 88 88 79" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M112 79 Q120 88 128 79" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>`;
 		case "sad": return h`<g class="eyes">
-          <g class="eye"><circle cx="80" cy="82" r="9.5" fill=${ra}/><ellipse cx="80" cy="83" rx="5.4" ry="6.6" fill=${Zi}/><circle cx="78" cy="80" r="2.2" fill="#fff"/></g>
-          <g class="eye"><circle cx="120" cy="82" r="9.5" fill=${ra}/><ellipse cx="120" cy="83" rx="5.4" ry="6.6" fill=${Zi}/><circle cx="118" cy="80" r="2.2" fill="#fff"/></g>
+          <g class="eye"><circle cx="80" cy="82" r="9.5" fill=${ia}/><ellipse cx="80" cy="83" rx="5.4" ry="6.6" fill=${Qi}/><circle cx="78" cy="80" r="2.2" fill="#fff"/></g>
+          <g class="eye"><circle cx="120" cy="82" r="9.5" fill=${ia}/><ellipse cx="120" cy="83" rx="5.4" ry="6.6" fill=${Qi}/><circle cx="118" cy="80" r="2.2" fill="#fff"/></g>
         </g>
-        <path d="M69 69 L90 63" stroke=${U} stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M131 69 L110 63" stroke=${U} stroke-width="3.4" stroke-linecap="round"/>`;
+        <path d="M69 69 L90 63" stroke=${H} stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M131 69 L110 63" stroke=${H} stroke-width="3.4" stroke-linecap="round"/>`;
 		default: return h`<g class="eyes look">
-        <g class="eye"><circle cx="80" cy="80" r="9.5" fill=${ra}/><circle cx="80" cy="80" r="5" fill=${Zi}/><circle cx="82" cy="78" r="1.9" fill="#fff"/></g>
-        <g class="eye"><circle cx="120" cy="80" r="9.5" fill=${ra}/><circle cx="120" cy="80" r="5" fill=${Zi}/><circle cx="122" cy="78" r="1.9" fill="#fff"/></g>
+        <g class="eye"><circle cx="80" cy="80" r="9.5" fill=${ia}/><circle cx="80" cy="80" r="5" fill=${Qi}/><circle cx="82" cy="78" r="1.9" fill="#fff"/></g>
+        <g class="eye"><circle cx="120" cy="80" r="9.5" fill=${ia}/><circle cx="120" cy="80" r="5" fill=${Qi}/><circle cx="122" cy="78" r="1.9" fill="#fff"/></g>
       </g>`;
 	}
 }
-function ua(e) {
-	let t = h`<path d="M100 95 V98" stroke=${U} stroke-width="2.8" stroke-linecap="round"/>`;
+function da(e) {
+	let t = h`<path d="M100 95 V98" stroke=${H} stroke-width="2.8" stroke-linecap="round"/>`;
 	switch (e) {
-		case "happy": return h`${t}<path d="M91 99 Q100 114 109 99 Z" fill=${Zi} stroke=${U} stroke-width="2.8" stroke-linejoin="round"/>
+		case "happy": return h`${t}<path d="M91 99 Q100 114 109 99 Z" fill=${Qi} stroke=${H} stroke-width="2.8" stroke-linejoin="round"/>
         <path d="M95 106 Q100 101 105 106 Q100 111 95 106 Z" fill="#FF7FA3"/>`;
-		case "sleepy": return h`${t}<ellipse cx="100" cy="104" rx="3.2" ry="2.6" fill=${U}/>`;
-		case "sad": return h`${t}<path d="M92 107 Q100 99 108 107" fill="none" stroke=${U} stroke-width="3" stroke-linecap="round"/>`;
-		case "hibernating": return h`${t}<path d="M95 101 Q100 105 105 101" fill="none" stroke=${U} stroke-width="3" stroke-linecap="round"/>`;
-		default: return h`${t}<path d="M92 100 Q96 106 100 98 Q104 106 108 100" fill="none" stroke=${U} stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+		case "sleepy": return h`${t}<ellipse cx="100" cy="104" rx="3.2" ry="2.6" fill=${H}/>`;
+		case "sad": return h`${t}<path d="M92 107 Q100 99 108 107" fill="none" stroke=${H} stroke-width="3" stroke-linecap="round"/>`;
+		case "hibernating": return h`${t}<path d="M95 101 Q100 105 105 101" fill="none" stroke=${H} stroke-width="3" stroke-linecap="round"/>`;
+		default: return h`${t}<path d="M92 100 Q96 106 100 98 Q104 106 108 100" fill="none" stroke=${H} stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 	}
 }
-function da() {
-	return h`<g class="whiskers" fill="none" stroke=${U} stroke-width="2" stroke-linecap="round" opacity="0.85">
+function fa() {
+	return h`<g class="whiskers" fill="none" stroke=${H} stroke-width="2" stroke-linecap="round" opacity="0.85">
     <path d="M68 92 L34 84"/><path d="M68 97 L32 98"/><path d="M70 102 L38 112"/>
     <path d="M132 92 L166 84"/><path d="M132 97 L168 98"/><path d="M130 102 L162 112"/>
   </g>`;
 }
-function fa(e) {
+function pa(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="113" cy="98" r="7" fill="#E9E0FF" fill-opacity="0.45" stroke="#fff" stroke-width="2"/><circle cx="110.5" cy="95.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function pa(e, t = {}) {
+function ma(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art cat ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
       <linearGradient id="cat-fill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color=${Qi}/>
-        <stop offset="1" stop-color=${$i}/>
+        <stop offset="0" stop-color=${$i}/>
+        <stop offset="1" stop-color=${ea}/>
       </linearGradient>
-      <clipPath id="cat-body-clip"><path d=${oa}/></clipPath>
+      <clipPath id="cat-body-clip"><path d=${sa}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.3"/>
-    ${Ar(n)} ${jr(n, aa)}
+    ${Ar(n)} ${jr(n, oa)}
     <g class="jelly">
       <g class="tail">
-        <path d=${ca} fill="none" stroke=${Xi} stroke-width="17" stroke-linecap="round"/>
-        <path d=${ca} fill="none" stroke=${Zi} stroke-width="10.5" stroke-linecap="round"/>
+        <path d=${la} fill="none" stroke=${Zi} stroke-width="17" stroke-linecap="round"/>
+        <path d=${la} fill="none" stroke=${Qi} stroke-width="10.5" stroke-linecap="round"/>
       </g>
-      <g class="ear earL"><path d="M56 72 C52 52 52 36 56 22 C70 28 84 38 92 50 Z" fill="url(#cat-fill)" stroke=${Xi} stroke-width="3.5" stroke-linejoin="round"/>
+      <g class="ear earL"><path d="M56 72 C52 52 52 36 56 22 C70 28 84 38 92 50 Z" fill="url(#cat-fill)" stroke=${Zi} stroke-width="3.5" stroke-linejoin="round"/>
         <path d="M63 58 C61 48 61 40 63 33 C70 37 77 42 81 48 Z" fill="#6E5AA8"/></g>
-      <g class="ear earR"><path d="M144 72 C148 52 148 36 144 22 C130 28 116 38 108 50 Z" fill="url(#cat-fill)" stroke=${Xi} stroke-width="3.5" stroke-linejoin="round"/>
+      <g class="ear earR"><path d="M144 72 C148 52 148 36 144 22 C130 28 116 38 108 50 Z" fill="url(#cat-fill)" stroke=${Zi} stroke-width="3.5" stroke-linejoin="round"/>
         <path d="M137 58 C139 48 139 40 137 33 C130 37 123 42 119 48 Z" fill="#6E5AA8"/></g>
-      <path d=${oa} fill="url(#cat-fill)"/>
+      <path d=${sa} fill="url(#cat-fill)"/>
       <g clip-path="url(#cat-body-clip)">
-        <path d="M86 116 L100 128 L114 116 L117 176 L83 176 Z" fill=${ea}/>
+        <path d="M86 116 L100 128 L114 116 L117 176 L83 176 Z" fill=${ta}/>
         <path d="M100 128 V176" stroke="#2A1C52" stroke-width="2.4"/>
         <ellipse cx="100" cy="198" rx="70" ry="22" fill="#000" opacity="0.25"/>
       </g>
-      <path d=${oa} fill="none" stroke=${Xi} stroke-width="3.5" stroke-linejoin="round"/>
-      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${ea} stroke=${Xi} stroke-width="3.5"/>
-      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${ea} stroke=${Xi} stroke-width="3.5"/>
-      ${ui(t.neck, ta)}
-      <path d=${sa} fill="url(#cat-fill)" stroke=${Xi} stroke-width="3.5" stroke-linejoin="round"/>
+      <path d=${sa} fill="none" stroke=${Zi} stroke-width="3.5" stroke-linejoin="round"/>
+      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${ta} stroke=${Zi} stroke-width="3.5"/>
+      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${ta} stroke=${Zi} stroke-width="3.5"/>
+      ${ui(t.neck, na)}
+      <path d=${ca} fill="url(#cat-fill)" stroke=${Zi} stroke-width="3.5" stroke-linejoin="round"/>
       <path d="M62 70 C62 60 70 54 82 52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.14"/>
-      ${da()} ${la(e)}
-      <path d="M94.5 89 L105.5 89 L100 96 Z" fill=${ia} stroke=${ia} stroke-width="2" stroke-linejoin="round"/>
-      ${r === "wake" ? h`<path d="M100 95 V98" stroke=${U} stroke-width="2.8" stroke-linecap="round"/>` : ua(e)}
-      ${fa(e)}
-      ${di(t.neck, ta)} ${ai(t.head, na)}
+      ${fa()} ${ua(e)}
+      <path d="M94.5 89 L105.5 89 L100 96 Z" fill=${aa} stroke=${aa} stroke-width="2" stroke-linejoin="round"/>
+      ${r === "wake" ? h`<path d="M100 95 V98" stroke=${H} stroke-width="2.8" stroke-linecap="round"/>` : da(e)}
+      ${pa(e)}
+      ${di(t.neck, na)} ${ai(t.head, ra)}
     </g>
-    ${Mr(n, aa)}
+    ${Mr(n, oa)}
     ${n ? h`` : Hr(e, {
 		z: [10, -30],
 		tear: [-10, -62]
@@ -10693,7 +10783,7 @@ function pa(e, t = {}) {
 	})}
   </svg>`;
 }
-var ma = o`
+var ha = o`
   /* A cat is graceful: it squashes a bit less than the slime. */
   .cat {
     --k: 0.4;
@@ -10771,17 +10861,17 @@ var ma = o`
       transform: scaleY(1.12);
     }
   }
-`, W = "#2F2E5C", ha = "var(--fur, #F9A03B)", ga = "var(--fur-dark, #E0821F)", _a = {
+`, U = "#2F2E5C", ga = "var(--fur, #F9A03B)", _a = "var(--fur-dark, #E0821F)", va = {
 	x: 100,
 	y: 116,
 	w: 58
-}, va = {
+}, ya = {
 	x: 100,
 	y: 48,
 	w: 72,
 	tilt: 0
-}, ya = "#FFF4E2", ba = "#9C6A57", xa = "#B8826C", Sa = "#FF8FA3", Ca = "#FF6B8A", wa = {
-	color: ha,
+}, ba = "#FFF4E2", xa = "#9C6A57", Sa = "#B8826C", Ca = "#FF8FA3", wa = "#FF6B8A", Ta = {
+	color: ga,
 	thick: 1.4,
 	shoulders: {
 		l: [80, 130],
@@ -10793,93 +10883,93 @@ var ma = o`
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, Ta = "M122 185 C158 190 186 168 184 136 C183 108 154 98 141 115 C133 128 143 137 151 141 C156 147 150 163 137 167 C129 169 121 167 115 163 Z", Ea = "M72 182 C66 160 68 130 78 116 C86 106 114 106 122 116 C132 130 134 160 128 182 Z", Da = "M50 80 C50 54 72 40 100 40 C128 40 150 54 150 80 C150 106 128 118 100 118 C72 118 50 106 50 80 Z", Oa = "M51 82 Q100 62 149 82 C150 106 128 118 100 118 C72 118 50 106 51 82 Z";
-function ka(e) {
+}, Ea = "M122 185 C158 190 186 168 184 136 C183 108 154 98 141 115 C133 128 143 137 151 141 C156 147 150 163 137 167 C129 169 121 167 115 163 Z", Da = "M72 182 C66 160 68 130 78 116 C86 106 114 106 122 116 C132 130 134 160 128 182 Z", Oa = "M50 80 C50 54 72 40 100 40 C128 40 150 54 150 80 C150 106 128 118 100 118 C72 118 50 106 50 80 Z", ka = "M51 82 Q100 62 149 82 C150 106 128 118 100 118 C72 118 50 106 51 82 Z";
+function Aa(e) {
 	switch (e) {
-		case "happy": return h`<path d="M73 85 Q82 72 91 85" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M109 85 Q118 72 127 85" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>`;
-		case "sleepy": return h`<path d="M74 82 Q82 87 90 82" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M110 82 Q118 87 126 82" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>`;
-		case "hibernating": return h`<path d="M74 80 Q82 89 90 80" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M110 80 Q118 89 126 80" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "happy": return h`<path d="M73 85 Q82 72 91 85" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M109 85 Q118 72 127 85" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "sleepy": return h`<path d="M74 82 Q82 87 90 82" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M110 82 Q118 87 126 82" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "hibernating": return h`<path d="M74 80 Q82 89 90 80" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M110 80 Q118 89 126 80" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>`;
 		case "sad": return h`<g class="eyes">
-          <g class="eye"><ellipse cx="82" cy="83" rx="6.6" ry="8.2" fill=${W}/><circle cx="79.8" cy="79.5" r="2.5" fill="#fff"/><circle cx="84.4" cy="86.5" r="1.2" fill="#fff"/></g>
-          <g class="eye"><ellipse cx="118" cy="83" rx="6.6" ry="8.2" fill=${W}/><circle cx="115.8" cy="79.5" r="2.5" fill="#fff"/><circle cx="120.4" cy="86.5" r="1.2" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="82" cy="83" rx="6.6" ry="8.2" fill=${U}/><circle cx="79.8" cy="79.5" r="2.5" fill="#fff"/><circle cx="84.4" cy="86.5" r="1.2" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="118" cy="83" rx="6.6" ry="8.2" fill=${U}/><circle cx="115.8" cy="79.5" r="2.5" fill="#fff"/><circle cx="120.4" cy="86.5" r="1.2" fill="#fff"/></g>
         </g>
-        <path d="M72 71 L91 65" stroke=${W} stroke-width="3.6" stroke-linecap="round"/>
-        <path d="M128 71 L109 65" stroke=${W} stroke-width="3.6" stroke-linecap="round"/>`;
+        <path d="M72 71 L91 65" stroke=${U} stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M128 71 L109 65" stroke=${U} stroke-width="3.6" stroke-linecap="round"/>`;
 		default: return h`<g class="eyes look">
-        <g class="eye"><circle cx="82" cy="82" r="7.4" fill=${W}/><circle cx="84.6" cy="79" r="2.7" fill="#fff"/><circle cx="79.6" cy="85" r="1.3" fill="#fff"/></g>
-        <g class="eye"><circle cx="118" cy="82" r="7.4" fill=${W}/><circle cx="120.6" cy="79" r="2.7" fill="#fff"/><circle cx="115.6" cy="85" r="1.3" fill="#fff"/></g>
+        <g class="eye"><circle cx="82" cy="82" r="7.4" fill=${U}/><circle cx="84.6" cy="79" r="2.7" fill="#fff"/><circle cx="79.6" cy="85" r="1.3" fill="#fff"/></g>
+        <g class="eye"><circle cx="118" cy="82" r="7.4" fill=${U}/><circle cx="120.6" cy="79" r="2.7" fill="#fff"/><circle cx="115.6" cy="85" r="1.3" fill="#fff"/></g>
       </g>`;
 	}
 }
-function Aa(e) {
-	let t = e === "sad" || e === "hibernating" ? .55 : .9;
-	return h`<ellipse cx="65" cy="98" rx="10" ry="7" fill=${Sa} opacity=${t}/>
-    <ellipse cx="135" cy="98" rx="10" ry="7" fill=${Sa} opacity=${t}/>`;
-}
 function ja(e) {
-	let t = h`<path d="M100 97 V101" stroke=${W} stroke-width="3" stroke-linecap="round"/>`;
-	switch (e) {
-		case "happy": return h`${t}<path d="M88 101 Q100 122 112 101 Z" fill=${W} stroke=${W} stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M94 112 Q100 104 106 112 Q100 119 94 112 Z" fill=${Ca}/>`;
-		case "sleepy": return h`${t}<ellipse cx="100" cy="106" rx="3.6" ry="3" fill=${W}/>`;
-		case "sad": return h`${t}<path d="M91 110 Q100 101 109 110" fill="none" stroke=${W} stroke-width="3.6" stroke-linecap="round"/>`;
-		case "hibernating": return h`${t}<path d="M94 104 Q100 108 106 104" fill="none" stroke=${W} stroke-width="3.4" stroke-linecap="round"/>`;
-		default: return h`${t}<path d="M90 102 Q95 109 100 101 Q105 109 110 102" fill="none" stroke=${W} stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-	}
+	let t = e === "sad" || e === "hibernating" ? .55 : .9;
+	return h`<ellipse cx="65" cy="98" rx="10" ry="7" fill=${Ca} opacity=${t}/>
+    <ellipse cx="135" cy="98" rx="10" ry="7" fill=${Ca} opacity=${t}/>`;
 }
 function Ma(e) {
+	let t = h`<path d="M100 97 V101" stroke=${U} stroke-width="3" stroke-linecap="round"/>`;
+	switch (e) {
+		case "happy": return h`${t}<path d="M88 101 Q100 122 112 101 Z" fill=${U} stroke=${U} stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M94 112 Q100 104 106 112 Q100 119 94 112 Z" fill=${wa}/>`;
+		case "sleepy": return h`${t}<ellipse cx="100" cy="106" rx="3.6" ry="3" fill=${U}/>`;
+		case "sad": return h`${t}<path d="M91 110 Q100 101 109 110" fill="none" stroke=${U} stroke-width="3.6" stroke-linecap="round"/>`;
+		case "hibernating": return h`${t}<path d="M94 104 Q100 108 106 104" fill="none" stroke=${U} stroke-width="3.4" stroke-linecap="round"/>`;
+		default: return h`${t}<path d="M90 102 Q95 109 100 101 Q105 109 110 102" fill="none" stroke=${U} stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+	}
+}
+function Na(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="112" cy="97" r="7" fill="#FFF1DD" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="109.5" cy="94.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function Na(e, t = {}) {
+function Pa(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art dog ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
-      <clipPath id="dog-body-clip"><path d=${Ea}/></clipPath>
-      <clipPath id="dog-tail-clip"><path d=${Ta}/></clipPath>
-      <clipPath id="dog-head-clip"><path d=${Da}/></clipPath>
+      <clipPath id="dog-body-clip"><path d=${Da}/></clipPath>
+      <clipPath id="dog-tail-clip"><path d=${Ea}/></clipPath>
+      <clipPath id="dog-head-clip"><path d=${Oa}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.22"/>
-    ${Ar(n)} ${jr(n, wa)}
+    ${Ar(n)} ${jr(n, Ta)}
     <g class="jelly">
       <g class="tail">
-        <path d=${Ta} fill=${ha}/>
+        <path d=${Ea} fill=${ga}/>
         <g clip-path="url(#dog-tail-clip)">
-          <circle cx="158" cy="118" r="15" fill=${ya}/>
-          <path d="M122 182 C150 182 168 168 170 150" fill="none" stroke=${ga} stroke-width="8" opacity="0.45"/>
+          <circle cx="158" cy="118" r="15" fill=${ba}/>
+          <path d="M122 182 C150 182 168 168 170 150" fill="none" stroke=${_a} stroke-width="8" opacity="0.45"/>
         </g>
-        <path d=${Ta} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+        <path d=${Ea} fill="none" stroke=${U} stroke-width="4" stroke-linejoin="round"/>
       </g>
-      <g class="ear earL"><path d="M64 50 C44 40 24 56 26 86 C27 100 42 104 50 92 C58 80 66 66 64 50 Z" fill=${ba} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M44 56 C34 62 32 78 36 90" fill="none" stroke=${xa} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
-      <g class="ear earR"><path d="M136 50 C156 40 176 56 174 86 C173 100 158 104 150 92 C142 80 134 66 136 50 Z" fill=${ba} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M156 56 C166 62 168 78 164 90" fill="none" stroke=${xa} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
-      <path d=${Ea} fill=${ha}/>
+      <g class="ear earL"><path d="M64 50 C44 40 24 56 26 86 C27 100 42 104 50 92 C58 80 66 66 64 50 Z" fill=${xa} stroke=${U} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M44 56 C34 62 32 78 36 90" fill="none" stroke=${Sa} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
+      <g class="ear earR"><path d="M136 50 C156 40 176 56 174 86 C173 100 158 104 150 92 C142 80 134 66 136 50 Z" fill=${xa} stroke=${U} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M156 56 C166 62 168 78 164 90" fill="none" stroke=${Sa} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
+      <path d=${Da} fill=${ga}/>
       <g clip-path="url(#dog-body-clip)">
-        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${ga} opacity="0.5"/>
-        <path d="M86 108 Q100 130 114 108 L118 170 Q100 178 82 170 Z" fill=${ya}/>
+        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${_a} opacity="0.5"/>
+        <path d="M86 108 Q100 130 114 108 L118 170 Q100 178 82 170 Z" fill=${ba}/>
       </g>
-      <path d=${Ea} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-      ${n ? h`` : h`<path d="M97 140 V178 M103 140 V178" stroke=${W} stroke-width="3" stroke-linecap="round"/>`}
-      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${W} stroke-width="4"/>
-      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${W} stroke-width="4"/>
-      ${ui(t.neck, _a)}
-      <path d=${Da} fill=${ha}/>
+      <path d=${Da} fill="none" stroke=${U} stroke-width="4" stroke-linejoin="round"/>
+      ${n ? h`` : h`<path d="M97 140 V178 M103 140 V178" stroke=${U} stroke-width="3" stroke-linecap="round"/>`}
+      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${U} stroke-width="4"/>
+      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${U} stroke-width="4"/>
+      ${ui(t.neck, va)}
+      <path d=${Oa} fill=${ga}/>
       <g clip-path="url(#dog-head-clip)">
-        <path d=${Oa} fill=${ya}/>
+        <path d=${ka} fill=${ba}/>
         <ellipse cx="100" cy="53" rx="7" ry="4" fill="#FFD9A0"/>
       </g>
-      <path d=${Da} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-      ${Aa(e)} ${ka(e)}
-      <ellipse cx="100" cy="93" rx="6" ry="4.4" fill=${W}/>
+      <path d=${Oa} fill="none" stroke=${U} stroke-width="4" stroke-linejoin="round"/>
+      ${ja(e)} ${Aa(e)}
+      <ellipse cx="100" cy="93" rx="6" ry="4.4" fill=${U}/>
       <ellipse cx="98" cy="91.6" rx="1.8" ry="1" fill="#fff" opacity="0.7"/>
-      ${r === "wake" ? h`<path d="M100 97 V101" stroke=${W} stroke-width="3" stroke-linecap="round"/>` : ja(e)}
-      ${Ma(e)}
-      ${di(t.neck, _a)} ${ai(t.head, va)}
+      ${r === "wake" ? h`<path d="M100 97 V101" stroke=${U} stroke-width="3" stroke-linecap="round"/>` : Ma(e)}
+      ${Na(e)}
+      ${di(t.neck, va)} ${ai(t.head, ya)}
     </g>
-    ${Mr(n, wa)}
+    ${Mr(n, Ta)}
     ${n ? h`` : Hr(e, {
 		z: [10, -30],
 		tear: [-8, -58]
@@ -10892,7 +10982,7 @@ function Na(e, t = {}) {
 	})}
   </svg>`;
 }
-var Pa = o`
+var Fa = o`
   /* A puppy is lively: it squashes about half as much as the slime. */
   .dog {
     --k: 0.5;
@@ -10972,17 +11062,17 @@ var Pa = o`
       transform: rotate(9deg);
     }
   }
-`, G = "#3B2A3F", Fa = "var(--fur, #F28A30)", Ia = "var(--fur-dark, #D96E1B)", La = {
+`, W = "#3B2A3F", Ia = "var(--fur, #F28A30)", La = "var(--fur-dark, #D96E1B)", Ra = {
 	x: 100,
 	y: 118,
 	w: 56
-}, Ra = {
+}, za = {
 	x: 100,
 	y: 52,
 	w: 66,
 	tilt: 0
-}, za = "#F6EDD6", Ba = "#4B2E3A", Va = "#FF6B8A", Ha = {
-	color: Fa,
+}, Ba = "#F6EDD6", Va = "#4B2E3A", Ha = "#FF6B8A", Ua = {
+	color: Ia,
 	thick: 1.4,
 	shoulders: {
 		l: [80, 130],
@@ -10994,92 +11084,92 @@ var Pa = o`
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, Ua = "M70 182 C64 160 66 132 78 118 C86 108 114 108 122 118 C134 132 136 160 130 182 Z", Wa = "M100 44 C124 44 146 52 154 68 L162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 L46 68 C54 52 76 44 100 44 Z", Ga = "M38 90 C60 98 82 82 100 100 C118 82 140 98 162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 Z", Ka = "M120 186 C162 194 198 164 192 122 C188 92 170 74 154 84 C146 96 158 108 160 124 C162 148 146 166 120 168 Z";
-function qa(e) {
+}, Wa = "M70 182 C64 160 66 132 78 118 C86 108 114 108 122 118 C134 132 136 160 130 182 Z", Ga = "M100 44 C124 44 146 52 154 68 L162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 L46 68 C54 52 76 44 100 44 Z", Ka = "M38 90 C60 98 82 82 100 100 C118 82 140 98 162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 Z", qa = "M120 186 C162 194 198 164 192 122 C188 92 170 74 154 84 C146 96 158 108 160 124 C162 148 146 166 120 168 Z";
+function Ja(e) {
 	switch (e) {
-		case "happy": return h`<path d="M70 84 Q78 72 86 84" fill="none" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M114 84 Q122 72 130 84" fill="none" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>`;
-		case "sleepy": return h`<path d="M71 81 Q78 86 85 81" fill="none" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M115 81 Q122 86 129 81" fill="none" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>`;
-		case "hibernating": return h`<path d="M71 79 Q78 88 85 79" fill="none" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M115 79 Q122 88 129 79" fill="none" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "happy": return h`<path d="M70 84 Q78 72 86 84" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M114 84 Q122 72 130 84" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "sleepy": return h`<path d="M71 81 Q78 86 85 81" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M115 81 Q122 86 129 81" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>`;
+		case "hibernating": return h`<path d="M71 79 Q78 88 85 79" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M115 79 Q122 88 129 79" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>`;
 		case "sad": return h`<g class="eyes">
-          <g class="eye"><ellipse cx="78" cy="82" rx="6" ry="7.6" fill=${G}/><circle cx="76" cy="78.8" r="2.3" fill="#fff"/><circle cx="80.2" cy="85.4" r="1.1" fill="#fff"/></g>
-          <g class="eye"><ellipse cx="122" cy="82" rx="6" ry="7.6" fill=${G}/><circle cx="120" cy="78.8" r="2.3" fill="#fff"/><circle cx="124.2" cy="85.4" r="1.1" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="78" cy="82" rx="6" ry="7.6" fill=${W}/><circle cx="76" cy="78.8" r="2.3" fill="#fff"/><circle cx="80.2" cy="85.4" r="1.1" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="122" cy="82" rx="6" ry="7.6" fill=${W}/><circle cx="120" cy="78.8" r="2.3" fill="#fff"/><circle cx="124.2" cy="85.4" r="1.1" fill="#fff"/></g>
         </g>
-        <path d="M68 70 L87 64" stroke=${G} stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M132 70 L113 64" stroke=${G} stroke-width="3.4" stroke-linecap="round"/>`;
+        <path d="M68 70 L87 64" stroke=${W} stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M132 70 L113 64" stroke=${W} stroke-width="3.4" stroke-linecap="round"/>`;
 		default: return h`<g class="eyes look">
-        <g class="eye"><circle cx="78" cy="80" r="6.6" fill=${G}/><circle cx="80.2" cy="77.4" r="2.4" fill="#fff"/><circle cx="75.8" cy="83" r="1.2" fill="#fff"/></g>
-        <g class="eye"><circle cx="122" cy="80" r="6.6" fill=${G}/><circle cx="124.2" cy="77.4" r="2.4" fill="#fff"/><circle cx="119.8" cy="83" r="1.2" fill="#fff"/></g>
+        <g class="eye"><circle cx="78" cy="80" r="6.6" fill=${W}/><circle cx="80.2" cy="77.4" r="2.4" fill="#fff"/><circle cx="75.8" cy="83" r="1.2" fill="#fff"/></g>
+        <g class="eye"><circle cx="122" cy="80" r="6.6" fill=${W}/><circle cx="124.2" cy="77.4" r="2.4" fill="#fff"/><circle cx="119.8" cy="83" r="1.2" fill="#fff"/></g>
       </g>`;
 	}
 }
-function Ja(e) {
+function Ya(e) {
 	let t = e === "sad" || e === "hibernating" ? .4 : .7;
 	return h`<ellipse cx="66" cy="97" rx="7" ry="4.4" fill="#FFA08A" opacity=${t}/>
     <ellipse cx="134" cy="97" rx="7" ry="4.4" fill="#FFA08A" opacity=${t}/>`;
 }
-function Ya(e) {
-	let t = h`<path d="M100 109 V112" stroke=${G} stroke-width="3" stroke-linecap="round"/>`;
+function Xa(e) {
+	let t = h`<path d="M100 109 V112" stroke=${W} stroke-width="3" stroke-linecap="round"/>`;
 	switch (e) {
-		case "happy": return h`${t}<path d="M92 112 Q100 126 108 112 Z" fill=${G} stroke=${G} stroke-width="3" stroke-linejoin="round"/>
-        <path d="M96 118 Q100 114 104 118 Q100 123 96 118 Z" fill=${Va}/>`;
-		case "sleepy": return h`${t}<ellipse cx="100" cy="117" rx="3.4" ry="2.8" fill=${G}/>`;
-		case "sad": return h`${t}<path d="M93 119 Q100 112 107 119" fill="none" stroke=${G} stroke-width="3.4" stroke-linecap="round"/>`;
-		case "hibernating": return h`${t}<path d="M95 115 Q100 119 105 115" fill="none" stroke=${G} stroke-width="3.2" stroke-linecap="round"/>`;
-		default: return h`${t}<path d="M92 114 Q96 120 100 112 Q104 120 108 114" fill="none" stroke=${G} stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+		case "happy": return h`${t}<path d="M92 112 Q100 126 108 112 Z" fill=${W} stroke=${W} stroke-width="3" stroke-linejoin="round"/>
+        <path d="M96 118 Q100 114 104 118 Q100 123 96 118 Z" fill=${Ha}/>`;
+		case "sleepy": return h`${t}<ellipse cx="100" cy="117" rx="3.4" ry="2.8" fill=${W}/>`;
+		case "sad": return h`${t}<path d="M93 119 Q100 112 107 119" fill="none" stroke=${W} stroke-width="3.4" stroke-linecap="round"/>`;
+		case "hibernating": return h`${t}<path d="M95 115 Q100 119 105 115" fill="none" stroke=${W} stroke-width="3.2" stroke-linecap="round"/>`;
+		default: return h`${t}<path d="M92 114 Q96 120 100 112 Q104 120 108 114" fill="none" stroke=${W} stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
 	}
 }
-function Xa(e) {
+function Za(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="113" cy="108" r="7" fill="#FFF1DD" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="110.5" cy="105.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function Za(e, t = {}) {
+function Qa(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art fox ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
-      <clipPath id="fox-body-clip"><path d=${Ua}/></clipPath>
-      <clipPath id="fox-head-clip"><path d=${Wa}/></clipPath>
-      <clipPath id="fox-tail-clip"><path d=${Ka}/></clipPath>
+      <clipPath id="fox-body-clip"><path d=${Wa}/></clipPath>
+      <clipPath id="fox-head-clip"><path d=${Ga}/></clipPath>
+      <clipPath id="fox-tail-clip"><path d=${qa}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.22"/>
-    ${Ar(n)} ${jr(n, Ha)}
+    ${Ar(n)} ${jr(n, Ua)}
     <g class="jelly">
       <g class="tail">
-        <path d=${Ka} fill=${Fa}/>
+        <path d=${qa} fill=${Ia}/>
         <g clip-path="url(#fox-tail-clip)">
-          <circle cx="166" cy="86" r="20" fill=${za}/>
-          <path d="M120 188 C166 196 200 164 194 122" fill="none" stroke=${Ia} stroke-width="9" opacity="0.5"/>
+          <circle cx="166" cy="86" r="20" fill=${Ba}/>
+          <path d="M120 188 C166 196 200 164 194 122" fill="none" stroke=${La} stroke-width="9" opacity="0.5"/>
         </g>
-        <path d=${Ka} fill="none" stroke=${G} stroke-width="4" stroke-linejoin="round"/>
+        <path d=${qa} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
       </g>
-      <g class="ear earL"><path d="M56 64 L50 18 C64 20 84 34 92 50 Z" fill=${Fa} stroke=${G} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M60 54 L57 30 C66 34 76 42 80 50 Z" fill=${Ba}/></g>
-      <g class="ear earR"><path d="M144 64 L150 18 C136 20 116 34 108 50 Z" fill=${Fa} stroke=${G} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M140 54 L143 30 C134 34 124 42 120 50 Z" fill=${Ba}/></g>
-      <path d=${Ua} fill=${Fa}/>
+      <g class="ear earL"><path d="M56 64 L50 18 C64 20 84 34 92 50 Z" fill=${Ia} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M60 54 L57 30 C66 34 76 42 80 50 Z" fill=${Va}/></g>
+      <g class="ear earR"><path d="M144 64 L150 18 C136 20 116 34 108 50 Z" fill=${Ia} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M140 54 L143 30 C134 34 124 42 120 50 Z" fill=${Va}/></g>
+      <path d=${Wa} fill=${Ia}/>
       <g clip-path="url(#fox-body-clip)">
-        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${Ia} opacity="0.5"/>
-        <path d="M86 110 Q100 132 114 110 L118 170 Q100 178 82 170 Z" fill=${za}/>
+        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${La} opacity="0.5"/>
+        <path d="M86 110 Q100 132 114 110 L118 170 Q100 178 82 170 Z" fill=${Ba}/>
       </g>
-      <path d=${Ua} fill="none" stroke=${G} stroke-width="4" stroke-linejoin="round"/>
-      ${n ? h`` : h`<path d="M97 144 V166 M103 144 V166" stroke=${G} stroke-width="3" stroke-linecap="round"/>`}
-      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${Ba} stroke=${G} stroke-width="4"/>
-      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${Ba} stroke=${G} stroke-width="4"/>
-      ${ui(t.neck, La)}
-      <path d=${Wa} fill=${Fa}/>
+      <path d=${Wa} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+      ${n ? h`` : h`<path d="M97 144 V166 M103 144 V166" stroke=${W} stroke-width="3" stroke-linecap="round"/>`}
+      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${Va} stroke=${W} stroke-width="4"/>
+      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${Va} stroke=${W} stroke-width="4"/>
+      ${ui(t.neck, Ra)}
+      <path d=${Ga} fill=${Ia}/>
       <g clip-path="url(#fox-head-clip)">
-        <path d=${Ga} fill=${za}/>
+        <path d=${Ka} fill=${Ba}/>
       </g>
-      <path d=${Wa} fill="none" stroke=${G} stroke-width="4" stroke-linejoin="round"/>
-      ${Ja(e)} ${qa(e)}
-      <ellipse cx="100" cy="105" rx="6.4" ry="4.6" fill=${G}/>
+      <path d=${Ga} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+      ${Ya(e)} ${Ja(e)}
+      <ellipse cx="100" cy="105" rx="6.4" ry="4.6" fill=${W}/>
       <ellipse cx="98" cy="103.4" rx="1.9" ry="1" fill="#fff" opacity="0.7"/>
-      ${r === "wake" ? h`<path d="M100 109 V112" stroke=${G} stroke-width="3" stroke-linecap="round"/>` : Ya(e)}
-      ${Xa(e)}
-      ${di(t.neck, La)} ${ai(t.head, Ra)}
+      ${r === "wake" ? h`<path d="M100 109 V112" stroke=${W} stroke-width="3" stroke-linecap="round"/>` : Xa(e)}
+      ${Za(e)}
+      ${di(t.neck, Ra)} ${ai(t.head, za)}
     </g>
-    ${Mr(n, Ha)}
+    ${Mr(n, Ua)}
     ${n ? h`` : Hr(e, {
 		z: [14, -30],
 		tear: [-8, -60]
@@ -11092,7 +11182,7 @@ function Za(e, t = {}) {
 	})}
   </svg>`;
 }
-var Qa = o`
+var $a = o`
   /* A fox is light and quick: it squashes a bit less than the slime. */
   .fox {
     --k: 0.4;
@@ -11155,59 +11245,59 @@ var Qa = o`
       transform: rotate(6deg);
     }
   }
-`, K = "#101010", $a = {
+`, G = "#101010", eo = {
 	x: 100,
 	y: 167,
 	w: 96
-}, eo = {
+}, to = {
 	x: 100,
 	y: 80,
 	w: 68,
 	tilt: 0
-}, to = {
+}, no = {
 	color: "var(--fur-lt, #4DFF2B)",
 	thick: 1,
 	typingBehind: !0
-}, no = "M100 64 C106 64 108 70 114 73 C146 80 166 108 166 138 C166 164 146 182 118 182 L82 182 C54 182 34 164 34 138 C34 108 54 80 86 73 C92 70 94 64 100 64 Z";
-function ro(e) {
+}, ro = "M100 64 C106 64 108 70 114 73 C146 80 166 108 166 138 C166 164 146 182 118 182 L82 182 C54 182 34 164 34 138 C34 108 54 80 86 73 C92 70 94 64 100 64 Z";
+function io(e) {
 	switch (e) {
-		case "happy": return h`<path d="M70 137 Q80 119 90 137" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>
-        <path d="M110 137 Q120 119 130 137" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>`;
-		case "sleepy": return h`<path d="M71 134 Q80 138 89 134" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>
-        <path d="M111 134 Q120 138 129 134" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>`;
-		case "hibernating": return h`<path d="M71 132 Q80 141 89 132" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>
-        <path d="M111 132 Q120 141 129 132" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>`;
+		case "happy": return h`<path d="M70 137 Q80 119 90 137" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>
+        <path d="M110 137 Q120 119 130 137" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>`;
+		case "sleepy": return h`<path d="M71 134 Q80 138 89 134" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>
+        <path d="M111 134 Q120 138 129 134" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>`;
+		case "hibernating": return h`<path d="M71 132 Q80 141 89 132" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>
+        <path d="M111 132 Q120 141 129 132" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>`;
 		case "sad": return h`<g class="eyes">
-          <g class="eye"><ellipse cx="80" cy="134" rx="6.5" ry="12.5" fill=${K}/><circle cx="77.8" cy="128.5" r="2.8" fill="#fff"/><circle cx="82" cy="140" r="1.3" fill="#fff"/></g>
-          <g class="eye"><ellipse cx="120" cy="134" rx="6.5" ry="12.5" fill=${K}/><circle cx="117.8" cy="128.5" r="2.8" fill="#fff"/><circle cx="122" cy="140" r="1.3" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="80" cy="134" rx="6.5" ry="12.5" fill=${G}/><circle cx="77.8" cy="128.5" r="2.8" fill="#fff"/><circle cx="82" cy="140" r="1.3" fill="#fff"/></g>
+          <g class="eye"><ellipse cx="120" cy="134" rx="6.5" ry="12.5" fill=${G}/><circle cx="117.8" cy="128.5" r="2.8" fill="#fff"/><circle cx="122" cy="140" r="1.3" fill="#fff"/></g>
         </g>
-        <path d="M68 121 L89 113" stroke=${K} stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M132 121 L111 113" stroke=${K} stroke-width="4.5" stroke-linecap="round"/>`;
+        <path d="M68 121 L89 113" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M132 121 L111 113" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>`;
 		default: return h`<g class="eyes look">
-        <g class="eye"><ellipse cx="80" cy="132" rx="6.5" ry="12.5" fill=${K}/><circle cx="77.8" cy="126.5" r="2.8" fill="#fff"/><circle cx="82" cy="138" r="1.3" fill="#fff"/></g>
-        <g class="eye"><ellipse cx="120" cy="132" rx="6.5" ry="12.5" fill=${K}/><circle cx="117.8" cy="126.5" r="2.8" fill="#fff"/><circle cx="122" cy="138" r="1.3" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="80" cy="132" rx="6.5" ry="12.5" fill=${G}/><circle cx="77.8" cy="126.5" r="2.8" fill="#fff"/><circle cx="82" cy="138" r="1.3" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="120" cy="132" rx="6.5" ry="12.5" fill=${G}/><circle cx="117.8" cy="126.5" r="2.8" fill="#fff"/><circle cx="122" cy="138" r="1.3" fill="#fff"/></g>
       </g>`;
 	}
 }
-function io(e) {
+function ao(e) {
 	let t = e === "sad" || e === "hibernating" ? .45 : .85;
 	return h`<ellipse cx="61" cy="151" rx="7" ry="4.2" fill="#FF9EC0" opacity=${t}/>
     <ellipse cx="139" cy="151" rx="7" ry="4.2" fill="#FF9EC0" opacity=${t}/>`;
 }
-function ao(e) {
+function oo(e) {
 	switch (e) {
-		case "happy": return h`<path d="M87 147 Q100 176 113 147 Z" fill=${K} stroke=${K} stroke-width="4" stroke-linejoin="round"/>
+		case "happy": return h`<path d="M87 147 Q100 176 113 147 Z" fill=${G} stroke=${G} stroke-width="4" stroke-linejoin="round"/>
         <path d="M93 162 Q100 154 107 162 Q100 170 93 162 Z" fill="#FF6B8A"/>`;
-		case "sleepy": return h`<ellipse cx="100" cy="155" rx="4.5" ry="3.6" fill=${K}/>`;
-		case "sad": return h`<path d="M91 160 Q100 149 109 160" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>`;
-		case "hibernating": return h`<path d="M93 155 Q100 159 107 155" fill="none" stroke=${K} stroke-width="4.5" stroke-linecap="round"/>`;
-		default: return h`<path d="M90 150 Q100 161 110 150" fill="none" stroke=${K} stroke-width="5" stroke-linecap="round"/>`;
+		case "sleepy": return h`<ellipse cx="100" cy="155" rx="4.5" ry="3.6" fill=${G}/>`;
+		case "sad": return h`<path d="M91 160 Q100 149 109 160" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>`;
+		case "hibernating": return h`<path d="M93 155 Q100 159 107 155" fill="none" stroke=${G} stroke-width="4.5" stroke-linecap="round"/>`;
+		default: return h`<path d="M90 150 Q100 161 110 150" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>`;
 	}
 }
-function oo(e) {
+function so(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="113" cy="152" r="7" fill="#D8FFE2" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="110.5" cy="149.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function so(e, t = {}) {
+function co(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art slime ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
@@ -11217,13 +11307,13 @@ function so(e, t = {}) {
         <stop offset="0.62" stop-color="var(--fur, #39FF14)"/>
         <stop offset="1" stop-color="var(--fur-dark, #10B83A)"/>
       </radialGradient>
-      <clipPath id="slime-clip"><path d=${no}/></clipPath>
+      <clipPath id="slime-clip"><path d=${ro}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="58" ry="8" fill="#000" opacity="0.22"/>
     <ellipse class="puddle" cx="100" cy="184" rx="66" ry="9" fill="var(--fur, #39FF14)" opacity="0.35"/>
-    ${Ar(n)} ${jr(n, to)}
+    ${Ar(n)} ${jr(n, no)}
     <g class="jelly">
-      <path class="body" d=${no} fill="url(#slime-fill)"/>
+      <path class="body" d=${ro} fill="url(#slime-fill)"/>
       <g clip-path="url(#slime-clip)">
         <ellipse cx="100" cy="196" rx="84" ry="34" fill="var(--fur-deep, #047A28)" opacity="0.38"/>
         <ellipse cx="160" cy="132" rx="14" ry="48" fill="#fff" opacity="0.13"/>
@@ -11231,22 +11321,22 @@ function so(e, t = {}) {
         <circle class="bubble b2" cx="132" cy="176" r="3" fill="#fff" fill-opacity="0.1" stroke="#fff" stroke-opacity="0.38" stroke-width="1.5"/>
         <circle class="bubble b3" cx="54" cy="172" r="4" fill="#fff" fill-opacity="0.1" stroke="#fff" stroke-opacity="0.38" stroke-width="1.6"/>
       </g>
-      <path class="body-line" d=${no} fill="none" stroke=${K} stroke-width="5" stroke-linejoin="round"/>
+      <path class="body-line" d=${ro} fill="none" stroke=${G} stroke-width="5" stroke-linejoin="round"/>
       <ellipse cx="76" cy="100" rx="17" ry="9" transform="rotate(-32 76 100)" fill="#fff" opacity="0.4"/>
       <path d="M50 128 C49 108 60 92 78 86" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
       <circle cx="49" cy="143" r="3.6" fill="#fff" opacity="0.65"/>
-      ${io(e)} ${ro(e)}
-      ${r === "wake" ? h`` : ao(e)} ${oo(e)}
-      ${ui(t.neck, $a)}
-      ${di(t.neck, $a)} ${ai(t.head, eo)}
+      ${ao(e)} ${io(e)}
+      ${r === "wake" ? h`` : oo(e)} ${so(e)}
+      ${ui(t.neck, eo)}
+      ${di(t.neck, eo)} ${ai(t.head, to)}
     </g>
-    ${Mr(n, to)}
+    ${Mr(n, no)}
     ${n ? h`` : Hr(e)}
     ${Pr(r, t.text ?? "")}
   </svg>`;
 }
 // src/pets.ts
-var co = () => [
+var lo = () => [
 	{
 		kind: "slime",
 		label: x("pets.slime"),
@@ -11277,24 +11367,24 @@ var co = () => [
 		emoji: "🦊",
 		art: !0
 	}
-], lo = [
+], uo = [
 	"happy",
 	"content",
 	"sleepy",
 	"sad",
 	"hibernating"
 ];
-function uo(e) {
-	return co().find((t) => t.kind === e) ?? co()[0];
+function fo(e) {
+	return lo().find((t) => t.kind === e) ?? lo()[0];
 }
 // src/boopli-pet.ts
-var fo = {
+var po = {
 	happy: "✨",
 	content: "",
 	sleepy: "💤",
 	sad: "💧",
 	hibernating: "🌙💤"
-}, po = class extends v {
+}, mo = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -11343,15 +11433,15 @@ var fo = {
 		window.clearTimeout(this._momentTimer), this._momentTimer = 0, this._playing = "", await this.updateComplete, this.offsetWidth, this._text = t, this._playing = e, this._momentLeft = Cr[e], document.hidden || this._startMomentTimer();
 	}
 	_art() {
-		let e = uo(this.kind), t = {
+		let e = fo(this.kind), t = {
 			activity: this.activity,
 			moment: this._playing,
 			text: this._text,
 			neck: this.neck || void 0,
 			head: this.head || void 0
 		};
-		return e.art && e.kind === "slime" ? so(this.mood, t) : e.art && e.kind === "bear" ? Ji(this.mood, t) : e.art && e.kind === "dog" ? Na(this.mood, t) : e.art && e.kind === "cat" ? pa(this.mood, t) : e.art && e.kind === "fox" ? Za(this.mood, t) : m`<span class="emoji" aria-hidden="true">${e.emoji}</span>
-      <span class="badge" aria-hidden="true">${this.away ? "🧳" : fo[this.mood]}</span>`;
+		return e.art && e.kind === "slime" ? co(this.mood, t) : e.art && e.kind === "bear" ? Yi(this.mood, t) : e.art && e.kind === "dog" ? Pa(this.mood, t) : e.art && e.kind === "cat" ? ma(this.mood, t) : e.art && e.kind === "fox" ? Qa(this.mood, t) : m`<span class="emoji" aria-hidden="true">${e.emoji}</span>
+      <span class="badge" aria-hidden="true">${this.away ? "🧳" : po[this.mood]}</span>`;
 	}
 	_tap() {
 		!this._playing && !this.still && this._play("tap");
@@ -11382,10 +11472,10 @@ var fo = {
 	static {
 		this.styles = [
 			Kr,
-			Yi,
-			ma,
-			Pa,
-			Qa,
+			Xi,
+			ha,
+			Fa,
+			$a,
 			Br,
 			o`
       :host {
@@ -11507,14 +11597,14 @@ var fo = {
 		];
 	}
 };
-customElements.define("boopli-pet", po);
+customElements.define("boopli-pet", mo);
 // src/boopli-stage.ts
-var mo = "#101010", ho = h`<svg viewBox="0 0 50 50" aria-hidden="true">
-  <path d="M17 17 V11 Q17 7 21 7 H29 Q33 7 33 11 V17" fill="none" stroke=${mo} stroke-width="3" stroke-linecap="round"/>
-  <rect x="5" y="16" width="40" height="30" rx="6" fill="#FF8A3D" stroke=${mo} stroke-width="3"/>
-  <path d="M17 16 V46 M33 16 V46" stroke=${mo} stroke-width="2.5" opacity="0.55"/>
-  <rect x="22" y="28" width="6" height="5" rx="1.5" fill="#FFD166" stroke=${mo} stroke-width="2"/>
-</svg>`, go = class extends v {
+var ho = "#101010", go = h`<svg viewBox="0 0 50 50" aria-hidden="true">
+  <path d="M17 17 V11 Q17 7 21 7 H29 Q33 7 33 11 V17" fill="none" stroke=${ho} stroke-width="3" stroke-linecap="round"/>
+  <rect x="5" y="16" width="40" height="30" rx="6" fill="#FF8A3D" stroke=${ho} stroke-width="3"/>
+  <path d="M17 16 V46 M33 16 V46" stroke=${ho} stroke-width="2.5" opacity="0.55"/>
+  <rect x="22" y="28" width="6" height="5" rx="1.5" fill="#FFD166" stroke=${ho} stroke-width="2"/>
+</svg>`, _o = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -11660,7 +11750,7 @@ var mo = "#101010", ho = h`<svg viewBox="0 0 50 50" aria-hidden="true">
         ></boopli-pet>
       </div>
       ${s.map((e) => e.front ? m`<div class="prop item front role-${e.role ?? "none"}" style=${this._spotStyle(Oi[e.spot])}>${e.front}</div>` : _)}
-      ${this.away ? m`<div class="prop suitcase">${ho}</div>` : _}
+      ${this.away ? m`<div class="prop suitcase">${go}</div>` : _}
     </div>`;
 	}
 	static {
@@ -11937,9 +12027,84 @@ var mo = "#101010", ho = h`<svg viewBox="0 0 50 50" aria-hidden="true">
     `];
 	}
 };
-customElements.define("boopli-stage", go);
+customElements.define("boopli-stage", _o);
+// src/achievements.ts
+var K = [
+	"common",
+	"uncommon",
+	"rare",
+	"epic",
+	"legendary"
+], vo = {
+	common: "#aeb4bc",
+	uncommon: "#7fcf8a",
+	rare: "#6aa8f0",
+	epic: "#b07fe0",
+	legendary: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)"
+}, yo = {
+	common: "linear-gradient(140deg, #fbfcfd 0%, #c3c9d0 24%, #7f8790 52%, #dfe3e7 74%, #9aa1a9 100%)",
+	uncommon: "linear-gradient(140deg, #e4fbe8 0%, #8fdc9b 24%, #3f9b56 52%, #b4efbe 74%, #55b46b 100%)",
+	rare: "linear-gradient(140deg, #e3efff 0%, #84b6f6 24%, #3a73c4 52%, #a9cdfa 74%, #4f8be0 100%)",
+	epic: "linear-gradient(140deg, #f1e4ff 0%, #bc92ea 24%, #7a45b8 52%, #d2b3f4 74%, #9560d0 100%)",
+	legendary: "linear-gradient(140deg, #fff6c2 0%, #f6cf55 22%, #b2801a 50%, #f9e286 72%, #c89322 100%)"
+}, bo = [
+	"steps",
+	"chores",
+	"meals",
+	"streak",
+	"level"
+], xo = [
+	"egg",
+	"first_chore",
+	"setup"
+], So = {
+	steps: "shoe-print",
+	chores: "broom",
+	meals: "food-drumstick",
+	streak: "fire",
+	level: "arrow-up-bold-circle",
+	egg: "cat",
+	first_chore: "clipboard-plus",
+	setup: "rocket-launch"
+}, Co = (e, t) => e.includes(t);
+function wo(e) {
+	if (Co(xo, e)) return {
+		id: e,
+		series: "",
+		tier: ""
+	};
+	let t = e.lastIndexOf("_");
+	if (t < 1) return null;
+	let n = e.slice(0, t), r = e.slice(t + 1);
+	return !Co(bo, n) || !Co(K, r) ? null : {
+		id: e,
+		series: n,
+		tier: r
+	};
+}
+function To(e) {
+	return So[e] ?? "star";
+}
+function Eo(e) {
+	return e.tier ? x(`news.badge_${e.tier}`, { series: x(`news.series_${e.series}`) }) : x(`news.single_${e.id}`);
+}
+function Do(e, t) {
+	let n = wo(e);
+	if (!n) return x("shop.needs_an_achievement");
+	if (!n.tier) return x(`shop.needs_${n.id}`);
+	let r = t?.series.find((e) => e.id === n.series)?.targets[K.indexOf(n.tier)];
+	if (r === void 0) return x("shop.needs_an_achievement");
+	let i = x(`news.series_${n.series}`);
+	return x(`shop.needs_badge_${n.tier}`, {
+		series: i,
+		goal: x(`shop.goal_${n.series}`, { count: r })
+	});
+}
+function Oo(e) {
+	return e.tier ? x(`news.joke_${e.tier}`) : x(`news.joke_${e.id}`);
+}
 // src/modal-styles.ts
-var _o = o`
+var ko = o`
   dialog {
     --wood: color-mix(in srgb, #a8743c 30%, var(--card-background-color, #1c1c1c));
     --wood-dark: color-mix(in srgb, #5b3a17 65%, var(--card-background-color, #1c1c1c));
@@ -12270,7 +12435,7 @@ var _o = o`
       padding: 0 10px;
     }
   }
-`, vo = [
+`, Ao = [
 	{
 		id: "food",
 		icon: "bowl-mix-outline",
@@ -12305,8 +12470,8 @@ var _o = o`
 		title: () => x("shop.upgrades"),
 		kinds: ["upgrade"]
 	}
-], yo = (e, t) => Number(e.locked !== "") - Number(t.locked !== "") || e.min_level - t.min_level || e.price - t.price;
-function bo(e, t) {
+], jo = (e, t) => Number(e.locked !== "") - Number(t.locked !== "") || e.min_level - t.min_level || e.price - t.price;
+function Mo(e, t) {
 	if (e !== "looks") return [{
 		title: "",
 		items: [...t].sort((e, t) => e.price - t.price)
@@ -12315,11 +12480,11 @@ function bo(e, t) {
 	return [
 		{
 			title: x("shop.section_colors"),
-			items: t.filter((e) => e.kind === "color").sort(yo)
+			items: t.filter((e) => e.kind === "color").sort(jo)
 		},
 		{
 			title: x("shop.section_patterns"),
-			items: t.filter((e) => e.kind === "pattern" && !n(e)).sort(yo)
+			items: t.filter((e) => e.kind === "pattern" && !n(e)).sort(jo)
 		},
 		{
 			title: x("shop.section_designs"),
@@ -12327,7 +12492,7 @@ function bo(e, t) {
 		}
 	].filter((e) => e.items.length);
 }
-var xo = class extends v {
+var No = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -12376,7 +12541,7 @@ var xo = class extends v {
 		}
 	}
 	_why(e, t) {
-		return e.locked === "level" ? x("shop.from_level", { level: e.min_level }) : e.locked === "achievement" ? x("shop.needs_an_achievement") : e.locked === "requires" ? x("shop.needs_something_first") : e.price > t.blubs ? x("shop.not_enough_blubs_yet") : "";
+		return e.locked === "level" ? x("shop.from_level", { level: e.min_level }) : e.locked === "achievement" ? Do(e.achievement, t.badges) : e.locked === "requires" ? x("shop.needs_something_first") : e.price > t.blubs ? x("shop.not_enough_blubs_yet") : "";
 	}
 	_slot(e, t) {
 		let n = e.locked !== "" || e.price > t.blubs;
@@ -12417,7 +12582,7 @@ var xo = class extends v {
     </div>`;
 	}
 	render() {
-		let e = this.pet, t = e ? vo.map((t) => ({
+		let e = this.pet, t = e ? Ao.map((t) => ({
 			...t,
 			items: e.items.filter((e) => t.kinds.includes(e.kind) && (!e.owned || e.kind === "food"))
 		})).filter((e) => e.items.length) : [], n = t.find((e) => e.id === this._cat) ?? t[0];
@@ -12450,7 +12615,7 @@ var xo = class extends v {
             <div class="body">
               ${this._note ? m`<p class="muted note" role="status">${this._note}</p>` : _}
               ${this._error ? m`<p class="error note" role="alert">${this._error}</p>` : _}
-              ${n ? bo(n.id, n.items).map((t) => t.title ? m`<div class="group"><h4>${t.title}</h4><div class="slots">${t.items.map((t) => this._slot(t, e))}</div></div>` : m`<div class="slots">${t.items.map((t) => this._slot(t, e))}</div>`) : _}
+              ${n ? Mo(n.id, n.items).map((t) => t.title ? m`<div class="group"><h4>${t.title}</h4><div class="slots">${t.items.map((t) => this._slot(t, e))}</div></div>` : m`<div class="slots">${t.items.map((t) => this._slot(t, e))}</div>`) : _}
             </div>
             ${this._detail(e)}
           </div>` : _}
@@ -12459,7 +12624,7 @@ var xo = class extends v {
 	static {
 		this.styles = [
 			w,
-			_o,
+			ko,
 			o`
       .cat span {
         white-space: nowrap;
@@ -12468,13 +12633,13 @@ var xo = class extends v {
 		];
 	}
 };
-customElements.define("boopli-shop", xo);
+customElements.define("boopli-shop", No);
 // src/boopli-inventory.ts
-var So = [
+var Po = [
 	"small",
 	"medium",
 	"big"
-], Co = {
+], Fo = {
 	wall: {
 		kinds: ["color", "pattern"],
 		title: () => x("inventory.wall"),
@@ -12500,7 +12665,7 @@ var So = [
 		title: () => x("inventory.head"),
 		none: () => x("inventory.nothing")
 	}
-}, wo = (e) => e in Co, To = class extends v {
+}, Io = (e) => e in Fo, Lo = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -12570,7 +12735,7 @@ var So = [
     </button>`;
 	}
 	_food(e) {
-		let t = e.meals_today >= e.meals_max, n = So.some((t) => (e.food[t] ?? 0) > 0);
+		let t = e.meals_today >= e.meals_max, n = Po.some((t) => (e.food[t] ?? 0) > 0);
 		return m`<div class="group">
       <h4>${x("inventory.food")}</h4>
       <p class="muted meals">
@@ -12580,7 +12745,7 @@ var So = [
 		})}
       </p>
       <div class="slots">
-        ${So.map((t) => {
+        ${Po.map((t) => {
 			let n = e.food[t] ?? 0;
 			return this._slot(`food:${t}`, `${B(`food_${t}`)} · ${x("inventory.n_in_stock", { count: n })}`, Ni(t), n, n <= 0);
 		})}
@@ -12589,11 +12754,11 @@ var So = [
     </div>`;
 	}
 	_paint(e, t, n) {
-		let r = e.items.filter((e) => Co[t].kinds.includes(e.kind) && e.owned), i = e.placed[t] ?? "";
+		let r = e.items.filter((e) => Fo[t].kinds.includes(e.kind) && e.owned), i = e.placed[t] ?? "";
 		return m`<div class="group">
       <h4>${n}</h4>
       <div class="slots" role="group" aria-label=${n}>
-        ${this._slot(`${t}:`, this._inUse(Co[t].none(), i === ""), m`<span class="swatch plain"></span>`, i === "" ? "✓" : "")}
+        ${this._slot(`${t}:`, this._inUse(Fo[t].none(), i === ""), m`<span class="swatch plain"></span>`, i === "" ? "✓" : "")}
         ${r.map((e) => this._slot(`${t}:${e.id}`, this._inUse(B(e.id), i === e.id), z(e.id), i === e.id ? "✓" : ""))}
       </div>
     </div>`;
@@ -12603,9 +12768,9 @@ var So = [
 			"fur",
 			"neck",
 			"head"
-		].filter((t) => e.items.some((e) => Co[t].kinds.includes(e.kind) && e.owned));
+		].filter((t) => e.items.some((e) => Fo[t].kinds.includes(e.kind) && e.owned));
 		return t.length ? m`<div class="group"><h4>${x("inventory.pet_looks", { name: e.name })}</h4></div>
-      ${t.map((t) => this._paint(e, t, Co[t].title()))}` : _;
+      ${t.map((t) => this._paint(e, t, Fo[t].title()))}` : _;
 	}
 	_room(e) {
 		let t = e.items.filter((e) => e.owned && e.kind === "extra"), n = e.items.some((e) => (e.kind === "color" || e.kind === "pattern") && e.owned);
@@ -12633,13 +12798,13 @@ var So = [
         <button type="button" class="go" ?disabled=${a || i <= 0 || this._busy} @click=${() => this._feed(t, n)}>${x("inventory.feed")}</button>
       </div>`;
 		}
-		if (wo(t)) {
-			let n = (e.placed[t] ?? "") === r, i = r ? B(r) : Co[t].none();
+		if (Io(t)) {
+			let n = (e.placed[t] ?? "") === r, i = r ? B(r) : Fo[t].none();
 			return m`<div class="detail">
         <span class="dpic">${r ? z(r) : m`<span class="swatch plain"></span>`}</span>
         <span class="dtext">
           <div class="dname">${i}</div>
-          <div class="dnote">${Co[t].title()}</div>
+          <div class="dnote">${Fo[t].title()}</div>
         </span>
         <button type="button" class="go" ?disabled=${n || this._busy} @click=${() => this._place(t, r)}>
           ${x(n ? "inventory.in_use" : "inventory.use")}
@@ -12678,7 +12843,7 @@ var So = [
 	static {
 		this.styles = [
 			w,
-			_o,
+			ko,
 			o`
       .meals {
         margin: 0 0 6px;
@@ -12687,72 +12852,9 @@ var So = [
 		];
 	}
 };
-customElements.define("boopli-inventory", To);
-// src/achievements.ts
-var Eo = [
-	"common",
-	"uncommon",
-	"rare",
-	"epic",
-	"legendary"
-], Do = {
-	common: "#aeb4bc",
-	uncommon: "#7fcf8a",
-	rare: "#6aa8f0",
-	epic: "#b07fe0",
-	legendary: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)"
-}, Oo = {
-	common: "linear-gradient(140deg, #fbfcfd 0%, #c3c9d0 24%, #7f8790 52%, #dfe3e7 74%, #9aa1a9 100%)",
-	uncommon: "linear-gradient(140deg, #e4fbe8 0%, #8fdc9b 24%, #3f9b56 52%, #b4efbe 74%, #55b46b 100%)",
-	rare: "linear-gradient(140deg, #e3efff 0%, #84b6f6 24%, #3a73c4 52%, #a9cdfa 74%, #4f8be0 100%)",
-	epic: "linear-gradient(140deg, #f1e4ff 0%, #bc92ea 24%, #7a45b8 52%, #d2b3f4 74%, #9560d0 100%)",
-	legendary: "linear-gradient(140deg, #fff6c2 0%, #f6cf55 22%, #b2801a 50%, #f9e286 72%, #c89322 100%)"
-}, ko = [
-	"steps",
-	"chores",
-	"meals",
-	"streak",
-	"level"
-], Ao = [
-	"egg",
-	"first_chore",
-	"setup"
-], jo = {
-	steps: "shoe-print",
-	chores: "broom",
-	meals: "food-drumstick",
-	streak: "fire",
-	level: "arrow-up-bold-circle",
-	egg: "cat",
-	first_chore: "clipboard-plus",
-	setup: "rocket-launch"
-}, Mo = (e, t) => e.includes(t);
-function No(e) {
-	if (Mo(Ao, e)) return {
-		id: e,
-		series: "",
-		tier: ""
-	};
-	let t = e.lastIndexOf("_");
-	if (t < 1) return null;
-	let n = e.slice(0, t), r = e.slice(t + 1);
-	return !Mo(ko, n) || !Mo(Eo, r) ? null : {
-		id: e,
-		series: n,
-		tier: r
-	};
-}
-function Po(e) {
-	return jo[e] ?? "star";
-}
-function Fo(e) {
-	return e.tier ? x(`news.badge_${e.tier}`, { series: x(`news.series_${e.series}`) }) : x(`news.single_${e.id}`);
-}
-function Io(e) {
-	return e.tier ? x(`news.joke_${e.tier}`) : x(`news.joke_${e.id}`);
-}
+customElements.define("boopli-inventory", Lo);
 // src/boopli-news.ts
-var Lo = class extends v {
+var Ro = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -12767,7 +12869,7 @@ var Lo = class extends v {
 		return this.pet?.news?.celebrated_level ?? this.pet?.level ?? 1;
 	}
 	_badges() {
-		return (this.pet?.news?.achievements ?? []).map(No).filter((e) => e !== null).sort((e, t) => Eo.indexOf(t.tier || "common") - Eo.indexOf(e.tier || "common"));
+		return (this.pet?.news?.achievements ?? []).map(wo).filter((e) => e !== null).sort((e, t) => K.indexOf(t.tier || "common") - K.indexOf(e.tier || "common"));
 	}
 	_levelUp() {
 		return !!this.pet && this.pet.level > this._levelFrom;
@@ -12801,7 +12903,7 @@ var Lo = class extends v {
 		if (!e || this.hold || this._key() === this._closedKey) return _;
 		let t = this._badges(), n = this._levelUp();
 		if (!n && t.length === 0) return _;
-		let r = this._unlocks(), i = n && t.length ? x("news.title_both") : x(n ? "news.title_level" : "news.title_badge"), a = t.length ? Io(t[0]) : x(`news.level_joke_${e.level % 3}`);
+		let r = this._unlocks(), i = n && t.length ? x("news.title_both") : x(n ? "news.title_level" : "news.title_badge"), a = t.length ? Oo(t[0]) : x(`news.level_joke_${e.level % 3}`);
 		return m`<dialog
       aria-label=${i}
       @cancel=${(e) => {
@@ -12815,8 +12917,8 @@ var Lo = class extends v {
               <span class="what">${x("news.level_reached", { level: e.level })}</span>
             </li>` : _}
         ${t.map((e) => m`<li>
-            <span class="medal ${e.tier ? `t-${e.tier}` : ""}" style="background:${Oo[e.tier || "legendary"]}" aria-hidden="true">${D(Po(e.series || e.id))}</span>
-            <span class="what">${Fo(e)}</span>
+            <span class="medal ${e.tier ? `t-${e.tier}` : ""}" style="background:${yo[e.tier || "legendary"]}" aria-hidden="true">${D(To(e.series || e.id))}</span>
+            <span class="what">${Eo(e)}</span>
           </li>`)}
       </ul>
       <p class="joke">${a}</p>
@@ -12963,14 +13065,14 @@ var Lo = class extends v {
   `;
 	}
 };
-customElements.define("boopli-news", Lo);
+customElements.define("boopli-news", Ro);
 // src/boopli-egg.ts
-var Ro = 30, zo = 1.5, Bo = .55, Vo = 6.1, Ho = 60 / 140, Uo = 260, Wo = 227, Go = new URL("./easter-egg.mp3", "" + import.meta.url).href, Ko = new URL("./easter-egg-intro.webm", "" + import.meta.url).href, qo = new URL("./easter-egg-loop.webm", "" + import.meta.url).href, Jo = 12;
-function Yo() {
+var zo = 30, Bo = 1.5, Vo = .55, Ho = 6.1, Uo = 60 / 140, Wo = 260, Go = 227, Ko = new URL("./easter-egg.mp3", "" + import.meta.url).href, qo = new URL("./easter-egg-intro.webm", "" + import.meta.url).href, Jo = new URL("./easter-egg-loop.webm", "" + import.meta.url).href, Yo = 12;
+function Xo() {
 	let e = navigator.userAgent, t = /iPhone|iPad|iPod/.test(e) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, n = /safari/i.test(e) && !/chrome|chromium|crios|fxios|edg|android/i.test(e);
 	return t || n;
 }
-var Xo = class extends v {
+var Zo = class extends v {
 	static {
 		this.properties = {
 			_muted: { state: !0 },
@@ -12982,15 +13084,15 @@ var Xo = class extends v {
 		super(), this._started = 0, this._lastHop = -1, this._hasSound = !1, this._over = !1, this._muted = !1, this._cat = !1, this._note = !1;
 	}
 	connectedCallback() {
-		if (super.connectedCallback(), Yo()) {
-			this._note = !0, this._noteTimer = window.setTimeout(() => this._stop(!0), Jo * 1e3);
+		if (super.connectedCallback(), Xo()) {
+			this._note = !0, this._noteTimer = window.setTimeout(() => this._stop(!0), Yo * 1e3);
 			return;
 		}
 		let e = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1;
 		this._cat = !e && document.createElement("video").canPlayType("video/webm; codecs=\"vp9\"") !== "", this._started = performance.now();
 		try {
-			let e = new Audio(Go);
-			e.volume = Bo, e.muted = this._muted, this._audio = e, e.play().then(() => this._hasSound = !0, () => void 0);
+			let e = new Audio(Ko);
+			e.volume = Vo, e.muted = this._muted, this._audio = e, e.play().then(() => this._hasSound = !0, () => void 0);
 		} catch {}
 		this.dispatchEvent(new CustomEvent("egg-started", {
 			bubbles: !0,
@@ -13008,18 +13110,18 @@ var Xo = class extends v {
 		e && e.play().catch(() => void 0);
 		let i = !1;
 		if (n) {
-			let e = (window.innerWidth - Uo) / 2, t = (window.innerHeight - Wo) / 2;
+			let e = (window.innerWidth - Wo) / 2, t = (window.innerHeight - Go) / 2;
 			n.style.transform = `translate(${e}px, ${t}px) scale(1)`;
 		}
 		let a = () => {
-			let o = this._time(), s = Ro - o, c = Math.max(0, Math.min(1, s / zo));
-			if (r && (r.style.opacity = String(c)), this._audio && (this._audio.volume = Bo * c), s <= 0) this._stop(!0);
+			let o = this._time(), s = zo - o, c = Math.max(0, Math.min(1, s / Bo));
+			if (r && (r.style.opacity = String(c)), this._audio && (this._audio.volume = Vo * c), s <= 0) this._stop(!0);
 			else {
-				if (e && t && !i && (this._hasSound && Math.abs(e.currentTime - o) > .15 && (e.currentTime = o), (e.ended || e.currentTime >= e.duration - .04) && (i = !0, t.hidden = !1, t.play().catch(() => void 0), e.hidden = !0)), n && o >= Vo) {
-					let e = Math.floor((o - Vo) / Ho);
+				if (e && t && !i && (this._hasSound && Math.abs(e.currentTime - o) > .15 && (e.currentTime = o), (e.ended || e.currentTime >= e.duration - .04) && (i = !0, t.hidden = !1, t.play().catch(() => void 0), e.hidden = !0)), n && o >= Ho) {
+					let e = Math.floor((o - Ho) / Uo);
 					if (e !== this._lastHop) {
 						this._lastHop = e;
-						let t = .75 + Math.random() * .7, r = Uo * t, i = Wo * t, a = Math.random() * Math.max(1, window.innerWidth - r), o = Math.random() * Math.max(1, window.innerHeight - i);
+						let t = .75 + Math.random() * .7, r = Wo * t, i = Go * t, a = Math.random() * Math.max(1, window.innerWidth - r), o = Math.random() * Math.max(1, window.innerHeight - i);
 						n.style.transform = `translate(${a}px, ${o}px) scale(${t})`;
 					}
 				}
@@ -13045,8 +13147,8 @@ var Xo = class extends v {
         <button type="button" class="ctl" aria-label=${x("common.close")} @click=${() => this._stop(!0)}>✕</button>
       </div>` : m`${this._cat ? m`<div class="egg-layer" aria-hidden="true">
             <div class="egg-cat">
-              <video class="intro" src=${Ko} muted playsinline preload="auto"></video>
-              <video class="loop" src=${qo} muted playsinline loop preload="auto" hidden></video>
+              <video class="intro" src=${qo} muted playsinline preload="auto"></video>
+              <video class="loop" src=${Jo} muted playsinline loop preload="auto" hidden></video>
             </div>
           </div>` : ""}
       <div class="controls">
@@ -13133,7 +13235,7 @@ var Xo = class extends v {
   `;
 	}
 };
-customElements.define("boopli-egg", Xo);
+customElements.define("boopli-egg", Zo);
 // src/helpers.ts
 function q(e) {
 	return e?.access ?? {
@@ -13143,12 +13245,12 @@ function q(e) {
 		all: !0
 	};
 }
-var Zo = "amzn_sfx_scifi_alarm_01", Qo = "amzn_sfx_doorbell_chime_01", $o = [
+var Qo = "amzn_sfx_scifi_alarm_01", $o = "amzn_sfx_doorbell_chime_01", es = [
 	"siren",
 	"switch",
 	"input_boolean",
 	"script"
-], es = {
+], ts = {
 	start: "07:00",
 	stop: "22:00"
 };
@@ -13159,7 +13261,7 @@ function J(e, t) {
 function Y(e, t, n = []) {
 	return Object.keys(e?.states ?? {}).filter((e) => t.includes(e.split(".")[0]) && !n.includes(e)).sort((t, n) => J(e, t).localeCompare(J(e, n)));
 }
-function ts(e, t, n) {
+function ns(e, t, n) {
 	let r;
 	return r = t === "alexa_media" ? Object.keys(e?.services?.notify ?? {}).filter((e) => e.startsWith("alexa_media_") && e !== "alexa_media").sort().map((e) => ({
 		value: e,
@@ -13175,7 +13277,7 @@ function ts(e, t, n) {
 		label: x("speakers.not_found", { current: n })
 	}), r;
 }
-function ns(e) {
+function rs(e) {
 	return {
 		entity_id: e,
 		mode: "blink",
@@ -13190,13 +13292,13 @@ function ns(e) {
 		start_at: 1
 	};
 }
-function rs(e) {
+function is(e) {
 	return {
 		entity_id: e,
 		cue: {
 			enabled: !0,
 			kind: "alexa",
-			sound: Qo,
+			sound: $o,
 			start_at: 1,
 			seconds: 30,
 			repeat_s: 5
@@ -13211,21 +13313,21 @@ function rs(e) {
 		alarm: {
 			enabled: !0,
 			kind: "alexa",
-			sound: Zo,
+			sound: Qo,
 			start_at: 4,
 			seconds: 30,
 			repeat_s: 5
 		}
 	};
 }
-function is(e) {
+function as(e) {
 	return {
 		entity_id: e,
 		seconds: 30,
 		start_at: 4
 	};
 }
-function as(e) {
+function os(e) {
 	let t = parseInt(e.replace("#", ""), 16);
 	return [
 		t >> 16 & 255,
@@ -13233,24 +13335,24 @@ function as(e) {
 		t & 255
 	];
 }
-function os(e) {
+function ss(e) {
 	return "#" + e.map((e) => e.toString(16).padStart(2, "0")).join("");
 }
 function X(e) {
 	return e.replace("mobile_app_", "");
 }
-var ss = () => ({
+var cs = () => ({
 	normal: x("helpers.level_normal"),
 	high: x("helpers.level_high"),
 	alarm: x("helpers.level_alarm"),
 	alarm_max: x("helpers.level_alarm_max")
-}), cs = () => ({
+}), ls = () => ({
 	quiet: x("common.quiet"),
 	one: x("helpers.one_nudge"),
 	escalating: x("helpers.escalating"),
 	persistent: x("helpers.persistent")
 });
-function ls(e, t) {
+function us(e, t) {
 	let n = e?.states[t]?.attributes?.supported_color_modes;
 	return !Array.isArray(n) || n.some((e) => [
 		"rgb",
@@ -13260,14 +13362,14 @@ function ls(e, t) {
 		"hs"
 	].includes(String(e)));
 }
-function us() {
+function ds() {
 	try {
 		return crypto.randomUUID().replace(/-/g, "").slice(0, 12);
 	} catch {
 		return Math.random().toString(16).slice(2, 14).padEnd(12, "0");
 	}
 }
-function ds(e, t) {
+function fs(e, t) {
 	let n = {
 		one: "standard_one",
 		escalating: "standard_escalating",
@@ -13283,14 +13385,14 @@ function Z(e) {
 	}[e.id];
 	return t && e.name === t[0] ? t[1]() : e.name;
 }
-function fs(e, t) {
+function ps(e, t) {
 	if (e.startsWith("ladder:")) {
 		let n = t?.find((t) => `ladder:${t.id}` === e);
 		return n ? Z(n) : x("chore_editor.a_ladder_that_is_gone");
 	}
-	return cs()[e] ?? e;
+	return ls()[e] ?? e;
 }
-function ps(e) {
+function ms(e) {
 	if (!e.enabled) return x("helpers.off_boopli_nudges_at_any_time");
 	let t = [], n = 0;
 	for (; n < 7;) {
@@ -13308,16 +13410,16 @@ function ps(e) {
 	}
 	return x("helpers.nudges_allowed", { hours: t.join(", ") });
 }
-function ms(e) {
+function hs(e) {
 	let t = e.speech.route === "tts" ? x("helpers.tts_voice") : e.speech.route === "alexa_devices" ? x("helpers.alexa_devices") : x("helpers.alexa_media_player");
 	return e.speech.target && e.speech.enabled ? x("helpers.speaks", { kind: t }) : x("helpers.no_speaking_device_yet", { kind: t });
 }
-function hs(e) {
+function gs(e) {
 	return e.mode === "indicator" ? x("helpers.status_light_stays_on") : x("helpers.blinks");
 }
 // src/boopli-today.ts
-var gs = 6, _s = 200;
-function vs(e, t) {
+var _s = 6, vs = 200;
+function ys(e, t) {
 	if (!t.group) return null;
 	let n = e.steps.filter((e) => e.group === t.group), r = e.steps.some((e) => e.group !== t.group && e.status !== "done");
 	return {
@@ -13326,7 +13428,7 @@ function vs(e, t) {
 		canPark: r
 	};
 }
-function ys(e) {
+function bs(e) {
 	return e.away ? x("today.is_resting_while_you_are_away", { name: e.name }) : {
 		happy: x("today.nice_you_got_things_done_today"),
 		content: x("today.ready_when_you_are"),
@@ -13335,7 +13437,7 @@ function ys(e) {
 		hibernating: x("today.is_curled_up_resting_until_you", { name: e.name })
 	}[e.mood];
 }
-var bs = class extends v {
+var xs = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -13464,7 +13566,7 @@ var bs = class extends v {
 			xp: e.xp_in_level,
 			xp_needed: e.xp_for_level
 		})}</div>
-          <div class="small">${ys(e)}</div>
+          <div class="small">${bs(e)}</div>
           ${r ? m`<div class="small muted meals">${x("common.is_full_for_today", { name: e.name })}</div>` : _}
         </div>
       </section>
@@ -13851,7 +13953,7 @@ var bs = class extends v {
 		if (!e) return _;
 		let t = e.time_zone, n = e.history.filter((e) => Hn(e.ts, this.nowMs, t)), r = new Set(n.filter((e) => e.kind === "chore_done").map((e) => e.run_id)), i = n.filter((e) => e.kind === "step_done").reverse();
 		if (i.length === 0) return _;
-		let a = i.slice(0, gs), o = i.length - a.length, s = e.history.length >= _s && Hn(e.history[0].ts, this.nowMs, t), c = /* @__PURE__ */ new Set();
+		let a = i.slice(0, _s), o = i.length - a.length, s = e.history.length >= vs && Hn(e.history[0].ts, this.nowMs, t), c = /* @__PURE__ */ new Set();
 		return m`
       <section class="sec sec-done soft">
         <span class="mark" aria-hidden="true">${D("check-all")}</span>
@@ -13906,7 +14008,7 @@ var bs = class extends v {
               <h2>${t.now.step.title}</h2>
               ${t.now.total > 1 ? this._renderTrail(t.now) : _}
               ${(() => {
-			let e = vs(t.now.run, t.now.step);
+			let e = ys(t.now.run, t.now.step);
 			return e && e.total > 1 ? m`<div class="muted small">${x("today.step_of_2", {
 				group: t.now.step.group ?? "",
 				min: Math.min(e.done + 1, e.total),
@@ -13952,7 +14054,7 @@ var bs = class extends v {
                   ${x("today.snooze_for", { minutes: this.snapshot.settings.snooze_minutes })}
                 </button>
               </div>
-              ${vs(t.now.run, t.now.step)?.canPark ? this._park && this._park.runId === t.now.run.id ? this._renderParkAsk() : m`<button
+              ${ys(t.now.run, t.now.step)?.canPark ? this._park && this._park.runId === t.now.run.id ? this._renderParkAsk() : m`<button
                   class="link later-btn"
                   ?disabled=${this._busy}
                   @click=${() => this._openPark({
@@ -14779,9 +14881,9 @@ var bs = class extends v {
     `];
 	}
 };
-customElements.define("boopli-today", bs);
+customElements.define("boopli-today", xs);
 // src/boopli-triggers.ts
-var xs = {
+var Ss = {
 	binary_sensor: ["on", "off"],
 	switch: ["on", "off"],
 	input_boolean: ["on", "off"],
@@ -14790,15 +14892,15 @@ var xs = {
 	lock: ["locked", "unlocked"],
 	person: ["home", "not_home"],
 	device_tracker: ["home", "not_home"]
-}, Ss = [
+}, Cs = [
 	"event",
 	"input_button",
 	"button"
 ];
-function Cs(e) {
+function ws(e) {
 	return e.state ? "state" : e.above !== null && e.below !== null ? "between" : e.below === null ? e.above === null ? "state" : "above" : "below";
 }
-function ws(e) {
+function Ts(e) {
 	return {
 		kind: e,
 		entity_id: "",
@@ -14811,7 +14913,7 @@ function ws(e) {
 		press: ""
 	};
 }
-var Ts = class extends v {
+var Es = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -14853,7 +14955,7 @@ var Ts = class extends v {
 		} : n));
 	}
 	_add(e) {
-		this._emit([...this.triggers, ws(e)]);
+		this._emit([...this.triggers, Ts(e)]);
 	}
 	_remove(e) {
 		this._cancelScan(), this._emit(this.triggers.filter((t, n) => n !== e));
@@ -14908,7 +15010,7 @@ var Ts = class extends v {
 		}
 	}
 	_renderState(e, t) {
-		let n = e.entity_id.split(".")[0], r = this.hass?.states[e.entity_id], i = xs[n] ?? [], a = Cs(e);
+		let n = e.entity_id.split(".")[0], r = this.hass?.states[e.entity_id], i = Ss[n] ?? [], a = ws(e);
 		return m`
       <div class="field">
         <label>${x("triggers.which_entity")}</label>
@@ -15067,7 +15169,7 @@ var Ts = class extends v {
         ${this._entityIds().map((e) => m`<option value=${e}>${this._friendly(e)}</option>`)}
       </datalist>
       <datalist id="buttons-list">
-        ${this._entityIds(Ss).map((e) => m`<option value=${e}>${this._friendly(e)}</option>`)}
+        ${this._entityIds(Cs).map((e) => m`<option value=${e}>${this._friendly(e)}</option>`)}
       </datalist>
       ${this.triggers.length === 0 ? m`<div class="muted small">
             ${x(this.purpose === "wait" ? "triggers.add_a_condition_that_makes_this_step_ready" : "triggers.nothing_yet_only_you_finish_this")}
@@ -15159,13 +15261,13 @@ var Ts = class extends v {
     `];
 	}
 };
-customElements.define("boopli-triggers", Ts);
+customElements.define("boopli-triggers", Es);
 // src/boopli-picture.ts
-var Es = /\.(jpe?g|png|gif)$/i, Ds = /^camera\.[a-z0-9_]+$/;
-function Os(e) {
-	return Ds.test(e) && !Es.test(e);
+var Ds = /\.(jpe?g|png|gif)$/i, Os = /^camera\.[a-z0-9_]+$/;
+function ks(e) {
+	return Os.test(e) && !Ds.test(e);
 }
-var ks = class extends v {
+var As = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15179,7 +15281,7 @@ var ks = class extends v {
 		super(), this._timer = 0, this._seq = 0, this._seeded = !1, this._emitted = null, this.value = "", this._mode = "none", this._src = "", this._note = "";
 	}
 	willUpdate(e) {
-		this._seeded ? e.has("value") && this.value && this.value !== this._emitted && (this._mode = Os(this.value) ? "camera" : "file") : (this._seeded = !0, this._mode = this.value ? Os(this.value) ? "camera" : "file" : "none"), e.has("value") && this._preview();
+		this._seeded ? e.has("value") && this.value && this.value !== this._emitted && (this._mode = ks(this.value) ? "camera" : "file") : (this._seeded = !0, this._mode = this.value ? ks(this.value) ? "camera" : "file" : "none"), e.has("value") && this._preview();
 	}
 	disconnectedCallback() {
 		window.clearTimeout(this._timer), super.disconnectedCallback();
@@ -15202,7 +15304,7 @@ var ks = class extends v {
 			if (this._mode === "camera") {
 				let e = this.hass?.states[t]?.attributes?.entity_picture;
 				typeof e == "string" && e ? this._src = e : this._note = x("picture.this_camera_gives_no_picture_right");
-			} else Es.test(t) ? this._timer = window.setTimeout(async () => {
+			} else Ds.test(t) ? this._timer = window.setTimeout(async () => {
 				try {
 					let n = await this.hass?.callWS({
 						type: "media_source/resolve_media",
@@ -15217,7 +15319,7 @@ var ks = class extends v {
 		}
 	}
 	render() {
-		let e = Y(this.hass, ["camera"]), t = e.length > 0 || Os(this.value);
+		let e = Y(this.hass, ["camera"]), t = e.length > 0 || ks(this.value);
 		return m`
       <div class="row">
         <span class="muted small">${x("picture.picture_in_the_phone_notification_optional")}</span>
@@ -15299,9 +15401,9 @@ var ks = class extends v {
     `];
 	}
 };
-customElements.define("boopli-picture", ks);
+customElements.define("boopli-picture", As);
 // src/boopli-schedule-days.ts
-var As = [
+var js = [
 	0,
 	1,
 	2,
@@ -15309,13 +15411,13 @@ var As = [
 	4,
 	5,
 	6
-], js = 6;
-function Ms(e) {
+], Ms = 6;
+function Ns(e) {
 	if (e.length === 0) return "09:00";
 	let [t, n] = e[e.length - 1].split(":").map(Number);
 	return `${String(Math.min(23, (t || 0) + 4)).padStart(2, "0")}:${String(n || 0).padStart(2, "0")}`;
 }
-var Ns = class extends v {
+var Ps = class extends v {
 	static {
 		this.properties = {
 			days: { attribute: !1 },
@@ -15346,7 +15448,7 @@ var Ns = class extends v {
 		n && this._setDay(e, this._times(e).map((e, r) => r === t ? n : e));
 	}
 	_shownDays() {
-		return this.onlyActive ? As.filter((e) => this._times(e).length > 0) : As;
+		return this.onlyActive ? js.filter((e) => this._times(e).length > 0) : js;
 	}
 	render() {
 		let e = this._shownDays();
@@ -15360,7 +15462,7 @@ var Ns = class extends v {
                   <input
                     type="checkbox"
                     .checked=${a}
-                    @change=${(e) => this._setDay(t, e.target.checked ? [Ms([])] : [])}
+                    @change=${(e) => this._setDay(t, e.target.checked ? [Ns([])] : [])}
                   />
                   ${x("schedule_days.runs")}
                 </label>`}
@@ -15384,7 +15486,7 @@ var Ns = class extends v {
                             ✕
                           </button>` : _}
                     </span>`)}
-                  ${r.length < js ? m`<button type="button" class="chip" @click=${() => this._setDay(t, [...r, Ms(r)])}>${x("schedule_days.time")}</button>` : _}
+                  ${r.length < Ms ? m`<button type="button" class="chip" @click=${() => this._setDay(t, [...r, Ns(r)])}>${x("schedule_days.time")}</button>` : _}
                 </div>` : m`<span class="muted small">${x("schedule_days.no_run_this_day")}</span>`}
             ${i === null ? _ : m`<button
                   type="button"
@@ -15459,9 +15561,9 @@ var Ns = class extends v {
     `];
 	}
 };
-customElements.define("boopli-schedule-days", Ns);
+customElements.define("boopli-schedule-days", Ps);
 // src/boopli-schedule-wizard.ts
-var Ps = {
+var Fs = {
 	none: ["how", "done"],
 	schedule: [
 		"how",
@@ -15476,14 +15578,14 @@ var Ps = {
 		"preview",
 		"done"
 	]
-}, Fs = () => ({
+}, Is = () => ({
 	how: x("schedule_wizard.how_often"),
 	days: x("schedule_wizard.which_days"),
 	times: x("schedule_wizard.what_time_on_each_day"),
 	interval: x("schedule_wizard.every_how_many_days"),
 	preview: x("schedule_wizard.the_next_runs"),
 	done: x("common.all_set")
-}), Is = () => [
+}), Ls = () => [
 	{
 		value: "none",
 		label: x("common.on_demand"),
@@ -15499,7 +15601,7 @@ var Ps = {
 		label: x("schedule_wizard.every_few_days_after_i_finish"),
 		text: x("schedule_wizard.it_comes_back_a_number_of")
 	}
-], Ls = [
+], Rs = [
 	0,
 	1,
 	2,
@@ -15507,7 +15609,7 @@ var Ps = {
 	4,
 	5,
 	6
-], Rs = class extends v {
+], zs = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15529,7 +15631,7 @@ var Ps = {
 		!this._draft && this.repeat && (this._before = structuredClone(this.repeat), this._draft = structuredClone(this.repeat));
 	}
 	get _steps() {
-		return Ps[this._draft?.type ?? "none"];
+		return Fs[this._draft?.type ?? "none"];
 	}
 	get _step() {
 		return this._steps[Math.min(this._index, this._steps.length - 1)];
@@ -15546,7 +15648,7 @@ var Ps = {
 		(t[String(e)] ?? []).length > 0 ? delete t[String(e)] : t[String(e)] = ["09:00"], this._patch({ days: t });
 	}
 	_activeDays() {
-		return Ls.filter((e) => (this._draft?.days[String(e)] ?? []).length > 0);
+		return Rs.filter((e) => (this._draft?.days[String(e)] ?? []).length > 0);
 	}
 	async _next() {
 		if (!this.hass || !this._draft || this._busy) return;
@@ -15587,7 +15689,7 @@ var Ps = {
 	_renderHow(e) {
 		return m`
       <p>${this.choreName ? S("schedule_wizard.how_often_should_named", { chore: this.choreName }) : x("schedule_wizard.how_often_should_this_chore")}</p>
-      ${Is().map((t) => m`<label class="inline option">
+      ${Ls().map((t) => m`<label class="inline option">
           <input
             type="radio"
             name="how"
@@ -15603,7 +15705,7 @@ var Ps = {
 		return m`
       <p>${x("schedule_wizard.tap_the_days_it_should_come")}</p>
       <div class="chips">
-        ${Ls.map((e) => m`<button
+        ${Rs.map((e) => m`<button
             type="button"
             class="chip big ${t.includes(e) ? "on" : ""}"
             aria-pressed=${t.includes(e)}
@@ -15616,7 +15718,7 @@ var Ps = {
         <button
           type="button"
           class="chip"
-          @click=${() => this._patch({ days: Object.fromEntries(Ls.map((t) => [String(t), e.days[String(t)]?.length ? e.days[String(t)] : ["09:00"]])) })}
+          @click=${() => this._patch({ days: Object.fromEntries(Rs.map((t) => [String(t), e.days[String(t)]?.length ? e.days[String(t)] : ["09:00"]])) })}
         >
           ${x("schedule_wizard.every_day")}
         </button>
@@ -15716,7 +15818,7 @@ var Ps = {
           <div class="rail-title">${this.choreName ? x("schedule_wizard.schedule_named", { chore: this.choreName }) : x("schedule_wizard.schedule")}</div>
           ${t.map((e, t) => m`<div class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}">
               <span class="mark">${t < this._index ? "✓" : t + 1}</span>
-              <span>${Fs()[e]}</span>
+              <span>${Is()[e]}</span>
             </div>`)}
         </nav>
         <section class="card main">
@@ -15728,7 +15830,7 @@ var Ps = {
             <button type="button" class="link" @click=${() => this._cancel()}>${x("common.close")}</button>
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / t.length * 100}%"></div></div>
-          <h2>${Fs()[n]}</h2>
+          <h2>${Is()[n]}</h2>
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -15909,14 +16011,14 @@ var Ps = {
     `];
 	}
 };
-customElements.define("boopli-schedule-wizard", Rs);
+customElements.define("boopli-schedule-wizard", zs);
 // src/boopli-wait.ts
-var zs = 30;
-function Bs(e) {
+var Bs = 30;
+function Vs(e) {
 	let t = Math.max(0, Math.round(e));
 	return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 }
-var Vs = class extends v {
+var Hs = class extends v {
 	static {
 		this.properties = {
 			label: { type: String },
@@ -15933,7 +16035,7 @@ var Vs = class extends v {
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._since = Date.now(), this._elapsed = 0, this._timer = window.setInterval(() => {
-			this._elapsed = (Date.now() - this._since) / 1e3, !this._eggShown && this._elapsed >= zs && (this._eggShown = !0, this._egg = !0);
+			this._elapsed = (Date.now() - this._since) / 1e3, !this._eggShown && this._elapsed >= Bs && (this._eggShown = !0, this._egg = !0);
 		}, 500);
 	}
 	disconnectedCallback() {
@@ -15948,7 +16050,7 @@ var Vs = class extends v {
 		return m`<div class="wait" role="status" aria-live="polite">
       ${this._egg ? m`<boopli-egg @egg-done=${() => this._egg = !1}></boopli-egg>` : _}
       <div class="head">
-        ${this.pet && uo(this.pet).art ? m`<span class="typist"><boopli-pet kind=${this.pet} .fur=${t.fur} .neck=${t.neck} .head=${t.head} activity="typing"></boopli-pet></span>` : m`<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`}
+        ${this.pet && fo(this.pet).art ? m`<span class="typist"><boopli-pet kind=${this.pet} .fur=${t.fur} .neck=${t.neck} .head=${t.head} activity="typing"></boopli-pet></span>` : m`<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`}
         <span class="label">${this.label}</span>
       </div>
       <div
@@ -15962,8 +16064,8 @@ var Vs = class extends v {
         <div class="fill" style="width:${e * 100}%"></div>
       </div>
       <div class="time">
-        <span>${x("wait.so_far", { time: Bs(this._elapsed) })}</span>
-        <span>${x("wait.gives_up_after", { time: Bs(this.max) })}</span>
+        <span>${x("wait.so_far", { time: Vs(this._elapsed) })}</span>
+        <span>${x("wait.gives_up_after", { time: Vs(this.max) })}</span>
       </div>
       <div class="hint">${this._hint()}</div>
       ${this.stoppable ? m`<button type="button" class="link" @click=${() => this.dispatchEvent(new CustomEvent("stop-waiting", {
@@ -16072,10 +16174,10 @@ var Vs = class extends v {
   `;
 	}
 };
-customElements.define("boopli-wait", Vs);
+customElements.define("boopli-wait", Hs);
 // src/photos.ts
-var Hs = 8e5;
-async function Us(e) {
+var Us = 8e5;
+async function Ws(e) {
 	let t = URL.createObjectURL(e);
 	try {
 		let e = await new Promise((e, n) => {
@@ -16091,7 +16193,7 @@ async function Us(e) {
 			a.width = Math.max(1, Math.round(e.naturalWidth * i)), a.height = Math.max(1, Math.round(e.naturalHeight * i));
 			let o = a.getContext("2d");
 			if (!o) throw Error(x("photos.this_browser_cannot_prepare_photos"));
-			if (o.drawImage(e, 0, 0, a.width, a.height), n = a.toDataURL("image/jpeg", r), n.length <= Hs) break;
+			if (o.drawImage(e, 0, 0, a.width, a.height), n = a.toDataURL("image/jpeg", r), n.length <= Us) break;
 		}
 		return n;
 	} finally {
@@ -16099,7 +16201,7 @@ async function Us(e) {
 	}
 }
 // src/boopli-breakdown.ts
-var Ws = () => [
+var Gs = () => [
 	{
 		value: "small",
 		letter: x("breakdown.letter_small"),
@@ -16118,11 +16220,11 @@ var Ws = () => [
 		label: x("breakdown.big_hard_or_long"),
 		blubs: 20
 	}
-], Gs = {
+], Ks = {
 	small: 10,
 	medium: 15,
 	big: 20
-}, Ks = 20, qs = 50, Js = class extends v {
+}, qs = 20, Js = 50, Ys = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -16252,7 +16354,7 @@ var Ws = () => [
 		this._error = "", this._looking = !0;
 		try {
 			let n = [];
-			for (let r of Array.from(e).slice(0, t)) n.push(await Us(r));
+			for (let r of Array.from(e).slice(0, t)) n.push(await Ws(r));
 			this._photos = [...this._photos, ...n], e.length > t && (this._error = x("breakdown.up_to_photos_the_rest_were", { max_photos: 4 }));
 		} catch (e) {
 			this._error = C(e);
@@ -16416,7 +16518,7 @@ var Ws = () => [
 		let n = ++this._askId;
 		if (await this._guess(), n !== this._askId) return;
 		let r = await this._ask(() => It(this.hass, this._task.trim(), this.kind, this._answers, this._notes, this._rooms, this._scene, t), this._questions.length ? "interview" : "task");
-		r && (this._steps = r.steps.slice(0, qs), this._checks = this.kind === "recurring" ? r.questions ?? [] : [], r.summary && !this._notes.includes(r.summary) && (this._notes = [this._notes, r.summary].filter(Boolean).join("\n")), this._phase = "review");
+		r && (this._steps = r.steps.slice(0, Js), this._checks = this.kind === "recurring" ? r.questions ?? [] : [], r.summary && !this._notes.includes(r.summary) && (this._notes = [this._notes, r.summary].filter(Boolean).join("\n")), this._phase = "review");
 	}
 	_patchStep(e, t) {
 		this._steps = this._steps.map((n, r) => r === e ? {
@@ -16434,7 +16536,7 @@ var Ws = () => [
 		this._steps = this._steps.filter((t, n) => n !== e);
 	}
 	_add(e) {
-		if (this._steps.length >= qs) return;
+		if (this._steps.length >= Js) return;
 		let t = this._steps[e]?.group ?? "", n = [...this._steps];
 		n.splice(e + 1, 0, {
 			title: "",
@@ -16596,7 +16698,7 @@ var Ws = () => [
     ></boopli-wait>`;
 	}
 	_blubs() {
-		return this._steps.reduce((e, t) => e + Gs[t.size], 0) + Ks;
+		return this._steps.reduce((e, t) => e + Ks[t.size], 0) + qs;
 	}
 	_renderStep(e, t) {
 		return m`
@@ -16611,7 +16713,7 @@ var Ws = () => [
           @input=${(e) => this._patchStep(t, { title: e.target.value })}
         />
         <span class="sizes" role="group" aria-label=${x("breakdown.size")}>
-          ${Ws().map((n) => m`<button
+          ${Gs().map((n) => m`<button
               type="button"
               class="chip size ${e.size === n.value ? "on" : ""}"
               title=${x("breakdown.blubs", {
@@ -16628,7 +16730,7 @@ var Ws = () => [
         <span class="tools">
           <button type="button" aria-label=${x("ladders.move_up")} ?disabled=${t === 0} @click=${() => this._move(t, -1)}>↑</button>
           <button type="button" aria-label=${x("ladders.move_down")} ?disabled=${t === this._steps.length - 1} @click=${() => this._move(t, 1)}>↓</button>
-          <button type="button" aria-label=${x("breakdown.add_a_step_after_this")} ?disabled=${this._steps.length >= qs} @click=${() => this._add(t)}>+</button>
+          <button type="button" aria-label=${x("breakdown.add_a_step_after_this")} ?disabled=${this._steps.length >= Js} @click=${() => this._add(t)}>+</button>
           <button type="button" aria-label=${x("common.remove")} @click=${() => this._remove(t)}>✕</button>
         </span>
       </div>
@@ -16665,7 +16767,7 @@ var Ws = () => [
       ${this._renderChecks()}
       <div class="steps">${e.map((e, t) => this._renderStep(e, t))}</div>
       <div class="inline-actions">
-        <button type="button" ?disabled=${e.length >= qs} @click=${() => this._add(e.length - 1)}>${x("breakdown.add_a_step")}</button>
+        <button type="button" ?disabled=${e.length >= Js} @click=${() => this._add(e.length - 1)}>${x("breakdown.add_a_step")}</button>
         <button type="button" ?disabled=${this._busy} @click=${() => this._loadSteps()}>${x("breakdown.try_again")}</button>
         ${T(this.snapshot) && E(this.snapshot) ? m`<button type="button" ?disabled=${this._busy} @click=${() => this._loadSteps("claude")}>
               ${D("creation")} ${x("breakdown.ask_claude_instead")}
@@ -17031,12 +17133,12 @@ var Ws = () => [
     `];
 	}
 };
-customElements.define("boopli-breakdown", Js);
+customElements.define("boopli-breakdown", Ys);
 // src/boopli-chore-editor.ts
-var Ys = 8, Xs = () => [{
+var Xs = 8, Zs = () => [{
 	value: "quiet",
 	label: x("chore_editor.quiet_only_shown_in_boopli_no")
-}], Zs = () => [
+}], Qs = () => [
 	{
 		minutes: 0,
 		label: x("chore_editor.no_wait")
@@ -17057,7 +17159,7 @@ var Ys = 8, Xs = () => [{
 		minutes: 180,
 		label: x("chore_editor.wait_h", { n: 3 })
 	}
-], Qs = () => [
+], $s = () => [
 	{
 		value: "none",
 		label: x("chore_editor.on_demand_i_start_it")
@@ -17070,7 +17172,7 @@ var Ys = 8, Xs = () => [{
 		value: "every_n_days",
 		label: x("chore_editor.every_n_days_after_i_finish")
 	}
-], $s = Object.fromEntries([
+], ec = Object.fromEntries([
 	0,
 	1,
 	2,
@@ -17078,7 +17180,7 @@ var Ys = 8, Xs = () => [{
 	4,
 	5,
 	6
-].map((e) => [String(e), ["09:00"]])), ec = class extends v {
+].map((e) => [String(e), ["09:00"]])), tc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -17185,7 +17287,7 @@ var Ys = 8, Xs = () => [{
 		})), o = [...n, ...(e.questions ?? []).map((e) => ({
 			...e,
 			id: i.get(e.id) ?? e.id
-		}))].slice(0, Ys), s = this.draft.steps.filter((e) => e.title.trim() !== ""), c = t ? [...s, ...a] : a;
+		}))].slice(0, Xs), s = this.draft.steps.filter((e) => e.title.trim() !== ""), c = t ? [...s, ...a] : a;
 		this._update({
 			steps: c.slice(0, 50),
 			notes: e.notes,
@@ -17194,7 +17296,7 @@ var Ys = 8, Xs = () => [{
 	}
 	_addQuestion() {
 		let e = [...this.draft.questions ?? []];
-		e.length >= Ys || (e.push({
+		e.length >= Xs || (e.push({
 			id: `q${Math.random().toString(36).slice(2, 8)}`,
 			text: ""
 		}), this._update({ questions: e }));
@@ -17278,14 +17380,14 @@ var Ys = 8, Xs = () => [{
           id="repeat"
           .value=${e.type}
           @change=${(t) => {
-			let n = t.target.value, r = n === "schedule" && Object.keys(e.days).length === 0 ? $s : e.days;
+			let n = t.target.value, r = n === "schedule" && Object.keys(e.days).length === 0 ? ec : e.days;
 			this._updateRepeat({
 				type: n,
 				days: r
 			});
 		}}
         >
-          ${Qs().map((t) => m`<option value=${t.value} ?selected=${t.value === e.type}>${t.label}</option>`)}
+          ${$s().map((t) => m`<option value=${t.value} ?selected=${t.value === e.type}>${t.label}</option>`)}
         </select>
       </div>
       ${e.type === "schedule" ? m`<div class="field">
@@ -17380,7 +17482,7 @@ var Ys = 8, Xs = () => [{
             ${(t.wait_for ?? []).length > 0 ? x("chore_editor.longest_it_waits_0_as_long") : x("chore_editor.wait_before_this_step")}
           </span>
           <div class="chips">
-            ${Zs().map((n) => m`<button
+            ${Qs().map((n) => m`<button
                 type="button"
                 class="chip ${t.wait_minutes === n.minutes ? "on" : ""}"
                 @click=${() => this._updateStep(e, { wait_minutes: n.minutes })}
@@ -17490,34 +17592,34 @@ var Ys = 8, Xs = () => [{
           <label for="style">${x("chore_editor.how_should_boopli_nudge_you")}</label>
           <select
             id="style"
-            .value=${ds(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
+            .value=${fs(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
             @change=${(e) => this._update({ nudge_style: e.target.value })}
           >
-            ${[...Xs(), ...(this.snapshot?.settings?.ladders ?? []).map((e) => ({
+            ${[...Zs(), ...(this.snapshot?.settings?.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: e.id.startsWith("standard_") ? Z(e) : x("chore_editor.my_own_ladder", { name: e.name })
 		}))].map((t) => m`<option
                 value=${t.value}
-                ?selected=${t.value === ds(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
+                ?selected=${t.value === fs(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
               >
                 ${t.label}
               </option>`)}
             ${(e.nudge_style ?? this.defaultStyle).startsWith("ladder:") && !(this.snapshot?.settings?.ladders ?? []).some((t) => `ladder:${t.id}` === (e.nudge_style ?? this.defaultStyle)) ? m`<option value=${e.nudge_style ?? this.defaultStyle} selected>${x("chore_editor.a_ladder_that_is_gone")}</option>` : _}
           </select>
         </div>
-        ${(this.snapshot?.settings?.lights ?? []).some((e) => ls(this.hass, e.entity_id)) ? m`<div class="field">
+        ${(this.snapshot?.settings?.lights ?? []).some((e) => us(this.hass, e.entity_id)) ? m`<div class="field">
           <label for="lightcolor">${x("chore_editor.light_color_for_this_chore_optional")}</label>
           <div class="colorrow">
             <input
               id="lightcolor"
               type="color"
               class="swatch"
-              .value=${e.light_color ? os(e.light_color) : os(this.snapshot?.settings?.lights?.[0]?.color ?? [
+              .value=${e.light_color ? ss(e.light_color) : ss(this.snapshot?.settings?.lights?.[0]?.color ?? [
 			255,
 			90,
 			0
 		])}
-              @input=${(e) => this._update({ light_color: as(e.target.value) })}
+              @input=${(e) => this._update({ light_color: os(e.target.value) })}
             />
             <button type="button" class="chip" ?disabled=${!e.light_color} @click=${() => this._update({ light_color: void 0 })}>
               ${x("chore_editor.use_the_lights_own_color")}
@@ -17568,7 +17670,7 @@ var Ys = 8, Xs = () => [{
               />
               <button type="button" aria-label=${x("chore_editor.remove_this_question")} @click=${() => this._removeQuestion(e.id)}>✕</button>
             </div>`)}
-          <button type="button" ?disabled=${(e.questions ?? []).length >= Ys} @click=${() => this._addQuestion()}>
+          <button type="button" ?disabled=${(e.questions ?? []).length >= Xs} @click=${() => this._addQuestion()}>
             ${x("chore_editor.add_a_question")}
           </button>
         </details>
@@ -17807,21 +17909,21 @@ var Ys = 8, Xs = () => [{
     `];
 	}
 };
-customElements.define("boopli-chore-editor", ec);
+customElements.define("boopli-chore-editor", tc);
 // src/templates.ts
-function tc(e) {
-	let t = new Set(e), n = rc().map((e) => e.draft.name), r = wt(() => rc().map((e) => e.draft.name));
+function nc(e) {
+	let t = new Set(e), n = ic().map((e) => e.draft.name), r = wt(() => ic().map((e) => e.draft.name));
 	return (e) => {
 		let i = n.indexOf(e);
 		return t.has(e) || i >= 0 && r.some((e) => t.has(e[i]));
 	};
 }
-var nc = {
+var rc = {
 	type: "none",
 	time: "09:00",
 	every_n_days: 1,
 	days: {}
-}, rc = () => [
+}, ic = () => [
 	{
 		label: x("templates.dishwasher"),
 		draft: {
@@ -17830,7 +17932,7 @@ var nc = {
 			enabled: !0,
 			one_off: !1,
 			repeat: {
-				...nc,
+				...rc,
 				days: {}
 			},
 			steps: [
@@ -17861,7 +17963,7 @@ var nc = {
 			enabled: !0,
 			one_off: !1,
 			repeat: {
-				...nc,
+				...rc,
 				days: {}
 			},
 			steps: [
@@ -17930,7 +18032,7 @@ var nc = {
 		}
 	}
 ];
-function ic() {
+function ac() {
 	return {
 		name: "",
 		where: "home",
@@ -17949,7 +18051,7 @@ function ic() {
 	};
 }
 // src/boopli-chores.ts
-var ac = class extends v {
+var oc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -18123,7 +18225,7 @@ var ac = class extends v {
 		let e = this.snapshot.time_zone, t = new Set(this.snapshot.runs.map((e) => e.chore_id)), n = [...this.snapshot.chores].sort((e, t) => e.name.localeCompare(t.name)), r = q(this.snapshot).all;
 		return m`
       ${r ? m`<div class="toolbar">
-        <button class="primary" @click=${() => this._editing = ic()}>
+        <button class="primary" @click=${() => this._editing = ac()}>
           ${D("plus")} ${x("chores.new_chore")}
         </button>
         <button
@@ -18139,7 +18241,7 @@ var ac = class extends v {
 
       ${r ? m`<div class="templates">
         <span class="muted small">${x("chores.start_from_a_template")}</span>
-        ${rc().map((e) => m`<button
+        ${ic().map((e) => m`<button
             class="chip"
             @click=${() => this._editing = structuredClone(e.draft)}
           >
@@ -18252,12 +18354,12 @@ var ac = class extends v {
     `];
 	}
 };
-customElements.define("boopli-chores", ac);
+customElements.define("boopli-chores", oc);
 // node_modules/lit-html/directive-helpers.js
-var { I: oc } = Ge, sc = (e) => e.strings === void 0, cc = {}, lc = (e, t = cc) => e._$AH = t, uc = nt(class extends rt {
+var { I: sc } = Ge, cc = (e) => e.strings === void 0, lc = {}, uc = (e, t = lc) => e._$AH = t, dc = nt(class extends rt {
 	constructor(e) {
 		if (super(e), e.type !== tt.PROPERTY && e.type !== tt.ATTRIBUTE && e.type !== tt.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-		if (!sc(e)) throw Error("`live` bindings can only contain a single expression");
+		if (!cc(e)) throw Error("`live` bindings can only contain a single expression");
 	}
 	render(e) {
 		return e;
@@ -18270,9 +18372,9 @@ var { I: oc } = Ge, sc = (e) => e.strings === void 0, cc = {}, lc = (e, t = cc) 
 		} else if (e.type === tt.BOOLEAN_ATTRIBUTE) {
 			if (!!t === n.hasAttribute(r)) return g;
 		} else if (e.type === tt.ATTRIBUTE && n.getAttribute(r) === t + "") return g;
-		return lc(e), t;
+		return uc(e), t;
 	}
-}), dc = [
+}), fc = [
 	[
 		"amzn_sfx_scifi_alarm_01",
 		"Scifi Alarm (1)",
@@ -18355,21 +18457,21 @@ var { I: oc } = Ge, sc = (e) => e.strings === void 0, cc = {}, lc = (e, t = cc) 
 	id: e,
 	name: t,
 	seconds: n
-})), fc = new Set(dc.map((e) => e.id)), pc = (e) => {
+})), pc = new Set(fc.map((e) => e.id)), mc = (e) => {
 	let t = e.id.replace(/^amzn_sfx_/, "");
 	return Ot(`common.alexa_snd_${t}`) ? x(`common.alexa_snd_${t}`) : e.name;
-}, mc = (e, t) => e.localeCompare(t, Bn(), { numeric: !0 });
-function hc(e, t, n) {
-	let r = fc.has(e), i = dc.map((e) => ({
+}, hc = (e, t) => e.localeCompare(t, Bn(), { numeric: !0 });
+function gc(e, t, n) {
+	let r = pc.has(e), i = fc.map((e) => ({
 		...e,
-		label: pc(e)
-	})).sort((e, t) => mc(e.label, t.label));
+		label: mc(e)
+	})).sort((e, t) => hc(e.label, t.label));
 	return m`
     <label class="num wide">
       ${x("common.alexa_sound_which")}
       <select @change=${(e) => t(e.target.value)}>
-        ${r ? _ : m`<option value="" .selected=${uc(!0)} disabled>${x(e ? "common.alexa_sound_own_in_use" : "common.alexa_sound_pick")}</option>`}
-        ${i.map((t) => m`<option value=${t.id} .selected=${uc(t.id === e)}>${t.label} · ${t.seconds.toFixed(1)} s</option>`)}
+        ${r ? _ : m`<option value="" .selected=${dc(!0)} disabled>${x(e ? "common.alexa_sound_own_in_use" : "common.alexa_sound_pick")}</option>`}
+        ${i.map((t) => m`<option value=${t.id} .selected=${dc(t.id === e)}>${t.label} · ${t.seconds.toFixed(1)} s</option>`)}
       </select>
     </label>
     ${n ? m`<div class="soundtest">
@@ -18379,18 +18481,18 @@ function hc(e, t, n) {
   `;
 }
 // src/boopli-speakers.ts
-var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
+var _c = "amzn_sfx_scifi_alarm_01", vc = "amzn_sfx_doorbell_chime_01", yc = [
 	"siren",
 	"switch",
 	"input_boolean",
 	"script"
-], yc = () => [{
+], bc = () => [{
 	value: "alexa",
 	label: x("common.alexa_sound")
 }, {
 	value: "file",
 	label: x("common.file_in_my_media_folder")
-}], bc = () => [
+}], xc = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -18403,7 +18505,7 @@ var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], xc = class extends v {
+], Sc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -18505,7 +18607,7 @@ var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
 			cue: {
 				enabled: !0,
 				kind: n ? "alexa" : "bundled",
-				sound: n ? _c : "ding",
+				sound: n ? vc : "ding",
 				start_at: 1,
 				seconds: 30,
 				repeat_s: 5
@@ -18513,7 +18615,7 @@ var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
 			alarm: {
 				enabled: !0,
 				kind: n ? "alexa" : "bundled",
-				sound: n ? gc : "alarm",
+				sound: n ? _c : "alarm",
 				start_at: 4,
 				seconds: 30,
 				repeat_s: 5
@@ -18594,7 +18696,7 @@ var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
 		let e = new Set(this._sounds().map((e) => e.name.toLowerCase())), t = this._sounds().length + 1;
 		for (; e.has(x("speakers.sound", { n: t }).toLowerCase());) t++;
 		this._patch({ sounds: [...this._sounds(), {
-			id: us(),
+			id: ds(),
 			name: x("speakers.sound", { n: t }),
 			kind: "alexa",
 			sound: ""
@@ -18628,10 +18730,10 @@ var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
       <label class="num wide">
         ${x("common.sound_type")}
         <select .value=${e} @change=${(e) => r(e.target.value)}>
-          ${yc().map((t) => m`<option value=${t.value} ?selected=${t.value === e}>${t.label}</option>`)}
+          ${bc().map((t) => m`<option value=${t.value} ?selected=${t.value === e}>${t.label}</option>`)}
         </select>
       </label>
-      ${e === "alexa" ? hc(t, i, a) : m`<label class="num wide">
+      ${e === "alexa" ? gc(t, i, a) : m`<label class="num wide">
             ${x("speakers.file_for_example_boopli_mp3", { example: n })}
             <input type="text" .value=${t} placeholder=${`boopli/${n}.mp3`} @change=${(e) => i(e.target.value.trim())} />
           </label>`}
@@ -18689,7 +18791,7 @@ var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
     </label>`;
 	}
 	_speakerBody(e) {
-		let t = e.speech, n = e.entity_id, r = t.route !== "tts", i = this._targets(t.route, t.target), a = bc().find((e) => e.value === t.route)?.label ?? t.route, o = i.find((e) => e.value === t.target)?.label ?? x("speakers.no_device_chosen_yet"), s = !!this._open["spk:" + n], c = [
+		let t = e.speech, n = e.entity_id, r = t.route !== "tts", i = this._targets(t.route, t.target), a = xc().find((e) => e.value === t.route)?.label ?? t.route, o = i.find((e) => e.value === t.target)?.label ?? x("speakers.no_device_chosen_yet"), s = !!this._open["spk:" + n], c = [
 			...t.route === "alexa_media" ? [{
 				level: "speech_chime",
 				label: x("speakers.test_announcement")
@@ -18725,7 +18827,7 @@ var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
                 <label class="num wide">
                   ${x("speakers.what_kind_of_speaker")}
                   <select aria-label=${x("speakers.what_kind_of_speaker")} @change=${(e) => this._setRoute(n, e.target.value)}>
-                    ${bc().map((e) => m`<option value=${e.value} ?selected=${e.value === t.route}>${e.label}</option>`)}
+                    ${xc().map((e) => m`<option value=${e.value} ?selected=${e.value === t.route}>${e.label}</option>`)}
                   </select>
                 </label>
                 <label class="num wide">
@@ -18947,7 +19049,7 @@ var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
 		}
 	}
 	_renderDevices(e) {
-		let t = e.alarm_devices.map((e) => e.entity_id), n = this._ids(vc, t);
+		let t = e.alarm_devices.map((e) => e.entity_id), n = this._ids(yc, t);
 		return m`
       <section class="card">
         <h2>${D("bell-ring-outline")} ${x("speakers.alarm_devices")}</h2>
@@ -19260,9 +19362,9 @@ var gc = "amzn_sfx_scifi_alarm_01", _c = "amzn_sfx_doorbell_chime_01", vc = [
     `];
 	}
 };
-customElements.define("boopli-speakers", xc);
+customElements.define("boopli-speakers", Sc);
 // src/boopli-rung.ts
-var Sc = 1, Cc = 720, wc = () => [
+var Cc = 1, wc = 720, Tc = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -19280,7 +19382,7 @@ var Sc = 1, Cc = 720, wc = () => [
 		label: x("rung.max_volume")
 	}
 ];
-function Tc(e, t = []) {
+function Ec(e, t = []) {
 	let n = [], r = e.speech?.route !== "tts", i = (e) => !!e?.sound && (e.kind !== "alexa" || r);
 	i(e.cue) && n.push({
 		value: "cue",
@@ -19301,7 +19403,7 @@ function Tc(e, t = []) {
 		label: x("rung.alarm")
 	}), n;
 }
-var Ec = class extends v {
+var Dc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -19360,10 +19462,10 @@ var Ec = class extends v {
 	_setGap(e) {
 		let t = Math.round(Number(e.value));
 		if (e.value.trim() === "" || Number.isNaN(t)) {
-			e.value = String(this.rung?.gap ?? Sc);
+			e.value = String(this.rung?.gap ?? Cc);
 			return;
 		}
-		let n = Math.min(Cc, Math.max(Sc, t));
+		let n = Math.min(wc, Math.max(Cc, t));
 		e.value = String(n), this._change((e) => e.gap = n);
 	}
 	render() {
@@ -19375,8 +19477,8 @@ var Ec = class extends v {
             ${x("rung.wait")}
             <input
               type="number"
-              min=${Sc}
-              max=${Cc}
+              min=${Cc}
+              max=${wc}
               .value=${String(t.gap)}
               aria-label=${x("ladders.minutes_before_nudge", { n })}
               @change=${(e) => this._setGap(e.target)}
@@ -19397,7 +19499,7 @@ var Ec = class extends v {
               @change=${(t) => this._setPhone(e.service, t.target.value)}
             >
               <option value="" ?selected=${!t.phones[e.service]}>${x("rung.off")}</option>
-              ${wc().map((n) => m`<option value=${n.value} ?selected=${t.phones[e.service] === n.value}>${n.label}</option>`)}
+              ${Tc().map((n) => m`<option value=${n.value} ?selected=${t.phones[e.service] === n.value}>${n.label}</option>`)}
             </select>
           </label>`)}
         ${e.lights.map((e) => {
@@ -19418,7 +19520,7 @@ var Ec = class extends v {
                 <option value="own" ?selected=${r?.mode === ""}>${x("rung.as_set_for_the_light")}</option>
               </select>
             </label>
-            ${r && ls(this.hass, e.entity_id) ? m`<div class="dev colorrow">
+            ${r && us(this.hass, e.entity_id) ? m`<div class="dev colorrow">
                   <span>${x("settings.color")}</span>
                   <input
                     type="color"
@@ -19427,8 +19529,8 @@ var Ec = class extends v {
 				name: i,
 				n
 			})}
-                    .value=${os(r.color ?? e.color)}
-                    @input=${(t) => this._setLightColor(e.entity_id, as(t.target.value))}
+                    .value=${ss(r.color ?? e.color)}
+                    @input=${(t) => this._setLightColor(e.entity_id, os(t.target.value))}
                   />
                   <button type="button" class="chip" ?disabled=${!r.color} @click=${() => this._setLightColor(e.entity_id, null)}>
                     ${x("rung.use_the_normal_color")}
@@ -19437,7 +19539,7 @@ var Ec = class extends v {
           </div>`;
 		})}
         ${e.speakers.map((r) => {
-			let i = Tc(r, e.sounds), a = t.speakers[r.entity_id], o = J(this.hass, r.entity_id);
+			let i = Ec(r, e.sounds), a = t.speakers[r.entity_id], o = J(this.hass, r.entity_id);
 			return m`<label class="dev">
             <span>${D("volume-high")} ${o}</span>
             <select
@@ -19544,16 +19646,16 @@ var Ec = class extends v {
     `];
 	}
 };
-customElements.define("boopli-rung", Ec);
+customElements.define("boopli-rung", Dc);
 // src/boopli-ladders.ts
-var Dc = 30, Oc = 12, kc = 1, Ac = 720, jc = 40, Mc = () => [{
+var Oc = 30, kc = 12, Ac = 1, jc = 720, Mc = 40, Nc = () => [{
 	value: "quiet",
 	label: x("ladders.quiet_no_nudges")
 }];
-function Nc(e) {
+function Pc(e) {
 	return structuredClone(e);
 }
-var Pc = class extends v {
+var Fc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -19598,7 +19700,7 @@ var Pc = class extends v {
 	}
 	_add() {
 		let e = this.settings;
-		if (!e || this._ladders.length >= Dc) return;
+		if (!e || this._ladders.length >= Oc) return;
 		let t = {
 			gap: 5,
 			phones: Object.fromEntries(e.phones.map((e) => [e.service, e.level])),
@@ -19606,7 +19708,7 @@ var Pc = class extends v {
 			speakers: {},
 			alarms: []
 		}, n = {
-			id: us(),
+			id: ds(),
 			name: this._uniqueName(x("ladders.my_ladder")),
 			rungs: [t],
 			repeat_last: !1
@@ -19622,9 +19724,9 @@ var Pc = class extends v {
 	}
 	_addRung(e) {
 		this._edit(e, (e) => {
-			if (e.rungs.length >= Oc) return;
+			if (e.rungs.length >= kc) return;
 			let t = e.rungs[e.rungs.length - 1];
-			e.rungs.push(t ? Nc(t) : {
+			e.rungs.push(t ? Pc(t) : {
 				gap: 5,
 				phones: {},
 				lights: {},
@@ -19635,7 +19737,7 @@ var Pc = class extends v {
 	}
 	_duplicateRung(e, t) {
 		this._edit(e, (e) => {
-			e.rungs.length >= Oc || e.rungs.splice(t + 1, 0, Nc(e.rungs[t]));
+			e.rungs.length >= kc || e.rungs.splice(t + 1, 0, Pc(e.rungs[t]));
 		});
 	}
 	_removeRung(e, t) {
@@ -19656,12 +19758,12 @@ var Pc = class extends v {
 			r && (n.value = String(r.gap));
 			return;
 		}
-		let i = Math.min(Ac, Math.max(kc, r));
+		let i = Math.min(jc, Math.max(Ac, r));
 		n.value = String(i), this._editRung(e, t, (e) => e.gap = i);
 	}
 	_who(e) {
 		let t = [];
-		for (let [n, r] of Object.entries(e.phones)) t.push(`${X(n)} (${ss()[r] ?? r})`);
+		for (let [n, r] of Object.entries(e.phones)) t.push(`${X(n)} (${cs()[r] ?? r})`);
 		for (let [n, r] of Object.entries(e.lights)) {
 			let e = r.mode === "indicator" ? x("ladders.how_status_light") : r.mode === "blink" ? x("ladders.how_blink") : "";
 			t.push(`${J(this.hass, n)}${e ? ` (${e}${r.color ? x("ladders.how_own_color") : ""})` : ""}`);
@@ -19672,7 +19774,7 @@ var Pc = class extends v {
 				t.push(x("ladders.not_set_up_any_more", { device: J(this.hass, n) }));
 				continue;
 			}
-			let i = Tc(e, this.settings?.sounds).find((e) => e.value === r)?.label ?? r;
+			let i = Ec(e, this.settings?.sounds).find((e) => e.value === r)?.label ?? r;
 			t.push(`${J(this.hass, n)} (${i.toLowerCase()})`);
 		}
 		for (let n of e.alarms) t.push(x("ladders.alarm", { device: J(this.hass, n) }));
@@ -19695,8 +19797,8 @@ var Pc = class extends v {
               ${x(n === 0 ? "ladders.right_away_then_repeats_every" : "rung.wait")}
               <input
                 type="number"
-                min=${kc}
-                max=${Ac}
+                min=${Ac}
+                max=${jc}
                 .value=${String(t.gap)}
                 aria-label=${x("ladders.minutes_before_nudge", { n: n + 1 })}
                 @change=${(t) => this._setGap(e.id, n, t.target)}
@@ -19708,7 +19810,7 @@ var Pc = class extends v {
           @click=${() => this._moveRung(e.id, n, -1)}>↑</button>
         <button class="chip" title=${x("ladders.move_down")} aria-label=${x("ladders.move_nudge_down", { n: n + 1 })} ?disabled=${n === e.rungs.length - 1}
           @click=${() => this._moveRung(e.id, n, 1)}>↓</button>
-        <button class="chip" title=${x("ladders.copy_this_nudge")} aria-label=${x("ladders.copy_nudge", { n: n + 1 })} ?disabled=${e.rungs.length >= Oc}
+        <button class="chip" title=${x("ladders.copy_this_nudge")} aria-label=${x("ladders.copy_nudge", { n: n + 1 })} ?disabled=${e.rungs.length >= kc}
           @click=${() => this._duplicateRung(e.id, n)}>⧉</button>
         <button class="chip" title=${x("ladders.remove_this_nudge")} aria-label=${x("ladders.remove_nudge", { n: n + 1 })} ?disabled=${!r}
           @click=${() => this._removeRung(e.id, n)}>✕</button>
@@ -19728,17 +19830,17 @@ var Pc = class extends v {
         <label for="name-${e.id}">${x("common.name")}</label>
         <input
           id="name-${e.id}"
-          maxlength=${jc}
+          maxlength=${Mc}
           .value=${Z(e)}
           @input=${(t) => this._edit(e.id, (e) => e.name = t.target.value)}
         />
       </div>
       ${e.rungs.map((t, n) => this._renderRung(e, t, n))}
       <div class="row">
-        <button ?disabled=${e.rungs.length >= Oc} @click=${() => this._addRung(e.id)}>${x("ladders.add_a_nudge")}</button>
+        <button ?disabled=${e.rungs.length >= kc} @click=${() => this._addRung(e.id)}>${x("ladders.add_a_nudge")}</button>
         <span class="muted small">${x("ladders.of", {
 			count: e.rungs.length,
-			max_nudges: Oc
+			max_nudges: kc
 		})}</span>
       </div>
       <div class="field">
@@ -19772,12 +19874,12 @@ var Pc = class extends v {
           id="default-style"
           @change=${(e) => this._patch(t, { default_style: e.target.value })}
         >
-          ${Mc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.default_style}>${t.label}</option>`)}
+          ${Nc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.default_style}>${t.label}</option>`)}
           ${t.map((t) => m`<option value=${`ladder:${t.id}`} ?selected=${`ladder:${t.id}` === e.default_style}>
               ${Z(t) || x("ladders.no_name")}
 
             </option>`)}
-          ${e.default_style.startsWith("ladder:") && !t.some((t) => `ladder:${t.id}` === e.default_style) ? m`<option value=${e.default_style} selected>${fs(e.default_style, t)}</option>` : _}
+          ${e.default_style.startsWith("ladder:") && !t.some((t) => `ladder:${t.id}` === e.default_style) ? m`<option value=${e.default_style} selected>${ps(e.default_style, t)}</option>` : _}
         </select>
       </div>
       ${t.length === 0 ? m`<p class="muted">${x("ladders.no_ladders_yet_the_built_in")}</p>` : t.map((e) => {
@@ -19797,7 +19899,7 @@ var Pc = class extends v {
 		})}
       ${this._note ? m`<div class="error" role="alert">${this._note}</div>` : _}
       <div class="row">
-        <button class="primary" ?disabled=${t.length >= Dc} @click=${() => this._add()}>${x("ladders.new_ladder")}</button>
+        <button class="primary" ?disabled=${t.length >= Oc} @click=${() => this._add()}>${x("ladders.new_ladder")}</button>
       </div>
     </section>`;
 	}
@@ -19894,9 +19996,9 @@ var Pc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-ladders", Pc);
+customElements.define("boopli-ladders", Fc);
 // src/boopli-pet-picker.ts
-var Fc = class extends v {
+var Ic = class extends v {
 	static {
 		this.properties = {
 			value: { type: String },
@@ -19914,19 +20016,19 @@ var Fc = class extends v {
 		}));
 	}
 	_key(e, t) {
-		let n = co().length - 1, r = t;
+		let n = lo().length - 1, r = t;
 		if (e.key === "ArrowRight" || e.key === "ArrowDown") r = t === n ? 0 : t + 1;
 		else if (e.key === "ArrowLeft" || e.key === "ArrowUp") r = t === 0 ? n : t - 1;
 		else if (e.key === "Home") r = 0;
 		else if (e.key === "End") r = n;
 		else return;
-		e.preventDefault(), this._pick(co()[r].kind), (this.shadowRoot?.querySelectorAll("button.choice")[r])?.focus();
+		e.preventDefault(), this._pick(lo()[r].kind), (this.shadowRoot?.querySelectorAll("button.choice")[r])?.focus();
 	}
 	render() {
-		let e = uo(this.value);
+		let e = fo(this.value);
 		return m`
       <div class="grid" role="radiogroup" aria-label=${x("common.your_pet")}>
-        ${co().map((t, n) => m`<button
+        ${lo().map((t, n) => m`<button
             type="button"
             role="radio"
             class="choice ${t.kind === e.kind ? "on" : ""}"
@@ -19941,7 +20043,7 @@ var Fc = class extends v {
           </button>`)}
       </div>
       ${this.moods ? m`<div class="moods" aria-label=${x("pet_picker.in_every_mood", { label: e.label })}>
-            ${lo.map((t) => m`<div class="mood">
+            ${uo.map((t) => m`<div class="mood">
                 <span class="pic"><boopli-pet .kind=${e.kind} .mood=${t} still></boopli-pet></span>
                 <span class="small muted">${t}</span>
               </div>`)}
@@ -20009,9 +20111,9 @@ var Fc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-pet-picker", Fc);
+customElements.define("boopli-pet-picker", Ic);
 // src/boopli-pet-preview.ts
-var Ic = () => [
+var Lc = () => [
 	{
 		value: "levelup",
 		label: x("pet_preview.level_up")
@@ -20028,7 +20130,7 @@ var Ic = () => [
 		value: "done",
 		label: x("pet_preview.step_done")
 	}
-], Lc = () => [
+], Rc = () => [
 	{
 		value: "",
 		label: x("pet_preview.nothing")
@@ -20041,7 +20143,7 @@ var Ic = () => [
 		value: "typing",
 		label: x("pet_preview.typing")
 	}
-], Rc = class extends v {
+], zc = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -20073,7 +20175,7 @@ var Ic = () => [
 		return m`<button type="button" class="chip ${t ? "on" : ""}" aria-pressed=${t} @click=${n}>${e}</button>`;
 	}
 	render() {
-		let e = uo(this.kind);
+		let e = fo(this.kind);
 		return m`
       <button type="button" class="open" @click=${() => this._open()}>${x("pet_preview.preview_your_pet")}</button>
       <dialog
@@ -20106,18 +20208,18 @@ var Ic = () => [
 
           <div class="group">
             <div class="label">${x("pet_preview.mood")}</div>
-            <div class="chips">${lo.map((e) => this._chip(x(`pet.mood_${e}`), this._mood === e, () => this._mood = e))}</div>
+            <div class="chips">${uo.map((e) => this._chip(x(`pet.mood_${e}`), this._mood === e, () => this._mood = e))}</div>
           </div>
           <div class="group">
             <div class="label">${x("pet_preview.busy_with")}</div>
             <div class="chips">
-              ${Lc().map((e) => this._chip(e.label, this._activity === e.value, () => this._activity = e.value))}
+              ${Rc().map((e) => this._chip(e.label, this._activity === e.value, () => this._activity = e.value))}
             </div>
           </div>
           <div class="group">
             <div class="label">${x("pet_preview.moments_they_play_once")}</div>
             <div class="chips">
-              ${Ic().map((e) => m`<button type="button" class="chip" @click=${() => this._play(e.value)}>${e.label}</button>`)}
+              ${Lc().map((e) => m`<button type="button" class="chip" @click=${() => this._play(e.value)}>${e.label}</button>`)}
             </div>
           </div>
           <div class="group row">
@@ -20240,9 +20342,9 @@ var Ic = () => [
     `];
 	}
 };
-customElements.define("boopli-pet-preview", Rc);
+customElements.define("boopli-pet-preview", zc);
 // src/diff.ts
-function zc(e, t, n) {
+function Bc(e, t, n) {
 	let r = new Map(e.map((e) => [n(e), e])), i = new Map(t.map((e) => [n(e), e]));
 	return {
 		added: [...i].filter(([e]) => !r.has(e)).map(([, e]) => e),
@@ -20253,7 +20355,7 @@ function zc(e, t, n) {
 		}))
 	};
 }
-function Bc(e, t, n, r) {
+function Vc(e, t, n, r) {
 	let i = [];
 	return t.enabled !== n.enabled && i.push(x("diff.sound_state", {
 		name: e,
@@ -20276,14 +20378,14 @@ function Bc(e, t, n, r) {
 		after: n.repeat_s
 	}))), i;
 }
-function Vc(e, t) {
-	let n = [...Bc(x("diff.sound_ding"), e.cue, t.cue, !1), ...Bc(x("diff.sound_alarm"), e.alarm, t.alarm, !0)];
+function Hc(e, t) {
+	let n = [...Vc(x("diff.sound_ding"), e.cue, t.cue, !1), ...Vc(x("diff.sound_alarm"), e.alarm, t.alarm, !0)];
 	return e.speech.enabled !== t.speech.enabled && n.push(x("diff.speech_state", { state: t.speech.enabled ? x("common.state_on") : x("common.state_off") })), t.speech.enabled && ((e.speech.target !== t.speech.target || e.speech.route !== t.speech.route) && n.push(x("diff.speech_goes_to", { target: t.speech.target || x("diff.nothing") })), e.speech.start_at !== t.speech.start_at && n.push(x("diff.speech_starts_at_nudge", {
 		before: e.speech.start_at,
 		after: t.speech.start_at
 	}))), n;
 }
-function Hc(e, t, n) {
+function Uc(e, t, n) {
 	let r = (e) => J(n, e), i = [];
 	e.pet_name !== t.pet_name && i.push(x("diff.pet_name", {
 		before: e.pet_name,
@@ -20295,15 +20397,15 @@ function Hc(e, t, n) {
 		before: e.accent || x("diff.the_pets_own"),
 		after: t.accent || x("diff.the_pets_own")
 	}));
-	let a = zc(e.phones, t.phones, (e) => e.service);
+	let a = Bc(e.phones, t.phones, (e) => e.service);
 	a.added.forEach((e) => i.push(x("diff.phone_added", {
 		phone: X(e.service),
-		level: ss()[e.level] ?? e.level
+		level: cs()[e.level] ?? e.level
 	}))), a.removed.forEach((e) => i.push(x("diff.phone_removed", { phone: X(e.service) }))), a.kept.forEach(({ before: e, after: t }) => {
 		e.level !== t.level && i.push(x("diff.level", {
 			phone: X(t.service),
-			before: ss()[e.level],
-			after: ss()[t.level]
+			before: cs()[e.level],
+			after: cs()[t.level]
 		})), e.start_at !== t.start_at && i.push(x("diff.starts_at_nudge_2", {
 			phone: X(t.service),
 			before: e.start_at,
@@ -20337,8 +20439,8 @@ function Hc(e, t, n) {
 		before: e.check_in_minutes ?? 30,
 		after: t.check_in_minutes ?? 30
 	})), e.default_style !== t.default_style && i.push(x("diff.default_style", {
-		before: fs(e.default_style, e.ladders),
-		after: fs(t.default_style, t.ladders)
+		before: ps(e.default_style, e.ladders),
+		after: ps(t.default_style, t.ladders)
 	}));
 	let c = new Map((e.sounds ?? []).map((e) => [e.id, e.name])), l = new Map((t.sounds ?? []).map((e) => [e.id, e.name]));
 	for (let [e, t] of l) c.has(e) || i.push(x("diff.sound_added", { label: t }));
@@ -20347,7 +20449,7 @@ function Hc(e, t, n) {
 		let t = (e.sounds ?? []).find((e) => e.id === n.id);
 		t && (t.name !== n.name || t.kind !== n.kind || t.sound !== n.sound) && i.push(x("diff.sound_changed", { name: n.name }));
 	}
-	let u = zc(e.boards ?? [], t.boards ?? [], (e) => e.id);
+	let u = Bc(e.boards ?? [], t.boards ?? [], (e) => e.id);
 	u.added.forEach((e) => i.push(x("diff.wall_board_added_tiles", {
 		name: e.name,
 		count: e.tiles.length
@@ -20367,7 +20469,7 @@ function Hc(e, t, n) {
 			t: t.tiles
 		}) && i.push(x("diff.wall_board_changed", { name: t.name }));
 	});
-	let d = zc(e.ladders ?? [], t.ladders ?? [], (e) => e.id);
+	let d = Bc(e.ladders ?? [], t.ladders ?? [], (e) => e.id);
 	d.added.forEach((e) => i.push(x("diff.nudge_ladder_added_nudges", {
 		name: Z(e),
 		count: e.rungs.length
@@ -20383,13 +20485,13 @@ function Hc(e, t, n) {
 			x: t.repeat_last
 		}) && i.push(x("diff.nudge_ladder_changed", { name: Z(t) }));
 	});
-	let f = zc(e.lights, t.lights, (e) => e.entity_id);
+	let f = Bc(e.lights, t.lights, (e) => e.entity_id);
 	f.added.forEach((e) => i.push(x("diff.reminder_light_added", {
 		name: r(e.entity_id),
-		light: hs(e)
+		light: gs(e)
 	}))), f.removed.forEach((e) => i.push(x("diff.reminder_light_removed", { name: r(e.entity_id) }))), f.kept.forEach(({ before: e, after: t }) => {
 		let n = r(t.entity_id);
-		e.mode !== t.mode && i.push(`${n}: ${hs(e)} → ${hs(t)}`), e.color.join() !== t.color.join() && i.push(x("diff.color_changed", { n })), e.blink_ms !== t.blink_ms && i.push(x("diff.blink_length_ms", {
+		e.mode !== t.mode && i.push(`${n}: ${gs(e)} → ${gs(t)}`), e.color.join() !== t.color.join() && i.push(x("diff.color_changed", { n })), e.blink_ms !== t.blink_ms && i.push(x("diff.blink_length_ms", {
 			n,
 			before: e.blink_ms,
 			after: t.blink_ms
@@ -20407,12 +20509,12 @@ function Hc(e, t, n) {
 			after: t.start_at
 		}));
 	});
-	let ee = zc(e.speakers, t.speakers, (e) => e.entity_id);
-	ee.added.forEach((e) => i.push(x("diff.speaker_added", { name: r(e.entity_id) }))), ee.removed.forEach((e) => i.push(x("diff.speaker_removed", { name: r(e.entity_id) }))), ee.kept.forEach(({ before: e, after: t }) => Vc(e, t).forEach((e) => i.push(`${r(t.entity_id)}: ${e}`))), e.speech_template !== t.speech_template && i.push(x("diff.spoken_sentence", {
+	let ee = Bc(e.speakers, t.speakers, (e) => e.entity_id);
+	ee.added.forEach((e) => i.push(x("diff.speaker_added", { name: r(e.entity_id) }))), ee.removed.forEach((e) => i.push(x("diff.speaker_removed", { name: r(e.entity_id) }))), ee.kept.forEach(({ before: e, after: t }) => Hc(e, t).forEach((e) => i.push(`${r(t.entity_id)}: ${e}`))), e.speech_template !== t.speech_template && i.push(x("diff.spoken_sentence", {
 		before: e.speech_template,
 		after: t.speech_template
 	}));
-	let te = zc(e.alarm_devices, t.alarm_devices, (e) => e.entity_id);
+	let te = Bc(e.alarm_devices, t.alarm_devices, (e) => e.entity_id);
 	if (te.added.forEach((e) => i.push(x("diff.alarm_device_added", { name: r(e.entity_id) }))), te.removed.forEach((e) => i.push(x("diff.alarm_device_removed", { name: r(e.entity_id) }))), te.kept.forEach(({ before: e, after: t }) => {
 		e.seconds !== t.seconds && i.push(x("diff.on_for_s", {
 			name: r(t.entity_id),
@@ -20453,7 +20555,7 @@ function Hc(e, t, n) {
 	return i;
 }
 // src/boopli-backup.ts
-var Uc = 8388608, Wc = ".adhd", Gc = () => ({
+var Wc = 8388608, Gc = ".adhd", Kc = () => ({
 	settings: {
 		title: x("common.settings"),
 		text: x("backup.devices_timing_nudge_ladders_wall_boards")
@@ -20471,11 +20573,11 @@ var Uc = 8388608, Wc = ".adhd", Gc = () => ({
 		text: x("backup.your_pets_level_and_xp_and")
 	}
 });
-function Kc() {
+function qc() {
 	let e = /* @__PURE__ */ new Date(), t = (e) => String(e).padStart(2, "0");
 	return `${e.getFullYear()}-${t(e.getMonth() + 1)}-${t(e.getDate())}`;
 }
-var qc = class extends v {
+var Jc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -20508,7 +20610,7 @@ var qc = class extends v {
 	}
 	async _download(e) {
 		if (!this.hass) return null;
-		let t = await Mt(this.hass, e), n = `boopli-backup-${Kc()}${Wc}`, r = URL.createObjectURL(new Blob([JSON.stringify(t, null, 2)], { type: "application/octet-stream" })), i = document.createElement("a");
+		let t = await Mt(this.hass, e), n = `boopli-backup-${qc()}${Gc}`, r = URL.createObjectURL(new Blob([JSON.stringify(t, null, 2)], { type: "application/octet-stream" })), i = document.createElement("a");
 		return i.href = r, i.download = n, document.body.appendChild(i), i.click(), i.remove(), window.setTimeout(() => URL.revokeObjectURL(r), 1e4), n;
 	}
 	async _export() {
@@ -20540,7 +20642,7 @@ var qc = class extends v {
 	async _choose(e) {
 		let t = e.target.files?.[0];
 		if (!t || !this.hass) return;
-		if (this._error = "", this._failure = "", this._file = null, this._preview = null, this._copyName = "", t.size > Uc) {
+		if (this._error = "", this._failure = "", this._file = null, this._preview = null, this._copyName = "", t.size > Wc) {
 			this._error = x("backup.this_file_is_too_big_to");
 			return;
 		}
@@ -20575,7 +20677,7 @@ var qc = class extends v {
 			try {
 				let e = await Pt(this.hass, this._file.data, this._parts);
 				this._done = [
-					x("backup.imported_list", { list: e.imported.map((e) => Gc()[e].title.toLowerCase()).join(", ") }),
+					x("backup.imported_list", { list: e.imported.map((e) => Kc()[e].title.toLowerCase()).join(", ") }),
 					...e.imported.includes("chores") ? [x("backup.chores_set_up_now", { count: e.chores })] : [],
 					...e.runs_ended ? [x("backup.runs_ended_with_replaced", { count: e.runs_ended })] : []
 				];
@@ -20589,15 +20691,15 @@ var qc = class extends v {
 	_renderParts(e, t) {
 		let n = (e) => t ? e === "settings" ? x("backup.wall_boards_and_text", {
 			count: t.boards,
-			text: Gc()[e].text
+			text: Kc()[e].text
 		}) : e === "chores" ? x("backup.count_chores", { count: t.chores }) : e === "home" ? x("backup.count_rooms", { count: t.rooms }) : x("backup.level_things_done_on_record", {
 			level: t.level,
 			history: t.history
-		}) : Gc()[e].text;
+		}) : Kc()[e].text;
 		return m`<div class="parts" role="group" aria-label=${x("backup.what_to_include")}>
       ${jt.filter((t) => e.includes(t)).map((e) => m`<label class="part">
           <input type="checkbox" .checked=${this._parts.includes(e)} ?disabled=${this._busy} @change=${(t) => this._toggle(e, t.target.checked)} />
-          <span><b>${Gc()[e].title}</b><br /><span class="muted small">${n(e)}</span></span>
+          <span><b>${Kc()[e].title}</b><br /><span class="muted small">${n(e)}</span></span>
         </label>`)}
     </div>`;
 	}
@@ -20605,7 +20707,7 @@ var qc = class extends v {
 		let e = this.snapshot?.settings, t = this._preview?.settings;
 		if (!e || !t || !this._parts.includes("settings")) return [];
 		try {
-			return Hc(e, t, this.hass);
+			return Uc(e, t, this.hass);
 		} catch {
 			return null;
 		}
@@ -20616,7 +20718,7 @@ var qc = class extends v {
       <p>${x("backup.save_your_setup_to_one_file")}</p>
       ${this._renderParts([...jt])}
       <p class="muted small">
-        ${S("backup.the_file_ends_in_and_is", { extension: Wc })}
+        ${S("backup.the_file_ends_in_and_is", { extension: Gc })}
       </p>
       <div class="foot">
         <button class="primary" ?disabled=${this._busy || !this._parts.length} @click=${() => this._export()}>${this._busy ? x("common.saving") : x("backup.download_backup")}</button>
@@ -20629,8 +20731,8 @@ var qc = class extends v {
 		return m`
       <h2>${D("content-save-outline")} ${x("common.import_a_backup")}</h2>
       <div class="field">
-        <label for="file">${x("backup.choose_a_backup_file", { extension: Wc })}</label>
-        <input id="file" type="file" accept="${Wc},.json,application/json" ?disabled=${this._busy} @change=${(e) => void this._choose(e)} />
+        <label for="file">${x("backup.choose_a_backup_file", { extension: Gc })}</label>
+        <input id="file" type="file" accept="${Gc},.json,application/json" ?disabled=${this._busy} @change=${(e) => void this._choose(e)} />
       </div>
       ${e && this._file ? m`
             <p class="muted small">
@@ -20786,9 +20888,9 @@ var qc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-backup", qc);
+customElements.define("boopli-backup", Jc);
 // src/boopli-claude-guide.ts
-var Jc = class extends v {
+var Yc = class extends v {
 	static {
 		this.properties = {
 			snapshot: { attribute: !1 },
@@ -20876,9 +20978,9 @@ var Jc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-claude-guide", Jc);
+customElements.define("boopli-claude-guide", Yc);
 // src/boopli-claude.ts
-var Yc = class extends v {
+var Xc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -21054,15 +21156,15 @@ var Yc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-claude", Yc);
+customElements.define("boopli-claude", Xc);
 // src/accent.ts
-var Xc = {
+var Zc = {
 	slime: "#5ee05a",
 	bear: "#d79563",
 	dog: "#f5b544",
 	fox: "#f28a30",
 	cat: "#a894e8"
-}, Zc = () => [
+}, Qc = () => [
 	{
 		name: x("accent.green"),
 		hex: "#5ee05a"
@@ -21095,45 +21197,45 @@ var Xc = {
 		name: x("accent.gold"),
 		hex: "#f5b544"
 	}
-], Qc = /^#[0-9a-f]{6}$/i;
-function $c(e) {
-	return typeof e == "string" && Qc.test(e);
+], $c = /^#[0-9a-f]{6}$/i;
+function el(e) {
+	return typeof e == "string" && $c.test(e);
 }
-function el(e, t) {
-	return $c(t) ? t.toLowerCase() : Xc[e ?? "slime"] ?? Xc.slime;
+function tl(e, t) {
+	return el(t) ? t.toLowerCase() : Zc[e ?? "slime"] ?? Zc.slime;
 }
-function tl(e) {
+function nl(e) {
 	return [
 		1,
 		3,
 		5
 	].map((t) => parseInt(e.slice(t, t + 2), 16));
 }
-function nl(e) {
-	let [t, n, r] = tl(e).map((e) => {
+function rl(e) {
+	let [t, n, r] = nl(e).map((e) => {
 		let t = e / 255;
 		return t <= .03928 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
 	});
 	return .2126 * t + .7152 * n + .0722 * r;
 }
-function rl(e) {
-	let t = nl(e), n = (t + .05) / (nl("#14210f") + .05), r = 1.05 / (t + .05);
+function il(e) {
+	let t = rl(e), n = (t + .05) / (rl("#14210f") + .05), r = 1.05 / (t + .05);
 	return Math.max(n, r) < 4.5 ? "#000000" : n >= r ? "#14210f" : "#ffffff";
 }
-function il(e) {
-	let [t, n, r] = tl(e).map((e) => Math.round(e * .62));
+function al(e) {
+	let [t, n, r] = nl(e).map((e) => Math.round(e * .62));
 	return `#${[
 		t,
 		n,
 		r
 	].map((e) => e.toString(16).padStart(2, "0")).join("")}`;
 }
-function al(e, t, n) {
-	let r = el(t, n);
-	e.style.setProperty("--boopli-accent", r), e.style.setProperty("--boopli-accent-ink", rl(r)), e.style.setProperty("--boopli-accent-deep", il(r));
+function ol(e, t, n) {
+	let r = tl(t, n);
+	e.style.setProperty("--boopli-accent", r), e.style.setProperty("--boopli-accent-ink", il(r)), e.style.setProperty("--boopli-accent-deep", al(r));
 }
 // src/boopli-settings.ts
-var ol = "@address", sl = () => ({
+var sl = "@address", cl = () => ({
 	phone: {
 		icon: "cellphone",
 		title: x("settings.phone"),
@@ -21227,7 +21329,7 @@ var ol = "@address", sl = () => ({
 		title: x("settings.language"),
 		keys: []
 	}
-}), cl = () => [
+}), ll = () => [
 	{
 		title: x("settings.devices"),
 		areas: [
@@ -21257,7 +21359,7 @@ var ol = "@address", sl = () => ({
 			"language"
 		]
 	}
-], ll = cl().flatMap((e) => e.areas), ul = () => [
+], ul = ll().flatMap((e) => e.areas), dl = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -21274,16 +21376,16 @@ var ol = "@address", sl = () => ({
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], dl = () => [{
+], fl = () => [{
 	value: "blink",
 	label: x("rung.blink")
 }, {
 	value: "indicator",
 	label: x("settings.indicator_lamp_on_until_done")
-}], fl = {
+}], pl = {
 	start: "07:00",
 	stop: "22:00"
-}, pl = class extends v {
+}, ml = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -21310,7 +21412,7 @@ var ol = "@address", sl = () => ({
 		super(), this._justSaved = !1, this._lastDirty = !1, this._flashTimer = 0, this._addLight = "", this._busy = !1, this._message = "", this._languageNote = "", this._error = "", this._notes = {}, this._modal = "", this._flash = "", this._defaults = null, this._aiNote = "", this._claudeOpen = !1, this._accessBusy = !1, this._accessError = "", this._accessOpen = !1, this._backup = "";
 	}
 	willUpdate() {
-		this._draft && al(this, this._draft.pet_kind, this._draft.accent);
+		this._draft && ol(this, this._draft.pet_kind, this._draft.accent);
 		let e = this.snapshot?.settings;
 		if (e) {
 			if (!this._draft || !this._base) this._base = structuredClone(e), this._draft = structuredClone(e);
@@ -21488,7 +21590,7 @@ var ol = "@address", sl = () => ({
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(O().map((e, t) => [String(t), { ...fl }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries(O().map((e, t) => [String(t), { ...pl }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -21541,7 +21643,7 @@ var ol = "@address", sl = () => ({
                     .value=${n?.level ?? "normal"}
                     @change=${(e) => this._setPhoneLevel(t, e.target.value)}
                   >
-                    ${ul().map((e) => m`<option value=${e.value} ?selected=${e.value === (n?.level ?? "normal")}>${e.label}</option>`)}
+                    ${dl().map((e) => m`<option value=${e.value} ?selected=${e.value === (n?.level ?? "normal")}>${e.label}</option>`)}
                   </select>
                   <button @click=${() => this._testPhone(t)}>${x("common.test")}</button>
                 </div>
@@ -21572,9 +21674,9 @@ var ol = "@address", sl = () => ({
                 .value=${e.mode}
                 @change=${(e) => this._setLightMode(n, e.target.value)}
               >
-                ${dl().map((t) => m`<option value=${t.value} ?selected=${t.value === e.mode}>${t.label}</option>`)}
+                ${fl().map((t) => m`<option value=${t.value} ?selected=${t.value === e.mode}>${t.label}</option>`)}
               </select>
-              ${ls(this.hass, n) ? m`<input
+              ${us(this.hass, n) ? m`<input
                     type="color"
                     class="swatch"
                     aria-label=${x("settings.color")}
@@ -21666,7 +21768,7 @@ var ol = "@address", sl = () => ({
                       <input
                         type="checkbox"
                         .checked=${r === null}
-                        @change=${(e) => this._setDay(n, e.target.checked ? null : { ...fl })}
+                        @change=${(e) => this._setDay(n, e.target.checked ? null : { ...pl })}
                       />
                       ${x("common.no_limit")}
                     </label>
@@ -21747,7 +21849,7 @@ var ol = "@address", sl = () => ({
     `;
 	}
 	_renderAccent(e) {
-		let t = el(e.pet_kind, ""), n = $c(e.accent) ? e.accent.toLowerCase() : "", r = (e) => this._set({ accent: e });
+		let t = tl(e.pet_kind, ""), n = el(e.accent) ? e.accent.toLowerCase() : "", r = (e) => this._set({ accent: e });
 		return m`<div class="field">
       <label id="accent-label">${x("settings.accent_colour")}</label>
       <div class="swatches" role="group" aria-labelledby="accent-label">
@@ -21761,7 +21863,7 @@ var ol = "@address", sl = () => ({
         >
           ${x("settings.pets_colour")}
         </button>
-        ${Zc().map((e) => m`<button
+        ${Qc().map((e) => m`<button
             type="button"
             class="acc dot ${n === e.hex ? "on" : ""}"
             style="--sw:${e.hex}"
@@ -21975,14 +22077,14 @@ var ol = "@address", sl = () => ({
 	_summary(e, t) {
 		let n = (e) => J(this.hass, e);
 		switch (e) {
-			case "phone": return t.phones.length ? t.phones.map((e) => `${X(e.service)}: ${ss()[e.level] ?? e.level}`) : [x("settings.no_phone_set_up_yet")];
-			case "lights": return t.lights.length ? t.lights.map((e) => `${n(e.entity_id)}: ${hs(e)}`) : [x("settings.no_reminder_lights_yet")];
-			case "speakers": return t.speakers.length ? t.speakers.map((e) => `${n(e.entity_id)}: ${ms(e)}`) : [x("settings.no_speakers_yet")];
+			case "phone": return t.phones.length ? t.phones.map((e) => `${X(e.service)}: ${cs()[e.level] ?? e.level}`) : [x("settings.no_phone_set_up_yet")];
+			case "lights": return t.lights.length ? t.lights.map((e) => `${n(e.entity_id)}: ${gs(e)}`) : [x("settings.no_reminder_lights_yet")];
+			case "speakers": return t.speakers.length ? t.speakers.map((e) => `${n(e.entity_id)}: ${hs(e)}`) : [x("settings.no_speakers_yet")];
 			case "alarms": return t.alarm_devices.length ? t.alarm_devices.map((e) => x("settings.on_for_s", {
 				name: n(e.entity_id),
 				seconds: e.seconds
 			})) : [x("settings.no_alarm_devices_yet")];
-			case "quiet": return [ps(t.quiet_hours)];
+			case "quiet": return [ms(t.quiet_hours)];
 			case "timing": return [
 				x("settings.snooze_minutes", { snooze_minutes: t.snooze_minutes }),
 				x("settings.still_on_it_after_minutes", { value: t.check_in_minutes ?? 30 }),
@@ -21991,7 +22093,7 @@ var ol = "@address", sl = () => ({
 			case "ladders": {
 				let e = t.ladders ?? [];
 				return [
-					x("settings.new_chores", { style: fs(t.default_style, e) }),
+					x("settings.new_chores", { style: ps(t.default_style, e) }),
 					...e.map((e) => x("settings.ladder_nudges", {
 						name: Z(e),
 						count: e.rungs.length
@@ -22014,8 +22116,8 @@ var ol = "@address", sl = () => ({
 			case "presence": return [t.presence_entity ? n(t.presence_entity) : x("settings.not_set_boopli_assumes_you_are")];
 			case "pet": return [x("settings.the", {
 				pet_name: t.pet_name,
-				value: uo(t.pet_kind).label
-			}), $c(t.accent) ? x("settings.accent_colour_2", { value: t.accent.toLowerCase() }) : x("settings.accent_colour_your_pets_own")];
+				value: fo(t.pet_kind).label
+			}), el(t.accent) ? x("settings.accent_colour_2", { value: t.accent.toLowerCase() }) : x("settings.accent_colour_your_pets_own")];
 			case "backup": return [x("settings.save_your_whole_setup_to_one")];
 			case "language":
 			case "access": return [];
@@ -22023,7 +22125,7 @@ var ol = "@address", sl = () => ({
 		}
 	}
 	_renderLanguageCard() {
-		let e = sl().language, t = mt(), n = [...yt(), ct], r = new URLSearchParams(location.search).get("lang") ?? "", i = r ? ol : t;
+		let e = cl().language, t = mt(), n = [...yt(), ct], r = new URLSearchParams(location.search).get("lang") ?? "", i = r ? sl : t;
 		return m`<section id="card-language" class="card area">
       <div class="card-head">
         <span class="card-icon">${D(e.icon)}</span>
@@ -22036,7 +22138,7 @@ var ol = "@address", sl = () => ({
           .value=${i}
           @change=${(e) => {
 			let t = e.target, n = t.value;
-			if (n === ol) return;
+			if (n === sl) return;
 			if (this.renderRoot.querySelector("boopli-away")?.editing) {
 				t.value = i, this._languageNote = x("settings.language_save_first");
 				return;
@@ -22049,7 +22151,7 @@ var ol = "@address", sl = () => ({
 			r.searchParams.delete("lang"), history.replaceState(null, "", r), location.reload();
 		}}
         >
-          ${r ? m`<option value=${ol} selected>${x("settings.language_from_address", { code: r })}</option>` : _}
+          ${r ? m`<option value=${sl} selected>${x("settings.language_from_address", { code: r })}</option>` : _}
           <option value="" ?selected=${i === ""}>${x("settings.language_same_as_home_assistant")}</option>
           ${n.map((e) => m`<option value=${e} ?selected=${i === e}>${xt(e)}</option>`)}
         </select>
@@ -22061,7 +22163,7 @@ var ol = "@address", sl = () => ({
 		return e === "backup" || e === "access" ? q(this.snapshot).admin : !0;
 	}
 	_renderAccessCard() {
-		let e = sl().access, t = q(this.snapshot).level, n = [
+		let e = cl().access, t = q(this.snapshot).level, n = [
 			{
 				value: 1,
 				label: x("settings.access_use"),
@@ -22109,7 +22211,7 @@ var ol = "@address", sl = () => ({
                     <input
                       type="radio"
                       name="access"
-                      .checked=${uc(t === e.value)}
+                      .checked=${dc(t === e.value)}
                       ?disabled=${this._accessBusy}
                       @change=${() => void this._setAccess(e.value)}
                     />
@@ -22137,7 +22239,7 @@ var ol = "@address", sl = () => ({
 	_card(e, t) {
 		if (e === "language") return this._renderLanguageCard();
 		if (e === "access") return this._renderAccessCard();
-		let n = sl()[e], r = this._changed(...n.keys);
+		let n = cl()[e], r = this._changed(...n.keys);
 		return m`<section id="card-${e}" class="card area ${e === "pet" ? "accented" : ""} ${r ? "changed" : ""} ${this._flash === e ? "flash" : ""}">
       <div class="card-head">
         <span class="card-icon">${D(n.icon)}</span>
@@ -22147,7 +22249,7 @@ var ol = "@address", sl = () => ({
         </h3>
       </div>
       <div class="summary">
-        ${this._summary(e, t).map((n) => m`<div class=${this._dimLines().includes(n) ? "muted" : ""}>${e === "pet" && $c(t.accent) && n === this._summary(e, t)[1] ? m`<span class="accent-dot"></span>` : _}${n}</div>`)}
+        ${this._summary(e, t).map((n) => m`<div class=${this._dimLines().includes(n) ? "muted" : ""}>${e === "pet" && el(t.accent) && n === this._summary(e, t)[1] ? m`<span class="accent-dot"></span>` : _}${n}</div>`)}
       </div>
       <div class="buttons">
         ${e === "backup" ? m`<button type="button" class="textlink" aria-label=${x("common.export_a_backup")} @click=${() => this._backup = "export"}>${x("settings.export")}</button>
@@ -22204,7 +22306,7 @@ var ol = "@address", sl = () => ({
 		}
 	}
 	_renderModal(e) {
-		let t = this._modal ? sl()[this._modal] : null;
+		let t = this._modal ? cl()[this._modal] : null;
 		return m`<dialog
       aria-labelledby="win-title"
       @cancel=${(e) => {
@@ -22242,12 +22344,12 @@ var ol = "@address", sl = () => ({
 	}
 	_renderSaveBar() {
 		if (!this._isDirty()) return _;
-		let e = ll.filter((e) => this._changed(...sl()[e].keys));
+		let e = ul.filter((e) => this._changed(...cl()[e].keys));
 		return m`${this._error && !this._modal ? m`<div class="error" role="alert">${this._error}</div>` : _}
       <div class="savebar" role="status">
         <div class="where">
           <b aria-hidden="true">●</b> ${x("settings.unsaved_changes_in")}
-          ${e.map((e) => m`<button type="button" class="chip where-chip" @click=${() => this._show(e)}>${sl()[e].title}</button>`)}
+          ${e.map((e) => m`<button type="button" class="chip where-chip" @click=${() => this._show(e)}>${cl()[e].title}</button>`)}
         </div>
         <span class="spacer"></span>
         <button class="primary" ?disabled=${this._busy} @click=${() => this._save()}>${x("common.save")}</button>
@@ -22260,7 +22362,7 @@ var ol = "@address", sl = () => ({
       <section class="card away-card ${this.snapshot?.away?.active ? "on" : ""}">
         <boopli-away .hass=${this.hass} .snapshot=${this.snapshot}></boopli-away>
       </section>
-      ${cl().map((t) => m`<h2 class="group">${t.title}</h2>
+      ${ll().map((t) => m`<h2 class="group">${t.title}</h2>
           <div class="cards">${t.areas.filter((e) => this._shown(e)).map((t) => this._card(t, e))}</div>`)}
       <p class="muted small">
         ${x("settings.want_to_do_all_of_it")}
@@ -22779,13 +22881,13 @@ var ol = "@address", sl = () => ({
     `];
 	}
 };
-customElements.define("boopli-settings", pl);
+customElements.define("boopli-settings", ml);
 // src/boopli-home.ts
-var ml = 2e3;
-function hl() {
+var hl = 2e3;
+function gl() {
 	return `r${Math.random().toString(36).slice(2, 10)}`;
 }
-var gl = class extends v {
+var _l = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -22857,7 +22959,7 @@ var gl = class extends v {
 		e && this._draft && (this._draft = {
 			...this._draft,
 			rooms: [...this._draft.rooms, {
-				id: hl(),
+				id: gl(),
 				name: e,
 				area_id: "",
 				notes: "",
@@ -22932,7 +23034,7 @@ var gl = class extends v {
 		this._patchTool({ working: !0 });
 		try {
 			let t = [];
-			for (let r of Array.from(e).slice(0, n)) t.push(await Us(r));
+			for (let r of Array.from(e).slice(0, n)) t.push(await Ws(r));
 			let i = this._tool;
 			if (i?.kind !== "photos" || i.roomId !== r) return;
 			this._patchTool({ photos: [...i.photos, ...t] }), e.length > n && (this._error = x("home.up_to_photos_per_room_the", { max_photos: 4 }));
@@ -23055,12 +23157,12 @@ var gl = class extends v {
 		if (e?.kind !== "flat" || !this._draft) return;
 		let t = [...this._draft.rooms], n = 0;
 		for (let r of e.items) {
-			let e = r.notes.trim().slice(0, ml);
+			let e = r.notes.trim().slice(0, hl);
 			r.on && e && (n += 1, r.id && t.some((e) => e.id === r.id) ? t = t.map((t) => t.id === r.id ? {
 				...t,
 				notes: e
 			} : t) : t.push({
-				id: hl(),
+				id: gl(),
 				name: r.name,
 				area_id: "",
 				notes: e,
@@ -23149,7 +23251,7 @@ var gl = class extends v {
 	}
 	_acceptNotes() {
 		let e = this._iv;
-		e && (this._patchRoom(e.roomId, { notes: e.result.trim().slice(0, ml) }), this._iv = null);
+		e && (this._patchRoom(e.roomId, { notes: e.result.trim().slice(0, hl) }), this._iv = null);
 	}
 	_renderQuestion(e, t, n) {
 		let r = n.picked[t] ?? [];
@@ -23414,7 +23516,7 @@ var gl = class extends v {
         id="n-${e.id}"
         class="notes"
         rows="5"
-        maxlength=${ml}
+        maxlength=${hl}
         placeholder=${x("home.for_example_dishwasher_is_under_the")}
         .value=${e.notes}
         @input=${(t) => this._patchRoom(e.id, { notes: t.target.value })}
@@ -23843,15 +23945,15 @@ var gl = class extends v {
     `];
 	}
 };
-customElements.define("boopli-home", gl);
+customElements.define("boopli-home", _l);
 // src/boopli-badges.ts
-var _l = {
+var vl = {
 	steps: "#4f9cf0",
 	chores: "#2fc4a4",
 	meals: "#f2a03d",
 	streak: "#f0614a",
 	level: "#a46bf0"
-}, vl = "#e0a84a", yl = class extends v {
+}, yl = "#e0a84a", bl = class extends v {
 	static {
 		this.properties = { snapshot: { attribute: !1 } };
 	}
@@ -23860,7 +23962,7 @@ var _l = {
 		return m`<li class="medal-box ${t ? "got" : ""} ${n ? "next" : ""}" title=${a}>
       <span
         class="medal t-${e}"
-        style=${t ? `background:${Oo[e]}` : ""}
+        style=${t ? `background:${yo[e]}` : ""}
         role="img"
         aria-label=${`${a}${t ? `, ${x("badges.earned")}` : ""}`}
         >${D(i)}</span
@@ -23871,7 +23973,7 @@ var _l = {
 	render() {
 		let e = this.snapshot?.pet, t = e?.badges;
 		if (!e || !t) return m`<p class="muted">${x("common.loading")}</p>`;
-		let n = new Set(e.achievements ?? []), r = t.singles.filter((e) => n.has(e.id) || e.id !== "egg"), i = t.series.reduce((e, t) => e + t.targets.length, 0) + r.length, a = t.series.reduce((e, t) => e + t.targets.filter((e, r) => n.has(`${t.id}_${Eo[r]}`)).length, 0) + r.filter((e) => n.has(e.id)).length;
+		let n = new Set(e.achievements ?? []), r = t.singles.filter((e) => n.has(e.id) || e.id !== "egg"), i = t.series.reduce((e, t) => e + t.targets.length, 0) + r.length, a = t.series.reduce((e, t) => e + t.targets.filter((e, r) => n.has(`${t.id}_${K[r]}`)).length, 0) + r.filter((e) => n.has(e.id)).length;
 		return m`
       <h2>${x("badges.title")}</h2>
       <p class="intro muted">${x("badges.intro")}</p>
@@ -23891,8 +23993,8 @@ var _l = {
       </section>
       <div class="series">
         ${t.series.map((e) => {
-			let r = t.counts[e.stat] ?? 0, i = (t) => n.has(`${e.id}_${Eo[t]}`), a = e.targets.findIndex((e, t) => !i(t)), o = a === -1 ? void 0 : e.targets[a], s = e.targets.filter((e, t) => i(t)).length, c = s > 0 ? Eo[Math.max(...e.targets.map((e, t) => i(t) ? t : -1))] : "", l = a > 0 ? e.targets[a - 1] : 0, u = o === void 0 ? 100 : Math.max(0, Math.min(100, (r - l) / (o - l) * 100)), d = Po(e.id), f = a === -1 ? Do.legendary : Do[Eo[a]];
-			return m`<section class="card top-${c}" style=${`--hue:${_l[e.id] ?? vl}`}>
+			let r = t.counts[e.stat] ?? 0, i = (t) => n.has(`${e.id}_${K[t]}`), a = e.targets.findIndex((e, t) => !i(t)), o = a === -1 ? void 0 : e.targets[a], s = e.targets.filter((e, t) => i(t)).length, c = s > 0 ? K[Math.max(...e.targets.map((e, t) => i(t) ? t : -1))] : "", l = a > 0 ? e.targets[a - 1] : 0, u = o === void 0 ? 100 : Math.max(0, Math.min(100, (r - l) / (o - l) * 100)), d = To(e.id), f = a === -1 ? vo.legendary : vo[K[a]];
+			return m`<section class="card top-${c}" style=${`--hue:${vl[e.id] ?? yl}`}>
             <span class="mark" aria-hidden="true">${D(d)}</span>
             <div class="head">
               <span class="seal" aria-hidden="true">${D(d)}</span>
@@ -23903,7 +24005,7 @@ var _l = {
               <span class="count">${r}</span>
             </div>
             <ul class="medals">
-              ${e.targets.map((e, t) => this._medal(Eo[t], i(t), t === a, e, d))}
+              ${e.targets.map((e, t) => this._medal(K[t], i(t), t === a, e, d))}
             </ul>
             <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(u)} aria-label=${x(`news.series_${e.id}`)}>
               <div class="fill" style=${`width:${u}%;background:${f}`}></div>
@@ -23925,8 +24027,8 @@ var _l = {
       <ul class="singles">
         ${r.map((e) => {
 			let t = n.has(e.id);
-			return m`<li class=${t ? "got" : ""} style=${`--hue:${vl}`}>
-            <span class="medal small" style=${t ? `background:${Oo.legendary}` : ""} aria-hidden="true">${D(Po(e.id))}</span>
+			return m`<li class=${t ? "got" : ""} style=${`--hue:${yl}`}>
+            <span class="medal small" style=${t ? `background:${yo.legendary}` : ""} aria-hidden="true">${D(To(e.id))}</span>
             <span>${x(t ? `news.single_${e.id}` : `badges.hint_${e.id}`)}</span>
           </li>`;
 		})}
@@ -24297,7 +24399,7 @@ var _l = {
     `];
 	}
 };
-customElements.define("boopli-badges", yl);
+customElements.define("boopli-badges", bl);
 // src/wall-tile.ts
 var Q = class extends v {
 	static {
@@ -24407,7 +24509,7 @@ var Q = class extends v {
     color: var(--error-color, #db4437);
     font-size: clamp(12px, 3.2cqw, 18px);
   }
-`, bl = class extends Q {
+`, xl = class extends Q {
 	render() {
 		let e = this.snapshot?.time_zone, t = new Date(this.nowMs || Date.now()), n = new Intl.DateTimeFormat(Bn(), {
 			timeZone: e,
@@ -24431,9 +24533,9 @@ var Q = class extends v {
 		this.styles = [$, o``];
 	}
 };
-customElements.define("wall-tile-clock", bl);
+customElements.define("wall-tile-clock", xl);
 // src/wall-tile-pet.ts
-var xl = class extends Q {
+var Sl = class extends Q {
 	render() {
 		let e = this.snapshot?.pet;
 		if (!e) return m`<div class="center muted normal">${x("common.loading")}</div>`;
@@ -24475,9 +24577,9 @@ var xl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-pet", xl);
+customElements.define("wall-tile-pet", Sl);
 // src/wall-tile-due.ts
-var Sl = class extends Q {
+var Cl = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -24571,9 +24673,9 @@ var Sl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-due-now", Sl);
+customElements.define("wall-tile-due-now", Cl);
 // src/wall-tile-next.ts
-var Cl = class extends Q {
+var wl = class extends Q {
 	render() {
 		if (!this.snapshot) return m`<div class="center muted normal">${x("common.loading")}</div>`;
 		let e = this.snapshot.time_zone, t = $n(this.snapshot, this.nowMs), n = [
@@ -24616,9 +24718,9 @@ var Cl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-coming-up", Cl);
+customElements.define("wall-tile-coming-up", wl);
 // src/wall-tile-entity.ts
-var wl = {
+var Tl = {
 	light: ["homeassistant", "toggle"],
 	switch: ["homeassistant", "toggle"],
 	input_boolean: ["homeassistant", "toggle"],
@@ -24630,7 +24732,7 @@ var wl = {
 	scene: ["scene", "turn_on"],
 	button: ["button", "press"],
 	input_button: ["input_button", "press"]
-}, Tl = {
+}, El = {
 	light: "lightbulb-outline",
 	switch: "power-plug-outline",
 	input_boolean: "toggle-switch-outline",
@@ -24645,9 +24747,9 @@ var wl = {
 	button: "gesture-tap-button",
 	person: "account-outline",
 	media_player: "speaker"
-}, El = class extends Q {
+}, Dl = class extends Q {
 	_tap() {
-		let e = this.text("entity_id"), t = wl[e.split(".")[0]];
+		let e = this.text("entity_id"), t = Tl[e.split(".")[0]];
 		if (this.preview || !this.hass?.callService || !t || this.text("tap", "toggle") !== "toggle") return;
 		let [n, r] = t;
 		this.hass.callService(n, r, { entity_id: e });
@@ -24655,7 +24757,7 @@ var wl = {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_entity.pick_an_entity_in_the_board")}</div>`;
-		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = wl[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D(Tl[n] ?? "shape-outline")}</div>
+		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = Tl[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D(El[n] ?? "shape-outline")}</div>
       <div>
         <div class="label">${r}</div>
         <div class="big">${t ? `${t.state}${i}` : x("wall_tile_entity.not_found")}</div>
@@ -24702,9 +24804,9 @@ var wl = {
     `];
 	}
 };
-customElements.define("wall-tile-entity", El);
+customElements.define("wall-tile-entity", Dl);
 // src/wall-tile-weather.ts
-var Dl = {
+var Ol = {
 	"clear-night": "weather-night",
 	cloudy: "weather-cloudy",
 	exceptional: "alert-outline",
@@ -24720,7 +24822,7 @@ var Dl = {
 	sunny: "weather-sunny",
 	windy: "weather-windy",
 	"windy-variant": "weather-windy-variant"
-}, Ol = class extends Q {
+}, kl = class extends Q {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_weather.pick_a_weather_entity_in_the")}</div>`;
@@ -24728,7 +24830,7 @@ var Dl = {
 		if (!t) return m`<div class="center muted normal">${x("wall_tile_weather.weather_not_found")}</div>`;
 		let n = t.attributes, r = n.temperature === void 0 ? "" : `${n.temperature}${n.temperature_unit ?? "°"}`, i = n.humidity === void 0 ? "" : x("wall_tile_weather.humidity", { percent: n.humidity });
 		return m`<div class="w">
-      <div class="huge sky">${D(Dl[t.state] ?? "thermometer")}</div>
+      <div class="huge sky">${D(Ol[t.state] ?? "thermometer")}</div>
       <div>
         <div class="big">${r}</div>
         <div class="normal">${t.state.replace(/-/g, " ")}</div>
@@ -24757,9 +24859,9 @@ var Dl = {
     `];
 	}
 };
-customElements.define("wall-tile-weather", Ol);
+customElements.define("wall-tile-weather", kl);
 // src/wall-tile-calendar.ts
-function kl(e, t) {
+function Al(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
@@ -24774,7 +24876,7 @@ function kl(e, t) {
 		time: `${n.hour}:${n.minute}`
 	};
 }
-var Al = 6e5, jl = 7, Ml = class extends Q {
+var jl = 6e5, Ml = 7, Nl = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -24786,7 +24888,7 @@ var Al = 6e5, jl = 7, Ml = class extends Q {
 		super(), this._loadedFor = "", this._seq = 0, this._events = [], this._error = "";
 	}
 	connectedCallback() {
-		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), Al);
+		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), jl);
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), window.clearInterval(this._timer);
@@ -24802,7 +24904,7 @@ var Al = 6e5, jl = 7, Ml = class extends Q {
 		}
 		if (!this.hass?.callApi || !e && this._loadedFor === t) return;
 		this._loadedFor !== t && (this._events = [], this._error = ""), this._loadedFor = t;
-		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + jl * 864e5);
+		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + Ml * 864e5);
 		try {
 			let e = await this.hass.callApi("GET", `calendars/${t}?start=${encodeURIComponent(r.toISOString())}&end=${encodeURIComponent(i.toISOString())}`);
 			if (n !== this._seq) return;
@@ -24820,7 +24922,7 @@ var Al = 6e5, jl = 7, Ml = class extends Q {
 				}
 				let n = Date.parse(e.start.dateTime);
 				if (Number.isNaN(n)) return null;
-				let { day: r } = kl(n, a);
+				let { day: r } = Al(n, a);
 				return {
 					title: t,
 					at: n,
@@ -24836,7 +24938,7 @@ var Al = 6e5, jl = 7, Ml = class extends Q {
 		let t = this.snapshot?.time_zone, n = (e) => {
 			let t = /* @__PURE__ */ new Date(`${e}T12:00:00Z`);
 			return t.setUTCDate(t.getUTCDate() + 1), t.toISOString().slice(0, 10);
-		}, r = kl(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(Bn(), {
+		}, r = Al(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(Bn(), {
 			timeZone: "UTC",
 			weekday: "short",
 			day: "numeric",
@@ -24851,7 +24953,7 @@ var Al = 6e5, jl = 7, Ml = class extends Q {
 	}
 	render() {
 		if (!this.text("entity_id")) return m`<div class="center muted normal">${x("wall_tile_calendar.pick_a_calendar_in_the_board")}</div>`;
-		let e = kl(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
+		let e = Al(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
 		return m`<div class="label">${x("wall_tile_calendar.calendar")}</div>
       ${this._error ? m`<div class="error">${this._error}</div>` : t.length ? t.map((e) => m`<div class="row normal"><span class="t">${e.title}</span><span class="muted small">${this._when(e)}</span></div>`) : m`<div class="normal muted">${x("wall_tile_calendar.nothing_in_the_next_week")}</div>`}`;
 	}
@@ -24874,9 +24976,9 @@ var Al = 6e5, jl = 7, Ml = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-calendar", Ml);
+customElements.define("wall-tile-calendar", Nl);
 // src/wall-tile-camera.ts
-var Nl = class extends Q {
+var Pl = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -24917,9 +25019,9 @@ var Nl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-camera", Nl);
+customElements.define("wall-tile-camera", Pl);
 // src/wall-tile-note.ts
-var Pl = class extends Q {
+var Fl = class extends Q {
 	render() {
 		let e = this.text("text").trim();
 		return e ? m`<div class="center"><div class=${this.flag("big") ? "big" : "normal"}>${e}</div></div>` : m`<div class="center muted normal">${x("wall_tile_note.write_a_note_in_the_board")}</div>`;
@@ -24928,18 +25030,18 @@ var Pl = class extends Q {
 		this.styles = [$, o`.center div { white-space: pre-line; }`];
 	}
 };
-customElements.define("wall-tile-note", Pl);
+customElements.define("wall-tile-note", Fl);
 // src/wall-layout.ts
-function Fl(e, t) {
+function Il(e, t) {
 	return e.x < t.x + t.w && t.x < e.x + e.w && e.y < t.y + t.h && t.y < e.y + e.h;
 }
-function Il(e) {
+function Ll(e) {
 	return e.reduce((e, t) => Math.max(e, t.y + t.h), 0);
 }
-function Ll(e) {
+function Rl(e) {
 	return e.reduce((e, t) => Math.max(e, t.x + t.w), 0);
 }
-function Rl(e, t, n = "") {
+function zl(e, t, n = "") {
 	let r = e.map((e) => ({
 		...e,
 		options: e.options
@@ -24948,7 +25050,7 @@ function Rl(e, t, n = "") {
 	let o = r.filter((e) => e !== a).sort((e, t) => e.y - t.y || e.x - t.x);
 	for (let e of o) {
 		for (;;) {
-			let t = i.filter((t) => Fl(t, e));
+			let t = i.filter((t) => Il(t, e));
 			if (!t.length) break;
 			e.y = Math.max(...t.map((e) => e.y + e.h));
 		}
@@ -24957,9 +25059,9 @@ function Rl(e, t, n = "") {
 	}
 	return r;
 }
-function zl(e, t, n, r, i) {
+function Bl(e, t, n, r, i) {
 	r = Math.min(r, t);
-	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => Fl({
+	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => Il({
 		x: n,
 		y: a,
 		w: r,
@@ -24970,7 +25072,7 @@ function zl(e, t, n, r, i) {
 	};
 	return null;
 }
-function Bl(e, t) {
+function Vl(e, t) {
 	return t === 2 ? e.map((e) => ({
 		...e,
 		x: e.x * 2,
@@ -24986,7 +25088,7 @@ function Bl(e, t) {
 	}));
 }
 // src/wall-tiles.ts
-var Vl = () => [
+var Hl = () => [
 	{
 		type: "clock",
 		label: x("wall_tiles.clock"),
@@ -25149,20 +25251,20 @@ var Vl = () => [
 			default: !1
 		}]
 	}
-], Hl = { due_now: [3, 2] };
-function Ul(e) {
-	return Vl().find((t) => t.type === e);
+], Ul = { due_now: [3, 2] };
+function Wl(e) {
+	return Hl().find((t) => t.type === e);
 }
-function Wl(e, t = [], n = 16, r = 9) {
-	let i = Ul(e), a = {};
+function Gl(e, t = [], n = 16, r = 9) {
+	let i = Wl(e), a = {};
 	for (let e of i?.options ?? []) a[e.key] = e.default;
-	let [o, s] = Hl[e] ?? [1, 1];
+	let [o, s] = Ul[e] ?? [1, 1];
 	if (n < o || r < s) return null;
 	let c = Math.max(o, Math.min(Math.round((i?.defaultW ?? 2) * n / 16), n)), l = Math.max(s, Math.min(Math.round((i?.defaultH ?? 2) * r / 9), r));
 	for (;;) {
-		let i = zl(t, n, r, c, l);
+		let i = Bl(t, n, r, c, l);
 		if (i) return {
-			id: us(),
+			id: ds(),
 			type: e,
 			...i,
 			w: c,
@@ -25173,19 +25275,19 @@ function Wl(e, t = [], n = 16, r = 9) {
 		(c >= l ? c > o : l <= s) ? --c : --l;
 	}
 }
-function Gl(e = 16, t = 9) {
-	let n = Wl("clock", [], e, t), r = Wl("due_now", [n], e, t);
+function Kl(e = 16, t = 9) {
+	let n = Gl("clock", [], e, t), r = Gl("due_now", [n], e, t);
 	return r ? [n, r] : [n];
 }
-function Kl(e, t) {
+function ql(e, t) {
 	let n = e ?? [], r = t.trim().toLowerCase();
 	return r && n.find((e) => e.name.toLowerCase() === r || e.id === t) || n[0];
 }
-function ql(e) {
+function Jl(e) {
 	return `${location.origin}${location.pathname}?wall=${encodeURIComponent(e.name)}`;
 }
 // src/boopli-wizard.ts
-var Jl = {
+var Yl = {
 	first: [
 		"welcome",
 		"phone",
@@ -25234,13 +25336,13 @@ var Jl = {
 	],
 	ladders: ["lad_start", "done"],
 	wall: ["wall_start", "done"]
-}, Yl = [
+}, Xl = [
 	"spk_pick",
 	"spk_ding",
 	"spk_speech",
 	"spk_alarm",
 	"alarm_devices"
-], Xl = () => ({
+], Zl = () => ({
 	first: x("wizard.first_setup"),
 	phone: x("wizard.phone_setup"),
 	quiet: x("wizard.quiet_hours_setup"),
@@ -25253,7 +25355,7 @@ var Jl = {
 	ai: x("wizard.ai_help_setup"),
 	ladders: x("common.nudge_it_your_way"),
 	wall: x("common.wall_board")
-}), Zl = 10, Ql = 30, $l = () => ({
+}), Ql = 10, $l = 30, eu = () => ({
 	welcome: x("wizard.welcome"),
 	phone: x("wizard.your_phone"),
 	phone_detail: x("wizard.phone_details"),
@@ -25285,16 +25387,16 @@ var Jl = {
 	lad_delete: x("wizard.delete_a_ladder"),
 	wall_start: x("wizard.which_board"),
 	done: x("common.all_set")
-}), eu = [
+}), tu = [
 	"phone_detail",
 	"lights_detail",
 	"spk_when",
 	"alarm_detail"
-], tu = () => [{
+], nu = () => [{
 	value: "quiet",
 	label: x("common.quiet"),
 	text: x("wizard.only_shown_in_boopli_never_nudges")
-}], nu = () => [
+}], ru = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -25311,7 +25413,7 @@ var Jl = {
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], ru = () => [
+], iu = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -25324,7 +25426,7 @@ var Jl = {
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], iu = () => [
+], au = () => [
 	{
 		value: "alexa",
 		label: x("common.alexa_sound")
@@ -25337,7 +25439,7 @@ var Jl = {
 		value: "bundled",
 		label: x("speakers.built_in_sound")
 	}
-], au = [
+], ou = [
 	0,
 	1,
 	2,
@@ -25345,7 +25447,7 @@ var Jl = {
 	4,
 	5,
 	6
-], ou = class extends v {
+], su = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -25381,16 +25483,16 @@ var Jl = {
 	}
 	willUpdate() {
 		if (this._started || !this.snapshot) return;
-		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = Jl[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
+		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = Yl[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
 		let e = this.startAt;
-		if (this._first && Yl.includes(e)) {
+		if (this._first && Xl.includes(e)) {
 			let e = this._steps.indexOf("speaker_gate");
-			this._steps.splice(e + 1, 0, ...Yl);
+			this._steps.splice(e + 1, 0, ...Xl);
 		}
 		let t = this._steps.indexOf(e);
 		this._index = t >= 0 ? t : 0;
-		let n = tc(this.snapshot.chores.map((e) => e.name));
-		this._picked = rc().filter((e) => !n(e.draft.name)).map((e) => e.label), this.snapshot.settings.speakers.length === 1 && (this._speaker = this.snapshot.settings.speakers[0].entity_id), this._enter();
+		let n = nc(this.snapshot.chores.map((e) => e.name));
+		this._picked = ic().filter((e) => !n(e.draft.name)).map((e) => e.label), this.snapshot.settings.speakers.length === 1 && (this._speaker = this.snapshot.settings.speakers[0].entity_id), this._enter();
 	}
 	_set(e) {
 		this._draft &&= {
@@ -25479,7 +25581,7 @@ var Jl = {
 					...this._steps.slice(this._index + 1)
 				]), this._rungAt(this._nudgesBefore(this._index + 1))), t === "gate" && (this._steps = [
 					...this._steps.slice(0, this._index + 1),
-					...Yl,
+					...Xl,
 					...this._steps.slice(this._index + 1)
 				]);
 				let n = Math.max(0, Math.min(this._index + e, this._steps.length - 1));
@@ -25517,7 +25619,7 @@ var Jl = {
 			this._busy = !0, this._error = "";
 			try {
 				if (await kt(this.hass, this._draft), this._first) {
-					for (let e of rc().filter((e) => this._picked.includes(e.label))) await tn(this.hass, {
+					for (let e of ic().filter((e) => this._picked.includes(e.label))) await tn(this.hass, {
 						...e.draft,
 						repeat: {
 							type: "none",
@@ -25570,15 +25672,15 @@ var Jl = {
 		}
 		let n = this._boardName.trim();
 		if (!n) throw Error(x("wizard.give_the_new_board_a_name"));
-		if (t.length >= Zl) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: Zl }));
+		if (t.length >= Ql) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: Ql }));
 		if (t.some((e) => e.name.toLowerCase() === n.toLowerCase())) throw Error(x("wizard.there_is_already_a_board_called", { name: n }));
 		let r = {
-			id: us(),
+			id: ds(),
 			name: n,
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: Gl(16, 9)
+			tiles: Kl(16, 9)
 		};
 		this._boardId = r.id, this._boardPick = r.id, this._set({ boards: [...t, r] });
 	}
@@ -25614,7 +25716,7 @@ var Jl = {
 				];
 				return;
 			}
-			if (e.length >= Ql) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Ql }));
+			if (e.length >= $l) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: $l }));
 			this._ladderId = "", this._ladderName = "", this._steps = [
 				"lad_start",
 				"lad_name",
@@ -25677,8 +25779,8 @@ var Jl = {
 			}));
 			return;
 		}
-		if ((e.ladders ?? []).length >= Ql) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Ql }));
-		let n = us();
+		if ((e.ladders ?? []).length >= $l) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: $l }));
+		let n = ds();
 		this._ladderId = n, this._createdId = n, this._set({ ladders: [...e.ladders ?? [], {
 			id: n,
 			name: t,
@@ -25704,7 +25806,7 @@ var Jl = {
 		}));
 	}
 	_title(e, t) {
-		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : $l()[e];
+		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : eu()[e];
 	}
 	_renderLadStart(e) {
 		let t = e.ladders ?? [], n = t.length === 0, r = t.filter((e) => !e.id.startsWith("standard_")), i = (e, t, n, r = !1) => m`<label class="inline option">
@@ -25718,7 +25820,7 @@ var Jl = {
       <span><b>${t}</b> <span class="muted small">${n}</span></span>
     </label>`;
 		return m`
-      ${i("create", x("wizard.create_a_ladder"), t.length >= Ql ? x("wizard.you_have_ladders_the_most", { max_ladders: Ql }) : x("wizard.a_new_list_of_nudges"), t.length >= Ql)}
+      ${i("create", x("wizard.create_a_ladder"), t.length >= $l ? x("wizard.you_have_ladders_the_most", { max_ladders: $l }) : x("wizard.a_new_list_of_nudges"), t.length >= $l)}
       ${i("edit", x("wizard.edit_a_ladder"), x(n ? "wizard.you_have_no_ladders_yet" : "wizard.change_its_name_its_nudges_or"), n)}
       ${i("delete", x("wizard.delete_a_ladder"), r.length === 0 ? x("wizard.only_your_own_ladders_can_be") : x("wizard.remove_one_of_your_own_that"), r.length === 0)}
       ${this._ladderAction !== "create" && !n ? m`<div class="field">
@@ -25833,7 +25935,7 @@ var Jl = {
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(au.map((e) => [String(e), { ...es }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries(ou.map((e) => [String(e), { ...ts }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -25859,7 +25961,7 @@ var Jl = {
 		let e = this._draft.quiet_hours, t = e.days[0] ?? null;
 		this._set({ quiet_hours: {
 			...e,
-			days: Object.fromEntries(au.map((e) => [String(e), t ? { ...t } : null]))
+			days: Object.fromEntries(ou.map((e) => [String(e), t ? { ...t } : null]))
 		} });
 	}
 	async _try(e, t) {
@@ -25959,7 +26061,7 @@ var Jl = {
 			level: n.target.value
 		} : e) })}
               >
-                ${nu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
+                ${ru().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
               </select>
             </label>
             <button type="button" @click=${() => this._try(`phone:${t.service}`, () => Zt(this.hass, t))}>${x("wizard.send_a_test")}</button>
@@ -25984,7 +26086,7 @@ var Jl = {
       </label>
       ${t.enabled ? m`
             <div class="days">
-              ${au.map((e) => {
+              ${ou.map((e) => {
 			let n = t.days[String(e)] ?? null;
 			return m`<div class="dayrow">
                   <span class="dayname">${O()[e]}</span>
@@ -25992,7 +26094,7 @@ var Jl = {
                     <input
                       type="checkbox"
                       .checked=${n === null}
-                      @change=${(t) => this._setDay(e, t.target.checked ? null : { ...es })}
+                      @change=${(t) => this._setDay(e, t.target.checked ? null : { ...ts })}
                     />
                     ${x("common.no_limit")}
                   </label>
@@ -26047,7 +26149,7 @@ var Jl = {
         </div>
       </div>
       <p>${x("wizard.how_should_new_chores_nudge_you")}</p>
-      ${[...tu(), ...(e.ladders ?? []).map((e) => ({
+      ${[...nu(), ...(e.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: Z(e),
 			text: m`
@@ -26079,7 +26181,7 @@ var Jl = {
                     .checked=${!!n}
                     @change=${(n) => {
 				let r = n.target.checked, i = e.lights.filter((e) => e.entity_id !== t);
-				this._set({ lights: r ? [...i, ns(t)] : i });
+				this._set({ lights: r ? [...i, rs(t)] : i });
 			}}
                   />
                   ${this._fn(t)}
@@ -26120,9 +26222,9 @@ var Jl = {
 			} : e) });
 			return m`<div class="choice col">
             <b>${this._fn(t.entity_id)}</b>
-            ${ls(this.hass, t.entity_id) ? m`<label class="num">
+            ${us(this.hass, t.entity_id) ? m`<label class="num">
                   ${x("settings.color")}
-                  <input type="color" class="swatch" .value=${os(t.color)} @input=${(e) => n({ color: as(e.target.value) })} />
+                  <input type="color" class="swatch" .value=${ss(t.color)} @input=${(e) => n({ color: os(e.target.value) })} />
                 </label>` : m`<span class="muted small">${x("wizard.this_light_only_goes_on_and")}</span>`}
             ${t.mode === "blink" ? m`${this._numField(x("wizard.blink_length_ms"), t.blink_ms, 100, 3e4, (e) => n({ blink_ms: e }), 100)}
                 ${this._numField(x("wizard.number_of_blinks"), t.repeats, 1, 5, (e) => n({ repeats: e }))}
@@ -26158,12 +26260,12 @@ var Jl = {
                   name="speaker"
                   .checked=${this._speaker === t}
                   @change=${() => {
-				this._speaker = t, n || this._set({ speakers: [...e.speakers, rs(t)] });
+				this._speaker = t, n || this._set({ speakers: [...e.speakers, is(t)] });
 			}}
                 />
                 <span>
                   ${this._fn(t)}
-                  ${n ? m`<span class="muted small">${S("wizard.set_up", { speaker: ms(n) })}</span>` : _}
+                  ${n ? m`<span class="muted small">${S("wizard.set_up", { speaker: hs(n) })}</span>` : _}
                 </span>
               </label>`;
 		})}
@@ -26194,10 +26296,10 @@ var Jl = {
 			kind: t.target.value,
 			sound: t.target.value === "bundled" ? e === "cue" ? "ding" : "alarm" : ""
 		})}>
-                ${iu().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
+                ${au().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
               </select>
             </label>
-            ${i.kind === "alexa" ? hc(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
+            ${i.kind === "alexa" ? gc(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
                     ${x("wizard.file_in_the_media_folder_or")}
                     <input .value=${i.sound} @input=${(t) => this._patchSound(e, { sound: t.target.value })} />
                   </label>
@@ -26216,7 +26318,7 @@ var Jl = {
 				...t.speech,
 				...e
 			}
-		})), i = ts(this.hass, n.route, n.target);
+		})), i = ns(this.hass, n.route, n.target);
 		return m`
       <p>${x("wizard.the_speaker_says_the_step_out")}</p>
       ${m`<div class="fields">
@@ -26242,7 +26344,7 @@ var Jl = {
 			}));
 		}}
               >
-                ${ru().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
+                ${iu().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
               </select>
             </label>
             <label class="num">
@@ -26291,7 +26393,7 @@ var Jl = {
 		}
 	}
 	_renderAlarmDevices(e) {
-		let t = Y(this.hass, $o, e.alarm_devices.map((e) => e.entity_id));
+		let t = Y(this.hass, es, e.alarm_devices.map((e) => e.entity_id));
 		return m`
       <p>
         ${x("wizard.optional_a_siren_switch_or_script")}
@@ -26313,7 +26415,7 @@ var Jl = {
           type="button"
           ?disabled=${!this._addDevice}
           @click=${() => {
-			this._set({ alarm_devices: [...e.alarm_devices, is(this._addDevice)] }), this._addDevice = "";
+			this._set({ alarm_devices: [...e.alarm_devices, as(this._addDevice)] }), this._addDevice = "";
 		}}
         >
           ${x("common.add")}
@@ -26356,13 +26458,13 @@ var Jl = {
     `;
 	}
 	_renderChores() {
-		let e = tc((this.snapshot?.chores ?? []).map((e) => e.name));
+		let e = nc((this.snapshot?.chores ?? []).map((e) => e.name));
 		return m`
       <p>
         ${x("wizard.some_chores_to_start_with_untick")}
       </p>
       <div class="list">
-        ${rc().map((t) => {
+        ${ic().map((t) => {
 			let n = e(t.draft.name);
 			return m`<label class="inline option">
             <input
@@ -26505,13 +26607,13 @@ var Jl = {
 		})));
 	}
 	_renderDone(e) {
-		let t = this._baseline ? Hc(this._baseline, e, this.hass) : [], n = rc().filter((e) => this._picked.includes(e.label)).map((e) => e.draft.name);
+		let t = this._baseline ? Uc(this._baseline, e, this.hass) : [], n = ic().filter((e) => this._picked.includes(e.label)).map((e) => e.draft.name);
 		return this._first && n.length && t.push(x("wizard.chores_added", { join: n.join(", ") })), m`
       <p>${S(this._first ? "wizard.what_changed_before_setup" : "wizard.what_changed_in_setup")}</p>
       ${t.length === 0 ? m`<p class="muted">${x("wizard.nothing_changed")}</p>` : m`<ul>${t.map((e) => m`<li>${e}</li>`)}</ul>`}
       ${this.wizard === "wall" && this._board() ? m`<p>${x("wizard.next_put_the_tiles_where_you")}</p>
             <p><button type="button" class="primary" ?disabled=${this._busy} @click=${() => this._editOnWall()}>${x("wizard.edit_it_on_the_wall")}</button></p>
-            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: ql(this._board()) })}</p>` : _}
+            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: Jl(this._board()) })}</p>` : _}
       <p class="muted small">
         ${x("wizard.everything_can_be_changed_again_in")}
       </p>
@@ -26560,7 +26662,7 @@ var Jl = {
 		return m`
       <div class="shell">
         <nav class="rail" aria-label=${x("common.steps")}>
-          <div class="rail-title">${Xl()[this.wizard]}</div>
+          <div class="rail-title">${Zl()[this.wizard]}</div>
           ${this._steps.map((e, t) => m`<button
               type="button"
               class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}"
@@ -26583,7 +26685,7 @@ var Jl = {
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / this._steps.length * 100}%"></div></div>
           <h2>${this._title(t, this._index)}</h2>
-          ${eu.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
+          ${tu.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -26917,25 +27019,25 @@ var Jl = {
     `];
 	}
 };
-customElements.define("boopli-wizard", ou);
+customElements.define("boopli-wizard", su);
 // node_modules/lit-html/static.js
-var su = Symbol.for(""), cu = (e) => {
-	if (e?.r === su) return e?._$litStatic$;
-}, lu = (e) => ({
+var cu = Symbol.for(""), lu = (e) => {
+	if (e?.r === cu) return e?._$litStatic$;
+}, uu = (e) => ({
 	_$litStatic$: e,
-	r: su
-}), uu = /* @__PURE__ */ new Map(), du = ((e) => (t, ...n) => {
+	r: cu
+}), du = /* @__PURE__ */ new Map(), fu = ((e) => (t, ...n) => {
 	let r = n.length, i, a, o = [], s = [], c, l = 0, u = !1;
 	for (; l < r;) {
-		for (c = t[l]; l < r && (a = n[l], (i = cu(a)) !== void 0);) c += i + t[++l], u = !0;
+		for (c = t[l]; l < r && (a = n[l], (i = lu(a)) !== void 0);) c += i + t[++l], u = !0;
 		l !== r && s.push(a), o.push(c), l++;
 	}
 	if (l === r && o.push(t[r]), u) {
 		let e = o.join("$$lit$$");
-		(t = uu.get(e)) === void 0 && (o.raw = o, uu.set(e, t = o)), n = s;
+		(t = du.get(e)) === void 0 && (o.raw = o, du.set(e, t = o)), n = s;
 	}
 	return e(t, ...n);
-})(m), fu = 3e4, pu = class extends v {
+})(m), pu = 3e4, mu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -26958,7 +27060,7 @@ var su = Symbol.for(""), cu = (e) => {
 		super(), this._onVisible = () => {
 			document.visibilityState === "visible" && this._keepAwake();
 		}, this._wake = () => {
-			this._awakeUntil = Date.now() + fu, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
+			this._awakeUntil = Date.now() + pu, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
 		}, this._down = (e) => {
 			if (!this.pickable || e.button > 0 || this._drag) return;
 			let t = e.target, n = t.dataset?.id, r = this._board();
@@ -26994,7 +27096,7 @@ var su = Symbol.for(""), cu = (e) => {
 				...i,
 				w: Math.max(1, Math.min(r.cx - i.x + 1, r.cols - i.x)),
 				h: Math.max(1, Math.min(r.cy - i.y + 1, r.rows - i.y))
-			}, o = Rl(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
+			}, o = zl(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
 			o && (this._live = o);
 		}, this._up = (e) => {
 			let t = this._drag;
@@ -27037,7 +27139,7 @@ var su = Symbol.for(""), cu = (e) => {
 		} catch {}
 	}
 	_board() {
-		return this.board ?? Kl(this.snapshot?.settings?.boards, this.boardName);
+		return this.board ?? ql(this.snapshot?.settings?.boards, this.boardName);
 	}
 	render() {
 		let e = this._board();
@@ -27053,16 +27155,16 @@ var su = Symbol.for(""), cu = (e) => {
       <div class="stage">
       <div class="grid" style="--cols:${e.columns};--rows:${e.rows}" @pointerdown=${this._down} @pointermove=${this._move} @pointerup=${this._up} @pointercancel=${this._cancel}>
         ${this.pickable ? this._ghosts(e) : _}
-        ${(this._live ?? e.tiles).filter((e) => !!Ul(e.type)).map((e) => m`<div
+        ${(this._live ?? e.tiles).filter((e) => !!Wl(e.type)).map((e) => m`<div
               class="cell ${this.selectedId === e.id ? "selected" : ""} ${this._drag?.id === e.id ? "dragging" : ""}"
               style="--x:${e.x};--y:${e.y};--w:${e.w};--h:${e.h}"
-            >${du`<${lu(`wall-tile-${e.type.replace(/_/g, "-")}`)}
+            >${fu`<${uu(`wall-tile-${e.type.replace(/_/g, "-")}`)}
               .hass=${this.hass}
               .snapshot=${this.snapshot}
               .nowMs=${this.nowMs}
               .options=${e.options}
               .preview=${this.preview}
-            ></${lu(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
+            ></${uu(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
                   <span class="handle" data-id=${e.id} data-resize title=${x("wall.drag_to_resize")}></span>
                   <button type="button" class="del" aria-label=${x("wall.remove_this_tile")} title=${x("wall.remove_this_tile")} @click=${() => this.dispatchEvent(new CustomEvent("tile-remove", {
 			detail: e.id,
@@ -27336,9 +27438,9 @@ var su = Symbol.for(""), cu = (e) => {
   `;
 	}
 };
-customElements.define("boopli-wall", pu);
+customElements.define("boopli-wall", mu);
 // src/boopli-wall-edit.ts
-var mu = 10, hu = 30, gu = 40, _u = [
+var hu = 10, gu = 30, _u = 40, vu = [
 	"sensor",
 	"binary_sensor",
 	"light",
@@ -27355,11 +27457,11 @@ var mu = 10, hu = 30, gu = 40, _u = [
 	"automation",
 	"person",
 	"media_player"
-], vu = () => [
+], yu = () => [
 	["dim", x("wall_edit.dim_the_screen")],
 	["black", x("wall_edit.black_with_a_small_clock")],
 	["off", x("wall_edit.keep_as_it_is")]
-], yu = () => [
+], bu = () => [
 	[
 		"window",
 		x("wall_edit.this_window"),
@@ -27375,10 +27477,10 @@ var mu = 10, hu = 30, gu = 40, _u = [
 		x("wall_edit.upright"),
 		x("wall_edit.a_tablet_hung_upright_9_16")
 	]
-], bu = {
+], xu = {
 	wide: [1280, 720],
 	tall: [720, 1280]
-}, xu = class extends v {
+}, Su = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -27413,7 +27515,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
 		let e = this.snapshot.settings.boards ?? [];
 		if (this._boards && (this._dirty || JSON.stringify(e) === this._base)) return;
 		let t = structuredClone(e), n = this._boards ? this._id : "";
-		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || Kl(t, this.boardName)?.id || t[0]?.id || "";
+		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || ql(t, this.boardName)?.id || t[0]?.id || "";
 	}
 	_merged(e) {
 		let t = this._boards ?? [], n = new Map(JSON.parse(this._base).map((e) => [e.id, e])), r = new Map([...n].map(([e, t]) => [e, JSON.stringify(t)])), i = new Map(t.map((e) => [e.id, e])), a = [];
@@ -27459,7 +27561,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
 		return this._cur?.tiles.find((e) => e.id === this._sel);
 	}
 	_screen() {
-		return this._view === "window" ? this._win : bu[this._view];
+		return this._view === "window" ? this._win : xu[this._view];
 	}
 	_edit(e) {
 		let t = this._cur;
@@ -27476,7 +27578,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
 	_pick(e) {
 		this._sel = e.detail;
 		let t = this._cur?.tiles.find((t) => t.id === e.detail)?.type ?? "";
-		this._modal = Ul(t)?.options.length ? "tile" : "";
+		this._modal = Wl(t)?.options.length ? "tile" : "";
 	}
 	_uniqueName(e) {
 		let t = new Set((this._boards ?? []).map((e) => e.name.toLowerCase()));
@@ -27486,14 +27588,14 @@ var mu = 10, hu = 30, gu = 40, _u = [
 		return `${e} ${n}`;
 	}
 	_newBoard() {
-		if (!this._boards || this._boards.length >= mu) return;
+		if (!this._boards || this._boards.length >= hu) return;
 		let e = {
-			id: us(),
+			id: ds(),
 			name: this._uniqueName(x("wall_edit.my_board")),
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: Gl(16, 9)
+			tiles: Kl(16, 9)
 		};
 		this._boards = [...this._boards, e], this._id = e.id, this._sel = "";
 	}
@@ -27504,12 +27606,12 @@ var mu = 10, hu = 30, gu = 40, _u = [
 	_addTile(e) {
 		let t = this._cur;
 		if (!t) return;
-		if (t.tiles.length >= hu) {
-			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: hu }), this._modal = "";
+		if (t.tiles.length >= gu) {
+			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: gu }), this._modal = "";
 			return;
 		}
-		let n = Wl(e, t.tiles, t.columns, t.rows);
-		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = Ul(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
+		let n = Gl(e, t.tiles, t.columns, t.rows);
+		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = Wl(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
 	}
 	_remove(e = this._sel) {
 		this._edit((t) => t.tiles = t.tiles.filter((t) => t.id !== e)), e === this._sel && (this._sel = ""), this._modal = "";
@@ -27520,7 +27622,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
 	_resize(e, t) {
 		let n = this._cur, r = this._tile;
 		if (!n || !r) return;
-		let i = Rl(n.tiles.map((i) => i.id === r.id ? {
+		let i = zl(n.tiles.map((i) => i.id === r.id ? {
 			...i,
 			w: Math.max(1, Math.min(e, n.columns - i.x)),
 			h: Math.max(1, Math.min(t, n.rows - i.y))
@@ -27533,7 +27635,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
 			columns: e,
 			rows: t
 		};
-		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = Ll(n.tiles), o = Il(n.tiles);
+		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = Rl(n.tiles), o = Ll(n.tiles);
 		return r < a || i < o ? (this._error = x("wall_edit.some_tiles_reach_to_column_and", {
 			columns: a,
 			rows: o
@@ -27550,7 +27652,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
 	_scaleGrid(e) {
 		let t = this._cur;
 		if (!t) return;
-		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = Bl(t.tiles, n);
+		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = Vl(t.tiles, n);
 		!Number.isInteger(r) || !Number.isInteger(i) || r < 2 || i < 2 || r > 32 || i > 18 ? this._error = e ? x("wall_edit.by_is_the_finest_grid", {
 			columns_max: 32,
 			rows_max: 18
@@ -27615,7 +27717,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
 				this._setOption(t.key, e);
 			});
 			case "entity": {
-				let i = Y(this.hass, t.domains ?? _u), a = `dl-${e.id}-${t.key}`;
+				let i = Y(this.hass, t.domains ?? vu), a = `dl-${e.id}-${t.key}`;
 				return m`<div class="field"><label for=${r}>${t.label}</label>
           <input id=${r} list=${a} placeholder=${x("wall_edit.start_typing_a_name")} .value=${String(n)}
             @change=${(e) => this._setOption(t.key, e.target.value.trim())} />
@@ -27623,13 +27725,13 @@ var mu = 10, hu = 30, gu = 40, _u = [
           ${n && !this.hass?.states[String(n)] ? m`<div class="error small">${x("wall_edit.was_not_found", { value: String(n) })}</div>` : _}</div>`;
 			}
 			default: return m`<div class="field"><label for=${r}>${t.label}</label>
-          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${gu} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
+          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${_u} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
 		}
 	}
 	_renderTileModal(e) {
 		let t = this._tile;
 		if (!t) return _;
-		let n = Ul(t.type);
+		let n = Wl(t.type);
 		return m`
       <div class="mhead"><h2>${D(n?.icon ?? "shape-outline")} ${n?.label ?? t.type}</h2></div>
       ${n?.options.length ? m`<div class="opts">${n.options.map((e) => this._renderField(t, e))}</div>` : _}
@@ -27649,7 +27751,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
       <div class="mhead"><h2>${D("monitor-dashboard")} ${x("wall_edit.this_board")}</h2></div>
       <div class="field">
         <label for="bname">${x("common.name")}</label>
-        <input id="bname" maxlength=${gu} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
+        <input id="bname" maxlength=${_u} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
       </div>
       <div class="srow">
         ${this._numField("bcols", x("wall_edit.columns"), e.columns, 2, 32, (t) => this._setGrid(t, e.rows).columns)}
@@ -27664,13 +27766,13 @@ var mu = 10, hu = 30, gu = 40, _u = [
       <div class="field">
         <label for="bnight">${x("wall_edit.at_night")}</label>
         <select id="bnight" @change=${(e) => this._edit((t) => t.night = e.target.value)}>
-          ${vu().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
+          ${yu().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
         </select>
       </div>
       <p class="muted small">${x("wall_edit.night_is_when_quiet_hours_are")}</p>
-      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: ql(e) })}</p>
+      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: Jl(e) })}</p>
       <div class="mfoot">
-        <button ?disabled=${(this._boards?.length ?? 0) >= mu} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
+        <button ?disabled=${(this._boards?.length ?? 0) >= hu} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
         <button class="danger" ?disabled=${(this._boards?.length ?? 0) < 2} @click=${() => this._deleteBoard()}>${x("wall_edit.delete_this_board")}</button>
         <span class="spacer"></span>
         <button class="primary" @click=${() => this._modal = ""}>${x("common.done")}</button>
@@ -27681,7 +27783,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
 		return m`
       <div class="mhead"><h2>${x("wall_edit.add_a_tile")}</h2></div>
       <div class="adds" role="group" aria-label=${x("wall_edit.add_a_tile_2")}>
-        ${Vl().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
+        ${Hl().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
       </div>
       <div class="mfoot"><span class="spacer"></span><button @click=${() => this._modal = ""}>${x("common.cancel")}</button></div>
     `;
@@ -27704,7 +27806,7 @@ var mu = 10, hu = 30, gu = 40, _u = [
           <button @click=${() => this._modal = "board"}>${D("cog-outline")} ${x("wall_edit.board")}</button>
           <button @click=${() => this._modal = "add"}>${x("wall_edit.add_tile")}</button>
           <div class="views" role="group" aria-label=${x("wall_edit.show_it_as")}>
-            ${yu().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
+            ${bu().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
           </div>
           <span class="hint muted small">${x("wall_edit.drag_to_move_drag_the_corner")}</span>
           <span class="spacer"></span>
@@ -27975,15 +28077,15 @@ var mu = 10, hu = 30, gu = 40, _u = [
   `;
 	}
 };
-customElements.define("boopli-wall-edit", xu);
+customElements.define("boopli-wall-edit", Su);
 // src/boopli-panel.ts
-var Su = new URL("./slime.png", "" + import.meta.url).href, Cu = () => ({
+var Cu = new URL("./slime.png", "" + import.meta.url).href, wu = () => ({
 	today: x("wall_tile_calendar.today"),
 	chores: x("common.chores"),
 	badges: x("badges.title"),
 	home: x("panel.my_home"),
 	settings: x("common.settings")
-}), wu = class extends v {
+}), Tu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -28078,7 +28180,7 @@ var Su = new URL("./slime.png", "" + import.meta.url).href, Cu = () => ({
 	}
 	_tabs() {
 		let e = q(this._snapshot);
-		return Object.keys(Cu()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
+		return Object.keys(wu()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
 	}
 	_dropRevoked() {
 		let e = q(this._snapshot), t = !1;
@@ -28132,7 +28234,7 @@ var Su = new URL("./slime.png", "" + import.meta.url).href, Cu = () => ({
 	willUpdate(e) {
 		if (e.has("hass") && this.hass && _t(this.hass.language), e.has("_snapshot")) {
 			let e = this._snapshot?.settings;
-			al(this, e?.pet_kind, e?.accent);
+			ol(this, e?.pet_kind, e?.accent);
 		}
 	}
 	updated() {
@@ -28217,7 +28319,7 @@ var Su = new URL("./slime.png", "" + import.meta.url).href, Cu = () => ({
 		return m`
       <header>
         ${this.narrow ? m`<button class="menu" aria-label=${x("panel.open_sidebar")} @click=${this._toggleSidebar}>${D("menu")}</button>` : _}
-        <img class="logo" src=${Su} alt="" width="32" height="32" />
+        <img class="logo" src=${Cu} alt="" width="32" height="32" />
         <h1>${x("wizard.boopli")}</h1>
         ${this._snapshot?.version ? m`<span class="ver">${x("panel.version", { version: this._snapshot.version })}</span>` : _}
         <nav>
@@ -28225,12 +28327,12 @@ var Su = new URL("./slime.png", "" + import.meta.url).href, Cu = () => ({
               class="tab ${t === e && !this._wizard ? "on" : ""}"
               @click=${() => this._selectTab(e)}
             >
-              ${Cu()[e]}
+              ${wu()[e]}
               ${n[e] ? m`<span class="dot" title=${x("panel.unsaved_changes")} aria-label=${x("panel.unsaved_changes")}></span>` : _}
             </button>`)}
         </nav>
         <span class="grow"></span>
-        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(Kl(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
+        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(ql(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
       </header>
       ${this._renderAwayBar()}
       <main
@@ -28438,5 +28540,5 @@ var Su = new URL("./slime.png", "" + import.meta.url).href, Cu = () => ({
     `];
 	}
 };
-customElements.define("boopli-panel", wu);
-export { wu as BoopliPanel };
+customElements.define("boopli-panel", Tu);
+export { Tu as BoopliPanel };

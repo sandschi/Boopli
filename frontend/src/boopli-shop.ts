@@ -1,4 +1,5 @@
 import { LitElement, html, css, nothing } from "lit";
+import { unlockHint } from "./achievements";
 import { errorMessage, shopBuy } from "./api";
 import { icon } from "./icon";
 import { modalStyles } from "./modal-styles";
@@ -116,7 +117,7 @@ export class BoopliShop extends LitElement {
   /** Why an item cannot be bought right now, in words ("" = it can). */
   private _why(item: ShopItem, pet: Pet): string {
     if (item.locked === "level") return t("shop.from_level", { level: item.min_level });
-    if (item.locked === "achievement") return t("shop.needs_an_achievement");
+    if (item.locked === "achievement") return unlockHint(item.achievement, pet.badges);
     if (item.locked === "requires") return t("shop.needs_something_first");
     if (item.price > pet.blubs) return t("shop.not_enough_blubs_yet");
     return "";
