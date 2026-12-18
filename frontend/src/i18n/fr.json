@@ -1416,6 +1416,7 @@
     "blinking_x_about_seconds_the_light_goes_a4c4": "La lampe clignote {repeats} fois, pendant environ {seconds} secondes, puis revient à son état précédent.",
     "boopli_could_not_reach_claude_check_the_f5eb": "Boopli n’a pas pu joindre Claude. Vérifie la connexion Internet.",
     "boopli_could_not_read_its_saved_ask_6852": "Boopli n’a pas pu lire les paramètres enregistrés de « Demander à Claude » et les laissera tels quels. Consulte le journal de Home Assistant.",
+    "boopli_could_not_save_that_try_again_3586": "Boopli n’a pas pu l’enregistrer. Réessaie.",
     "boopli_could_not_save_the_token_the_feb2": "Boopli n’a pas pu enregistrer le jeton. Le précédent est toujours utilisé.",
     "boopli_could_not_send_that_66c0": "Boopli n’a pas pu envoyer le test.",
     "boopli_couldn_t_prepare_the_photos_0700": "Boopli n’a pas pu préparer les photos : {error}",

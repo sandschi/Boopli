@@ -448,17 +448,17 @@ def ws_step_release(
         vol.Required("run_id"): str,
     }
 )
-@callback
-def ws_wasnt_me(
+@websocket_api.async_response
+async def ws_wasnt_me(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
-    """"Wasn't me": take back a chore that was caught by itself."""
+    """"Wasn't me": take back a chore that was caught by itself. Answered once it is saved."""
     manager = _manager(hass)
     if manager is None:
         _not_loaded(connection, msg)
         return
     try:
-        manager.wasnt_me(msg["run_id"])
+        await manager.async_wasnt_me(msg["run_id"])
     except BoopliError as err:
         _send_error(connection, msg, "invalid", err)
         return

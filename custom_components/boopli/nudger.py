@@ -76,6 +76,12 @@ class BoopliNudger:
         self._alarms.clear()
         self._one_shots.clear()
 
+    async def _wasnt_me(self, run_id: str) -> None:
+        try:
+            await self.manager.async_wasnt_me(run_id)
+        except BoopliError:
+            pass  # the next step is done already, or the save failed (logged): the task stays
+
     @callback
     def _on_action(self, event: Event) -> None:
         """A notification button was tapped (event from the companion app)."""
@@ -87,10 +93,7 @@ class BoopliNudger:
             return  # not one of ours
         kind, run_id, step_id = parsed
         if kind == engine.ACTION_WASNT_ME:
-            try:
-                self.manager.wasnt_me(run_id)
-            except BoopliError:
-                pass  # the next step is done already: nothing to take back any more
+            self.hass.async_create_task(self._wasnt_me(run_id))
         elif kind == engine.ACTION_CATCH:
             self.manager.answer_catch(run_id, step_id)  # carries the question id and the chore id
         elif kind == engine.ACTION_DONE:

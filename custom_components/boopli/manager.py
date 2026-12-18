@@ -66,6 +66,17 @@ class _BoopliStore(Store[dict[str, Any]]):
             old_data = {**old_data, "progress": engine.reset_progress_data(old_data.get("progress") or {})}
         return old_data
 
+    write_error: Exception | None = None  # what went wrong with the last write; None = it reached the disk
+
+    async def _async_write_data(self, *args: Any, **kwargs: Any) -> None:
+        """Home Assistant logs a failed write and carries on: remember it, so a caller can ask."""
+        try:
+            await super()._async_write_data(*args, **kwargs)
+        except Exception as err:
+            self.write_error = err
+            raise
+        self.write_error = None
+
 # The Claude routine's token and webhook id live under their own key, apart from the settings,
 # so they are never part of the panel's data, a backup, an export or a "what changed" summary.
 SECRET_STORAGE_KEY = f"{DOMAIN}_claude"
@@ -1176,35 +1187,49 @@ class BoopliManager:
             self.catch_questions.remove(question)
         self.hass.async_create_task(self.nudger.async_clear_catch_question(question.id))
 
-    def wasnt_me(self, run_id: str) -> None:
-        """"Wasn't me": a chore that was caught by itself is taken back, its planned time comes back."""
+    async def async_wasnt_me(self, run_id: str) -> None:
+        """"Wasn't me": a chore that was caught by itself is taken back, its planned time comes back.
+
+        It is saved before anyone hears of it: automations get `catch_undone` and the panel its
+        answer only once it is on the disk. When the save fails, nothing is taken back.
+        """
         run = self.runs.get(run_id)
         if run is None:
             return  # already over: harmless
-        if not engine.undo_catch(self.chores.get(run.chore_id), run):
+        chore = self.chores.get(run.chore_id)
+        due_before = chore.next_due if chore else None
+        if not engine.undo_catch(chore, run):
             raise BoopliError("This task can no longer be taken back.")
-        self._clear_notifications_for(run)  # also the message with "Wasn't me"
         del self.runs[run.id]
         # It was not this chore: the caught step leaves "Done today" too.
+        removed = [h for h in self.history if h.run_id == run.id]
         self.history = [h for h in self.history if h.run_id != run.id]
-        # Automations saw the chore start and its step done; tell them it was taken back. Only
-        # once that is saved: after a crash Boopli must not bring back what they were told is gone.
-        undone = engine.Event(
-            engine.EVENT_CATCH_UNDONE,
-            {
-                "chore_id": run.chore_id,
-                "chore_name": run.chore_name,
-                "run_id": run.id,
-                "time": engine.fmt_ts(dt_util.utcnow()),
-            },
-        )
-        self.hass.async_create_task(self._save_then_announce([undone]))
-        self._tick()
-
-    async def _save_then_announce(self, events: list[engine.Event]) -> None:
-        """Save now, then fire the events."""
         await self._store.async_save(self._data_to_save())
-        self._announce(events)
+        if self._store.write_error is not None:
+            _LOGGER.error("Could not save \"Wasn't me\", the task stays: %s", self._store.write_error)
+            if run.id not in self.runs and self._active_run_for(run.chore_id) is None:
+                self.runs[run.id] = run
+                self.history = sorted(self.history + removed, key=lambda h: h.ts)
+                if chore is not None and chore.next_due == run.caught_prev_due:
+                    chore.next_due = due_before
+            self._tick()
+            raise BoopliError("Boopli could not save that. Try again.")
+        self._clear_notifications_for(run)  # also the message with "Wasn't me"
+        # Automations saw the chore start and its step done; tell them it was taken back.
+        self._announce(
+            [
+                engine.Event(
+                    engine.EVENT_CATCH_UNDONE,
+                    {
+                        "chore_id": run.chore_id,
+                        "chore_name": run.chore_name,
+                        "run_id": run.id,
+                        "time": engine.fmt_ts(dt_util.utcnow()),
+                    },
+                )
+            ]
+        )
+        self._tick()
 
     def answer_catch(self, question_id: str, chore_id: str) -> None:
         """The answer to "which chore is this?": start that chore ("" starts none)."""
@@ -1564,7 +1589,17 @@ class BoopliManager:
         if run is not None:
             self._clear_notifications_for(run)
             del self.runs[run.id]
+        self._retire_from_questions(chore.id)
         self._tick()
+
+    def _retire_from_questions(self, chore_id: str) -> None:
+        """A round that was skipped on purpose: an open "Which chore is this?" no longer offers it."""
+        for question in list(self.catch_questions):
+            if not any(o.chore_id == chore_id for o in question.options):
+                continue
+            question.options = [o for o in question.options if o.chore_id != chore_id]
+            if not question.options:
+                self._drop_catch_question(question)
 
     def start_chore(self, ref: str, answers: dict[str, bool] | None = None) -> engine.Run:
         """Start a chore now (for on-demand chores). Idempotent while running.

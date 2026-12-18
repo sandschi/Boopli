@@ -1416,6 +1416,7 @@
     "blinking_x_about_seconds_the_light_goes_a4c4": "La luz parpadea {repeats} veces en unos {seconds} segundos. Después vuelve a su estado anterior.",
     "boopli_could_not_reach_claude_check_the_f5eb": "Boopli no pudo conectarse con Claude. Revisa la conexión a internet.",
     "boopli_could_not_read_its_saved_ask_6852": "Boopli no pudo leer la configuración guardada de «Preguntar a Claude», así que la dejará tal como está. Revisa el registro de Home Assistant.",
+    "boopli_could_not_save_that_try_again_3586": "Boopli no pudo guardarlo. Inténtalo de nuevo.",
     "boopli_could_not_save_the_token_the_feb2": "Boopli no pudo guardar el token. El anterior sigue en uso.",
     "boopli_could_not_send_that_66c0": "Boopli no pudo enviarlo.",
     "boopli_couldn_t_prepare_the_photos_0700": "Boopli no pudo preparar las fotos: {error}",

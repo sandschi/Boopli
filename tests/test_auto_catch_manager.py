@@ -166,22 +166,21 @@ def test_wasnt_me_keeps_a_schedule_that_was_changed_meanwhile(monkeypatch):
     assert order == ["saved", "boopli_catch_undone"]
 
 
-def run_wasnt_me(manager, run_id: str) -> list[str]:
-    """Tap "Wasn't me" and let its save finish. Return what happened, in order."""
+def run_wasnt_me(manager, run_id: str, fails: bool = False) -> list[str]:
+    """Tap "Wasn't me" with a disk that works (or not). Return what happened, in order."""
     order: list[str] = []
-    pending = []
-    manager.hass.async_create_task = pending.append
 
     async def save(_data):
         order.append("saved")
+        manager._store.write_error = OSError("disk full") if fails else None
 
     manager._store = MagicMock()
     manager._store.async_save = save
     manager.hass.bus.async_fire.side_effect = lambda name, _data: order.append(name)
-    manager.wasnt_me(run_id)
-    assert order == [], "nothing may be told before it is saved"
-    for coro in pending:
-        asyncio.run(coro)
+    try:
+        asyncio.run(manager.async_wasnt_me(run_id))
+    except manager_module.BoopliError:
+        order.append("error")
     return order
 
 
@@ -266,3 +265,36 @@ def test_setting_a_part_aside_confirms_the_catch(monkeypatch):
     manager.park_part(run.id, "Desk", "any")
     assert not run.caught_open
     assert manager.progress.blubs > blubs  # the held Blubs came
+
+
+def test_wasnt_me_takes_nothing_back_when_the_save_fails(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher()}
+    manager.chores["dish"].next_due = "2026-12-18T18:00:00+00:00"
+    run, _ = engine.start_caught_run(manager.chores["dish"], "start", engine.CATCH_FINISH, dt_util.utcnow(), "x", manager.tz)
+    run.caught_prev_due = "2026-12-18T18:00:00+00:00"
+    manager.chores["dish"].next_due = "2026-12-19T18:00:00+00:00"
+    manager.runs = {run.id: run}
+    manager.history = [engine.HistoryEntry(ts=run.started_at, kind=engine.EVENT_STEP_DONE, chore_id="dish",
+                                           chore_name="Dishwasher", run_id=run.id)]
+    assert run_wasnt_me(manager, run.id, fails=True) == ["saved", "error"]  # no catch_undone
+    assert list(manager.runs) == [run.id]
+    assert [h.run_id for h in manager.history] == [run.id]
+    assert manager.chores["dish"].next_due == "2026-12-19T18:00:00+00:00"
+
+
+def test_skipping_a_round_takes_the_chore_out_of_an_open_question(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher(), "wash": dishwasher()}
+    manager.chores["wash"].id = "wash"
+    manager.catch_questions = [
+        engine.CatchQuestion("q1", "r", engine.fmt_ts(dt_util.utcnow()), [
+            engine.CatchOption("dish", "Dishwasher", "start", engine.CATCH_FINISH),
+            engine.CatchOption("wash", "Washer", "start", engine.CATCH_FINISH),
+        ])
+    ]
+    monkeypatch.setattr(engine, "skip_round", lambda *_a: None)
+    manager.skip_round("dish")
+    assert [o.chore_id for o in manager.catch_questions[0].options] == ["wash"]
+    manager.answer_catch("q1", "dish")
+    assert manager.runs == {}
