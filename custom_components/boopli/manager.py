@@ -1024,7 +1024,7 @@ class BoopliManager:
     def _catchable(self, now: datetime) -> list[tuple[engine.Chore, engine.Step, list[engine.Trigger], str]]:
         """The triggers that can catch a chore right now: (chore, step, triggers, action).
 
-        Only chores with "Catch it by itself" that are not running. While away, only the chores
+        Only the steps with "Starts this chore by itself", of chores that are not running. While away, only the chores
         that keep going.
         """
         away = engine.away_in_effect(self.away, now)

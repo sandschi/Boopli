@@ -154,25 +154,6 @@ export class BoopliChoreEditor extends LitElement {
     this._close();
   }
 
-  /** "Catch it by itself": only a chore with a step that finishes by itself or waits for something can be caught. */
-  private _renderAutoCatch(d: ChoreDraft) {
-    const can = d.steps.some((s) => (s.triggers ?? []).length > 0 || (s.wait_for ?? []).length > 0);
-    return html`<div class="field check">
-      <label class="inline">
-        <input
-          type="checkbox"
-          .checked=${d.auto_catch ?? false}
-          ?disabled=${!can && !d.auto_catch}
-          @change=${(e: Event) => this._update({ auto_catch: (e.target as HTMLInputElement).checked })}
-        />
-        ${t("chore_editor.catch_it_by_itself")}
-      </label>
-      <div class="muted small">
-        ${can ? t("chore_editor.catch_it_by_itself_hint") : t("chore_editor.catch_it_by_itself_needs_a_trigger")}
-      </div>
-    </div>`;
-  }
-
   private _update(patch: Partial<ChoreDraft>): void {
     const old = this._working;
     this._working = { ...this.draft, ...patch }; // not through the setter: that is for what the parent hands in
@@ -280,7 +261,6 @@ export class BoopliChoreEditor extends LitElement {
         nudge_style: this.draft.nudge_style ?? this.defaultStyle,
         ignore_quiet_hours: this.draft.ignore_quiet_hours ?? false,
         keeps_going: this.draft.keeps_going ?? false,
-        auto_catch: this.draft.auto_catch ?? false,
         name: this.draft.name.trim(),
         questions,
         steps: this.draft.steps.map((s) => ({
@@ -288,6 +268,8 @@ export class BoopliChoreEditor extends LitElement {
           title: s.title.trim(),
           only_if: s.only_if && known.has(s.only_if) ? s.only_if : "",
           image: (s.image ?? "").trim(),
+          // only a step that finishes by itself or waits for something can start the chore
+          starts_chore: !!s.starts_chore && ((s.triggers ?? []).length > 0 || (s.wait_for ?? []).length > 0),
         })),
       };
       let incomplete = false;
@@ -527,6 +509,19 @@ export class BoopliChoreEditor extends LitElement {
               this._updateStep(index, { triggers: e.detail })}
           ></boopli-triggers>
         </details>
+        ${(step.triggers ?? []).length > 0 || (step.wait_for ?? []).length > 0
+          ? html`<div class="field check starts-chore">
+              <label class="inline">
+                <input
+                  type="checkbox"
+                  .checked=${step.starts_chore ?? false}
+                  @change=${(e: Event) => this._updateStep(index, { starts_chore: (e.target as HTMLInputElement).checked })}
+                />
+                ${t("chore_editor.starts_this_chore_by_itself")}
+              </label>
+              <div class="muted small">${t("chore_editor.starts_this_chore_by_itself_hint")}</div>
+            </div>`
+          : nothing}
       </div>
     `;
   }
@@ -661,7 +656,6 @@ export class BoopliChoreEditor extends LitElement {
             ${t("chore_editor.keeps_going_while_im_away_for")}
           </label>
         </div>
-        ${this._renderAutoCatch(d)}
 
         </div>
         <div class="col-b">

@@ -37,6 +37,7 @@ export interface Step {
   wait_for?: Trigger[]; // the step stays quiet until one of these happens
   only_if?: string; // id of a question of the chore: the step is only there on "yes"
   image?: string; // a picture for the phone notification: "camera.x" or a file in the media folder
+  starts_chore?: boolean; // Auto-Catch: while the chore is not running, this step's triggers start it here
 }
 
 /** A yes/no question a chore asks every time it starts ("Does the table need decluttering?"). */
@@ -70,7 +71,6 @@ export interface Chore {
   questions?: ChoreQuestion[]; // asked every time it starts
   keeps_going?: boolean; // runs as usual while away mode is on
   light_color?: number[] | null; // the lights' color for this chore; none: the lights' own
-  auto_catch?: boolean; // "Catch it by itself": a step's trigger starts the chore when it is not running
 }
 
 export interface StepRun {
@@ -439,7 +439,6 @@ export interface ChoreDraft {
   notes?: string;
   questions?: ChoreQuestion[];
   keeps_going?: boolean;
-  auto_catch?: boolean;
   light_color?: number[] | null;
   steps: {
     id?: string;
@@ -451,6 +450,7 @@ export interface ChoreDraft {
     group?: string;
     only_if?: string;
     image?: string;
+    starts_chore?: boolean;
   }[];
 }
 

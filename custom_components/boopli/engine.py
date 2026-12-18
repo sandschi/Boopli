@@ -343,12 +343,15 @@ class Step:
     wait_for: list[Trigger] = field(default_factory=list)
     only_if: str = ""  # id of a question of the chore: the step is only there when it is answered yes
     image: str = ""  # a picture for the phone notification: "camera.x" or a file in the media folder
+    # Auto-Catch: while the chore is not running, this step's triggers start it at this step
+    starts_chore: bool = False
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Step:
         triggers = [Trigger.from_dict(t) for t in d.get("triggers") or []]
         size = str(d.get("size", SIZE_SMALL))
         return cls(
+            starts_chore=bool(d.get("starts_chore", False)),
             image=str(d.get("image") or "").strip(),
             only_if=str(d.get("only_if") or "").strip(),
             wait_for=[Trigger.from_dict(t) for t in d.get("wait_for") or []],
@@ -439,12 +442,10 @@ class Chore:
     questions: list[Question] = field(default_factory=list)  # asked every time it starts
     keeps_going: bool = False  # runs as usual while away mode is on (pills, feeding a cat)
     light_color: list[int] | None = None  # the color of the lights for this chore (None: the lights' own)
-    auto_catch: bool = False  # "Catch it by itself": a step's trigger starts the chore when it is not running
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Chore:
         return cls(
-            auto_catch=bool(d.get("auto_catch", False)),
             light_color=_color(d.get("light_color")),
             keeps_going=bool(d.get("keeps_going", False)),
             questions=[Question.from_dict(q) for q in d.get("questions") or []],
@@ -1436,14 +1437,17 @@ def validate_chore(chore: Chore, ladder_ids: Iterable[str] = ()) -> str | None:
             error = validate_trigger(trigger)
             if error:
                 return Msg("Step '{title}' (wait until): {error}", title=step.title, error=as_msg(error))
+        if step.starts_chore and not (step.triggers or step.wait_for):
+            return Msg(
+                "Step '{title}' can only start the chore by itself when it finishes by itself or waits for something.",
+                title=step.title,
+            )
         if len(step.triggers) > MAX_TRIGGERS:
             return Msg("A step can have up to {max_triggers} conditions for finishing automatically.", max_triggers=MAX_TRIGGERS)
         for trigger in step.triggers:
             error = validate_trigger(trigger)
             if error:
                 return Msg("Step '{title}': {error}", title=step.title, error=as_msg(error))
-    if chore.auto_catch and not any(s.triggers or s.wait_for for s in chore.steps):
-        return "Catch it by itself needs a step that finishes by itself or waits for something."
     if chore.where not in WHERE_VALUES:
         return "Where must be 'home' or 'anywhere'."
     if chore.light_color is not None and (len(chore.light_color) != 3 or any(not 0 <= c <= 255 for c in chore.light_color)):
@@ -2087,8 +2091,8 @@ def skip_round(chore: Chore, has_run: bool, now: datetime, tz: tzinfo) -> None:
 
 # --- Auto-Catch: a chore starts by itself when one of its steps is seen ------------------
 #
-# A chore with "Catch it by itself" switched on watches the triggers of its steps while it is
-# not running. When one fires, the chore starts at that step (the steps before it are left out
+# A step with "Starts this chore by itself" switched on has its triggers watched while its chore
+# is not running. When one fires, the chore starts at that step (the steps before it are left out
 # and give nothing). The questions are not asked. A "finishes by itself" trigger starts the
 # chore with that step done; a "wait until" trigger starts it with that step's turn.
 
@@ -2145,13 +2149,15 @@ class CatchQuestion:
 def catch_watches(chore: Chore) -> list[tuple[Step, list[Trigger], str]]:
     """The triggers that can catch a chore: (step, triggers, CATCH_FINISH or CATCH_RELEASE).
 
-    Only for a chore with "Catch it by itself" that is switched on. A part that was set aside
-    for later is never caught (it has its own time, or waits for you).
+    Only the steps with "Starts this chore by itself", of a chore that is switched on. A part
+    that was set aside for later is never caught (it has its own time, or waits for you).
     """
-    if not chore.auto_catch or not chore.enabled or chore.parked:
+    if not chore.enabled or chore.parked:
         return []
     result: list[tuple[Step, list[Trigger], str]] = []
     for step in chore.steps:
+        if not step.starts_chore:
+            continue
         if step.triggers:
             result.append((step, step.triggers, CATCH_FINISH))
         if step.wait_for:

@@ -37,17 +37,19 @@ def power_below(value: float) -> "engine.Trigger":
 
 
 def laundry(**kw) -> "engine.Chore":
-    """Sort (by hand), start the washer (finishes by itself), hang up (waits for the washer)."""
+    """Sort (by hand), start the washer (finishes by itself), hang up (waits for the washer).
+
+    Both steps with triggers may start the chore by itself; "Fold it" has a trigger but may not.
+    """
     return engine.Chore(
         id="laundry",
         name="Laundry",
-        auto_catch=True,
         questions=[engine.Question("q1", "Are there dark clothes?")],
         steps=[
             engine.Step("sort", "Sort the laundry", size=engine.SIZE_MEDIUM),
-            engine.Step("start", "Start the washing machine", triggers=[power_above(10)]),
-            engine.Step("hang", "Hang up the laundry", wait_for=[power_below(5)], only_if="q1"),
-            engine.Step("fold", "Fold it"),
+            engine.Step("start", "Start the washing machine", triggers=[power_above(10)], starts_chore=True),
+            engine.Step("hang", "Hang up the laundry", wait_for=[power_below(5)], only_if="q1", starts_chore=True),
+            engine.Step("fold", "Fold it", triggers=[power_above(500)]),
         ],
         **kw,
     )
@@ -64,7 +66,7 @@ def status(run: "engine.Run") -> list[str]:
 # --- what can catch a chore ----------------------------------------------------
 
 
-def test_both_kinds_of_trigger_can_catch_a_chore():
+def test_only_the_steps_with_the_switch_can_catch_and_with_both_kinds_of_trigger():
     watches = engine.catch_watches(laundry())
     assert [(step.id, action) for step, _t, action in watches] == [
         ("start", engine.CATCH_FINISH),
@@ -72,13 +74,18 @@ def test_both_kinds_of_trigger_can_catch_a_chore():
     ]
 
 
-@pytest.mark.parametrize(
-    "change", [{"auto_catch": False}, {"enabled": False}, {"parked": True}]
-)
-def test_nothing_catches_a_chore_that_is_off_switched_off_or_set_aside(change):
+@pytest.mark.parametrize("change", [{"enabled": False}, {"parked": True}])
+def test_nothing_catches_a_chore_that_is_switched_off_or_set_aside(change):
     chore = laundry()
     for key, value in change.items():
         setattr(chore, key, value)
+    assert engine.catch_watches(chore) == []
+
+
+def test_a_step_without_the_switch_catches_nothing():
+    chore = laundry()
+    for step in chore.steps:
+        step.starts_chore = False
     assert engine.catch_watches(chore) == []
 
 
@@ -96,18 +103,18 @@ def test_a_lasting_state_never_catches_only_the_change_does():
     assert trigger.mode == engine.MODE_IS  # the chore's own trigger is not changed
 
 
-def test_the_switch_needs_a_step_with_a_trigger():
-    chore = engine.Chore(id="c", name="Dust", auto_catch=True, steps=[engine.Step("a", "Dust the shelf")])
+def test_the_switch_needs_a_trigger_on_that_step():
+    chore = engine.Chore(id="c", name="Dust", steps=[engine.Step("a", "Dust the shelf", starts_chore=True)])
     assert engine.validate_chore(chore) == (
-        "Catch it by itself needs a step that finishes by itself or waits for something."
+        "Step 'Dust the shelf' can only start the chore by itself when it finishes by itself or waits for something."
     )
     assert engine.validate_chore(laundry()) is None
 
 
 def test_the_switch_is_off_by_default_and_survives_saving():
-    assert engine.Chore.from_dict({"name": "x", "steps": []}).auto_catch is False
+    assert engine.Step.from_dict({"title": "x"}).starts_chore is False
     again = engine.Chore.from_dict(engine.to_dict(laundry()))
-    assert again.auto_catch is True
+    assert [s.starts_chore for s in again.steps] == [False, True, True, False]
 
 
 # --- one trigger, several chores -----------------------------------------------
@@ -156,8 +163,8 @@ def test_caught_by_a_wait_trigger_it_is_that_steps_turn():
 
 def test_caught_at_the_last_step_the_run_is_over_at_once():
     chore = engine.Chore(
-        id="c", name="Dishwasher", auto_catch=True,
-        steps=[engine.Step("a", "Start the dishwasher", triggers=[power_above(10)])],
+        id="c", name="Dishwasher",
+        steps=[engine.Step("a", "Start the dishwasher", triggers=[power_above(10)], starts_chore=True)],
     )
     run, events = engine.start_caught_run(chore, "a", engine.CATCH_FINISH, T0, "x", BERLIN)
     assert run.status == engine.RUN_DONE
