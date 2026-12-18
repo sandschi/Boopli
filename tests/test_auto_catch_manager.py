@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import sys
+from datetime import timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -159,10 +161,79 @@ def test_wasnt_me_keeps_a_schedule_that_was_changed_meanwhile(monkeypatch):
     run, _ = engine.start_caught_run(chore, "start", engine.CATCH_FINISH, dt_util.utcnow(), "x", manager.tz)
     manager.runs = {run.id: run}
     manager.save_chore({**engine.to_dict(chore), "repeat": {"type": "none"}})  # on demand from now on
-    manager.wasnt_me(run.id)
+    order = run_wasnt_me(manager, run.id)
     assert manager.chores["dish"].next_due is None
-    fired = [c.args[0] for c in manager.hass.bus.async_fire.call_args_list]
-    assert "boopli_catch_undone" in fired
+    assert order == ["saved", "boopli_catch_undone"]
+
+
+def run_wasnt_me(manager, run_id: str) -> list[str]:
+    """Tap "Wasn't me" and let its save finish. Return what happened, in order."""
+    order: list[str] = []
+    pending = []
+    manager.hass.async_create_task = pending.append
+
+    async def save(_data):
+        order.append("saved")
+
+    manager._store = MagicMock()
+    manager._store.async_save = save
+    manager.hass.bus.async_fire.side_effect = lambda name, _data: order.append(name)
+    manager.wasnt_me(run_id)
+    assert order == [], "nothing may be told before it is saved"
+    for coro in pending:
+        asyncio.run(coro)
+    return order
+
+
+def test_wasnt_me_tells_automations_only_after_it_is_saved(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher()}
+    run, _ = engine.start_caught_run(manager.chores["dish"], "start", engine.CATCH_FINISH, dt_util.utcnow(), "x", manager.tz)
+    manager.runs = {run.id: run}
+    assert run_wasnt_me(manager, run.id) == ["saved", "boopli_catch_undone"]
+    assert manager.runs == {}
+
+
+def test_an_answer_after_the_chore_was_done_the_usual_way_starts_nothing(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher()}
+    asked = dt_util.utcnow() - timedelta(minutes=30)
+    manager.catch_questions = [
+        engine.CatchQuestion("q1", "r", engine.fmt_ts(asked),
+                             [engine.CatchOption("dish", "Dishwasher", "start", engine.CATCH_FINISH)])
+    ]
+    manager.history = [engine.HistoryEntry(ts=engine.fmt_ts(asked + timedelta(minutes=10)), kind=engine.EVENT_CHORE_DONE,
+                                           chore_id="dish", chore_name="Dishwasher", run_id="old")]
+    manager.answer_catch("q1", "dish")
+    assert manager.runs == {} and manager.catch_questions == []
+
+
+def test_an_answer_with_nothing_done_since_still_starts_the_chore(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher()}
+    manager.catch_questions = [
+        engine.CatchQuestion("q1", "r", engine.fmt_ts(dt_util.utcnow()),
+                             [engine.CatchOption("dish", "Dishwasher", "start", engine.CATCH_FINISH)])
+    ]
+    manager.answer_catch("q1", "dish")
+    assert [r.chore_id for r in manager.runs.values()] == ["dish"]
+
+
+def test_importing_chores_moves_the_time_wasnt_me_puts_back(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher()}
+    run, _ = engine.start_caught_run(manager.chores["dish"], "start", engine.CATCH_FINISH, dt_util.utcnow(), "x", manager.tz)
+    run.caught_prev_due = "2020-01-01T10:00:00+00:00"  # the plan from before the import
+    manager.runs = {run.id: run}
+    imported = dishwasher()
+    imported.next_due = engine.fmt_ts(dt_util.utcnow() + timedelta(days=2))
+    monkeypatch.setattr(manager, "_read_backup", lambda _d, _p: SimpleNamespace(settings=None, chores=[imported], home=None, progress=None))
+    monkeypatch.setattr(engine, "settle_imported_chore", lambda *_a: None)
+    monkeypatch.setattr(manager, "_watch_presence", lambda: None)
+    monkeypatch.setattr(manager, "_watch_lights", lambda: None)
+    manager._store = MagicMock()
+    manager.import_backup({}, ["chores"])
+    assert manager.runs[run.id].caught_prev_due == imported.next_due
 
 
 def test_an_old_question_does_not_start_a_step_that_may_no_longer_start_it(monkeypatch):

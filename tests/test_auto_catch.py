@@ -287,3 +287,26 @@ def test_an_unanswered_question_goes_away_after_two_hours():
     assert engine.catch_question_expired(question, T0 + timedelta(hours=2))
     again = engine.CatchQuestion.from_dict(engine.to_dict(question))
     assert again == question
+
+
+def test_none_of_these_cannot_be_mistaken_for_a_chore_called_none():
+    question = engine.CatchQuestion("q9", "r", "2026-12-18T10:00:00+00:00", [
+        engine.CatchOption("none", "None", "s", engine.CATCH_FINISH),
+        engine.CatchOption("wash_clothes", "Wash", "s", engine.CATCH_FINISH),
+    ])
+    actions = [a["action"] for a in engine.catch_question_payload(question, {})["data"]["actions"]]
+    assert len(set(actions)) == len(actions)
+    assert [engine.parse_action(a)[2] for a in actions] == ["none", "wash_clothes", ""]
+
+
+def test_back_from_away_the_time_wasnt_me_puts_back_starts_over_too():
+    tz = timezone.utc
+    chore = engine.Chore(id="dish", name="Dishwasher", steps=[engine.Step("s", "Start")],
+                         repeat=engine.Repeat(type=engine.REPEAT_EVERY_N_DAYS, every_n_days=3, time="18:00"))
+    caught_at = datetime(2026, 12, 10, 14, 0, tzinfo=tz)
+    run, _ = engine.start_caught_run(chore, "s", engine.CATCH_RELEASE, caught_at, "x", tz)
+    run.caught_prev_due = engine.fmt_ts(datetime(2026, 12, 10, 18, 0, tzinfo=tz))
+    now = datetime(2026, 12, 18, 9, 0, tzinfo=tz)
+    away = engine.Away(active=True, began_at=engine.fmt_ts(datetime(2026, 12, 11, tzinfo=tz)))
+    engine.return_from_away(away, engine.Progress(), [run], [chore], now, tz)
+    assert engine.parse_ts(run.caught_prev_due) > now

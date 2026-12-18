@@ -255,7 +255,7 @@ CAUGHT_STEP = "c"  # stands in for a step id in the notification of a chore that
 CATCH_FINISH = "finish"  # caught by a "finishes by itself" trigger: the chore starts with that step done
 CATCH_RELEASE = "release"  # caught by a "wait until" trigger: the chore starts with that step's turn
 CATCH_QUESTION_HOURS = 2  # an unanswered "which chore is this?" goes away after this long
-CATCH_NONE = "none"  # the answer "None of these" on the phone (carried where a chore id would be)
+CATCH_NONE = ""  # the answer "None of these" (carried where a chore id would be; no chore has an empty id)
 
 
 def new_id() -> str:
@@ -2433,6 +2433,18 @@ def return_from_away(
         elif chore.repeat.type == REPEAT_EVERY_N_DAYS:
             due = compute_next_due(chore.repeat, now, tz)
             chore.next_due = fmt_ts(due) if due else None
+    # A chore caught before away keeps the time "Wasn't me" would put back. When that passed while
+    # away, it starts over from today as well, so taking the catch back does not start it at once.
+    by_id = {c.id: c for c in chores}
+    for run in frozen_runs:
+        chore = by_id.get(run.chore_id)
+        if not run.caught_open or not run.caught_prev_due or chore is None:
+            continue
+        if parse_ts(run.caught_prev_due) > now:
+            continue
+        if chore.repeat.type in (REPEAT_SCHEDULE, REPEAT_EVERY_N_DAYS):
+            due = compute_next_due(chore.repeat, now, tz)
+            run.caught_prev_due = fmt_ts(due) if due else None
 
 
 def next_wakeup(
@@ -3716,7 +3728,8 @@ def parse_action(action: str) -> tuple[str, str, str] | None:
         if action.startswith(prefix):
             # A catch answer carries a question id (no underscores) and a chore id (may have some).
             parts = action[len(prefix) :].split("_", 1 if kind == ACTION_CATCH else -1)
-            if len(parts) == 2 and all(parts):
+            # Its chore id is empty for "None of these".
+            if len(parts) == 2 and parts[0] and (parts[1] or kind == ACTION_CATCH):
                 return kind, parts[0], parts[1]
     return None
 

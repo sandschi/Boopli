@@ -1187,21 +1187,24 @@ class BoopliManager:
         del self.runs[run.id]
         # It was not this chore: the caught step leaves "Done today" too.
         self.history = [h for h in self.history if h.run_id != run.id]
-        # Automations saw the chore start and its step done; tell them it was taken back.
-        self._announce(
-            [
-                engine.Event(
-                    engine.EVENT_CATCH_UNDONE,
-                    {
-                        "chore_id": run.chore_id,
-                        "chore_name": run.chore_name,
-                        "run_id": run.id,
-                        "time": engine.fmt_ts(dt_util.utcnow()),
-                    },
-                )
-            ]
+        # Automations saw the chore start and its step done; tell them it was taken back. Only
+        # once that is saved: after a crash Boopli must not bring back what they were told is gone.
+        undone = engine.Event(
+            engine.EVENT_CATCH_UNDONE,
+            {
+                "chore_id": run.chore_id,
+                "chore_name": run.chore_name,
+                "run_id": run.id,
+                "time": engine.fmt_ts(dt_util.utcnow()),
+            },
         )
+        self.hass.async_create_task(self._save_then_announce([undone]))
         self._tick()
+
+    async def _save_then_announce(self, events: list[engine.Event]) -> None:
+        """Save now, then fire the events."""
+        await self._store.async_save(self._data_to_save())
+        self._announce(events)
 
     def answer_catch(self, question_id: str, chore_id: str) -> None:
         """The answer to "which chore is this?": start that chore ("" starts none)."""
@@ -1211,6 +1214,11 @@ class BoopliManager:
         self._drop_catch_question(question)
         option = next((o for o in question.options if o.chore_id == chore_id), None)
         now = dt_util.utcnow()
+        asked = engine.parse_ts(question.asked_at)
+        if option is not None and any(
+            h.chore_id == option.chore_id and engine.parse_ts(h.ts) > asked for h in self.history
+        ):
+            option = None  # done the usual way since it was asked: the question is about a round that is over
         # Only when that step may still start the chore (switch on, chore on, not resting while away).
         allowed = option is not None and any(
             c.id == option.chore_id and s.id == option.step_id and a == option.action
@@ -2184,6 +2192,10 @@ class BoopliManager:
                 self._clear_notifications_for(run)
                 del self.runs[run.id]
                 runs_ended += 1
+            # A caught run that goes on: "Wasn't me" puts back the imported plan, not the old one.
+            for run in self.runs.values():
+                if run.caught_open:
+                    run.caught_prev_due = new[run.chore_id].next_due
             self.chores = new
         if "home" in chosen and backup.home is not None:
             self.home = backup.home
