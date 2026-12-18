@@ -43,6 +43,19 @@ Par défaut, un déclencheur doit se produire **après le début de l’étape**
 
 Un capteur indisponible ou dont l’état est inconnu ne termine jamais une étape. Les étapes terminées automatiquement s’affichent dans Aujourd’hui sous « Fait automatiquement », avec ce qui s’est passé. Les événements `boopli_step_done` contiennent `by` (`manual` ou `auto`) et `reason`. Quand Home Assistant redémarre, Boopli vérifie de nouveau les conditions déjà remplies. Il ne récupère pas les appuis ni les lectures d’étiquettes qui ont eu lieu pendant l’arrêt.
 
+### Quand une tâche démarre toute seule (Auto-Catch)
+
+Tu as lancé la machine à laver, mais tu as oublié de démarrer « Lessive » dans Boopli ? Chaque étape qui se termine automatiquement ou qui attend que quelque chose se passe a une option **Démarre cette tâche automatiquement**. Elle est désactivée par défaut. Active-la pour les étapes qui peuvent démarrer la tâche. Si l’un des déclencheurs se produit alors que la tâche n’est pas en cours, elle démarre à cette étape :
+
+- Avec **Se termine automatiquement quand…**, l’étape est déjà terminée au démarrage de la tâche. Boopli a déjà coché « Lancer la machine à laver ». Tu passes à « Étendre le linge ».
+- Avec **Attendre que ça arrive…**, c’est tout de suite à toi de faire cette étape.
+
+Boopli saute les étapes précédentes. Elles ne te rapportent pas de Blubs. Boopli ne te pose pas non plus les questions. Seul un changement compte. Par exemple, si la fenêtre reste ouverte, la tâche ne redémarre pas pour autant. Une fois la tâche terminée, elle peut à nouveau démarrer toute seule. Tu peux donc faire deux lessives dans la même journée. Ce démarrage remplace celui qui était prévu. Si « Lessive » est prévue à 18 h et démarre toute seule à 14 h, il ne se passe rien à 18 h.
+
+Sur ton téléphone et dans Aujourd’hui, tu vois un petit message comme *La tâche « Lessive » a démarré toute seule*. Tu vois aussi ce que Boopli a remarqué et le bouton **Pas moi**. Avec **Pas moi**, tu annules le démarrage et la tâche retrouve son horaire prévu. Tu peux le faire jusqu’à ce que tu termines l’étape suivante. C’est à ce moment-là que tu reçois les Blubs de l’étape terminée automatiquement. Comme ça, Boopli n’aura pas à te les retirer plus tard.
+
+Si le même déclencheur correspond à plusieurs tâches, comme la machine à laver pour « Lessive » et « Laver les serviettes », aucune ne démarre. Dans Aujourd’hui et sur ton téléphone, Boopli te demande **C’est quelle tâche ?** Tu as un bouton par tâche et un bouton **Aucune de ces tâches**. Sans réponse, la question disparaît au bout de deux heures. Quand le mode absence est activé, seules les tâches qui continuent en ton absence peuvent démarrer toutes seules. Quand une tâche démarre ainsi, l’événement `boopli_chore_started` contient aussi `caught: true` et `reason`.
+
 ### « Je m’y mets » pendant que tu avances
 
 Sélectionne **Je m’y mets** dans Aujourd’hui, sur le Wallboard ou dans la notification sur ton téléphone pour mettre les rappels en pause pendant que tu avances. La notification devient verte et silencieuse. Une fois le délai écoulé (30 minutes par défaut), Boopli peut te demander où tu en es sur ton téléphone. La notification propose **Terminé** et **J’y travaille encore**. Pour relancer les rappels, sélectionne **Reprendre les rappels** dans Aujourd’hui, sur le Wallboard ou dans la notification verte. Les actions `boopli.step_on_it` et `boopli.step_not_on_it`, ainsi que l’événement `boopli_step_on_it`, sont disponibles pour tes automatisations.

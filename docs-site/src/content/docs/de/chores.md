@@ -43,6 +43,19 @@ Standardmäßig muss ein Auslöser **nach dem Start des Schritts** eintreten. Ei
 
 Ein Sensor, der nicht verfügbar ist oder dessen Zustand unbekannt ist, kann keinen Schritt abschließen. So erledigte Schritte stehen unter „Heute“ bei „Von selbst erledigt“. Dort steht auch, was passiert ist. Die Ereignisse `boopli_step_done` enthalten `by` (`manual` oder `auto`) und `reason`. Auslöser, deren Bedingung beim Neustart von Home Assistant schon erfüllt war, werden noch einmal geprüft. Tastendrücke und Scans gehen verloren, wenn Home Assistant dabei aus war.
 
+### Wenn eine Aufgabe von selbst startet (Auto-Catch)
+
+Du hast die Waschmaschine gestartet, aber vergessen, in Boopli „Wäsche“ zu starten? Bei jedem Schritt, der sich von selbst erledigt oder auf etwas wartet, gibt es den Schalter **Startet diese Aufgabe von selbst**. Er ist standardmäßig aus. Schalte ihn bei den Schritten ein, die die Aufgabe starten sollen. Wenn einer der Auslöser eintritt und die Aufgabe gerade nicht läuft, startet sie genau bei diesem Schritt:
+
+- Bei **Erledigt sich von selbst, wenn…** ist der Schritt gleich erledigt. „Waschmaschine starten“ ist also schon abgehakt. Als Nächstes kommt „Wäsche aufhängen“.
+- Bei **Warten, bis das passiert…** bist du gleich mit diesem Schritt dran.
+
+Boopli überspringt die Schritte davor. Dafür gibt es keine Blubs. Auch die Fragen entfallen. Nur eine Änderung zählt. Bleibt zum Beispiel das Fenster offen, startet die Aufgabe dadurch kein zweites Mal. Sobald eine Runde vorbei ist, kann die nächste von selbst starten. Du kannst also auch zweimal am Tag Wäsche waschen. Die automatisch gestartete Runde zählt als die geplante Runde. Ist „Wäsche“ für 18 Uhr geplant und startet schon um 14 Uhr von selbst, passiert um 18 Uhr nichts mehr.
+
+Auf deinem Handy und unter „Heute“ siehst du einen kurzen Hinweis wie *„Wäsche“ ist von selbst gestartet*. Dazu siehst du, was Boopli bemerkt hat, und die Schaltfläche **War ich nicht**. Mit **War ich nicht** machst du den Start rückgängig. Dann gilt wieder die geplante Uhrzeit. Das geht, bis du den nächsten Schritt erledigt hast. Erst dann bekommst du die Blubs für den automatisch erledigten Schritt. So muss Boopli dir später keine Blubs abziehen.
+
+Passt derselbe Auslöser zu mehreren Aufgaben, etwa die Waschmaschine zu „Wäsche“ und „Handtücher waschen“, startet keine davon. Boopli fragt unter „Heute“ und auf deinem Handy **Welche Aufgabe ist das?** Du hast für jede Aufgabe eine Schaltfläche und kannst auch **Keine davon** wählen. Ohne Antwort verschwindet die Frage nach zwei Stunden. Im Abwesenheitsmodus können nur Aufgaben von selbst starten, die auch während deiner Abwesenheit weiterlaufen. Wenn eine Aufgabe so startet, enthält das Ereignis `boopli_chore_started` zusätzlich `caught: true` und `reason`.
+
 ### „Bin dran“, während du arbeitest
 
 Wähle unter „Heute“, auf dem Wallboard oder in der Handy-Benachrichtigung **Bin dran**, um die Stupse während der Arbeit zu pausieren. Die Benachrichtigung auf dem Handy wird grün und still. Nach der eingestellten Wartezeit (standardmäßig 30 Minuten) kann Boopli auf deinem Handy mit **Fertig** und **Bin noch dran** nachfragen. Um die Stupse wieder einzuschalten, wähle unter „Heute“, auf dem Wallboard oder in der Handy-Benachrichtigung **Stupse fortsetzen**. Für deine eigenen Automatisierungen gibt es die Aktionen `boopli.step_on_it` und `boopli.step_not_on_it` sowie das Ereignis `boopli_step_on_it`.

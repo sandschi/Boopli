@@ -289,6 +289,16 @@ export function answerQuestions(
   return hass.callWS({ type: "boopli/questions_answer", run_id: runId, answers });
 }
 
+/** "Wasn't me": take back a chore that was caught by itself. */
+export function wasntMe(hass: Hass, runId: string): Promise<void> {
+  return hass.callWS({ type: "boopli/wasnt_me", run_id: runId });
+}
+
+/** The answer to "which chore is this?" ("" = none of these). */
+export function answerCatch(hass: Hass, questionId: string, choreId: string): Promise<void> {
+  return hass.callWS({ type: "boopli/catch_answer", question_id: questionId, chore_id: choreId });
+}
+
 /** Start a waiting step now, by hand (its turn begins as if what it waited for had happened). */
 export function releaseStep(hass: Hass, runId: string, stepId: string): Promise<void> {
   return hass.callWS({ type: "boopli/step_release", run_id: runId, step_id: stepId });

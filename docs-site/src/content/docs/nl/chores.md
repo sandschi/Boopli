@@ -43,6 +43,19 @@ Standaard moet er **na het begin van de stap** iets gebeuren. Een deur die al op
 
 Een sensor die niet beschikbaar is of waarvan de status onbekend is, telt nooit mee. Stappen die zo zijn afgerond, staan op Vandaag onder “Vanzelf klaar”, met wat er is gebeurd. De gebeurtenis `boopli_step_done` bevat `by` (`manual` of `auto`) en `reason`. Als Home Assistant opnieuw opstart, controleert Boopli voorwaarden die al klopten opnieuw. Een druk op een knop of een scan terwijl Home Assistant uit stond, gaat verloren.
 
+### Als een taak vanzelf start (Auto-Catch)
+
+Heb je de wasmachine aangezet, maar ben je vergeten om “Was” te starten in Boopli? Bij elke stap die vanzelf klaar is of op iets wacht, vind je de schakelaar **Start deze taak vanzelf**. Die staat standaard uit. Zet hem aan bij de stappen die de taak mogen starten. Als een van de voorwaarden klopt terwijl de taak niet loopt, begint de taak bij die stap:
+
+- Bij **Vanzelf klaar als…** is de stap meteen klaar. “Wasmachine aanzetten” is al afgevinkt en “Was ophangen” is nu aan de beurt.
+- Bij **Wacht tot dit gebeurt…** ben je meteen aan de beurt om die stap te doen.
+
+Boopli slaat de stappen ervoor over. Je krijgt er geen Blubs voor. Ook de vragen slaat Boopli over. Alleen een verandering telt. Als het raam open blijft staan, start de taak daardoor geen tweede keer. Na afloop kan de volgende ronde vanzelf starten. Je kunt dus gerust twee wassen op één dag draaien. Een taak die vanzelf start, telt mee voor de planning. Staat “Was” voor 18.00 uur gepland en start de taak al om 14.00 uur vanzelf? Dan gebeurt er om 18.00 uur niets meer.
+
+Op je telefoon en op Vandaag zie je een korte melding zoals *“Was” is vanzelf gestart*. Je ziet ook wat Boopli heeft opgemerkt en de knop **Ik was het niet**. Met **Ik was het niet** maak je de start ongedaan. De geplande tijd geldt dan weer. Dat kan tot je de volgende stap afrondt. Pas dan krijg je de Blubs voor de stap die vanzelf klaar was. Zo hoeft Boopli later geen Blubs terug te nemen.
+
+Past dezelfde voorwaarde bij meerdere taken, zoals de wasmachine bij “Was” en “Handdoeken wassen”? Dan start geen van die taken. Boopli vraagt op Vandaag en op je telefoon **Welke taak is dit?** Je ziet een knop voor elke taak en de knop **Geen van deze**. Als je niet antwoordt, verdwijnt de vraag na twee uur. Staat de Afwezigheidsmodus aan? Dan kunnen alleen taken die doorgaan als je weg bent vanzelf starten. Als een taak zo start, bevat de gebeurtenis `boopli_chore_started` ook `caught: true` en `reason`.
+
 ### “Ik ben bezig” terwijl je aan de slag bent
 
 Kies **Ik ben bezig** op Vandaag, op het Wallboard of in de telefoonmelding om seintjes te pauzeren terwijl je bezig bent. De telefoonmelding wordt groen en stil. Na de ingestelde wachttijd (standaard 30 minuten) kan Boopli op je telefoon vragen of je nog bezig bent, met de knoppen **Klaar** en **Nog bezig**. Wil je weer seintjes krijgen? Kies **Seintjes hervatten** op Vandaag, op het Wallboard of in de telefoonmelding. Voor je eigen automatiseringen zijn er de acties `boopli.step_on_it` en `boopli.step_not_on_it` en de gebeurtenis `boopli_step_on_it`.

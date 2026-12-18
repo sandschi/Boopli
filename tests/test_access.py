@@ -45,6 +45,8 @@ EXPECTED = {
     "part_time": ACCESS_USE,
     "step_complete": ACCESS_USE,
     "step_release": ACCESS_USE,
+    "wasnt_me": ACCESS_USE,
+    "catch_answer": ACCESS_USE,
     "step_snooze": ACCESS_USE,
     "step_on_it": ACCESS_USE,
     "step_not_on_it": ACCESS_USE,

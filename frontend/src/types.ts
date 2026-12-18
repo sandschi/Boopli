@@ -37,6 +37,7 @@ export interface Step {
   wait_for?: Trigger[]; // the step stays quiet until one of these happens
   only_if?: string; // id of a question of the chore: the step is only there on "yes"
   image?: string; // a picture for the phone notification: "camera.x" or a file in the media folder
+  starts_chore?: boolean; // Auto-Catch: while the chore is not running, this step's triggers start it here
 }
 
 /** A yes/no question a chore asks every time it starts ("Does the table need decluttering?"). */
@@ -106,6 +107,18 @@ export interface Run {
   /** Started by itself with all steps: the questions are still waiting for your answers. */
   questions_open?: boolean;
   asking_until?: string | null; // the first nudge waits for the answers until then
+  /** Caught by itself (Auto-Catch): a step's trigger started the chore. */
+  caught?: boolean;
+  caught_reason?: string; // what was seen
+  caught_open?: boolean; // "Wasn't me" can still take it back
+}
+
+/** One thing fitted more than one chore: none started, Boopli asks which one it is. */
+export interface CatchQuestion {
+  id: string;
+  reason: string;
+  asked_at: string;
+  options: { chore_id: string; chore_name: string; step_id: string; action: string }[];
 }
 
 export interface HistoryEntry {
@@ -409,6 +422,7 @@ export interface Snapshot {
   settings: Settings;
   chores: Chore[];
   runs: Run[];
+  catch_questions?: CatchQuestion[];
   history: HistoryEntry[];
 }
 
@@ -436,6 +450,7 @@ export interface ChoreDraft {
     group?: string;
     only_if?: string;
     image?: string;
+    starts_chore?: boolean;
   }[];
 }
 
