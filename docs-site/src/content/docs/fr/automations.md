@@ -28,7 +28,7 @@ Boopli envoie ces événements sur le bus d’événements de Home Assistant. Tu
 
 | Événement | Quand |
 |---|---|
-| `boopli_chore_started` | Une tâche a démarré. |
+| `boopli_chore_started` | Une tâche a démarré. Si elle a démarré toute seule (Auto-Catch), l’événement contient aussi `caught: true` et `reason`. |
 | `boopli_questions_answered` | Tu as répondu aux questions d’une tâche avant son démarrage. |
 | `boopli_step_active` | C’est maintenant à toi de faire une étape. |
 | `boopli_step_on_it` | Tu as sélectionné **Je m’y mets** sur une étape. |

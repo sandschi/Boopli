@@ -28,7 +28,7 @@ Estos eventos se emiten en el bus de eventos de Home Assistant. Puedes usarlos p
 
 | Evento | Cuándo |
 |---|---|
-| `boopli_chore_started` | Empezó una tarea. |
+| `boopli_chore_started` | Empezó una tarea. Si se inició sola (Auto-Catch), el evento también incluye `caught: true` y `reason`. |
 | `boopli_questions_answered` | Respondiste las preguntas de una tarea antes de que empezara. |
 | `boopli_step_active` | Te toca hacer un paso. |
 | `boopli_step_on_it` | Seleccionaste **Estoy en ello** en un paso. |

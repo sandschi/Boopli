@@ -43,6 +43,19 @@ Por defecto, el activador debe ocurrir **después de que empiece el paso**. Así
 
 Un sensor que no está disponible o cuyo estado se desconoce nunca completa un paso. Los pasos que terminan así aparecen en Hoy, en «Pasos completados automáticamente», junto con lo que ocurrió. Los eventos `boopli_step_done` incluyen `by` (`manual` o `auto`) y `reason`. Si ya se cumplían los requisitos de un activador al reiniciar Home Assistant, Boopli lo vuelve a comprobar. Las pulsaciones o los escaneos que ocurrieron mientras Home Assistant estaba apagado se pierden.
 
+### Cuando una tarea se inicia sola (Auto-Catch)
+
+¿Pusiste en marcha la lavadora y se te olvidó iniciar «Lavar la ropa» en Boopli? Cada paso que se completa automáticamente o espera a que pase algo tiene la opción **Inicia esta tarea automáticamente**. Está desactivada por defecto. Actívala en los pasos que quieras que inicien la tarea. Si se produce uno de los activadores de ese paso y la tarea no está en curso, empieza justo en ese paso:
+
+- Con **Se completa automáticamente cuando…**, la tarea empieza con ese paso ya completado. «Poner en marcha la lavadora» ya está hecho y ahora toca «Tender la ropa».
+- Con **Esperar a que pase esto…**, te toca hacer ese paso en cuanto empieza la tarea.
+
+Boopli se salta los pasos anteriores y no recibes Blubs por ellos. Tampoco te hace las preguntas. Solo cuentan los cambios. Por ejemplo, si la ventana sigue abierta, la tarea no vuelve a empezar por eso. Cuando termines la tarea, podrá volver a iniciarse sola. Así puedes lavar dos cargas de ropa el mismo día. El inicio automático cuenta como el que estaba programado. Si «Lavar la ropa» estaba programada para las 18:00 y se inicia sola a las 14:00, a las 18:00 ya no pasa nada.
+
+En el teléfono y en Hoy verás un mensaje breve como *La tarea «Lavar la ropa» se inició sola*. También verás lo que notó Boopli y el botón **No fui yo**. Con **No fui yo** deshaces el inicio y la tarea vuelve a la hora programada. Puedes hacerlo hasta que completes el paso siguiente. En ese momento recibes los Blubs del paso que se completó automáticamente. Así Boopli no tendrá que quitártelos después.
+
+Si un mismo activador coincide con varias tareas, como la lavadora en «Lavar la ropa» y «Lavar las toallas», no se inicia ninguna. En Hoy y en el teléfono, Boopli te pregunta **¿Qué tarea es?** Hay un botón por tarea y otro que dice **Ninguna de estas**. Si no respondes, la pregunta desaparece al cabo de dos horas. Con el modo ausencia activado, solo pueden iniciarse solas las tareas que siguen activas mientras estás fuera. Cuando una tarea se inicia así, el evento `boopli_chore_started` también incluye `caught: true` y `reason`.
+
 ### «Estoy en ello» mientras trabajas
 
 Selecciona **Estoy en ello** en Hoy, en el Wallboard o en la notificación del teléfono para pausar los recordatorios mientras trabajas. La notificación se vuelve verde y queda en silencio. Pasado el tiempo configurado (30 minutos por defecto), Boopli puede enviarte otra notificación para preguntarte cómo vas, con **Listo** y **Sigo en ello**. Para volver a recibir recordatorios, selecciona **Reanudar recordatorios** en Hoy, en el Wallboard o en la notificación del teléfono. Puedes usar las acciones `boopli.step_on_it` y `boopli.step_not_on_it` y el evento `boopli_step_on_it` en tus propias automatizaciones.
