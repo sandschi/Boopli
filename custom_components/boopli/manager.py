@@ -923,6 +923,8 @@ class BoopliManager:
         now = dt_util.utcnow()
         events: list[engine.Event] = []
         need_tick = False
+        # Taken before any step is finished: a press that finishes a chore must not catch it again at once.
+        catchable = self._catchable(now)
         for run, step, triggers, offset, action in self._watched():
             for index, trigger in enumerate(triggers):
                 if trigger.entity_id != entity_id:
@@ -951,7 +953,7 @@ class BoopliManager:
                     if watch is None or was != is_now:
                         need_tick = True
         hits: list[engine.CatchHit] = []
-        for chore, step, triggers, action in self._catchable(now):
+        for chore, step, triggers, action in catchable:
             for index, trigger in enumerate(triggers):
                 if trigger.entity_id != entity_id:
                     continue
@@ -981,7 +983,7 @@ class BoopliManager:
         events += self._apply_catches(hits, now)
         if events:
             self._announce(events)
-        if events or need_tick:
+        if events or need_tick or hits:  # a question "which chore is this?" has no events, but must be saved and shown
             self._tick()
 
     @callback
@@ -991,6 +993,8 @@ class BoopliManager:
             return
         now = dt_util.utcnow()
         events: list[engine.Event] = []
+        # Taken before any step is finished: a scan that finishes a chore must not catch it again at once.
+        catchable = self._catchable(now)
         for run, step, triggers, _offset, action in self._watched():
             for trigger in triggers:
                 if engine.tag_matches(trigger, tag_id):
@@ -1010,13 +1014,14 @@ class BoopliManager:
                 engine.trigger_key(trigger),
                 engine.trigger_reason(trigger, self._tag_name(tag_id)),
             )
-            for chore, step, triggers, action in self._catchable(now)
+            for chore, step, triggers, action in catchable
             for trigger in triggers
             if engine.tag_matches(trigger, tag_id)
         ]
         events += self._apply_catches(hits, now)
         if events:
             self._announce(events)
+        if events or hits:  # a question "which chore is this?" has no events, but must be saved and shown
             self._tick()
 
     # --- Auto-Catch: a chore starts by itself when one of its steps is seen -----------
