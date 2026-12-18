@@ -248,6 +248,12 @@ ACTION_NOT_ON_IT = "BOOPLI_NOTONIT"  # taken back: not working on it after all
 CHECK_IN_DEFAULT = 30  # minutes until Boopli asks "still on it?"
 ON_IT_COLOR = "#2e7d32"  # the green of a notification for a step that is in progress
 QUESTIONS_STEP = "q"  # stands in for a step id in the notification of the questions
+ACTION_WASNT_ME = "BOOPLI_WASNTME"  # "Wasn't me" on the message of a chore that was caught by itself
+ACTION_CATCH = "BOOPLI_CATCH"  # the answer to "which chore is this?": carries the question id and the chore id
+CAUGHT_STEP = "c"  # stands in for a step id in the notification of a chore that was caught by itself
+CATCH_FINISH = "finish"  # caught by a "finishes by itself" trigger: the chore starts with that step done
+CATCH_RELEASE = "release"  # caught by a "wait until" trigger: the chore starts with that step's turn
+CATCH_QUESTION_HOURS = 2  # an unanswered "which chore is this?" goes away after this long
 
 
 def new_id() -> str:
@@ -433,10 +439,12 @@ class Chore:
     questions: list[Question] = field(default_factory=list)  # asked every time it starts
     keeps_going: bool = False  # runs as usual while away mode is on (pills, feeding a cat)
     light_color: list[int] | None = None  # the color of the lights for this chore (None: the lights' own)
+    auto_catch: bool = False  # "Catch it by itself": a step's trigger starts the chore when it is not running
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Chore:
         return cls(
+            auto_catch=bool(d.get("auto_catch", False)),
             light_color=_color(d.get("light_color")),
             keeps_going=bool(d.get("keeps_going", False)),
             questions=[Question.from_dict(q) for q in d.get("questions") or []],
@@ -522,10 +530,21 @@ class Run:
     answers: dict[str, bool] = field(default_factory=dict)  # question id -> yes
     questions_open: bool = False  # started without answers: all steps are in, still to be asked
     asking_until: str | None = None  # the first nudge waits for the answers until then
+    # Caught by itself (Auto-Catch): a step's trigger started the chore.
+    caught: bool = False
+    caught_reason: str = ""  # what was seen, for the message ("Washer power above 10")
+    caught_open: bool = False  # "Wasn't me" can still take it back (until the next step is done)
+    caught_held: bool = False  # the Blubs of the caught step wait until the next step is done
+    caught_prev_due: str | None = None  # the chore's next due time before the catch, put back by "Wasn't me"
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Run:
         return cls(
+            caught=bool(d.get("caught", False)),
+            caught_reason=str(d.get("caught_reason") or ""),
+            caught_open=bool(d.get("caught_open", False)),
+            caught_held=bool(d.get("caught_held", False)),
+            caught_prev_due=d.get("caught_prev_due"),
             questions=[Question.from_dict(q) for q in d.get("questions") or []],
             answers={str(k): bool(v) for k, v in (d.get("answers") or {}).items()},
             questions_open=bool(d.get("questions_open", False)),
@@ -1423,6 +1442,8 @@ def validate_chore(chore: Chore, ladder_ids: Iterable[str] = ()) -> str | None:
             error = validate_trigger(trigger)
             if error:
                 return Msg("Step '{title}': {error}", title=step.title, error=as_msg(error))
+    if chore.auto_catch and not any(s.triggers or s.wait_for for s in chore.steps):
+        return "Catch it by itself needs a step that finishes by itself or waits for something."
     if chore.where not in WHERE_VALUES:
         return "Where must be 'home' or 'anywhere'."
     if chore.light_color is not None and (len(chore.light_color) != 3 or any(not 0 <= c <= 255 for c in chore.light_color)):
@@ -2062,6 +2083,185 @@ def skip_round(chore: Chore, has_run: bool, now: datetime, tz: tzinfo) -> None:
         raise ValueError("no next round")  # switched off: nothing is coming
     due = compute_next_due(chore.repeat, parse_ts(chore.next_due), tz)
     chore.next_due = fmt_ts(due) if due else None
+
+
+# --- Auto-Catch: a chore starts by itself when one of its steps is seen ------------------
+#
+# A chore with "Catch it by itself" switched on watches the triggers of its steps while it is
+# not running. When one fires, the chore starts at that step (the steps before it are left out
+# and give nothing). The questions are not asked. A "finishes by itself" trigger starts the
+# chore with that step done; a "wait until" trigger starts it with that step's turn.
+
+
+@dataclass
+class CatchHit:
+    """A trigger of a chore that is not running has fired."""
+
+    chore_id: str
+    step_id: str
+    action: str  # CATCH_FINISH or CATCH_RELEASE
+    key: str  # what fired: an entity id, or "tag:<id>" for an NFC tag
+    reason: str  # what was seen, in a few words
+
+
+@dataclass
+class CatchOption:
+    """One answer to "which chore is this?"."""
+
+    chore_id: str
+    chore_name: str
+    step_id: str
+    action: str
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> CatchOption:
+        return cls(
+            chore_id=str(d.get("chore_id", "")),
+            chore_name=str(d.get("chore_name", "")),
+            step_id=str(d.get("step_id", "")),
+            action=str(d.get("action", CATCH_FINISH)),
+        )
+
+
+@dataclass
+class CatchQuestion:
+    """The same trigger fits more than one chore: none starts, Boopli asks which one it is."""
+
+    id: str
+    reason: str
+    asked_at: str
+    options: list[CatchOption] = field(default_factory=list)
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> CatchQuestion:
+        return cls(
+            id=str(d.get("id") or new_id()),
+            reason=str(d.get("reason", "")),
+            asked_at=str(d.get("asked_at", "")),
+            options=[CatchOption.from_dict(o) for o in d.get("options") or []],
+        )
+
+
+def catch_watches(chore: Chore) -> list[tuple[Step, list[Trigger], str]]:
+    """The triggers that can catch a chore: (step, triggers, CATCH_FINISH or CATCH_RELEASE).
+
+    Only for a chore with "Catch it by itself" that is switched on. A part that was set aside
+    for later is never caught (it has its own time, or waits for you).
+    """
+    if not chore.auto_catch or not chore.enabled or chore.parked:
+        return []
+    result: list[tuple[Step, list[Trigger], str]] = []
+    for step in chore.steps:
+        if step.triggers:
+            result.append((step, step.triggers, CATCH_FINISH))
+        if step.wait_for:
+            result.append((step, step.wait_for, CATCH_RELEASE))
+    return result
+
+
+def catch_trigger(t: Trigger) -> Trigger:
+    """Only the change counts: a state that simply lasts ("the window is open") never catches a
+    chore, so for catching every state trigger has to happen (become true while Boopli watches)."""
+    return replace(t, mode=MODE_HAPPENS)
+
+
+def trigger_key(t: Trigger) -> str:
+    """What a trigger listens to, to see when one thing fits more than one chore."""
+    return f"tag:{t.tag_id}" if t.kind == TRIGGER_TAG else t.entity_id
+
+
+def sort_catches(hits: list[CatchHit]) -> tuple[list[CatchHit], list[list[CatchHit]]]:
+    """Split what fired into chores that start and groups to ask about.
+
+    A chore counts once, at the first of its steps that fired (`hits` come in step order).
+    When one thing (an entity or a tag) caught more than one chore, none of them starts:
+    they are asked about together.
+    """
+    first: dict[str, CatchHit] = {}
+    for hit in hits:
+        first.setdefault(hit.chore_id, hit)
+    by_key: dict[str, list[CatchHit]] = {}
+    for hit in first.values():
+        by_key.setdefault(hit.key, []).append(hit)
+    start = [group[0] for group in by_key.values() if len(group) == 1]
+    ask = [group for group in by_key.values() if len(group) > 1]
+    return start, ask
+
+
+def catch_schedule(chore: Chore, now: datetime, tz: tzinfo) -> str | None:
+    """A catch counts as the planned run: move the chore's next due time on. Return it from before.
+
+    A schedule skips its next time when that is still today (laundry planned for 18:00 and
+    caught at 14:00: nothing comes at 18:00). "Every N days" counts again from when this run is
+    finished. "Wasn't me" puts the returned time back.
+    """
+    before = chore.next_due
+    if chore.repeat.type == REPEAT_SCHEDULE and chore.next_due:
+        due = parse_ts(chore.next_due)
+        if due.astimezone(tz).date() == now.astimezone(tz).date():
+            following = compute_next_due(chore.repeat, max(due, now), tz)
+            chore.next_due = fmt_ts(following) if following else None
+    elif chore.repeat.type == REPEAT_EVERY_N_DAYS:
+        chore.next_due = None
+    return before
+
+
+def start_caught_run(
+    chore: Chore, step_id: str, action: str, now: datetime, reason: str, tz: tzinfo
+) -> tuple[Run, list[Event]]:
+    """Start a chore that was caught by itself at one of its steps.
+
+    The steps before it are left out. The questions are not asked: every step from there on is
+    in. CATCH_FINISH: that step is done at once, and its Blubs are held until the next step is
+    done (`caught_held`); until then "Wasn't me" can take the run back (`caught_open`). When it
+    was the last step, the run is over at once and nothing is held. CATCH_RELEASE: it is that
+    step's turn now. The chore's next due time moves on (see `catch_schedule`).
+    Raises ValueError when the step is not part of the chore.
+    """
+    index = next((i for i, s in enumerate(chore.steps) if s.id == step_id), None)
+    if index is None:
+        raise ValueError("That step is not part of the chore.")
+    run, events = start_run(replace(chore, steps=chore.steps[index:], questions=[]), now)
+    run.caught = True
+    run.caught_reason = reason
+    events[0].data["caught"] = True
+    events[0].data["reason"] = reason
+    first = run.steps[0]
+    if first.status == STEP_WAITING:
+        events += release_step(run, first.step_id, now)
+    if action == CATCH_FINISH:
+        events += complete_step(run, first.step_id, now, BY_AUTO, reason)
+    run.caught_open = run.status == RUN_ACTIVE
+    run.caught_held = run.caught_open and action == CATCH_FINISH
+    run.caught_prev_due = catch_schedule(chore, now, tz)
+    return run, events
+
+
+def close_catch(run: Run) -> bool:
+    """The next step of a caught run is done: "Wasn't me" is over. Return True when the Blubs of
+    the caught step were held and are due now."""
+    if not run.caught_open:
+        return False
+    held = run.caught_held
+    run.caught_open = False
+    run.caught_held = False
+    return held
+
+
+def undo_catch(chore: Chore | None, run: Run) -> bool:
+    """"Wasn't me": the caller drops the run. The chore gets its next due time back.
+
+    Return False when the run cannot be taken back (any more).
+    """
+    if not run.caught_open:
+        return False
+    if chore is not None:
+        chore.next_due = run.caught_prev_due
+    return True
+
+
+def catch_question_expired(question: CatchQuestion, now: datetime) -> bool:
+    return now - parse_ts(question.asked_at) >= timedelta(hours=CATCH_QUESTION_HOURS)
 
 
 # --- away mode ---------------------------------------------------------------
@@ -3503,7 +3703,7 @@ def action_id(kind: str, run_id: str, step_id: str) -> str:
 
 def parse_action(action: str) -> tuple[str, str, str] | None:
     """Split a button id into (kind, run_id, step_id), or None if not ours."""
-    for kind in (ACTION_DONE, ACTION_SNOOZE, ACTION_ALL_STEPS, ACTION_ON_IT, ACTION_NOT_ON_IT):
+    for kind in (ACTION_DONE, ACTION_SNOOZE, ACTION_ALL_STEPS, ACTION_ON_IT, ACTION_NOT_ON_IT, ACTION_WASNT_ME, ACTION_CATCH):
         prefix = f"{kind}_"
         if action.startswith(prefix):
             parts = action[len(prefix) :].split("_")
@@ -3532,6 +3732,10 @@ PHONE_TEXTS: dict[str, str] = {
     "still_on": "Still on: {step}?",
     "quick_look_one": "Quick look first: {count} question about what needs doing.",
     "quick_look_other": "Quick look first: {count} questions about what needs doing.",
+    "caught": "Started by itself: {reason}.",
+    "wasnt_me": "Wasn't me",
+    "which_chore": "{reason}. Which chore is this?",
+    "open_boopli": "Open Boopli",
     "test_title": "Boopli test",
     "test_message": "This is a test of your Boopli notification.",
     "test_speech": "Dishwasher: empty it",
@@ -3636,6 +3840,44 @@ def check_in_payload(
 
 
 PANEL_PATH = "/boopli"  # where Boopli lives inside Home Assistant (the app opens it from a button)
+
+CATCH_PHONE_BUTTONS = 3  # Android shows at most three buttons on a notification
+
+
+def caught_payload(run_id: str, chore_name: str, reason: str, texts: dict[str, str] | None = None) -> dict[str, Any]:
+    """The calm message for a chore that was caught by itself, with "Wasn't me" to take it back."""
+    return {
+        "title": chore_name,
+        "message": phone_text(texts, "caught", reason=reason),
+        "data": {
+            "tag": notification_tag(run_id, CAUGHT_STEP),
+            "clickAction": PANEL_PATH,
+            "actions": [
+                {"action": action_id(ACTION_WASNT_ME, run_id, CAUGHT_STEP), "title": phone_text(texts, "wasnt_me")},
+            ],
+        },
+    }
+
+
+def catch_question_tag(question_id: str) -> str:
+    return notification_tag(question_id, CAUGHT_STEP)
+
+
+def catch_question_payload(question: CatchQuestion, texts: dict[str, str] | None = None) -> dict[str, Any]:
+    """"Which chore is this?": one button per chore. With more chores than fit, the last button opens Boopli."""
+    options = question.options
+    if len(options) > CATCH_PHONE_BUTTONS:
+        options = options[: CATCH_PHONE_BUTTONS - 1]
+    actions: list[dict[str, str]] = [
+        {"action": action_id(ACTION_CATCH, question.id, o.chore_id), "title": o.chore_name} for o in options
+    ]
+    if len(question.options) > CATCH_PHONE_BUTTONS:
+        actions.append({"action": "URI", "title": phone_text(texts, "open_boopli"), "uri": PANEL_PATH})
+    return {
+        "title": "Boopli",
+        "message": phone_text(texts, "which_chore", reason=question.reason),
+        "data": {"tag": catch_question_tag(question.id), "clickAction": PANEL_PATH, "actions": actions},
+    }
 
 
 def questions_payload(run_id: str, chore_name: str, count: int, texts: dict[str, str] | None = None) -> dict[str, Any]:

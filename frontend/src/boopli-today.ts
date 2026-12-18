@@ -1,5 +1,5 @@
 import { LitElement, html, css, nothing } from "lit";
-import { answerQuestions, awayEnd, completeStep, deleteChore, errorMessage, notOnIt, onIt, partPark, partTime, questSeen, releaseStep, snoozeStep, startChore, type ParkWhen } from "./api";
+import { answerCatch, answerQuestions, awayEnd, completeStep, deleteChore, errorMessage, notOnIt, onIt, partPark, partTime, questSeen, releaseStep, snoozeStep, startChore, wasntMe, type ParkWhen } from "./api";
 import "./boopli-questions";
 import { agentOn, anyAi } from "./claude";
 import { awayWhen } from "./boopli-away";
@@ -611,6 +611,48 @@ export class BoopliToday extends LitElement {
     );
   }
 
+  /** Chores that were caught by themselves and can still be taken back with "Wasn't me". */
+  private _renderCaught() {
+    const caught = (this.snapshot?.runs ?? []).filter((r) => r.caught && r.caught_open);
+    return caught.map(
+      (run) => html`<section class="card caught" role="status">
+        <span class="mark" aria-hidden="true">${icon("eye-check-outline")}</span>
+        <span class="seal" aria-hidden="true">${icon("eye-check")}</span>
+        <div class="caught-text">
+          <div class="strong">${t("today.chore_started_by_itself", { chore: run.chore_name })}</div>
+          <div class="muted small">${t("today.caught_because", { reason: run.caught_reason ?? "" })}</div>
+        </div>
+        <button ?disabled=${this._busy} @click=${() => this._partAction(() => wasntMe(this.hass!, run.id))}>
+          ${t("today.wasnt_me")}
+        </button>
+      </section>`
+    );
+  }
+
+  /** One thing fitted more than one chore: none started, so Boopli asks which one it is. */
+  private _renderCatchQuestions() {
+    return (this.snapshot?.catch_questions ?? []).map(
+      (q) => html`<section class="card ask catch-ask" role="group" aria-label=${t("today.which_chore_is_this")}>
+        <span class="mark" aria-hidden="true">${icon("help-circle-outline")}</span>
+        <div class="now-head">
+          <span class="seal" aria-hidden="true">${icon("help")}</span>
+          <div class="muted small">${q.reason}</div>
+        </div>
+        <h2>${t("today.which_chore_is_this")}</h2>
+        <div class="park-buttons">
+          ${q.options.map(
+            (o) => html`<button ?disabled=${this._busy} @click=${() => this._partAction(() => answerCatch(this.hass!, q.id, o.chore_id))}>
+              ${o.chore_name}
+            </button>`
+          )}
+          <button class="link" ?disabled=${this._busy} @click=${() => this._partAction(() => answerCatch(this.hass!, q.id, ""))}>
+            ${t("today.none_of_these")}
+          </button>
+        </div>
+      </section>`
+    );
+  }
+
   /** Parts that were set aside and are not running now. */
   private _parkedParts(): Chore[] {
     const running = new Set(this.snapshot?.runs.map((r) => r.chore_id) ?? []);
@@ -847,6 +889,8 @@ export class BoopliToday extends LitElement {
             </button>
           </section>`
         : nothing}
+      ${this._renderCatchQuestions()}
+      ${this._renderCaught()}
       ${this._renderQuestions()}
       ${model.now
         ? html`
@@ -1431,6 +1475,20 @@ export class BoopliToday extends LitElement {
       /* The questions of a chore that started with all its steps: a coral card, so it is noticed without shouting. */
       .card.ask {
         --hue: #ee8a6b;
+      }
+      /* A chore that was caught by itself: a calm line with "Wasn't me" at the end. */
+      .card.caught {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: var(--gap);
+      }
+      .caught-text {
+        flex: 1 1 200px;
+      }
+      .catch-ask {
+        margin-bottom: var(--gap);
       }
       .ask h2 {
         font-size: 28px;

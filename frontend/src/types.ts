@@ -70,6 +70,7 @@ export interface Chore {
   questions?: ChoreQuestion[]; // asked every time it starts
   keeps_going?: boolean; // runs as usual while away mode is on
   light_color?: number[] | null; // the lights' color for this chore; none: the lights' own
+  auto_catch?: boolean; // "Catch it by itself": a step's trigger starts the chore when it is not running
 }
 
 export interface StepRun {
@@ -106,6 +107,18 @@ export interface Run {
   /** Started by itself with all steps: the questions are still waiting for your answers. */
   questions_open?: boolean;
   asking_until?: string | null; // the first nudge waits for the answers until then
+  /** Caught by itself (Auto-Catch): a step's trigger started the chore. */
+  caught?: boolean;
+  caught_reason?: string; // what was seen
+  caught_open?: boolean; // "Wasn't me" can still take it back
+}
+
+/** One thing fitted more than one chore: none started, Boopli asks which one it is. */
+export interface CatchQuestion {
+  id: string;
+  reason: string;
+  asked_at: string;
+  options: { chore_id: string; chore_name: string; step_id: string; action: string }[];
 }
 
 export interface HistoryEntry {
@@ -409,6 +422,7 @@ export interface Snapshot {
   settings: Settings;
   chores: Chore[];
   runs: Run[];
+  catch_questions?: CatchQuestion[];
   history: HistoryEntry[];
 }
 
@@ -425,6 +439,7 @@ export interface ChoreDraft {
   notes?: string;
   questions?: ChoreQuestion[];
   keeps_going?: boolean;
+  auto_catch?: boolean;
   light_color?: number[] | null;
   steps: {
     id?: string;

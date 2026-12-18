@@ -71,6 +71,8 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_part_time)
     websocket_api.async_register_command(hass, ws_step_complete)
     websocket_api.async_register_command(hass, ws_step_release)
+    websocket_api.async_register_command(hass, ws_wasnt_me)
+    websocket_api.async_register_command(hass, ws_catch_answer)
     websocket_api.async_register_command(hass, ws_step_snooze)
     websocket_api.async_register_command(hass, ws_step_on_it)
     websocket_api.async_register_command(hass, ws_step_not_on_it)
@@ -436,6 +438,51 @@ def ws_step_release(
         _not_loaded(connection, msg)
         return
     manager.release_waiting_step(msg["run_id"], msg["step_id"])
+    connection.send_result(msg["id"])
+
+
+@_access(ACCESS_USE)
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "boopli/wasnt_me",
+        vol.Required("run_id"): str,
+    }
+)
+@callback
+def ws_wasnt_me(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """"Wasn't me": take back a chore that was caught by itself."""
+    manager = _manager(hass)
+    if manager is None:
+        _not_loaded(connection, msg)
+        return
+    try:
+        manager.wasnt_me(msg["run_id"])
+    except BoopliError as err:
+        _send_error(connection, msg, "invalid", err)
+        return
+    connection.send_result(msg["id"])
+
+
+@_access(ACCESS_USE)
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "boopli/catch_answer",
+        vol.Required("question_id"): str,
+        vol.Required("chore_id"): str,  # "" = none of these
+    }
+)
+@callback
+def ws_catch_answer(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """The answer to "which chore is this?" after one thing caught more than one chore."""
+    manager = _manager(hass)
+    if manager is None:
+        _not_loaded(connection, msg)
+        return
+    manager.answer_catch(msg["question_id"], msg["chore_id"])
     connection.send_result(msg["id"])
 
 

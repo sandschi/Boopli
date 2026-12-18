@@ -135,6 +135,9 @@ class BoopliManager:
         self._trigger_entities: frozenset[str] = frozenset()
         self._unsub_trigger_states: CALLBACK_TYPE | None = None
         self._unsub_tags: CALLBACK_TYPE | None = None
+        # Auto-Catch: chores that are not running, watched through the triggers of their steps
+        self._catch_watches: dict[tuple[str, str, str, int], engine.TriggerWatch] = {}
+        self.catch_questions: list[engine.CatchQuestion] = []  # "which chore is this?", not answered yet
         self._alarm_stuck: list[str] = []  # alarm devices that may still be on from before a restart
         self._unsub_alarm_retry: CALLBACK_TYPE | None = None
         # Ask Claude (the optional routine): secret storage, fire counter, waiting requests
@@ -168,6 +171,7 @@ class BoopliManager:
         self.history = [
             engine.HistoryEntry.from_dict(h) for h in data.get("history", [])
         ]
+        self.catch_questions = [engine.CatchQuestion.from_dict(q) for q in data.get("catch_questions", [])]
         self.settings = engine.Settings.from_dict(data.get("settings"))
         engine.drop_removed_devices_from_ladders(self.settings)  # leftovers of devices removed earlier
         self.setup = (
@@ -242,6 +246,7 @@ class BoopliManager:
         return {
             "chores": [engine.to_dict(c) for c in self.chores.values()],
             "runs": [engine.to_dict(r) for r in self.runs.values()],
+            "catch_questions": [engine.to_dict(q) for q in self.catch_questions],
             "history": [engine.to_dict(h) for h in self.history],
             "settings": engine.to_dict(self.settings),
             "progress": engine.to_dict(self.progress),
@@ -386,6 +391,7 @@ class BoopliManager:
             "settings": engine.to_dict(self.settings),
             "chores": [engine.to_dict(c) for c in self.chores.values()],
             "runs": [engine.to_dict(r) for r in self.runs.values()],
+            "catch_questions": [engine.to_dict(q) for q in self.catch_questions],
             "history": [
                 engine.to_dict(h) for h in self.history[-HISTORY_IN_SNAPSHOT:]
             ],
@@ -586,6 +592,10 @@ class BoopliManager:
         for run in list(self.runs.values()):
             events += engine.wake_steps(run, now)
 
+        # A chore caught by itself counts as its planned run, so catching goes before chores come due.
+        events += self._auto_catch(now, wakeups)
+        self._expire_catch_questions(now, wakeups)
+
         for chore in list(self.chores.values()):
             if away and not chore.keeps_going:
                 continue  # resting: nothing starts, nothing is skipped; coming back sorts it out
@@ -670,6 +680,12 @@ class BoopliManager:
             return []  # nothing changed (already done, or not the active step)
         if was_nudged:
             self.hass.async_create_task(self.nudger.async_clear_step(run.id, step_id))
+        if run.caught_open:
+            # The next step of a caught run is done: "Wasn't me" is over, and the Blubs of the
+            # caught step, held until now, come now.
+            self.hass.async_create_task(self.nudger.async_clear_step(run.id, engine.CAUGHT_STEP))
+            if engine.close_catch(run):
+                events += self._award(run, run.steps[0], now, chore_done=False)
         events += self._award(run, step, now)
         if run.status == engine.RUN_DONE:
             del self.runs[run.id]
@@ -770,9 +786,16 @@ class BoopliManager:
             self._shop_change()
 
     def _award(
-        self, run: engine.Run, step: engine.StepRun | None, now: datetime
+        self,
+        run: engine.Run,
+        step: engine.StepRun | None,
+        now: datetime,
+        chore_done: bool | None = None,
     ) -> list[engine.Event]:
-        """Give Blubs for a step that was just finished (by hand or by itself)."""
+        """Give Blubs for a step that was just finished (by hand or by itself).
+
+        `chore_done` says whether this step finished the chore (default: whether the run is over).
+        """
         # A chore that keeps going while away: the days away are not a gap in the streak.
         engine.shift_streak(self.progress, self.away.began_at, now, self.tz)
         award = engine.award_step(
@@ -782,7 +805,7 @@ class BoopliManager:
             now,
             self.tz,
             step.active_at if step else None,
-            run.status == engine.RUN_DONE,
+            run.status == engine.RUN_DONE if chore_done is None else chore_done,
             step.size if step else engine.SIZE_SMALL,
         )
         reached = self._reach_achievements(now)
@@ -873,9 +896,11 @@ class BoopliManager:
 
     def _watch_triggers(self) -> None:
         """Listen to the entities of the steps that are waiting to finish by themselves."""
+        watched = [triggers for _run, _step, triggers, _offset, _action in self._watched()]
+        watched += [triggers for _chore, _step, triggers, _action in self._catchable(dt_util.utcnow())]
         wanted = frozenset(
             t.entity_id
-            for _run, _step, triggers, _offset, _action in self._watched()
+            for triggers in watched
             for t in triggers
             if t.kind in (engine.TRIGGER_STATE, engine.TRIGGER_BUTTON) and t.entity_id
         )
@@ -925,6 +950,35 @@ class BoopliManager:
                     is_now = engine.state_matches(trigger, new.state if new else None)
                     if watch is None or was != is_now:
                         need_tick = True
+        hits: list[engine.CatchHit] = []
+        for chore, step, triggers, action in self._catchable(now):
+            for index, trigger in enumerate(triggers):
+                if trigger.entity_id != entity_id:
+                    continue
+                if trigger.kind == engine.TRIGGER_BUTTON:
+                    if engine.button_pressed(
+                        trigger,
+                        old.state if old else None,
+                        new.state if new else None,
+                        new.attributes.get("event_type") if new else None,
+                    ):
+                        hits.append(
+                            engine.CatchHit(
+                                chore.id,
+                                step.id,
+                                action,
+                                engine.trigger_key(trigger),
+                                engine.trigger_reason(trigger, self._friendly(entity_id)),
+                            )
+                        )
+                        break
+                elif trigger.kind == engine.TRIGGER_STATE:
+                    watch = self._catch_watches.get((chore.id, step.id, action, index))
+                    was = watch is not None and (watch.since is not None or watch.blocked)
+                    is_now = engine.state_matches(trigger, new.state if new else None)
+                    if watch is None or was != is_now:
+                        need_tick = True
+        events += self._apply_catches(hits, now)
         if events:
             self._announce(events)
         if events or need_tick:
@@ -948,9 +1002,165 @@ class BoopliManager:
                         engine.trigger_reason(trigger, self._tag_name(tag_id)),
                     )
                     break
+        hits = [
+            engine.CatchHit(
+                chore.id,
+                step.id,
+                action,
+                engine.trigger_key(trigger),
+                engine.trigger_reason(trigger, self._tag_name(tag_id)),
+            )
+            for chore, step, triggers, action in self._catchable(now)
+            for trigger in triggers
+            if engine.tag_matches(trigger, tag_id)
+        ]
+        events += self._apply_catches(hits, now)
         if events:
             self._announce(events)
             self._tick()
+
+    # --- Auto-Catch: a chore starts by itself when one of its steps is seen -----------
+
+    def _catchable(self, now: datetime) -> list[tuple[engine.Chore, engine.Step, list[engine.Trigger], str]]:
+        """The triggers that can catch a chore right now: (chore, step, triggers, action).
+
+        Only chores with "Catch it by itself" that are not running. While away, only the chores
+        that keep going.
+        """
+        away = engine.away_in_effect(self.away, now)
+        running = {run.chore_id for run in self.runs.values()}
+        return [
+            (chore, step, triggers, action)
+            for chore in self.chores.values()
+            if chore.id not in running and not (away and not chore.keeps_going)
+            for step, triggers, action in engine.catch_watches(chore)
+        ]
+
+    def _auto_catch(self, now: datetime, wakeups: list[datetime]) -> list[engine.Event]:
+        """Look at the state triggers of the chores that can be caught; start or ask about what fired."""
+        catchable = self._catchable(now)
+        alive: set[tuple[str, str, str, int]] = set()
+        hits: list[engine.CatchHit] = []
+        for chore, step, triggers, action in catchable:
+            found: engine.CatchHit | None = None
+            for index, trigger in enumerate(triggers):
+                if trigger.kind != engine.TRIGGER_STATE:
+                    continue
+                key = (chore.id, step.id, action, index)
+                alive.add(key)
+                state = self.hass.states.get(trigger.entity_id)
+                watch = self._catch_watches.setdefault(key, engine.TriggerWatch())
+                met = engine.advance_watch(
+                    engine.catch_trigger(trigger),
+                    watch,
+                    engine.state_matches(trigger, state.state if state else None),
+                    now,
+                    state.last_changed if state else None,
+                )
+                if met and found is None:
+                    watch.blocked = True  # used up: it has to turn false and true again to catch once more
+                    found = engine.CatchHit(
+                        chore.id,
+                        step.id,
+                        action,
+                        engine.trigger_key(trigger),
+                        engine.trigger_reason(
+                            trigger, self._friendly(trigger.entity_id), state.state if state else None
+                        ),
+                    )
+                due = engine.watch_due(trigger, watch)
+                if due is not None:
+                    wakeups.append(due)
+            if found is not None:
+                hits.append(found)
+        # A chore that runs (or is no longer caught) forgets what it saw: when it can be caught
+        # again, a state that is already true has to change first.
+        for key in [k for k in self._catch_watches if k not in alive]:
+            del self._catch_watches[key]
+        return self._apply_catches(hits, now)
+
+    def _apply_catches(self, hits: list[engine.CatchHit], now: datetime) -> list[engine.Event]:
+        """Start the chores that were caught; when one thing caught several, ask which one it is."""
+        if not hits:
+            return []
+        start, ask = engine.sort_catches(hits)
+        events: list[engine.Event] = []
+        for hit in start:
+            events += self._start_caught(hit.chore_id, hit.step_id, hit.action, hit.reason, now)
+        for group in ask:
+            question = engine.CatchQuestion(
+                id=engine.new_id(),
+                reason=group[0].reason,
+                asked_at=engine.fmt_ts(now),
+                options=[
+                    engine.CatchOption(h.chore_id, self.chores[h.chore_id].name, h.step_id, h.action)
+                    for h in group
+                    if h.chore_id in self.chores
+                ],
+            )
+            self.catch_questions.append(question)
+            self.hass.async_create_task(self.nudger.async_send_catch_question(question))
+        return events
+
+    def _start_caught(
+        self, chore_id: str, step_id: str, action: str, reason: str, now: datetime
+    ) -> list[engine.Event]:
+        """Start one chore that was caught at one of its steps, and tell the phones."""
+        chore = self.chores.get(chore_id)
+        if chore is None or self._active_run_for(chore.id) is not None:
+            return []
+        try:
+            run, events = engine.start_caught_run(chore, step_id, action, now, reason, self.tz)
+        except ValueError:
+            return []  # the step was removed from the chore meanwhile
+        self.runs[run.id] = run
+        if run.status == engine.RUN_DONE:
+            # It was the last step: over at once, nothing to take back, the Blubs come now.
+            events += self._award(run, run.steps[0], now)
+            del self.runs[run.id]
+            if engine.on_run_finished(chore, now, self.tz):
+                del self.chores[chore.id]
+        else:
+            self.hass.async_create_task(self.nudger.async_send_caught(run))
+        return events
+
+    def _expire_catch_questions(self, now: datetime, wakeups: list[datetime]) -> None:
+        """An unanswered "which chore is this?" goes away after a while."""
+        for question in list(self.catch_questions):
+            if engine.catch_question_expired(question, now):
+                self._drop_catch_question(question)
+            else:
+                wakeups.append(engine.parse_ts(question.asked_at) + timedelta(hours=engine.CATCH_QUESTION_HOURS))
+
+    def _drop_catch_question(self, question: engine.CatchQuestion) -> None:
+        if question in self.catch_questions:
+            self.catch_questions.remove(question)
+        self.hass.async_create_task(self.nudger.async_clear_catch_question(question.id))
+
+    def wasnt_me(self, run_id: str) -> None:
+        """"Wasn't me": a chore that was caught by itself is taken back, its planned time comes back."""
+        run = self.runs.get(run_id)
+        if run is None:
+            return  # already over: harmless
+        if not engine.undo_catch(self.chores.get(run.chore_id), run):
+            raise BoopliError("This task can no longer be taken back.")
+        self._clear_notifications_for(run)  # also the message with "Wasn't me"
+        del self.runs[run.id]
+        # It was not this chore: the caught step leaves "Done today" too.
+        self.history = [h for h in self.history if h.run_id != run.id]
+        self._tick()
+
+    def answer_catch(self, question_id: str, chore_id: str) -> None:
+        """The answer to "which chore is this?": start that chore ("" starts none)."""
+        question = next((q for q in self.catch_questions if q.id == question_id), None)
+        if question is None:
+            return  # answered already, or gone: harmless
+        self._drop_catch_question(question)
+        option = next((o for o in question.options if o.chore_id == chore_id), None)
+        if option is not None:
+            now = dt_util.utcnow()
+            self._announce(self._start_caught(option.chore_id, option.step_id, option.action, question.reason, now))
+        self._tick()
 
     def style_for(self, run: engine.Run) -> str:
         """The nudge style of the chore a run belongs to (the default when the chore is gone)."""
@@ -1156,6 +1366,8 @@ class BoopliManager:
             self.hass.async_create_task(
                 self.nudger.async_clear_step(run.id, engine.QUESTIONS_STEP)
             )
+        if run.caught_open:
+            self.hass.async_create_task(self.nudger.async_clear_step(run.id, engine.CAUGHT_STEP))
         for step in run.steps:
             if step.nudge_count > 0:
                 self.hass.async_create_task(
