@@ -253,8 +253,23 @@ def test_which_chore_has_one_button_per_chore():
     payload = engine.catch_question_payload(question)
     assert payload["message"] == "Washer above 10. Which chore is this?"
     actions = payload["data"]["actions"]
-    assert [a["title"] for a in actions] == ["Laundry", "Wash towels"]
+    assert [a["title"] for a in actions] == ["Laundry", "Wash towels", "None of these"]
     assert engine.parse_action(actions[1]["action"]) == (engine.ACTION_CATCH, "q9", "towels")
+    assert engine.parse_action(actions[2]["action"]) == (engine.ACTION_CATCH, "q9", engine.CATCH_NONE)
+
+
+def test_three_chores_fill_the_buttons_without_none_of_these():
+    question = engine.CatchQuestion(
+        id="q9", reason="r", asked_at=engine.fmt_ts(T0),
+        options=[engine.CatchOption(f"c{i}", f"Chore {i}", "s", engine.CATCH_FINISH) for i in range(3)],
+    )
+    actions = engine.catch_question_payload(question)["data"]["actions"]
+    assert [a["title"] for a in actions] == ["Chore 0", "Chore 1", "Chore 2"]
+
+
+def test_a_chore_id_with_underscores_survives_the_phone_button():
+    action = engine.action_id(engine.ACTION_CATCH, "q9", "wash_the_towels")
+    assert engine.parse_action(action) == (engine.ACTION_CATCH, "q9", "wash_the_towels")
 
 
 def test_more_chores_than_buttons_leaves_room_to_open_boopli():

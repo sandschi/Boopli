@@ -287,10 +287,19 @@ class BoopliNudger:
             await self._notify(phone.service, payload)
 
     async def async_send_catch_question(self, question: engine.CatchQuestion) -> None:
-        """One thing fits more than one chore: ask which one it is."""
+        """One thing fits more than one chore: ask which one it is, on the phones of those chores
+        (each with its own nudge style and its own "home only" or "anywhere")."""
         payload = engine.catch_question_payload(question, self._texts())
-        for phone in self._phones_for_message(None, engine.WHERE_HOME):
-            await self._notify(phone.service, payload)
+        services: list[str] = []
+        for option in question.options:
+            chore = self.manager.chores.get(option.chore_id)
+            if chore is None:
+                continue
+            for phone in self._phones_for_message(chore, chore.where):
+                if phone.service not in services:
+                    services.append(phone.service)
+        for service in services:
+            await self._notify(service, payload)
 
     async def async_clear_catch_question(self, question_id: str) -> None:
         tag = engine.catch_question_tag(question_id)

@@ -81,3 +81,117 @@ def test_a_press_with_the_chore_not_running_catches_it(monkeypatch):
     # one step: caught and over at once, its Blubs come right away
     assert manager.runs == {}
     assert manager.progress.stats.get(engine.STAT_CHORE_DONE) == 1
+
+
+# --- found by the CodeRabbit review on PR 64 ---------------------------------------------
+
+SENSOR = "sensor.dishwasher_power"
+
+
+class States:
+    """A tiny stand-in for hass.states: set a value, read it back."""
+
+    def __init__(self):
+        self.values: dict[str, str] = {}
+
+    def get(self, entity_id):
+        value = self.values.get(entity_id)
+        return None if value is None else SimpleNamespace(state=value, last_changed=None, attributes={})
+
+
+def dishwasher() -> engine.Chore:
+    """Start it (power above 10, may start the chore), then empty it (finishes when the door opens)."""
+    return engine.Chore(
+        id="dish",
+        name="Dishwasher",
+        steps=[
+            engine.Step("start", "Start the dishwasher", starts_chore=True,
+                        triggers=[engine.Trigger(kind=engine.TRIGGER_STATE, entity_id=SENSOR, above=10)]),
+            engine.Step("empty", "Empty it",
+                        triggers=[engine.Trigger(kind=engine.TRIGGER_STATE, entity_id="binary_sensor.door", state="on")]),
+        ],
+    )
+
+
+def state_manager(monkeypatch):
+    manager, _ticks = make_manager(monkeypatch)
+    manager.hass.states = States()
+    return manager
+
+
+def look(manager) -> None:
+    """One pass of what a tick does for catching, then the first look after runs ended."""
+    now = dt_util.utcnow()
+    manager._announce(manager._auto_catch(now, []))
+    manager._prime_catch_watches(now)
+
+
+def test_after_a_run_ends_by_itself_the_next_real_start_is_caught(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher()}
+    manager.hass.states.values = {SENSOR: "2", "binary_sensor.door": "off"}
+    run, _ = engine.start_run(manager.chores["dish"], dt_util.utcnow())
+    manager.runs = {run.id: run}
+    look(manager)  # running: nothing is watched for catching
+    assert manager._catch_watches == {}
+    # the run ends because something finished it by itself; the tick then takes a first look
+    del manager.runs[run.id]
+    manager._prime_catch_watches(dt_util.utcnow())
+    manager.hass.states.values[SENSOR] = "1200"  # the next day: the dishwasher starts
+    look(manager)
+    (caught,) = manager.runs.values()
+    assert caught.caught and caught.steps[0].status == engine.STEP_DONE
+
+
+def test_changing_a_condition_does_not_catch_without_a_change_outside(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher()}
+    manager.hass.states.values = {SENSOR: "8"}
+    look(manager)  # 8 is not above 10
+    manager.chores["dish"].steps[0].triggers[0].above = 5  # now 8 counts, but nothing happened
+    look(manager)
+    assert manager.runs == {}
+
+
+def test_wasnt_me_keeps_a_schedule_that_was_changed_meanwhile(monkeypatch):
+    manager = state_manager(monkeypatch)
+    chore = manager.save_chore({**engine.to_dict(dishwasher()), "repeat": {"type": "schedule", "days": {str(d): ["23:59"] for d in range(7)}}})
+    run, _ = engine.start_caught_run(chore, "start", engine.CATCH_FINISH, dt_util.utcnow(), "x", manager.tz)
+    manager.runs = {run.id: run}
+    manager.save_chore({**engine.to_dict(chore), "repeat": {"type": "none"}})  # on demand from now on
+    manager.wasnt_me(run.id)
+    assert manager.chores["dish"].next_due is None
+    fired = [c.args[0] for c in manager.hass.bus.async_fire.call_args_list]
+    assert "boopli_catch_undone" in fired
+
+
+def test_an_old_question_does_not_start_a_step_that_may_no_longer_start_it(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher()}
+    manager.catch_questions = [
+        engine.CatchQuestion("q1", "r", engine.fmt_ts(dt_util.utcnow()),
+                             [engine.CatchOption("dish", "Dishwasher", "start", engine.CATCH_FINISH)])
+    ]
+    manager.chores["dish"].steps[0].starts_chore = False  # switched off since
+    manager.answer_catch("q1", "dish")
+    assert manager.runs == {} and manager.catch_questions == []
+
+
+def test_setting_a_part_aside_confirms_the_catch(monkeypatch):
+    manager = state_manager(monkeypatch)
+    chore = engine.Chore(
+        id="room", name="Living room",
+        steps=[
+            engine.Step("a", "Start the robot", starts_chore=True, group="Floor",
+                        triggers=[engine.Trigger(kind=engine.TRIGGER_STATE, entity_id=SENSOR, above=10)]),
+            engine.Step("b", "Empty the bin", group="Floor"),
+            engine.Step("c", "Dust the desk", group="Desk"),
+        ],
+    )
+    manager.chores = {"room": chore}
+    run, _ = engine.start_caught_run(chore, "a", engine.CATCH_FINISH, dt_util.utcnow(), "x", manager.tz)
+    manager.runs = {run.id: run}
+    blubs = manager.progress.blubs
+    manager.park_part(run.id, "Desk", "any")
+    assert not run.caught_open
+    assert manager.progress.blubs > blubs  # the held Blubs came

@@ -29,6 +29,7 @@ These fire on the Home Assistant event bus, so an automation can trigger on them
 | Event | When |
 |---|---|
 | `boopli_chore_started` | A chore started. A chore that started by itself (Auto-Catch) also carries `caught: true` and `reason`. |
+| `boopli_catch_undone` | A chore that started by itself was taken back with **Wasn't me**. |
 | `boopli_questions_answered` | You answered the questions of a chore before it started. |
 | `boopli_step_active` | A step became your turn. |
 | `boopli_step_on_it` | You selected **On it** on a step. |

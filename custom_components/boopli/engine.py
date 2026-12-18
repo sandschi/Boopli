@@ -120,6 +120,7 @@ AWAY_MAX_DAYS = 400
 AWAY_STAGGER_MINUTES = 2  # back from away: the frozen chores nudge one after the other, not all at once
 EVENT_QUESTIONS_ANSWERED = "questions_answered"
 EVENT_CHORE_STARTED = "chore_started"
+EVENT_CATCH_UNDONE = "catch_undone"  # a chore that started by itself was taken back with "Wasn't me"
 EVENT_STEP_ACTIVE = "step_active"
 EVENT_STEP_ON_IT = "step_on_it"
 EVENT_STEP_DONE = "step_done"
@@ -254,6 +255,7 @@ CAUGHT_STEP = "c"  # stands in for a step id in the notification of a chore that
 CATCH_FINISH = "finish"  # caught by a "finishes by itself" trigger: the chore starts with that step done
 CATCH_RELEASE = "release"  # caught by a "wait until" trigger: the chore starts with that step's turn
 CATCH_QUESTION_HOURS = 2  # an unanswered "which chore is this?" goes away after this long
+CATCH_NONE = "none"  # the answer "None of these" on the phone (carried where a chore id would be)
 
 
 def new_id() -> str:
@@ -3712,7 +3714,8 @@ def parse_action(action: str) -> tuple[str, str, str] | None:
     for kind in (ACTION_DONE, ACTION_SNOOZE, ACTION_ALL_STEPS, ACTION_ON_IT, ACTION_NOT_ON_IT, ACTION_WASNT_ME, ACTION_CATCH):
         prefix = f"{kind}_"
         if action.startswith(prefix):
-            parts = action[len(prefix) :].split("_")
+            # A catch answer carries a question id (no underscores) and a chore id (may have some).
+            parts = action[len(prefix) :].split("_", 1 if kind == ACTION_CATCH else -1)
             if len(parts) == 2 and all(parts):
                 return kind, parts[0], parts[1]
     return None
@@ -3742,6 +3745,7 @@ PHONE_TEXTS: dict[str, str] = {
     "wasnt_me": "Wasn't me",
     "which_chore": "{reason}. Which chore is this?",
     "open_boopli": "Open Boopli",
+    "none_of_these": "None of these",
     "test_title": "Boopli test",
     "test_message": "This is a test of your Boopli notification.",
     "test_speech": "Dishwasher: empty it",
@@ -3870,7 +3874,8 @@ def catch_question_tag(question_id: str) -> str:
 
 
 def catch_question_payload(question: CatchQuestion, texts: dict[str, str] | None = None) -> dict[str, Any]:
-    """"Which chore is this?": one button per chore. With more chores than fit, the last button opens Boopli."""
+    """"Which chore is this?": one button per chore, and "None of these" when it fits. With more chores
+    than fit, the last button opens Boopli (Today has every choice)."""
     options = question.options
     if len(options) > CATCH_PHONE_BUTTONS:
         options = options[: CATCH_PHONE_BUTTONS - 1]
@@ -3879,6 +3884,10 @@ def catch_question_payload(question: CatchQuestion, texts: dict[str, str] | None
     ]
     if len(question.options) > CATCH_PHONE_BUTTONS:
         actions.append({"action": "URI", "title": phone_text(texts, "open_boopli"), "uri": PANEL_PATH})
+    elif len(actions) < CATCH_PHONE_BUTTONS:
+        actions.append(
+            {"action": action_id(ACTION_CATCH, question.id, CATCH_NONE), "title": phone_text(texts, "none_of_these")}
+        )
     return {
         "title": "Boopli",
         "message": phone_text(texts, "which_chore", reason=question.reason),
