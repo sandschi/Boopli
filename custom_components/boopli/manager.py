@@ -1204,9 +1204,13 @@ class BoopliManager:
         # It was not this chore: the caught step leaves "Done today" too.
         removed = [h for h in self.history if h.run_id == run.id]
         self.history = [h for h in self.history if h.run_id != run.id]
-        await self._store.async_save(self._data_to_save())
-        if self._store.write_error is not None:
-            _LOGGER.error("Could not save \"Wasn't me\", the task stays: %s", self._store.write_error)
+        try:
+            await self._store.async_save(self._data_to_save())
+            failed = self._store.write_error
+        except Exception as err:  # e.g. the storage folder could not be made: the store lets that through
+            failed = err
+        if failed is not None:
+            _LOGGER.error("Could not save \"Wasn't me\", the task stays: %s", failed)
             if run.id not in self.runs and self._active_run_for(run.chore_id) is None:
                 self.runs[run.id] = run
                 self.history = sorted(self.history + removed, key=lambda h: h.ts)
@@ -1600,6 +1604,8 @@ class BoopliManager:
             question.options = [o for o in question.options if o.chore_id != chore_id]
             if not question.options:
                 self._drop_catch_question(question)
+            else:  # the phone still has a button for it: Today asks with the right ones
+                self.hass.async_create_task(self.nudger.async_clear_catch_question(question.id))
 
     def start_chore(self, ref: str, answers: dict[str, bool] | None = None) -> engine.Run:
         """Start a chore now (for on-demand chores). Idempotent while running.

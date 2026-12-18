@@ -166,12 +166,14 @@ def test_wasnt_me_keeps_a_schedule_that_was_changed_meanwhile(monkeypatch):
     assert order == ["saved", "boopli_catch_undone"]
 
 
-def run_wasnt_me(manager, run_id: str, fails: bool = False) -> list[str]:
+def run_wasnt_me(manager, run_id: str, fails: bool | str = False) -> list[str]:
     """Tap "Wasn't me" with a disk that works (or not). Return what happened, in order."""
     order: list[str] = []
 
     async def save(_data):
         order.append("saved")
+        if fails == "folder":
+            raise PermissionError("no storage folder")
         manager._store.write_error = OSError("disk full") if fails else None
 
     manager._store = MagicMock()
@@ -298,3 +300,32 @@ def test_skipping_a_round_takes_the_chore_out_of_an_open_question(monkeypatch):
     assert [o.chore_id for o in manager.catch_questions[0].options] == ["wash"]
     manager.answer_catch("q1", "dish")
     assert manager.runs == {}
+
+
+def test_wasnt_me_takes_nothing_back_when_the_storage_folder_fails(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher()}
+    run, _ = engine.start_caught_run(manager.chores["dish"], "start", engine.CATCH_FINISH, dt_util.utcnow(), "x", manager.tz)
+    manager.runs = {run.id: run}
+    assert run_wasnt_me(manager, run.id, fails="folder") == ["saved", "error"]
+    assert list(manager.runs) == [run.id]
+
+
+def test_skipping_a_round_clears_the_question_on_the_phone(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"dish": dishwasher(), "wash": dishwasher()}
+    manager.chores["wash"].id = "wash"
+    manager.catch_questions = [
+        engine.CatchQuestion("q1", "r", engine.fmt_ts(dt_util.utcnow()), [
+            engine.CatchOption("dish", "Dishwasher", "start", engine.CATCH_FINISH),
+            engine.CatchOption("wash", "Washer", "start", engine.CATCH_FINISH),
+        ])
+    ]
+    cleared = []
+    manager.nudger = MagicMock()
+    manager.nudger.async_clear_catch_question = lambda qid: cleared.append(qid) or asyncio.sleep(0)
+    manager.hass.async_create_task = lambda coro: coro.close()
+    monkeypatch.setattr(engine, "skip_round", lambda *_a: None)
+    manager.skip_round("dish")
+    assert cleared == ["q1"]
+    assert len(manager.catch_questions) == 1  # still on Today
