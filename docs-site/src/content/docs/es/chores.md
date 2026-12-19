@@ -37,7 +37,7 @@ En el editor de tareas, cada paso tiene una sección opcional **Se completa auto
 
 - **Cambia una entidad**. Elige cualquier entidad y un estado (`on`, `open`, `home`…). Si la entidad tiene un valor numérico, elige un límite e indica si el valor debe quedar por encima o por debajo. También puedes indicar cuántos minutos debe mantenerse así. Por ejemplo, que un sensor detecte que se abre una puerta o que la humedad de la tierra supere 40.
 - **Se escanea una etiqueta NFC**. Elige una etiqueta de la lista de Home Assistant o selecciona **Escanear ahora** y acerca el teléfono a la etiqueta.
-- **Se pulsa un botón**. Elige cualquier entidad `event`, `input_button` o `button`. Si quieres, limita la condición a un tipo de pulsación (simple o doble).
+- **Se pulsa un botón**. Elige cualquier entidad `event`, `input_button` o `button`. Si quieres, limita la condición a un tipo de pulsación (simple o doble). En **Al pulsarlo** eliges si el botón **marca el paso como hecho** o **pospone el paso**. Un botón que pospone nunca inicia la tarea automáticamente. Para un botón que sirva para todas las tareas, consulta [Botones para todas las tareas](/Boopli/es/setup/#botones-para-todas-las-tareas).
 
 Por defecto, el activador debe ocurrir **después de que empiece el paso**. Así, una puerta que ya estaba abierta no completa «Abrirla para que se seque». Debajo de la condición, selecciona **Contar la condición si ya se cumple al empezar el paso**. Así cuentan, por ejemplo, las ventanas que ya están cerradas. Si no has indicado cuánto tiempo debe mantenerse la condición, el paso se completa al instante y sin recordatorio.
 

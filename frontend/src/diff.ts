@@ -1,6 +1,7 @@
 import { friendlyName, ladderName, lightKind, phoneName, PHONE_LEVEL_LABEL, styleLabel } from "./helpers";
 import { weekdayNames } from "./time";
-import type { Hass, Settings, SoundCfg, SpeakerCfg } from "./types";
+import { describeButton } from "./boopli-buttons";
+import type { ButtonCfg, Hass, Settings, SoundCfg, SpeakerCfg } from "./types";
 import { t } from "./i18n";
 
 /** Compare two arrays of items by a key. */
@@ -151,6 +152,15 @@ export function diffSettings(before: Settings, after: Settings, hass?: Hass): st
     if (b.seconds !== a.seconds) out.push(t("diff.on_for_s", { name: name(a.entity_id), before: b.seconds, after: a.seconds }));
     if (b.start_at !== a.start_at)
       out.push(t("diff.starts_at_nudge_4", { name: name(a.entity_id), before: b.start_at, after: a.start_at }));
+  });
+
+  // General buttons: one line for each button and press that was added, removed or now does something else.
+  const buttonKey = (b: ButtonCfg) => `${b.entity_id}|${b.press}`;
+  const buttons = byKey(before.buttons ?? [], after.buttons ?? [], buttonKey);
+  buttons.added.forEach((b) => out.push(t("diff.button_added", { button: describeButton(hass, b) })));
+  buttons.removed.forEach((b) => out.push(t("diff.button_removed", { button: describeButton(hass, b) })));
+  buttons.kept.forEach(({ before: b, after: a }) => {
+    if (b.does !== a.does) out.push(t("diff.button_changed", { button: describeButton(hass, a) }));
   });
 
   if (before.ai.enabled !== after.ai.enabled) out.push(t("diff.ai_help_state", { before: before.ai.enabled ? t("common.state_on") : t("common.state_off"), after: after.ai.enabled ? t("common.state_on") : t("common.state_off") }));

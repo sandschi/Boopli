@@ -29,9 +29,15 @@ En Configuración y en el editor de tareas, aparece una barra en la parte inferi
 
 ## Toda la configuración en una sola página
 
-Las tarjetas se organizan en tres grupos. En **Dispositivos** están **Teléfono**, **Luces para recordatorios**, **Altavoces** y **Dispositivos de alarma**. En **Tiempos** están **Horas de silencio**, **Posponer y tiempos**, **Cadenas de recordatorios** y **Dónde estás**. En **Extras** están **Tu mascota y el color de acento**, **Wallboard**, **Ayuda con IA**, **Copia de seguridad** e **Idioma**. La mayoría de las tarjetas tienen dos botones, **Paso a paso** (una guía) y **Opciones avanzadas** (una ventana con los ajustes de esa tarjeta). En la tarjeta **Wallboard**, **Editar en el Wallboard** abre el Wallboard en modo de edición. En Opciones avanzadas puedes elegir **Guardar y cerrar**, **Descartar y cerrar** (descarta lo que cambiaste en esa ventana) o **Dejar para más tarde** (cierra la ventana y conserva los cambios como borrador sin guardar).
+Las tarjetas se organizan en tres grupos. En **Dispositivos** están **Teléfono**, **Luces para recordatorios**, **Altavoces**, **Dispositivos de alarma** y **Botones**. En **Tiempos** están **Horas de silencio**, **Posponer y tiempos**, **Cadenas de recordatorios** y **Dónde estás**. En **Extras** están **Tu mascota y el color de acento**, **Wallboard**, **Ayuda con IA**, **Copia de seguridad** e **Idioma**. La mayoría de las tarjetas tienen dos botones, **Paso a paso** (una guía) y **Opciones avanzadas** (una ventana con los ajustes de esa tarjeta). En la tarjeta **Wallboard**, **Editar en el Wallboard** abre el Wallboard en modo de edición. En Opciones avanzadas puedes elegir **Guardar y cerrar**, **Descartar y cerrar** (descarta lo que cambiaste en esa ventana) o **Dejar para más tarde** (cierra la ventana y conserva los cambios como borrador sin guardar).
 
 
+
+## Botones para todas las tareas
+
+En la tarjeta **Botones** configuras botones que sirven para todas las tareas, por ejemplo un botón Zigbee junto a la puerta. Elige el botón (una entidad `event`, `input_button` o `button`), si quieres un solo tipo de pulsación, y qué hace al pulsarlo: **marca el paso como hecho** o **pospone el paso**. Un mismo botón puede hacer las dos cosas, por ejemplo una pulsación simple para hecho y una doble para posponer.
+
+Siempre se refiere al paso del que Boopli te está enviando un recordatorio ahora. Si hay varios, el más reciente. Si aún no hay recordatorio, el paso más reciente que toca hacer. Si no toca nada, pulsarlo no hace nada. Si un paso tiene el mismo botón en su propio **Se completa automáticamente cuando…**, manda el ajuste del paso.
 
 ## Volver a empezar
 

@@ -29,9 +29,15 @@ Sobald du in den Einstellungen oder beim Bearbeiten einer Aufgabe etwas änderst
 
 ## Eine ruhige Seite für deine Einstellungen
 
-Die Karten sind in drei Gruppen aufgeteilt. Unter **Geräte** findest du **Handy**, **Lampen für Stupse**, **Lautsprecher** und **Alarmgeräte**. Unter **Zeiten** stehen **Ruhezeiten**, **Verschieben und Zeiten**, **Stups-Ketten** und **Wo du bist**. Unter **Extras** findest du **Dein Haustier und die Akzentfarbe**, **Wallboard**, **KI-Hilfe**, **Backup** und **Sprache**. Die meisten Karten haben zwei Schaltflächen. **Schritt für Schritt** öffnet den Assistenten und **Erweitert** öffnet das Fenster für die Karte. Auf der Karte **Wallboard** öffnet **Wallboard bearbeiten** das Wallboard direkt zum Bearbeiten. Im Fenster „Erweitert“ gibt es **Speichern und schließen**, **Verwerfen und schließen** (verwirft die Änderungen aus diesem Fenster) und **Für später behalten** (schließt das Fenster und behält deine Änderungen als ungespeicherten Entwurf).
+Die Karten sind in drei Gruppen aufgeteilt. Unter **Geräte** findest du **Handy**, **Lampen für Stupse**, **Lautsprecher**, **Alarmgeräte** und **Tasten**. Unter **Zeiten** stehen **Ruhezeiten**, **Verschieben und Zeiten**, **Stups-Ketten** und **Wo du bist**. Unter **Extras** findest du **Dein Haustier und die Akzentfarbe**, **Wallboard**, **KI-Hilfe**, **Backup** und **Sprache**. Die meisten Karten haben zwei Schaltflächen. **Schritt für Schritt** öffnet den Assistenten und **Erweitert** öffnet das Fenster für die Karte. Auf der Karte **Wallboard** öffnet **Wallboard bearbeiten** das Wallboard direkt zum Bearbeiten. Im Fenster „Erweitert“ gibt es **Speichern und schließen**, **Verwerfen und schließen** (verwirft die Änderungen aus diesem Fenster) und **Für später behalten** (schließt das Fenster und behält deine Änderungen als ungespeicherten Entwurf).
 
 
+
+## Tasten für alle Aufgaben
+
+Auf der Karte **Tasten** richtest du Tasten ein, die für alle Aufgaben gelten, zum Beispiel eine Zigbee-Taste an der Tür. Wähle die Taste (eine Entität vom Typ `event`, `input_button` oder `button`), auf Wunsch eine bestimmte Art zu drücken, und was ein Druck tut: **hakt den Schritt ab** oder **verschiebt den Schritt**. Eine Taste kann beides, zum Beispiel einfach drücken zum Abhaken und doppelt drücken zum Verschieben.
+
+Gemeint ist immer der Schritt, für den Boopli dich gerade stupst. Sind es mehrere, der neueste. Stupst Boopli noch nicht, der neueste Schritt, der gerade dran ist. Ist nichts dran, passiert beim Drücken nichts. Hat ein Schritt dieselbe Taste unter **Erledigt sich von selbst, wenn…**, gilt die Einstellung des Schritts.
 
 ## Noch einmal anfangen
 

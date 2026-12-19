@@ -1,7 +1,7 @@
 import { LitElement, html, css, nothing } from "lit";
 import { errorMessage } from "./api";
 import { sharedStyles } from "./styles";
-import type { Hass, Trigger, TriggerKind } from "./types";
+import type { ButtonDoes, Hass, Trigger, TriggerKind } from "./types";
 import { t, rich } from "./i18n";
 
 interface TagInfo {
@@ -44,6 +44,7 @@ export function blankTrigger(kind: TriggerKind): Trigger {
     for_minutes: 0,
     tag_id: "",
     press: "",
+    does: "done",
   };
 }
 
@@ -365,12 +366,26 @@ export class BoopliTriggers extends LitElement {
             </div>`
           : nothing}
       </div>
+      ${this.purpose === "finish"
+        ? html`<div class="field">
+            <label>${t("buttons.a_press")}</label>
+            <select
+              @change=${(e: Event) => this._patch(index, { does: (e.target as HTMLSelectElement).value as ButtonDoes })}
+            >
+              <option value="done" .selected=${trig.does !== "snooze"}>${t("buttons.does_done")}</option>
+              <option value="snooze" .selected=${trig.does === "snooze"}>${t("buttons.does_snooze")}</option>
+            </select>
+            ${trig.does === "snooze"
+              ? html`<div class="muted small">${t("buttons.snooze_note")}</div>`
+              : nothing}
+          </div>`
+        : nothing}
     `;
   }
 
   private _title(trig: Trigger): string {
     if (trig.kind === "tag") return t("triggers.an_nfc_tag_is_scanned");
-    if (trig.kind === "button") return t("triggers.a_button_is_pressed");
+    if (trig.kind === "button") return t(trig.does === "snooze" && this.purpose === "finish" ? "buttons.a_button_snoozes" : "triggers.a_button_is_pressed");
     return t("triggers.an_entity_changes_2");
   }
 

@@ -889,6 +889,23 @@
     "now": "{device} · nu <b>{state}</b>",
     "add_a_condition_that_makes_this_step_ready": "Voeg een voorwaarde toe waardoor deze stap aan de beurt komt."
   },
+  "buttons": {
+    "title": "Knoppen",
+    "intro": "Eén knop voor alle taken: een druk vinkt de stap af waarvoor Boopli je nu een seintje geeft, of stelt hem uit. Handig voor een Zigbee-knop bij de deur.",
+    "which_step": "Het gaat altijd om de stap waarvoor Boopli je nu een seintje geeft. Zijn het er meer, dan de nieuwste. Geeft Boopli nog geen seintje, dan de nieuwste stap die aan de beurt is. Is er niets aan de beurt, dan doet een druk niets.",
+    "none_yet": "Nog geen knoppen.",
+    "new_button": "Nieuwe knop",
+    "add_a_button": "+ Knop toevoegen",
+    "a_press": "Een druk",
+    "does_done": "vinkt de stap af",
+    "does_snooze": "stelt de stap uit",
+    "does_done_short": "afvinken",
+    "does_snooze_short": "uitstellen",
+    "summary_press": "{name} ({press}): {does}",
+    "summary_any": "{name}: {does}",
+    "snooze_note": "Het volgende seintje wacht dan zo lang als ingesteld bij “Uitstellen en wachttijden”. Een knop die uitstelt, start de taak nooit vanzelf.",
+    "a_button_snoozes": "Een knop stelt hem uit"
+  },
   "wait": {
     "waiting_time_used": "Verstreken wachttijd",
     "stop_waiting": "Stop met wachten",
@@ -1262,7 +1279,10 @@
     "hours_range": "{start} tot {stop}",
     "no_limit": "geen limiet",
     "any_time": "op elk moment",
-    "not_set": "niet ingesteld"
+    "not_set": "niet ingesteld",
+    "button_added": "Knop toegevoegd: {button}",
+    "button_removed": "Knop verwijderd: {button}",
+    "button_changed": "Knop nu: {button}"
   },
   "helpers": {
     "alexa_media_player": "Alexa Media Player",

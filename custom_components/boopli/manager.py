@@ -26,7 +26,7 @@ from aiohttp import web
 
 from homeassistant.components import webhook
 from homeassistant.components.http.auth import async_sign_path
-from homeassistant.core import CALLBACK_TYPE, Event as HAEvent, HomeAssistant, callback
+from homeassistant.core import CALLBACK_TYPE, Event as HAEvent, HomeAssistant, State, callback
 from homeassistant.exceptions import (
     HomeAssistantError,
     ServiceNotFound,
@@ -908,6 +908,7 @@ class BoopliManager:
         """Listen to the entities of the steps that are waiting to finish by themselves."""
         watched = [triggers for _run, _step, triggers, _offset, _action in self._watched()]
         watched += [triggers for _chore, _step, triggers, _action in self._catchable(dt_util.utcnow())]
+        watched.append([button.trigger() for button in self.settings.buttons])  # general buttons: always
         wanted = frozenset(
             t.entity_id
             for triggers in watched
@@ -933,6 +934,7 @@ class BoopliManager:
         now = dt_util.utcnow()
         events: list[engine.Event] = []
         need_tick = False
+        pressed = False  # a step of its own took this press: the general buttons stay out of it
         # Taken before any step is finished: a press that finishes a chore must not catch it again at once.
         catchable = self._catchable(now)
         for run, step, triggers, offset, action in self._watched():
@@ -940,12 +942,12 @@ class BoopliManager:
                 if trigger.entity_id != entity_id:
                     continue
                 if trigger.kind == engine.TRIGGER_BUTTON:
-                    if engine.button_pressed(
-                        trigger,
-                        old.state if old else None,
-                        new.state if new else None,
-                        new.attributes.get("event_type") if new else None,
-                    ):
+                    if self._is_press(trigger, old, new):
+                        pressed = True
+                        if trigger.does == engine.DOES_SNOOZE:
+                            if action == "finish" and self._snooze_step(run, step.step_id, now):
+                                need_tick = True
+                            break
                         events += self._apply_trigger(
                             run,
                             step.step_id,
@@ -968,12 +970,8 @@ class BoopliManager:
                 if trigger.entity_id != entity_id:
                     continue
                 if trigger.kind == engine.TRIGGER_BUTTON:
-                    if engine.button_pressed(
-                        trigger,
-                        old.state if old else None,
-                        new.state if new else None,
-                        new.attributes.get("event_type") if new else None,
-                    ):
+                    if self._is_press(trigger, old, new):
+                        pressed = True
                         hits.append(
                             engine.CatchHit(
                                 chore.id,
@@ -991,10 +989,45 @@ class BoopliManager:
                     if watch is None or was != is_now:
                         need_tick = True
         events += self._apply_catches(hits, now)
+        if not pressed:
+            done, snoozed = self._general_button(entity_id, old, new, now)
+            events += done
+            need_tick = need_tick or snoozed
         if events:
             self._announce(events)
         if events or need_tick or hits:  # a question "which chore is this?" has no events, but must be saved and shown
             self._tick()
+
+    @staticmethod
+    def _is_press(trigger: engine.Trigger, old: State | None, new: State | None) -> bool:
+        return engine.button_pressed(
+            trigger,
+            old.state if old else None,
+            new.state if new else None,
+            new.attributes.get("event_type") if new else None,
+        )
+
+    def _general_button(
+        self, entity_id: str, old: State | None, new: State | None, now: datetime
+    ) -> tuple[list[engine.Event], bool]:
+        """A general button (Settings) was pressed: finish or snooze the step Boopli is nudging about.
+
+        Returns the events and whether a step was snoozed.
+        """
+        button = next(
+            (b for b in self.settings.buttons if b.entity_id == entity_id and self._is_press(b.trigger(), old, new)),
+            None,
+        )
+        if button is None:
+            return [], False
+        target = engine.button_step(list(self.runs.values()), now)
+        if target is None:
+            return [], False  # nothing to do right now
+        run, step = target
+        if button.does == engine.DOES_SNOOZE:
+            return [], self._snooze_step(run, step.step_id, now)
+        reason = engine.trigger_reason(button.trigger(), self._friendly(entity_id))
+        return self._finish_step(run, step.step_id, now, engine.BY_AUTO, reason), False
 
     @callback
     def _tag_scanned(self, event: HAEvent) -> None:
@@ -1753,15 +1786,17 @@ class BoopliManager:
         run = self.runs.get(run_id)
         if run is None:
             return
-        step = next((s for s in run.steps if s.step_id == step_id), None)
-        if step is None:
-            return
-        if engine.snooze_step(step, self.settings.snooze_minutes, dt_util.utcnow()):
-            if step.nudge_count > 0:
-                self.hass.async_create_task(
-                    self.nudger.async_clear_step(run.id, step_id)
-                )
+        if self._snooze_step(run, step_id, dt_util.utcnow()):
             self._tick()
+
+    def _snooze_step(self, run: engine.Run, step_id: str, now: datetime) -> bool:
+        """Snooze one step of a run and take its nudge off the devices. The caller ticks."""
+        step = next((s for s in run.steps if s.step_id == step_id), None)
+        if step is None or not engine.snooze_step(step, self.settings.snooze_minutes, now):
+            return False
+        if step.nudge_count > 0:
+            self.hass.async_create_task(self.nudger.async_clear_step(run.id, step_id))
+        return True
 
     def _find_step(self, run_id: str, step_id: str) -> tuple[engine.Run, engine.StepRun] | None:
         run = self.runs.get(run_id)

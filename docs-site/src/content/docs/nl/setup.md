@@ -29,9 +29,15 @@ Zodra je iets wijzigt in Instellingen of bij het bewerken van een taak, verschij
 
 ## Alle instellingen op één rustige pagina
 
-De kaarten staan in drie groepen. Onder **Apparaten** vind je **Telefoon**, **Lampen voor seintjes**, **Luidsprekers** en **Alarmapparaten**. Onder **Wachttijden** vind je **Stille uren**, **Uitstellen en wachttijden**, **Reeksen seintjes** en **Waar je bent**. Onder **Extra’s** vind je **Je huisdier en accentkleur**, **Wallboard**, **AI-hulp**, **Back-up** en **Taal**. De meeste kaarten hebben twee knoppen: **Stap voor stap** om hulp te krijgen en **Geavanceerd** om de instellingen van die kaart in een venster te openen. Op de kaart **Wallboard** opent **Wallboard bewerken** het Wallboard in de bewerkmodus. In het venster Geavanceerd kun je kiezen voor **Opslaan en sluiten**, **Sluiten zonder opslaan** (je wijzigingen in dat venster vervallen) of **Behouden voor later** (het venster sluit en je wijzigingen blijven als niet-opgeslagen concept bewaard).
+De kaarten staan in drie groepen. Onder **Apparaten** vind je **Telefoon**, **Lampen voor seintjes**, **Luidsprekers**, **Alarmapparaten** en **Knoppen**. Onder **Wachttijden** vind je **Stille uren**, **Uitstellen en wachttijden**, **Reeksen seintjes** en **Waar je bent**. Onder **Extra’s** vind je **Je huisdier en accentkleur**, **Wallboard**, **AI-hulp**, **Back-up** en **Taal**. De meeste kaarten hebben twee knoppen: **Stap voor stap** om hulp te krijgen en **Geavanceerd** om de instellingen van die kaart in een venster te openen. Op de kaart **Wallboard** opent **Wallboard bewerken** het Wallboard in de bewerkmodus. In het venster Geavanceerd kun je kiezen voor **Opslaan en sluiten**, **Sluiten zonder opslaan** (je wijzigingen in dat venster vervallen) of **Behouden voor later** (het venster sluit en je wijzigingen blijven als niet-opgeslagen concept bewaard).
 
 
+
+## Knoppen voor alle taken
+
+Op de kaart **Knoppen** stel je knoppen in die voor alle taken werken, bijvoorbeeld een Zigbee-knop bij de deur. Kies de knop (een entiteit van het type `event`, `input_button` of `button`), als je wilt één manier van drukken, en wat een druk doet: **vinkt de stap af** of **stelt de stap uit**. Eén knop kan allebei, bijvoorbeeld één keer drukken om af te vinken en twee keer drukken om uit te stellen.
+
+Het gaat altijd om de stap waarvoor Boopli je nu een seintje geeft. Zijn het er meer, dan de nieuwste. Geeft Boopli nog geen seintje, dan de nieuwste stap die aan de beurt is. Is er niets aan de beurt, dan doet een druk niets. Heeft een stap dezelfde knop bij zijn eigen **Vanzelf klaar als…**, dan telt de instelling van die stap.
 
 ## Opnieuw beginnen
 

@@ -889,6 +889,23 @@
     "now": "{device}: jetzt <b>{state}</b>",
     "add_a_condition_that_makes_this_step_ready": "Füge eine Bedingung hinzu, damit der Schritt dran ist, sobald sie erfüllt ist."
   },
+  "buttons": {
+    "title": "Tasten",
+    "intro": "Eine Taste für alle Aufgaben: Ein Druck hakt den Schritt ab, für den Boopli dich gerade stupst, oder verschiebt ihn. Praktisch für eine Zigbee-Taste an der Tür.",
+    "which_step": "Gemeint ist immer der Schritt, für den Boopli dich gerade stupst. Sind es mehrere, der neueste. Stupst Boopli noch nicht, der neueste Schritt, der gerade dran ist. Ist nichts dran, passiert beim Drücken nichts.",
+    "none_yet": "Noch keine Tasten.",
+    "new_button": "Neue Taste",
+    "add_a_button": "+ Taste hinzufügen",
+    "a_press": "Ein Druck",
+    "does_done": "hakt den Schritt ab",
+    "does_snooze": "verschiebt den Schritt",
+    "does_done_short": "abhaken",
+    "does_snooze_short": "verschieben",
+    "summary_press": "{name} ({press}): {does}",
+    "summary_any": "{name}: {does}",
+    "snooze_note": "Der nächste Stups wartet dann so lange, wie unter „Verschieben und Zeiten“ eingestellt. Eine Taste, die verschiebt, startet die Aufgabe nie von selbst.",
+    "a_button_snoozes": "Eine Taste verschiebt ihn"
+  },
   "wait": {
     "waiting_time_used": "Verstrichene Wartezeit",
     "stop_waiting": "Warten abbrechen",
@@ -1262,7 +1279,10 @@
     "hours_range": "{start} bis {stop}",
     "no_limit": "Kein Limit",
     "any_time": "Jederzeit",
-    "not_set": "nicht festgelegt"
+    "not_set": "nicht festgelegt",
+    "button_added": "Taste hinzugefügt: {button}",
+    "button_removed": "Taste entfernt: {button}",
+    "button_changed": "Taste jetzt: {button}"
   },
   "helpers": {
     "alexa_media_player": "Alexa Media Player",

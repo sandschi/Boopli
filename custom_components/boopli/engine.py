@@ -81,6 +81,12 @@ TRIGGER_STATE = "state"  # an entity is in a state, or above/below a number
 TRIGGER_TAG = "tag"  # an NFC tag is scanned
 TRIGGER_BUTTON = "button"  # a button or event entity is pressed
 TRIGGER_KINDS = (TRIGGER_STATE, TRIGGER_TAG, TRIGGER_BUTTON)
+# What a press of a button does: finish the step, or snooze it (only buttons can snooze).
+DOES_DONE = "done"
+DOES_SNOOZE = "snooze"
+DOES_VALUES = (DOES_DONE, DOES_SNOOZE)
+BUTTON_DOMAINS = ("event", "input_button", "button")
+BUTTONS_MAX = 10  # general buttons in Settings
 MODE_HAPPENS = "happens"  # it has to happen after the step became active
 MODE_IS = "is"  # already being true also counts (checked when the step starts)
 MODE_VALUES = (MODE_HAPPENS, MODE_IS)
@@ -298,10 +304,12 @@ class Trigger:
     for_minutes: int = 0  # state: it has to hold this long
     tag_id: str = ""  # tag
     press: str = ""  # button: a specific event_type, empty = any press
+    does: str = DOES_DONE  # button: a press finishes the step ("done") or snoozes it ("snooze")
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Trigger:
         return cls(
+            does=str(d.get("does") or DOES_DONE).strip(),
             kind=str(d.get("kind", TRIGGER_STATE)),
             entity_id=str(d.get("entity_id", "")).strip(),
             mode=str(d.get("mode", MODE_HAPPENS)),
@@ -1330,6 +1338,10 @@ def validate_trigger(t: Trigger) -> str | None:
     """Return an error message, or None when the trigger is valid."""
     if t.kind not in TRIGGER_KINDS:
         return "Choose a supported condition type."
+    if t.does not in DOES_VALUES:
+        return "A button either marks the step done or snoozes it."
+    if t.does == DOES_SNOOZE and t.kind != TRIGGER_BUTTON:
+        return "Only a button can snooze a step."
     if t.kind == TRIGGER_TAG:
         return None if t.tag_id else "Pick an NFC tag."
     domain, _, name = t.entity_id.partition(".")
@@ -1439,7 +1451,9 @@ def validate_chore(chore: Chore, ladder_ids: Iterable[str] = ()) -> str | None:
             error = validate_trigger(trigger)
             if error:
                 return Msg("Step '{title}' (wait until): {error}", title=step.title, error=as_msg(error))
-        if step.starts_chore and not (step.triggers or step.wait_for):
+            if trigger.does == DOES_SNOOZE:
+                return Msg("Step '{title}': a button that snoozes cannot be a wait condition.", title=step.title)
+        if step.starts_chore and not (finish_triggers(step.triggers) or step.wait_for):
             return Msg(
                 "Step '{title}' can only start the chore by itself when it finishes by itself or waits for something.",
                 title=step.title,
@@ -2015,6 +2029,26 @@ def button_pressed(
     return not t.press or t.press == (event_type or "")
 
 
+def finish_triggers(triggers: list[Trigger]) -> list[Trigger]:
+    """The triggers that finish a step (a button that only snoozes is left out)."""
+    return [t for t in triggers if t.does != DOES_SNOOZE]
+
+
+def button_step(runs: list[Run], now: datetime) -> tuple[Run, StepRun] | None:
+    """The step a general button means: the one that is nudging now, of several the one whose turn
+    began last. A snoozed step or one you are on is quiet for now, so it is not nudging. When nothing
+    is nudging, the active step whose turn began last."""
+    active = [(run, step) for run in runs if run.status == RUN_ACTIVE for step in run.steps if step.status == STEP_ACTIVE]
+    if not active:
+        return None
+
+    def quiet(step: StepRun) -> bool:
+        return any(until and parse_ts(until) > now for until in (step.snoozed_until, step.on_it_until))
+
+    nudging = [pair for pair in active if pair[1].nudge_count > 0 and not quiet(pair[1])]
+    return max(nudging or active, key=lambda pair: (pair[1].active_at or pair[0].started_at))
+
+
 def trigger_reason(t: Trigger, name: str, state: str | None = None) -> str:
     """A short human sentence for what finished a step."""
     if t.kind == TRIGGER_TAG:
@@ -2165,8 +2199,9 @@ def catch_watches(chore: Chore) -> list[tuple[Step, list[Trigger], str]]:
     for step in chore.steps:
         if not step.starts_chore:
             continue
-        if step.triggers:
-            result.append((step, step.triggers, CATCH_FINISH))
+        finish = finish_triggers(step.triggers)  # a button that only snoozes never starts a chore
+        if finish:
+            result.append((step, finish, CATCH_FINISH))
         if step.wait_for:
             result.append((step, step.wait_for, CATCH_RELEASE))
     return result
@@ -3265,6 +3300,45 @@ def domain_label(domains: tuple[str, ...] | None) -> str:
 
 
 @dataclass
+class ButtonCfg:
+    """A general button: a press finishes or snoozes the step Boopli is nudging about (see button_step)."""
+
+    entity_id: str = ""  # an event, input_button or button entity
+    press: str = ""  # a specific event_type, empty = any press
+    does: str = DOES_DONE  # "done" or "snooze"
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> ButtonCfg:
+        return cls(
+            entity_id=str(d.get("entity_id", "")).strip(),
+            press=str(d.get("press", "")).strip(),
+            does=str(d.get("does") or DOES_DONE).strip(),
+        )
+
+    def trigger(self) -> Trigger:
+        return Trigger(kind=TRIGGER_BUTTON, entity_id=self.entity_id, press=self.press, does=self.does)
+
+
+def validate_buttons(buttons: list[ButtonCfg]) -> str | None:
+    """Check the general buttons: a button entity, a known action, and no press that means two things."""
+    if len(buttons) > BUTTONS_MAX:
+        return Msg("You can have up to {buttons_max} buttons.", buttons_max=BUTTONS_MAX)
+    seen: dict[str, set[str]] = {}
+    for button in buttons:
+        domain, _, rest = button.entity_id.partition(".")
+        if domain not in BUTTON_DOMAINS or not rest:
+            return "Pick a button (an event, input_button or button entity)."
+        if button.does not in DOES_VALUES:
+            return "A button either marks the step done or snoozes it."
+        presses = seen.setdefault(button.entity_id, set())
+        # "any press" overlaps every other press of the same button
+        if button.press in presses or (presses and (not button.press or "" in presses)):
+            return Msg("'{entity_id}' is in the list twice for the same press.", entity_id=button.entity_id)
+        presses.add(button.press)
+    return None
+
+
+@dataclass
 class Settings:
     """Boopli's global settings."""
 
@@ -3287,6 +3361,7 @@ class Settings:
     boards: list[Board] = field(default_factory=lambda: [default_board()])  # wall boards
     sounds: list[ExtraSound] = field(default_factory=list)  # your own sounds, shared by all speakers
     standard_done: bool = False  # the three standard styles have been turned into ladders (see seed_standard_ladders)
+    buttons: list[ButtonCfg] = field(default_factory=list)  # general buttons: done or snooze for what is nudging
 
     @classmethod
     def from_dict(cls, d: dict[str, Any] | None) -> Settings:
@@ -3341,8 +3416,10 @@ class Settings:
         ladders = d.get("ladders")
         boards = d.get("boards")
         sounds = d.get("sounds")
+        buttons = d.get("buttons")
         board_list = [Board.from_dict(x) for x in boards if isinstance(x, dict)] if isinstance(boards, list) else []
         return cls(
+            buttons=[ButtonCfg.from_dict(x) for x in buttons if isinstance(x, dict)] if isinstance(buttons, list) else [],
             sounds=[ExtraSound.from_dict(x) for x in sounds if isinstance(x, dict)] if isinstance(sounds, list) else [],
             standard_done=bool(d.get("standard_done", False)),
             boards=board_list or [default_board()],
@@ -3523,7 +3600,12 @@ def validate_settings(settings: Settings) -> str | None:
         return "Pick a pet from the list."
     if settings.accent and not ACCENT_RE.fullmatch(settings.accent):
         return "Enter a color code like #1A2B3C."
-    error = validate_sounds(settings.sounds) or validate_ladders(settings.ladders) or validate_boards(settings.boards)
+    error = (
+        validate_sounds(settings.sounds)
+        or validate_ladders(settings.ladders)
+        or validate_boards(settings.boards)
+        or validate_buttons(settings.buttons)
+    )
     if error:
         return error
     if not style_known(settings.default_style, settings.ladders):
@@ -4383,6 +4465,7 @@ def backup_references(settings: Settings | None, chores: Iterable[Chore] | None)
                 (services if speech.route == SPEECH_ALEXA_MEDIA else entities).add(speech.target)
         entities.update(device.entity_id for device in settings.alarm_devices)
         entities.update([settings.presence_entity, settings.ai.entity_id, settings.ai.photo_entity_id])
+        entities.update(button.entity_id for button in settings.buttons)
         for board in settings.boards:
             for tile in board.tiles:
                 value = tile.options.get("entity_id")
