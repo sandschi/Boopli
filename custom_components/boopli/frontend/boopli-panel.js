@@ -15209,8 +15209,9 @@ var Os = class extends v {
 		let n = e.entity_id.split(".")[0], r = this.hass?.states[e.entity_id], i = ws[n] ?? [], a = Es(e);
 		return m`
       <div class="field">
-        <label>${x("triggers.which_entity")}</label>
+        <label for="t${t}-entity">${x("triggers.which_entity")}</label>
         <input
+          id="t${t}-entity"
           list="states-list"
           placeholder=${x("triggers.start_typing_a_name_for_example")}
           .value=${e.entity_id}
@@ -15224,8 +15225,9 @@ var Os = class extends v {
               </div>` : m`<div class="warn small">${x("triggers.not_found_right_now_check_the")}</div>` : _}
       </div>
       <div class="field">
-        <label>${x("triggers.it_finishes_the_step_when_it")}</label>
+        <label for="t${t}-cond">${x("triggers.it_finishes_the_step_when_it")}</label>
         <select
+          id="t${t}-cond"
           .value=${a}
           @change=${(e) => this._setCondition(t, e.target.value)}
         >
@@ -15236,8 +15238,9 @@ var Os = class extends v {
         </select>
       </div>
       ${a === "state" ? m`<div class="field">
-            <label>${x("triggers.state")}</label>
+            <label for="t${t}-state">${x("triggers.state")}</label>
             <input
+              id="t${t}-state"
               placeholder=${x("triggers.for_example_on_off_open")}
               .value=${e.state}
               @input=${(e) => this._patch(t, { state: e.target.value })}
@@ -15260,8 +15263,9 @@ var Os = class extends v {
             </div>
           </div>` : m`<div class="row2">
             ${a === "above" || a === "between" ? m`<div>
-                  <label>${x("triggers.above")}</label>
+                  <label for="t${t}-above">${x("triggers.above")}</label>
                   <input
+                    id="t${t}-above"
                     type="number"
                     step="any"
                     .value=${e.above === null ? "" : String(e.above)}
@@ -15269,8 +15273,9 @@ var Os = class extends v {
                   />
                 </div>` : _}
             ${a === "below" || a === "between" ? m`<div>
-                  <label>${x("triggers.below")}</label>
+                  <label for="t${t}-below">${x("triggers.below")}</label>
                   <input
+                    id="t${t}-below"
                     type="number"
                     step="any"
                     .value=${e.below === null ? "" : String(e.below)}
@@ -15279,8 +15284,9 @@ var Os = class extends v {
                 </div>` : _}
           </div>`}
       <div class="field">
-        <label>${x("triggers.and_stays_that_way_for_minutes")}</label>
+        <label for="t${t}-for">${x("triggers.and_stays_that_way_for_minutes")}</label>
         <input
+          id="t${t}-for"
           type="number"
           min="0"
           max="1440"
@@ -15307,9 +15313,10 @@ var Os = class extends v {
 		let n = this._tags.find((t) => t.tag_id === e.tag_id);
 		return m`
       <div class="field">
-        <label>${x("triggers.which_nfc_tag")}</label>
+        <label for="t${t}-tag">${x("triggers.which_nfc_tag")}</label>
         <div class="scan">
           <select
+            id="t${t}-tag"
             @change=${(e) => this._patch(t, { tag_id: e.target.value })}
           >
             <option value="" .selected=${!e.tag_id}>${x("triggers.pick_a_tag")}</option>
@@ -15328,8 +15335,9 @@ var Os = class extends v {
 		let n = this.hass?.states[e.entity_id], r = n?.attributes?.event_types;
 		return m`
       <div class="field">
-        <label>${x("triggers.which_button")}</label>
+        <label for="t${t}-button">${x("triggers.which_button")}</label>
         <input
+          id="t${t}-button"
           list="buttons-list"
           placeholder=${x("triggers.start_typing_a_name_for_example_2")}
           .value=${e.entity_id}
@@ -15338,8 +15346,9 @@ var Os = class extends v {
         ${e.entity_id && !n ? m`<div class="warn small">${x("triggers.not_found_right_now_check_the")}</div>` : _}
       </div>
       <div class="field">
-        <label>${x("triggers.only_this_kind_of_press_empty")}</label>
+        <label for="t${t}-press">${x("triggers.only_this_kind_of_press_empty")}</label>
         <input
+          id="t${t}-press"
           placeholder=${x("triggers.for_example_single_or_double")}
           .value=${e.press}
           @input=${(e) => this._patch(t, { press: e.target.value })}
@@ -15355,8 +15364,9 @@ var Os = class extends v {
             </div>` : _}
       </div>
       ${this.purpose === "finish" ? m`<div class="field">
-            <label>${x("buttons.a_press")}</label>
+            <label for="t${t}-does">${x("buttons.a_press")}</label>
             <select
+              id="t${t}-does"
               @change=${(e) => this._patch(t, { does: e.target.value })}
             >
               <option value="done" .selected=${e.does !== "snooze"}>${x("buttons.does_done")}</option>
@@ -19654,8 +19664,9 @@ var kc = class extends v {
         <button type="button" aria-label=${x("common.remove")} @click=${() => this._remove(t)}>✕</button>
       </div>
       <div class="field">
-        <label>${x("triggers.which_button")}</label>
+        <label for="btn-${t}-entity">${x("triggers.which_button")}</label>
         <input
+          id="btn-${t}-entity"
           list="general-buttons-list"
           placeholder=${x("triggers.start_typing_a_name_for_example_2")}
           .value=${e.entity_id}
@@ -19664,8 +19675,9 @@ var kc = class extends v {
         ${e.entity_id && !n ? m`<div class="warn small">${x("triggers.not_found_right_now_check_the")}</div>` : _}
       </div>
       <div class="field">
-        <label>${x("triggers.only_this_kind_of_press_empty")}</label>
+        <label for="btn-${t}-press">${x("triggers.only_this_kind_of_press_empty")}</label>
         <input
+          id="btn-${t}-press"
           placeholder=${x("triggers.for_example_single_or_double")}
           .value=${e.press}
           @input=${(e) => this._patch(t, { press: e.target.value.trim() })}
@@ -19676,8 +19688,8 @@ var kc = class extends v {
                 </button>`)}
             </div>` : _}
       </div>
-      <div class="field" role="radiogroup" aria-label=${x("buttons.a_press")}>
-        <label>${x("buttons.a_press")}</label>
+      <div class="field" role="radiogroup" aria-labelledby="btn-${t}-does">
+        <label id="btn-${t}-does">${x("buttons.a_press")}</label>
         ${i.map((n) => m`<label class="inline">
             <input type="radio" name="does-${t}" .checked=${e.does === n.value} @change=${() => this._patch(t, { does: n.value })} />
             ${n.label}

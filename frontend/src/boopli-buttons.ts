@@ -68,8 +68,9 @@ export class BoopliButtons extends LitElement {
         <button type="button" aria-label=${t("common.remove")} @click=${() => this._remove(index)}>✕</button>
       </div>
       <div class="field">
-        <label>${t("triggers.which_button")}</label>
+        <label for="btn-${index}-entity">${t("triggers.which_button")}</label>
         <input
+          id="btn-${index}-entity"
           list="general-buttons-list"
           placeholder=${t("triggers.start_typing_a_name_for_example_2")}
           .value=${b.entity_id}
@@ -78,8 +79,9 @@ export class BoopliButtons extends LitElement {
         ${b.entity_id && !current ? html`<div class="warn small">${t("triggers.not_found_right_now_check_the")}</div>` : nothing}
       </div>
       <div class="field">
-        <label>${t("triggers.only_this_kind_of_press_empty")}</label>
+        <label for="btn-${index}-press">${t("triggers.only_this_kind_of_press_empty")}</label>
         <input
+          id="btn-${index}-press"
           placeholder=${t("triggers.for_example_single_or_double")}
           .value=${b.press}
           @input=${(e: Event) => this._patch(index, { press: (e.target as HTMLInputElement).value.trim() })}
@@ -94,8 +96,8 @@ export class BoopliButtons extends LitElement {
             </div>`
           : nothing}
       </div>
-      <div class="field" role="radiogroup" aria-label=${t("buttons.a_press")}>
-        <label>${t("buttons.a_press")}</label>
+      <div class="field" role="radiogroup" aria-labelledby="btn-${index}-does">
+        <label id="btn-${index}-does">${t("buttons.a_press")}</label>
         ${does.map(
           (c) => html`<label class="inline">
             <input type="radio" name="does-${index}" .checked=${b.does === c.value} @change=${() => this._patch(index, { does: c.value })} />
