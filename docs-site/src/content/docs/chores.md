@@ -43,6 +43,19 @@ By default a trigger has to happen **after the step starts**, so a door that was
 
 An unavailable or unknown sensor never counts as done. Steps finished this way show on the Today screen under "Done by itself" with what happened, and `boopli_step_done` events carry `by` (`manual` or `auto`) and `reason`. Triggers that were already true when Home Assistant restarts are checked again, but a press or scan that happened while Home Assistant was down is lost.
 
+### Starting a chore by itself (Auto-Catch)
+
+You started the washing machine but forgot to start "Laundry" in Boopli? A step that finishes by itself or waits for something has the switch **Starts this chore by itself** (off by default). Switch it on for the steps that should start the chore. When one of that step's triggers fires while the chore is not running, the chore starts right there:
+
+- With a **Finishes by itself when…** trigger, the chore starts with that step already done. "Start the washing machine" is done, and "Hang up the laundry" comes next.
+- With a **Wait until this happens…** trigger, the chore starts with that step's turn.
+
+The steps before it are skipped and give nothing, and the questions are not asked. Only a change counts: a state that simply lasts ("the window is open") never starts the chore again, and after a run you can catch the next one (two loads of laundry a day are fine). A catch counts as the chore's planned run: if laundry is planned for 18:00 and caught at 14:00, nothing comes at 18:00.
+
+Your phone and Today show a calm line: "Laundry started by itself", with what Boopli noticed and a **Wasn't me** button. **Wasn't me** takes the chore back, and the planned time returns. It is there until you finish the next step, and the Blubs for the caught step come then too, so nothing has to be taken back later.
+
+When the same trigger fits more than one chore (the washer in "Laundry" and in "Wash towels"), none of them starts. Boopli asks **Which chore is this?** on Today and on your phone, with one button per chore and **None of these**. An unanswered question goes away after two hours. While away mode is on, only chores that keep going can be caught. The `boopli_chore_started` event carries `caught: true` and `reason` for a caught chore.
+
 ### "On it" while you work
 
 Select **On it** on Today, on the wall board or in the phone notification to pause nudges while you work. The phone notification turns green and quiet. After the check-in time (30 minutes by default), Boopli can send a phone check-in with **Done** and **Still on it**. To start nudges again, select **Resume nudges** on Today or the wall board, or **Not on it** in the phone notification. The actions `boopli.step_on_it` and `boopli.step_not_on_it` and the event `boopli_step_on_it` are there for your own automations.

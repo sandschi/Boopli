@@ -17,9 +17,10 @@ from dataclasses import replace
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
-from homeassistant.util import dt as dt_util
+from homeassistant.util import dt as dt_util, slugify
 
 from . import engine
+from .errors import BoopliError
 from .phone_texts import phone_texts_for
 
 if TYPE_CHECKING:
@@ -75,6 +76,12 @@ class BoopliNudger:
         self._alarms.clear()
         self._one_shots.clear()
 
+    async def _wasnt_me(self, run_id: str) -> None:
+        try:
+            await self.manager.async_wasnt_me(run_id)
+        except BoopliError:
+            pass  # the next step is done already, or the save failed (logged): the task stays
+
     @callback
     def _on_action(self, event: Event) -> None:
         """A notification button was tapped (event from the companion app)."""
@@ -85,7 +92,12 @@ class BoopliNudger:
         if parsed is None:
             return  # not one of ours
         kind, run_id, step_id = parsed
-        if kind == engine.ACTION_DONE:
+        if kind == engine.ACTION_WASNT_ME:
+            self.hass.async_create_task(self._wasnt_me(run_id))
+        elif kind == engine.ACTION_CATCH:
+            # carries the question id and the chore id; the phone may only pick what it was offered
+            self.manager.answer_catch(run_id, step_id, phones=self.phone_services_of(event.context.user_id))
+        elif kind == engine.ACTION_DONE:
             self.manager.complete_step(run_id, step_id)
         elif kind == engine.ACTION_SNOOZE:
             self.manager.snooze(run_id, step_id)
@@ -257,6 +269,61 @@ class BoopliNudger:
         payload = engine.questions_payload(run.id, run.chore_name, len(run.questions), self._texts())
         for phone in engine.phones_reached(manager.settings, manager.style_for(run), 1):
             await self._notify(phone.service, payload)
+
+    def _phones_for_message(self, chore: engine.Chore | None, where: str) -> list[engine.PhoneCfg]:
+        """The phones for a calm message (no nudge): those that get the first nudge, when you could be
+        nudged right now. Quiet hours are respected (Today shows it anyway)."""
+        manager = self.manager
+        if engine.channels_for(where, manager.is_home()) is None:
+            return []
+        if not (chore and chore.ignore_quiet_hours):
+            if engine.quiet_ends(dt_util.utcnow(), manager.settings.quiet_hours, manager.tz) is not None:
+                return []
+        style = engine.normalize_style(
+            chore.nudge_style if chore else manager.settings.default_style, manager.settings.ladders
+        )
+        return engine.phones_reached(manager.settings, style, 1)
+
+    async def async_send_caught(self, run: engine.Run) -> None:
+        """A chore was caught by itself: say so calmly, with "Wasn't me" to take it back."""
+        payload = engine.caught_payload(run.id, run.chore_name, run.caught_reason, self._texts())
+        for phone in self._phones_for_message(self.manager.chores.get(run.chore_id), run.where):
+            await self._notify(phone.service, payload)
+
+    def catch_question_targets(self, question: engine.CatchQuestion) -> dict[str, list[str]]:
+        """Which phone gets which chores of a "which chore is this?": the phones of each chore (its own
+        nudge style and its own "home only" or "anywhere"), each phone only with its own chores."""
+        sent: dict[str, list[str]] = {}
+        for option in question.options:
+            chore = self.manager.chores.get(option.chore_id)
+            if chore is None:
+                continue
+            for phone in self._phones_for_message(chore, chore.where):
+                chores = sent.setdefault(phone.service, [])
+                if option.chore_id not in chores:
+                    chores.append(option.chore_id)
+        return sent
+
+    async def async_send_catch_question(self, question: engine.CatchQuestion) -> None:
+        """Ask which chore it is, on the phones chosen when it was asked (each with its own buttons)."""
+        texts = self._texts()
+        for service, chore_ids in question.sent.items():
+            await self._notify(service, engine.catch_question_payload(question, texts, chore_ids))
+
+    def phone_services_of(self, user_id: str | None) -> set[str]:
+        """The notify services of the companion apps signed in as this user."""
+        if not user_id:
+            return set()
+        return {
+            slugify(f"mobile_app_{entry.data.get('device_name', '')}")
+            for entry in self.hass.config_entries.async_entries("mobile_app")
+            if entry.data.get("user_id") == user_id
+        }
+
+    async def async_clear_catch_question(self, question_id: str) -> None:
+        tag = engine.catch_question_tag(question_id)
+        for phone in self.manager.settings.phones:
+            await self._notify(phone.service, {"message": "clear_notification", "data": {"tag": tag}})
 
     async def _notify(self, service: str, payload: dict[str, Any]) -> bool:
         if not self.hass.services.has_service("notify", service):

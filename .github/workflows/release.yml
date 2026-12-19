@@ -32,6 +32,7 @@ jobs:
           fetch-depth: 0
 
       - name: Check the version
+        id: v
         env:
           VERSION: ${{ inputs.version }}
         run: |
@@ -43,6 +44,15 @@ jobs:
             echo "::error::v${VERSION} exists already."
             exit 1
           fi
+          # The release notes list everything since the previous stable release (all its alphas
+          # included). GitHub cannot work this out on its own: every tag sits on its own stamp
+          # commit, so no tag is an ancestor of the next one, and without a start tag the notes
+          # list every pull request ever merged.
+          prev=$({ git tag -l 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$'; echo "v${VERSION}"; } \
+            | sort -V | grep -x -B1 "v${VERSION}" | head -1)
+          [ "$prev" = "v${VERSION}" ] && prev=""
+          echo "Release notes start at: ${prev:-the first commit}"
+          echo "previous=${prev}" >> "$GITHUB_OUTPUT"
 
       - name: Stamp the version and tag it
         env:
@@ -61,10 +71,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ inputs.version }}
           PRERELEASE: ${{ inputs.prerelease }}
+          PREVIOUS: ${{ steps.v.outputs.previous }}
         run: |
           if [ "$PRERELEASE" = "true" ]; then flag="--prerelease"; else flag="--latest"; fi
+          start=()
+          if [ -n "$PREVIOUS" ]; then start=(--notes-start-tag "$PREVIOUS"); fi
           gh release create "v${VERSION}" --verify-tag $flag \
-            --title "Boopli ${VERSION}" --generate-notes
+            --title "Boopli ${VERSION}" --generate-notes "${start[@]}"
 
       - name: Remind about the next base version
         env:

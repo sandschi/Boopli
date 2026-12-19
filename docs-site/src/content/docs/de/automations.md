@@ -28,7 +28,8 @@ Diese Ereignisse laufen über den Ereignisbus von Home Assistant. Sie können ei
 
 | Ereignis | Wann |
 |---|---|
-| `boopli_chore_started` | Eine Aufgabe wurde gestartet. |
+| `boopli_chore_started` | Eine Aufgabe wurde gestartet. Ist sie von selbst gestartet (Auto-Catch), enthält das Ereignis auch `caught: true` und `reason`. |
+| `boopli_catch_undone` | Eine Aufgabe, die von selbst gestartet ist, wurde mit **War ich nicht** zurückgenommen. |
 | `boopli_questions_answered` | Du hast die Fragen zu einer Aufgabe vor dem Start beantwortet. |
 | `boopli_step_active` | Ein Schritt ist jetzt dran. |
 | `boopli_step_on_it` | Du hast für einen Schritt **Bin dran** gewählt. |
