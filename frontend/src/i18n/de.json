@@ -892,7 +892,7 @@
   "buttons": {
     "title": "Tasten",
     "intro": "Eine Taste für alle Aufgaben: Ein Druck hakt den Schritt ab, für den Boopli dich gerade stupst, oder verschiebt ihn. Praktisch für eine Zigbee-Taste an der Tür.",
-    "which_step": "Gemeint ist immer der Schritt, für den Boopli dich gerade stupst. Sind es mehrere, der neueste. Stupst Boopli noch nicht, der neueste Schritt, der gerade dran ist. Ist nichts dran, passiert beim Drücken nichts.",
+    "which_step": "Gemeint ist immer der Schritt, für den Boopli dich gerade stupst. Sind es mehrere, der neueste. Stupst Boopli noch nicht, der neueste Schritt, der gerade dran ist. Ist nichts dran, passiert beim Drücken nichts. Steht dieselbe Taste bei einem Schritt unter „Erledigt sich von selbst, wenn…“, geht dieser Schritt vor.",
     "none_yet": "Noch keine Tasten.",
     "new_button": "Neue Taste",
     "add_a_button": "+ Taste hinzufügen",

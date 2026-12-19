@@ -892,7 +892,7 @@
   "buttons": {
     "title": "Boutons",
     "intro": "Un bouton pour toutes les tâches : un appui coche l’étape pour laquelle Boopli te fait un rappel en ce moment, ou la reporte. Pratique pour un bouton Zigbee près de la porte.",
-    "which_step": "Il s’agit toujours de l’étape pour laquelle Boopli te fait un rappel en ce moment. S’il y en a plusieurs, la plus récente. Si aucun rappel n’est encore parti, la dernière étape à faire. S’il n’y a rien à faire, un appui ne fait rien.",
+    "which_step": "Il s’agit toujours de l’étape pour laquelle Boopli te fait un rappel en ce moment. S’il y en a plusieurs, la plus récente. Si aucun rappel n’est encore parti, la dernière étape à faire. S’il n’y a rien à faire, un appui ne fait rien. Si ce même bouton figure dans « Se termine automatiquement quand… » d’une étape, c’est cette étape qui passe en premier.",
     "none_yet": "Aucun bouton pour l’instant.",
     "new_button": "Nouveau bouton",
     "add_a_button": "+ Ajouter un bouton",

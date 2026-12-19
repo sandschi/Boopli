@@ -892,7 +892,7 @@
   "buttons": {
     "title": "Buttons",
     "intro": "A button for every chore: a press marks the step Boopli is nudging you about as done, or snoozes it. Handy for a Zigbee button by the door.",
-    "which_step": "It always means the step Boopli is nudging you about right now. If there are several, the newest one. If nothing is nudging yet, the newest step whose turn it is. When nothing is due, a press does nothing.",
+    "which_step": "It always means the step Boopli is nudging you about right now. If there are several, the newest one. If nothing is nudging yet, the newest step whose turn it is. When nothing is due, a press does nothing. If a step has this same button under Finishes by itself when…, that step takes the press first.",
     "none_yet": "No buttons yet.",
     "new_button": "New button",
     "add_a_button": "+ Add a button",

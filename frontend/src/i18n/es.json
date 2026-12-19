@@ -892,7 +892,7 @@
   "buttons": {
     "title": "Botones",
     "intro": "Un botón para todas las tareas: al pulsarlo, marca como hecho el paso del que Boopli te está enviando un recordatorio ahora, o lo pospone. Práctico para un botón Zigbee junto a la puerta.",
-    "which_step": "Siempre se refiere al paso del que Boopli te está enviando un recordatorio ahora. Si hay varios, el más reciente. Si aún no hay recordatorio, el paso más reciente que toca hacer. Si no toca nada, pulsarlo no hace nada.",
+    "which_step": "Siempre se refiere al paso del que Boopli te está enviando un recordatorio ahora. Si hay varios, el más reciente. Si aún no hay recordatorio, el paso más reciente que toca hacer. Si no toca nada, pulsarlo no hace nada. Si este mismo botón está en «Se completa automáticamente cuando…» de un paso, ese paso va primero.",
     "none_yet": "Aún no hay botones.",
     "new_button": "Botón nuevo",
     "add_a_button": "+ Añadir un botón",

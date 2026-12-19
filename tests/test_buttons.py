@@ -125,6 +125,27 @@ def test_a_snoozed_step_or_one_you_are_on_is_not_nudging_now():
     assert engine.button_step([a, b], now + timedelta(minutes=16)) == (b, b.steps[0])  # the snooze is over
 
 
+def test_you_are_on_it_until_the_check_in_is_sent():
+    """Quiet hours can hold the "still on it?" question back: the step stays yours until it is sent."""
+    now = dt_util.utcnow()
+    a, _ = engine.start_run(one_step_chore("a"), now - timedelta(minutes=30))
+    b, _ = engine.start_run(one_step_chore("b"), now - timedelta(minutes=20))
+    a.steps[0].nudge_count = b.steps[0].nudge_count = 1
+    engine.start_on_it(b.steps[0], 30, now - timedelta(hours=1))  # its time ran out, nothing was asked yet
+    assert engine.button_step([a, b], now) == (a, a.steps[0])
+    b.steps[0].on_it_until = None  # the check-in was sent
+    assert engine.button_step([a, b], now) == (b, b.steps[0])
+
+
+def test_a_run_away_mode_paused_is_not_nudging():
+    now = dt_util.utcnow()
+    a, _ = engine.start_run(one_step_chore("a"), now - timedelta(minutes=30))
+    b, _ = engine.start_run(one_step_chore("b"), now - timedelta(minutes=20))
+    a.steps[0].nudge_count = b.steps[0].nudge_count = 1
+    assert engine.button_step([a, b], now) == (b, b.steps[0])
+    assert engine.button_step([a, b], now, frozenset({b.id})) == (a, a.steps[0])
+
+
 # --- the manager ---------------------------------------------------------------------------
 
 
@@ -161,6 +182,21 @@ def test_a_general_button_finishes_the_nudging_step(monkeypatch):
     assert first.id not in manager.runs  # the nudging one is done
     assert second.id in manager.runs
     assert manager.progress.stats.get(engine.STAT_CHORE_DONE) == 1
+
+
+def test_a_general_button_skips_a_chore_away_mode_paused(monkeypatch):
+    manager, _ticks = make_manager(monkeypatch)
+    manager.settings.buttons = [engine.ButtonCfg(BUTTON, "single", engine.DOES_DONE)]
+    now = dt_util.utcnow()
+    keeps = one_step_chore("keeps")
+    keeps.keeps_going = True
+    first = start(manager, keeps, now - timedelta(minutes=20))
+    second = start(manager, one_step_chore("paused"), now - timedelta(minutes=10))
+    first.steps[0].nudge_count = second.steps[0].nudge_count = 1
+    manager.away = engine.Away(active=True)
+    press(manager, "single")
+    assert first.id not in manager.runs  # the chore that keeps going is done
+    assert second.id in manager.runs
 
 
 def test_two_snooze_presses_reach_two_steps(monkeypatch):

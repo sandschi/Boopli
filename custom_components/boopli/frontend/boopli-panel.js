@@ -1416,7 +1416,7 @@ var Xe = {
 	buttons: {
 		title: "Tasten",
 		intro: "Eine Taste für alle Aufgaben: Ein Druck hakt den Schritt ab, für den Boopli dich gerade stupst, oder verschiebt ihn. Praktisch für eine Zigbee-Taste an der Tür.",
-		which_step: "Gemeint ist immer der Schritt, für den Boopli dich gerade stupst. Sind es mehrere, der neueste. Stupst Boopli noch nicht, der neueste Schritt, der gerade dran ist. Ist nichts dran, passiert beim Drücken nichts.",
+		which_step: "Gemeint ist immer der Schritt, für den Boopli dich gerade stupst. Sind es mehrere, der neueste. Stupst Boopli noch nicht, der neueste Schritt, der gerade dran ist. Ist nichts dran, passiert beim Drücken nichts. Steht dieselbe Taste bei einem Schritt unter „Erledigt sich von selbst, wenn…“, geht dieser Schritt vor.",
 		none_yet: "Noch keine Tasten.",
 		new_button: "Neue Taste",
 		add_a_button: "+ Taste hinzufügen",
@@ -2843,7 +2843,7 @@ var Xe = {
 	buttons: {
 		title: "Buttons",
 		intro: "A button for every chore: a press marks the step Boopli is nudging you about as done, or snoozes it. Handy for a Zigbee button by the door.",
-		which_step: "It always means the step Boopli is nudging you about right now. If there are several, the newest one. If nothing is nudging yet, the newest step whose turn it is. When nothing is due, a press does nothing.",
+		which_step: "It always means the step Boopli is nudging you about right now. If there are several, the newest one. If nothing is nudging yet, the newest step whose turn it is. When nothing is due, a press does nothing. If a step has this same button under Finishes by itself when…, that step takes the press first.",
 		none_yet: "No buttons yet.",
 		new_button: "New button",
 		add_a_button: "+ Add a button",
@@ -4270,7 +4270,7 @@ var Xe = {
 	buttons: {
 		title: "Botones",
 		intro: "Un botón para todas las tareas: al pulsarlo, marca como hecho el paso del que Boopli te está enviando un recordatorio ahora, o lo pospone. Práctico para un botón Zigbee junto a la puerta.",
-		which_step: "Siempre se refiere al paso del que Boopli te está enviando un recordatorio ahora. Si hay varios, el más reciente. Si aún no hay recordatorio, el paso más reciente que toca hacer. Si no toca nada, pulsarlo no hace nada.",
+		which_step: "Siempre se refiere al paso del que Boopli te está enviando un recordatorio ahora. Si hay varios, el más reciente. Si aún no hay recordatorio, el paso más reciente que toca hacer. Si no toca nada, pulsarlo no hace nada. Si este mismo botón está en «Se completa automáticamente cuando…» de un paso, ese paso va primero.",
 		none_yet: "Aún no hay botones.",
 		new_button: "Botón nuevo",
 		add_a_button: "+ Añadir un botón",
@@ -5697,7 +5697,7 @@ var Xe = {
 	buttons: {
 		title: "Boutons",
 		intro: "Un bouton pour toutes les tâches\xA0: un appui coche l’étape pour laquelle Boopli te fait un rappel en ce moment, ou la reporte. Pratique pour un bouton Zigbee près de la porte.",
-		which_step: "Il s’agit toujours de l’étape pour laquelle Boopli te fait un rappel en ce moment. S’il y en a plusieurs, la plus récente. Si aucun rappel n’est encore parti, la dernière étape à faire. S’il n’y a rien à faire, un appui ne fait rien.",
+		which_step: "Il s’agit toujours de l’étape pour laquelle Boopli te fait un rappel en ce moment. S’il y en a plusieurs, la plus récente. Si aucun rappel n’est encore parti, la dernière étape à faire. S’il n’y a rien à faire, un appui ne fait rien. Si ce même bouton figure dans «\xA0Se termine automatiquement quand…\xA0» d’une étape, c’est cette étape qui passe en premier.",
 		none_yet: "Aucun bouton pour l’instant.",
 		new_button: "Nouveau bouton",
 		add_a_button: "+ Ajouter un bouton",
@@ -7124,7 +7124,7 @@ var Xe = {
 	buttons: {
 		title: "Knoppen",
 		intro: "Eén knop voor alle taken: een druk vinkt de stap af waarvoor Boopli je nu een seintje geeft, of stelt hem uit. Handig voor een Zigbee-knop bij de deur.",
-		which_step: "Het gaat altijd om de stap waarvoor Boopli je nu een seintje geeft. Zijn het er meer, dan de nieuwste. Geeft Boopli nog geen seintje, dan de nieuwste stap die aan de beurt is. Is er niets aan de beurt, dan doet een druk niets.",
+		which_step: "Het gaat altijd om de stap waarvoor Boopli je nu een seintje geeft. Zijn het er meer, dan de nieuwste. Geeft Boopli nog geen seintje, dan de nieuwste stap die aan de beurt is. Is er niets aan de beurt, dan doet een druk niets. Staat dezelfde knop bij een stap onder “Vanzelf klaar als…”, dan gaat die stap voor.",
 		none_yet: "Nog geen knoppen.",
 		new_button: "Nieuwe knop",
 		add_a_button: "+ Knop toevoegen",

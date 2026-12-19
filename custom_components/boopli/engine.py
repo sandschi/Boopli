@@ -2034,18 +2034,23 @@ def finish_triggers(triggers: list[Trigger]) -> list[Trigger]:
     return [t for t in triggers if t.does != DOES_SNOOZE]
 
 
-def button_step(runs: list[Run], now: datetime) -> tuple[Run, StepRun] | None:
+def button_step(
+    runs: list[Run], now: datetime, paused: frozenset[str] = frozenset()
+) -> tuple[Run, StepRun] | None:
     """The step a general button means: the one that is nudging now, of several the one whose turn
-    began last. A snoozed step or one you are on is quiet for now, so it is not nudging. When nothing
-    is nudging, the active step whose turn began last."""
+    began last. A snoozed step, one you are on (until its check-in is sent) and a run away mode has
+    paused (its id in `paused`) are quiet for now, so they are not nudging. When nothing is nudging,
+    the active step whose turn began last."""
     active = [(run, step) for run in runs if run.status == RUN_ACTIVE for step in run.steps if step.status == STEP_ACTIVE]
     if not active:
         return None
 
-    def quiet(step: StepRun) -> bool:
-        return any(until and parse_ts(until) > now for until in (step.snoozed_until, step.on_it_until))
+    def quiet(run: Run, step: StepRun) -> bool:
+        if run.id in paused or in_progress(step):
+            return True
+        return bool(step.snoozed_until and parse_ts(step.snoozed_until) > now)
 
-    nudging = [pair for pair in active if pair[1].nudge_count > 0 and not quiet(pair[1])]
+    nudging = [pair for pair in active if pair[1].nudge_count > 0 and not quiet(*pair)]
     return max(nudging or active, key=lambda pair: (pair[1].active_at or pair[0].started_at))
 
 

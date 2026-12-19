@@ -892,7 +892,7 @@
   "buttons": {
     "title": "Knoppen",
     "intro": "Eén knop voor alle taken: een druk vinkt de stap af waarvoor Boopli je nu een seintje geeft, of stelt hem uit. Handig voor een Zigbee-knop bij de deur.",
-    "which_step": "Het gaat altijd om de stap waarvoor Boopli je nu een seintje geeft. Zijn het er meer, dan de nieuwste. Geeft Boopli nog geen seintje, dan de nieuwste stap die aan de beurt is. Is er niets aan de beurt, dan doet een druk niets.",
+    "which_step": "Het gaat altijd om de stap waarvoor Boopli je nu een seintje geeft. Zijn het er meer, dan de nieuwste. Geeft Boopli nog geen seintje, dan de nieuwste stap die aan de beurt is. Is er niets aan de beurt, dan doet een druk niets. Staat dezelfde knop bij een stap onder “Vanzelf klaar als…”, dan gaat die stap voor.",
     "none_yet": "Nog geen knoppen.",
     "new_button": "Nieuwe knop",
     "add_a_button": "+ Knop toevoegen",

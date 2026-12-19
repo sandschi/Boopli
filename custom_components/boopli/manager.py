@@ -1020,7 +1020,9 @@ class BoopliManager:
         )
         if button is None:
             return [], False
-        target = engine.button_step(list(self.runs.values()), now)
+        runs = list(self.runs.values())
+        paused = frozenset(run.id for run in runs if self._paused_run(run, now))
+        target = engine.button_step(runs, now, paused)
         if target is None:
             return [], False  # nothing to do right now
         run, step = target
