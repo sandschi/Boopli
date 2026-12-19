@@ -310,3 +310,16 @@ def test_back_from_away_the_time_wasnt_me_puts_back_starts_over_too():
     away = engine.Away(active=True, began_at=engine.fmt_ts(datetime(2026, 12, 11, tzinfo=tz)))
     engine.return_from_away(away, engine.Progress(), [run], [chore], now, tz)
     assert engine.parse_ts(run.caught_prev_due) > now
+
+
+def test_each_phone_only_gets_the_buttons_of_its_own_chores():
+    question = engine.CatchQuestion(
+        id="q9", reason="r", asked_at=engine.fmt_ts(T0),
+        options=[engine.CatchOption("laundry", "Laundry", "start", engine.CATCH_FINISH),
+                 engine.CatchOption("towels", "Wash towels", "go", engine.CATCH_FINISH)],
+    )
+    actions = engine.catch_question_payload(question, {}, ["towels"])["data"]["actions"]
+    assert [a["title"] for a in actions] == ["Wash towels", "None of these"]
+    again = engine.CatchQuestion.from_dict(engine.to_dict(
+        engine.CatchQuestion("q9", "r", engine.fmt_ts(T0), question.options, {"mobile_app_anna": ["towels"]})))
+    assert again.sent == {"mobile_app_anna": ["towels"]}

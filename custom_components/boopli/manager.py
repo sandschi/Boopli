@@ -1138,6 +1138,7 @@ class BoopliManager:
                     if h.chore_id in self.chores
                 ],
             )
+            question.sent = self.nudger.catch_question_targets(question)
             self.catch_questions.append(question)
             self.hass.async_create_task(self.nudger.async_send_catch_question(question))
         return events
@@ -1235,11 +1236,29 @@ class BoopliManager:
         )
         self._tick()
 
-    def answer_catch(self, question_id: str, chore_id: str) -> None:
-        """The answer to "which chore is this?": start that chore ("" starts none)."""
+    def answer_catch(self, question_id: str, chore_id: str, phones: set[str] | None = None) -> None:
+        """The answer to "which chore is this?": start that chore ("" starts none).
+
+        `phones`: for an answer from a phone, the notify services of the person who tapped it. A phone
+        may only pick a chore it was offered; "None of these" there only rules out its own chores.
+        """
         question = next((q for q in self.catch_questions if q.id == question_id), None)
         if question is None:
             return  # answered already, or gone: harmless
+        if chore_id != engine.CATCH_NONE and not any(o.chore_id == chore_id for o in question.options):
+            return  # an old button for a chore that left the question (skipped): the others still answer
+        if phones:  # a companion app: only what its phones were offered
+            offered = {c for service in phones for c in question.sent.get(service, [])}
+            if chore_id == engine.CATCH_NONE and offered and not all(
+                o.chore_id in offered for o in question.options
+            ):
+                # Not one of its chores: the others still get to answer (on their phones and on Today).
+                question.options = [o for o in question.options if o.chore_id not in offered]
+                self._tick()
+                return
+            if not offered or (chore_id != engine.CATCH_NONE and chore_id not in offered):
+                _LOGGER.warning("Boopli: a phone answered with a chore it was not offered; ignored")
+                return
         self._drop_catch_question(question)
         option = next((o for o in question.options if o.chore_id == chore_id), None)
         now = dt_util.utcnow()

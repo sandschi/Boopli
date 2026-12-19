@@ -2137,14 +2137,19 @@ class CatchQuestion:
     reason: str
     asked_at: str
     options: list[CatchOption] = field(default_factory=list)
+    # Which phone was offered which chores (notify service -> chore ids): each phone only gets the
+    # chores it is set up for, and an answer from a phone may only pick one of those.
+    sent: dict[str, list[str]] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> CatchQuestion:
+        sent = d.get("sent") if isinstance(d.get("sent"), dict) else {}
         return cls(
             id=str(d.get("id") or new_id()),
             reason=str(d.get("reason", "")),
             asked_at=str(d.get("asked_at", "")),
             options=[CatchOption.from_dict(o) for o in d.get("options") or []],
+            sent={str(k): [str(c) for c in v] for k, v in sent.items() if isinstance(v, list)},
         )
 
 
@@ -3886,16 +3891,20 @@ def catch_question_tag(question_id: str) -> str:
     return notification_tag(question_id, CAUGHT_STEP)
 
 
-def catch_question_payload(question: CatchQuestion, texts: dict[str, str] | None = None) -> dict[str, Any]:
+def catch_question_payload(
+    question: CatchQuestion, texts: dict[str, str] | None = None, chore_ids: list[str] | None = None
+) -> dict[str, Any]:
     """"Which chore is this?": one button per chore, and "None of these" when it fits. With more chores
-    than fit, the last button opens Boopli (Today has every choice)."""
-    options = question.options
+    than fit, the last button opens Boopli (Today has every choice). With `chore_ids` only those
+    chores get a button (the ones that phone is set up for)."""
+    offered = [o for o in question.options if chore_ids is None or o.chore_id in chore_ids]
+    options = offered
     if len(options) > CATCH_PHONE_BUTTONS:
         options = options[: CATCH_PHONE_BUTTONS - 1]
     actions: list[dict[str, str]] = [
         {"action": action_id(ACTION_CATCH, question.id, o.chore_id), "title": o.chore_name} for o in options
     ]
-    if len(question.options) > CATCH_PHONE_BUTTONS:
+    if len(offered) > CATCH_PHONE_BUTTONS:
         actions.append({"action": "URI", "title": phone_text(texts, "open_boopli"), "uri": PANEL_PATH})
     elif len(actions) < CATCH_PHONE_BUTTONS:
         actions.append(

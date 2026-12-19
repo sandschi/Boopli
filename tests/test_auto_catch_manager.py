@@ -329,3 +329,74 @@ def test_skipping_a_round_clears_the_question_on_the_phone(monkeypatch):
     manager.skip_round("dish")
     assert cleared == ["q1"]
     assert len(manager.catch_questions) == 1  # still on Today
+
+
+def two_chore_question(manager) -> None:
+    second = dishwasher()
+    second.id, second.name = "dish2", "Dishwasher 2"
+    manager.chores = {"dish": dishwasher(), "dish2": second}
+    manager.catch_questions = [
+        engine.CatchQuestion("q1", "r", engine.fmt_ts(dt_util.utcnow()),
+                             [engine.CatchOption("dish", "Dishwasher", "start", engine.CATCH_FINISH),
+                              engine.CatchOption("dish2", "Dishwasher 2", "start", engine.CATCH_FINISH)],
+                             {"mobile_app_anna": ["dish"], "mobile_app_ben": ["dish", "dish2"]})
+    ]
+
+
+def test_a_phone_cannot_pick_a_chore_it_was_not_offered(monkeypatch):
+    manager = state_manager(monkeypatch)
+    two_chore_question(manager)
+    manager.answer_catch("q1", "dish2", phones={"mobile_app_anna"})
+    assert manager.runs == {} and len(manager.catch_questions) == 1  # ignored: the question stays
+    manager.answer_catch("q1", "dish2", phones={"mobile_app_stranger"})
+    assert manager.runs == {} and len(manager.catch_questions) == 1
+    manager.answer_catch("q1", "dish2", phones={"mobile_app_ben"})
+    assert [r.chore_id for r in manager.runs.values()] == ["dish2"] and manager.catch_questions == []
+
+
+def test_none_of_these_on_a_phone_only_rules_out_its_own_chores(monkeypatch):
+    manager = state_manager(monkeypatch)
+    two_chore_question(manager)
+    manager.answer_catch("q1", engine.CATCH_NONE, phones={"mobile_app_anna"})
+    assert [[o.chore_id for o in q.options] for q in manager.catch_questions] == [["dish2"]]
+    manager.answer_catch("q1", "dish2", phones={"mobile_app_ben"})
+    assert [r.chore_id for r in manager.runs.values()] == ["dish2"]
+
+
+def test_the_question_goes_to_each_phone_with_only_its_own_chores(monkeypatch):
+    manager = state_manager(monkeypatch)
+    two_chore_question(manager)
+    question = manager.catch_questions[0]
+    anna, ben = SimpleNamespace(service="mobile_app_anna"), SimpleNamespace(service="mobile_app_ben")
+    phones = {"dish": [anna, ben], "dish2": [ben]}
+    monkeypatch.setattr(manager.nudger, "_phones_for_message", lambda c, where: phones[c.id])
+    assert manager.nudger.catch_question_targets(question) == {"mobile_app_anna": ["dish"], "mobile_app_ben": ["dish", "dish2"]}
+    sent: list[tuple[str, list[str]]] = []
+
+    async def notify(service, payload):
+        sent.append((service, [a["title"] for a in payload["data"]["actions"]]))
+
+    monkeypatch.setattr(manager.nudger, "_texts", lambda: {})
+    monkeypatch.setattr(manager.nudger, "_notify", notify)
+    asyncio.run(manager.nudger.async_send_catch_question(question))
+    assert sent == [("mobile_app_anna", ["Dishwasher", "None of these"]),
+                    ("mobile_app_ben", ["Dishwasher", "Dishwasher 2", "None of these"])]
+
+
+def test_a_tap_knows_the_phones_of_the_person_who_tapped(monkeypatch):
+    manager = state_manager(monkeypatch)
+    entries = [SimpleNamespace(data={"user_id": "u1", "device_name": "Anna's Pixel"}),
+               SimpleNamespace(data={"user_id": "u2", "device_name": "Ben"})]
+    manager.hass.config_entries.async_entries = lambda domain: entries if domain == "mobile_app" else []
+    assert manager.nudger.phone_services_of("u1") == {"mobile_app_anna_s_pixel"}
+    assert manager.nudger.phone_services_of(None) == set()
+
+
+def test_an_old_button_for_a_skipped_chore_leaves_the_question_for_the_others(monkeypatch):
+    manager = state_manager(monkeypatch)
+    two_chore_question(manager)
+    manager._retire_from_questions("dish")
+    manager.answer_catch("q1", "dish", phones={"mobile_app_anna"})
+    assert manager.runs == {} and [[o.chore_id for o in q.options] for q in manager.catch_questions] == [["dish2"]]
+    manager.answer_catch("q1", "dish2", phones={"mobile_app_ben"})
+    assert [r.chore_id for r in manager.runs.values()] == ["dish2"]

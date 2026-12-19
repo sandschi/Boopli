@@ -17,7 +17,7 @@ from dataclasses import replace
 from homeassistant.core import CALLBACK_TYPE, Event, HomeAssistant, callback
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 
-from homeassistant.util import dt as dt_util
+from homeassistant.util import dt as dt_util, slugify
 
 from . import engine
 from .errors import BoopliError
@@ -95,7 +95,8 @@ class BoopliNudger:
         if kind == engine.ACTION_WASNT_ME:
             self.hass.async_create_task(self._wasnt_me(run_id))
         elif kind == engine.ACTION_CATCH:
-            self.manager.answer_catch(run_id, step_id)  # carries the question id and the chore id
+            # carries the question id and the chore id; the phone may only pick what it was offered
+            self.manager.answer_catch(run_id, step_id, phones=self.phone_services_of(event.context.user_id))
         elif kind == engine.ACTION_DONE:
             self.manager.complete_step(run_id, step_id)
         elif kind == engine.ACTION_SNOOZE:
@@ -289,20 +290,35 @@ class BoopliNudger:
         for phone in self._phones_for_message(self.manager.chores.get(run.chore_id), run.where):
             await self._notify(phone.service, payload)
 
-    async def async_send_catch_question(self, question: engine.CatchQuestion) -> None:
-        """One thing fits more than one chore: ask which one it is, on the phones of those chores
-        (each with its own nudge style and its own "home only" or "anywhere")."""
-        payload = engine.catch_question_payload(question, self._texts())
-        services: list[str] = []
+    def catch_question_targets(self, question: engine.CatchQuestion) -> dict[str, list[str]]:
+        """Which phone gets which chores of a "which chore is this?": the phones of each chore (its own
+        nudge style and its own "home only" or "anywhere"), each phone only with its own chores."""
+        sent: dict[str, list[str]] = {}
         for option in question.options:
             chore = self.manager.chores.get(option.chore_id)
             if chore is None:
                 continue
             for phone in self._phones_for_message(chore, chore.where):
-                if phone.service not in services:
-                    services.append(phone.service)
-        for service in services:
-            await self._notify(service, payload)
+                chores = sent.setdefault(phone.service, [])
+                if option.chore_id not in chores:
+                    chores.append(option.chore_id)
+        return sent
+
+    async def async_send_catch_question(self, question: engine.CatchQuestion) -> None:
+        """Ask which chore it is, on the phones chosen when it was asked (each with its own buttons)."""
+        texts = self._texts()
+        for service, chore_ids in question.sent.items():
+            await self._notify(service, engine.catch_question_payload(question, texts, chore_ids))
+
+    def phone_services_of(self, user_id: str | None) -> set[str]:
+        """The notify services of the companion apps signed in as this user."""
+        if not user_id:
+            return set()
+        return {
+            slugify(f"mobile_app_{entry.data.get('device_name', '')}")
+            for entry in self.hass.config_entries.async_entries("mobile_app")
+            if entry.data.get("user_id") == user_id
+        }
 
     async def async_clear_catch_question(self, question_id: str) -> None:
         tag = engine.catch_question_tag(question_id)
