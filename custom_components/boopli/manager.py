@@ -1259,21 +1259,27 @@ class BoopliManager:
             if not offered or (chore_id != engine.CATCH_NONE and chore_id not in offered):
                 _LOGGER.warning("Boopli: a phone answered with a chore it was not offered; ignored")
                 return
-        self._drop_catch_question(question)
-        option = next((o for o in question.options if o.chore_id == chore_id), None)
+        if chore_id == engine.CATCH_NONE:
+            self._drop_catch_question(question)
+            self._tick()
+            return
+        option = next(o for o in question.options if o.chore_id == chore_id)
         now = dt_util.utcnow()
         asked = engine.parse_ts(question.asked_at)
-        if option is not None and any(
-            h.chore_id == option.chore_id and engine.parse_ts(h.ts) > asked for h in self.history
-        ):
-            option = None  # done the usual way since it was asked: the question is about a round that is over
+        # Done the usual way since it was asked: the question is about a round that is over.
+        done_since = any(h.chore_id == option.chore_id and engine.parse_ts(h.ts) > asked for h in self.history)
         # Only when that step may still start the chore (switch on, chore on, not resting while away).
-        allowed = option is not None and any(
+        allowed = not done_since and any(
             c.id == option.chore_id and s.id == option.step_id and a == option.action
             for c, s, _t, a in self._catchable(now)
         )
         if allowed:
+            self._drop_catch_question(question)
             self._announce(self._start_caught(option.chore_id, option.step_id, option.action, question.reason, now))
+        else:  # only that chore leaves the question: the others still answer (phones and Today)
+            question.options = [o for o in question.options if o.chore_id != chore_id]
+            if not question.options:
+                self._drop_catch_question(question)
         self._tick()
 
     def style_for(self, run: engine.Run) -> str:

@@ -400,3 +400,13 @@ def test_an_old_button_for_a_skipped_chore_leaves_the_question_for_the_others(mo
     assert manager.runs == {} and [[o.chore_id for o in q.options] for q in manager.catch_questions] == [["dish2"]]
     manager.answer_catch("q1", "dish2", phones={"mobile_app_ben"})
     assert [r.chore_id for r in manager.runs.values()] == ["dish2"]
+
+
+def test_picking_a_chore_that_may_no_longer_start_leaves_the_others_their_choice(monkeypatch):
+    manager = state_manager(monkeypatch)
+    two_chore_question(manager)
+    manager.chores["dish"].enabled = False
+    manager.answer_catch("q1", "dish", phones={"mobile_app_anna"})
+    assert manager.runs == {} and [[o.chore_id for o in q.options] for q in manager.catch_questions] == [["dish2"]]
+    manager.answer_catch("q1", "dish2", phones={"mobile_app_ben"})
+    assert [r.chore_id for r in manager.runs.values()] == ["dish2"] and manager.catch_questions == []
