@@ -1392,7 +1392,15 @@
     "hours_24": "24-uursnotatie",
     "hours_12": "12-uursnotatie (AM/PM)",
     "tap_switches_it": "Actie van de entiteit gebruiken",
-    "tap_does_nothing": "Alleen status tonen"
+    "tap_does_nothing": "Alleen status tonen",
+    "style": "Uiterlijk",
+    "style_new": "Nieuw (kaart)",
+    "style_old": "Oud (vlak)",
+    "color": "Kleur",
+    "color_standard": "Standaard",
+    "color_own": "Eigen kleur",
+    "pick_a_color": "Kies een kleur",
+    "color_only_in_the_new_style": "De kleur is alleen te zien bij het nieuwe uiterlijk."
   },
   "errors": {
     "a_backup_can_have_at_most_chores_efae": "In een back-up passen maximaal {max_chores} taken.",

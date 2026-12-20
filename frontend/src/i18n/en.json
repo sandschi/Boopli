@@ -1392,7 +1392,15 @@
     "hours_24": "24 hours",
     "hours_12": "12 hours (AM/PM)",
     "tap_switches_it": "Use the entity’s action",
-    "tap_does_nothing": "Show state only"
+    "tap_does_nothing": "Show state only",
+    "style": "Look",
+    "style_new": "New (card)",
+    "style_old": "Old (flat)",
+    "color": "Color",
+    "color_standard": "Standard",
+    "color_own": "Own color",
+    "pick_a_color": "Pick a color",
+    "color_only_in_the_new_style": "The color only shows in the new look."
   },
   "errors": {
     "a_backup_can_have_at_most_chores_efae": "A backup can have at most {max_chores} chores.",
