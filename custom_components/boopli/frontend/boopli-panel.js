@@ -24860,7 +24860,31 @@ var Ol = {
 	calendar: "#a46bf0",
 	entity: "#4caf50"
 }, kl = "#8793a6", Al = /^#[0-9a-f]{6}$/;
-function jl(e, t) {
+function jl(e) {
+	let [t, n, r] = [
+		1,
+		3,
+		5
+	].map((t) => {
+		let n = parseInt(e.slice(t, t + 2), 16) / 255;
+		return n <= .03928 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4;
+	});
+	return .2126 * t + .7152 * n + .0722 * r;
+}
+function Ml(e, t) {
+	return (Math.max(e, t) + .05) / (Math.min(e, t) + .05);
+}
+function Nl(e) {
+	return jl(e) > .5 ? "#1a1a1a" : "#fff";
+}
+function Pl(e) {
+	return Ml(jl(`#${[
+		1,
+		3,
+		5
+	].map((t) => Math.round(parseInt(e.slice(t, t + 2), 16) * .55 + 101.25).toString(16).padStart(2, "0")).join("")}`), jl("#1c1c1c")) >= 4.5;
+}
+function Fl(e, t) {
 	let n = typeof t == "string" ? t.trim().toLowerCase() : "";
 	return Al.test(n) ? n : Ol[e] ?? kl;
 }
@@ -24882,7 +24906,10 @@ var Q = class extends v {
 		return this.localName.replace(/^wall-tile-/, "").replace(/-/g, "_");
 	}
 	willUpdate(e) {
-		super.willUpdate(e), e.has("options") && (this.toggleAttribute("old", this.text("style", "new") === "old"), this.style.setProperty("--hue", jl(this.tileType, this.options.color)));
+		if (super.willUpdate(e), !e.has("options")) return;
+		this.toggleAttribute("old", this.text("style", "new") === "old");
+		let t = Fl(this.tileType, this.options.color);
+		this.style.setProperty("--hue", t), this.style.setProperty("--hue-ink", Nl(t)), this.toggleAttribute("plain-label", !Pl(t));
 	}
 	text(e, t = "") {
 		let n = this.options[e];
@@ -24907,7 +24934,7 @@ var Q = class extends v {
     --btn-edge: color-mix(in srgb, var(--hue) 35%, var(--divider-color));
     --main-bg: linear-gradient(180deg, color-mix(in srgb, var(--hue) 100%, #fff 12%), color-mix(in srgb, var(--hue) 74%, #000));
     --main-edge: color-mix(in srgb, var(--hue) 55%, #000);
-    --main-ink: #fff;
+    --main-ink: var(--hue-ink, #fff); /* white, or dark on a light colour */
     --line: color-mix(in srgb, var(--hue) 22%, var(--divider-color)); /* thin lines between rows */
     --glow: var(--hue); /* the glow of something that is on */
     display: block;
@@ -24949,6 +24976,10 @@ var Q = class extends v {
     font-weight: 600;
     font-size: clamp(12px, 3.2cqw, 18px);
     margin-bottom: 4px;
+  }
+  /* a very dark colour of its own would make the label too dim: then it stays grey */
+  :host([plain-label]) .label {
+    color: var(--secondary-text-color);
   }
   :host([old]) .label {
     color: var(--secondary-text-color);
@@ -25011,7 +25042,7 @@ var Q = class extends v {
     color: var(--error-color, #db4437);
     font-size: clamp(12px, 3.2cqw, 18px);
   }
-`, Ml = class extends Q {
+`, Il = class extends Q {
 	render() {
 		let e = this.snapshot?.time_zone, t = new Date(this.nowMs || Date.now()), n = new Intl.DateTimeFormat(Hn(), {
 			timeZone: e,
@@ -25035,9 +25066,9 @@ var Q = class extends v {
 		this.styles = [$, o``];
 	}
 };
-customElements.define("wall-tile-clock", Ml);
+customElements.define("wall-tile-clock", Il);
 // src/wall-tile-pet.ts
-var Nl = class extends Q {
+var Ll = class extends Q {
 	render() {
 		let e = this.snapshot?.pet;
 		if (!e) return m`<div class="center muted normal">${x("common.loading")}</div>`;
@@ -25079,9 +25110,9 @@ var Nl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-pet", Nl);
+customElements.define("wall-tile-pet", Ll);
 // src/wall-tile-due.ts
-var Pl = class extends Q {
+var Rl = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -25175,9 +25206,9 @@ var Pl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-due-now", Pl);
+customElements.define("wall-tile-due-now", Rl);
 // src/wall-tile-next.ts
-var Fl = class extends Q {
+var zl = class extends Q {
 	render() {
 		if (!this.snapshot) return m`<div class="center muted normal">${x("common.loading")}</div>`;
 		let e = this.snapshot.time_zone, t = tr(this.snapshot, this.nowMs), n = [
@@ -25220,9 +25251,9 @@ var Fl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-coming-up", Fl);
+customElements.define("wall-tile-coming-up", zl);
 // src/wall-tile-entity.ts
-var Il = {
+var Bl = {
 	light: ["homeassistant", "toggle"],
 	switch: ["homeassistant", "toggle"],
 	input_boolean: ["homeassistant", "toggle"],
@@ -25234,7 +25265,7 @@ var Il = {
 	scene: ["scene", "turn_on"],
 	button: ["button", "press"],
 	input_button: ["input_button", "press"]
-}, Ll = {
+}, Vl = {
 	light: "lightbulb-outline",
 	switch: "power-plug-outline",
 	input_boolean: "toggle-switch-outline",
@@ -25249,9 +25280,9 @@ var Il = {
 	button: "gesture-tap-button",
 	person: "account-outline",
 	media_player: "speaker"
-}, Rl = class extends Q {
+}, Hl = class extends Q {
 	_tap() {
-		let e = this.text("entity_id"), t = Il[e.split(".")[0]];
+		let e = this.text("entity_id"), t = Bl[e.split(".")[0]];
 		if (this.preview || !this.hass?.callService || !t || this.text("tap", "toggle") !== "toggle") return;
 		let [n, r] = t;
 		this.hass.callService(n, r, { entity_id: e });
@@ -25259,7 +25290,7 @@ var Il = {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_entity.pick_an_entity_in_the_board")}</div>`;
-		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = Il[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D(Ll[n] ?? "shape-outline")}</div>
+		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = Bl[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D(Vl[n] ?? "shape-outline")}</div>
       <div>
         <div class="label">${r}</div>
         <div class="big">${t ? `${t.state}${i}` : x("wall_tile_entity.not_found")}</div>
@@ -25306,9 +25337,9 @@ var Il = {
     `];
 	}
 };
-customElements.define("wall-tile-entity", Rl);
+customElements.define("wall-tile-entity", Hl);
 // src/wall-tile-weather.ts
-var zl = {
+var Ul = {
 	"clear-night": "weather-night",
 	cloudy: "weather-cloudy",
 	exceptional: "alert-outline",
@@ -25324,7 +25355,7 @@ var zl = {
 	sunny: "weather-sunny",
 	windy: "weather-windy",
 	"windy-variant": "weather-windy-variant"
-}, Bl = class extends Q {
+}, Wl = class extends Q {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_weather.pick_a_weather_entity_in_the")}</div>`;
@@ -25332,7 +25363,7 @@ var zl = {
 		if (!t) return m`<div class="center muted normal">${x("wall_tile_weather.weather_not_found")}</div>`;
 		let n = t.attributes, r = n.temperature === void 0 ? "" : `${n.temperature}${n.temperature_unit ?? "°"}`, i = n.humidity === void 0 ? "" : x("wall_tile_weather.humidity", { percent: n.humidity });
 		return m`<div class="w">
-      <div class="huge sky">${D(zl[t.state] ?? "thermometer")}</div>
+      <div class="huge sky">${D(Ul[t.state] ?? "thermometer")}</div>
       <div>
         <div class="big">${r}</div>
         <div class="normal">${t.state.replace(/-/g, " ")}</div>
@@ -25361,9 +25392,9 @@ var zl = {
     `];
 	}
 };
-customElements.define("wall-tile-weather", Bl);
+customElements.define("wall-tile-weather", Wl);
 // src/wall-tile-calendar.ts
-function Vl(e, t) {
+function Gl(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
@@ -25378,7 +25409,7 @@ function Vl(e, t) {
 		time: `${n.hour}:${n.minute}`
 	};
 }
-var Hl = 6e5, Ul = 7, Wl = class extends Q {
+var Kl = 6e5, ql = 7, Jl = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -25390,7 +25421,7 @@ var Hl = 6e5, Ul = 7, Wl = class extends Q {
 		super(), this._loadedFor = "", this._seq = 0, this._events = [], this._error = "";
 	}
 	connectedCallback() {
-		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), Hl);
+		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), Kl);
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), window.clearInterval(this._timer);
@@ -25406,7 +25437,7 @@ var Hl = 6e5, Ul = 7, Wl = class extends Q {
 		}
 		if (!this.hass?.callApi || !e && this._loadedFor === t) return;
 		this._loadedFor !== t && (this._events = [], this._error = ""), this._loadedFor = t;
-		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + Ul * 864e5);
+		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + ql * 864e5);
 		try {
 			let e = await this.hass.callApi("GET", `calendars/${t}?start=${encodeURIComponent(r.toISOString())}&end=${encodeURIComponent(i.toISOString())}`);
 			if (n !== this._seq) return;
@@ -25424,7 +25455,7 @@ var Hl = 6e5, Ul = 7, Wl = class extends Q {
 				}
 				let n = Date.parse(e.start.dateTime);
 				if (Number.isNaN(n)) return null;
-				let { day: r } = Vl(n, a);
+				let { day: r } = Gl(n, a);
 				return {
 					title: t,
 					at: n,
@@ -25440,7 +25471,7 @@ var Hl = 6e5, Ul = 7, Wl = class extends Q {
 		let t = this.snapshot?.time_zone, n = (e) => {
 			let t = /* @__PURE__ */ new Date(`${e}T12:00:00Z`);
 			return t.setUTCDate(t.getUTCDate() + 1), t.toISOString().slice(0, 10);
-		}, r = Vl(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(Hn(), {
+		}, r = Gl(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(Hn(), {
 			timeZone: "UTC",
 			weekday: "short",
 			day: "numeric",
@@ -25455,7 +25486,7 @@ var Hl = 6e5, Ul = 7, Wl = class extends Q {
 	}
 	render() {
 		if (!this.text("entity_id")) return m`<div class="center muted normal">${x("wall_tile_calendar.pick_a_calendar_in_the_board")}</div>`;
-		let e = Vl(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
+		let e = Gl(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
 		return m`<div class="label">${x("wall_tile_calendar.calendar")}</div>
       ${this._error ? m`<div class="error">${this._error}</div>` : t.length ? t.map((e) => m`<div class="row normal"><span class="t">${e.title}</span><span class="muted small">${this._when(e)}</span></div>`) : m`<div class="normal muted">${x("wall_tile_calendar.nothing_in_the_next_week")}</div>`}`;
 	}
@@ -25478,9 +25509,9 @@ var Hl = 6e5, Ul = 7, Wl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-calendar", Wl);
+customElements.define("wall-tile-calendar", Jl);
 // src/wall-tile-camera.ts
-var Gl = class extends Q {
+var Yl = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -25521,9 +25552,9 @@ var Gl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-camera", Gl);
+customElements.define("wall-tile-camera", Yl);
 // src/wall-tile-note.ts
-var Kl = class extends Q {
+var Xl = class extends Q {
 	render() {
 		let e = this.text("text").trim();
 		return e ? m`<div class="center"><div class=${this.flag("big") ? "big" : "normal"}>${e}</div></div>` : m`<div class="center muted normal">${x("wall_tile_note.write_a_note_in_the_board")}</div>`;
@@ -25532,18 +25563,18 @@ var Kl = class extends Q {
 		this.styles = [$, o`.center div { white-space: pre-line; }`];
 	}
 };
-customElements.define("wall-tile-note", Kl);
+customElements.define("wall-tile-note", Xl);
 // src/wall-layout.ts
-function ql(e, t) {
+function Zl(e, t) {
 	return e.x < t.x + t.w && t.x < e.x + e.w && e.y < t.y + t.h && t.y < e.y + e.h;
 }
-function Jl(e) {
+function Ql(e) {
 	return e.reduce((e, t) => Math.max(e, t.y + t.h), 0);
 }
-function Yl(e) {
+function $l(e) {
 	return e.reduce((e, t) => Math.max(e, t.x + t.w), 0);
 }
-function Xl(e, t, n = "") {
+function eu(e, t, n = "") {
 	let r = e.map((e) => ({
 		...e,
 		options: e.options
@@ -25552,7 +25583,7 @@ function Xl(e, t, n = "") {
 	let o = r.filter((e) => e !== a).sort((e, t) => e.y - t.y || e.x - t.x);
 	for (let e of o) {
 		for (;;) {
-			let t = i.filter((t) => ql(t, e));
+			let t = i.filter((t) => Zl(t, e));
 			if (!t.length) break;
 			e.y = Math.max(...t.map((e) => e.y + e.h));
 		}
@@ -25561,9 +25592,9 @@ function Xl(e, t, n = "") {
 	}
 	return r;
 }
-function Zl(e, t, n, r, i) {
+function tu(e, t, n, r, i) {
 	r = Math.min(r, t);
-	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => ql({
+	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => Zl({
 		x: n,
 		y: a,
 		w: r,
@@ -25574,7 +25605,7 @@ function Zl(e, t, n, r, i) {
 	};
 	return null;
 }
-function Ql(e, t) {
+function nu(e, t) {
 	return t === 2 ? e.map((e) => ({
 		...e,
 		x: e.x * 2,
@@ -25590,7 +25621,7 @@ function Ql(e, t) {
 	}));
 }
 // src/wall-tiles.ts
-var $l = () => [{
+var ru = () => [{
 	key: "style",
 	label: x("wall_tiles.style"),
 	kind: "choice",
@@ -25601,10 +25632,10 @@ var $l = () => [{
 	label: x("wall_tiles.color"),
 	kind: "color",
 	default: ""
-}], eu = () => tu().map((e) => ({
+}], iu = () => au().map((e) => ({
 	...e,
-	options: [...e.options, ...$l()]
-})), tu = () => [
+	options: [...e.options, ...ru()]
+})), au = () => [
 	{
 		type: "clock",
 		label: x("wall_tiles.clock"),
@@ -25767,18 +25798,18 @@ var $l = () => [{
 			default: !1
 		}]
 	}
-], nu = { due_now: [3, 2] };
-function ru(e) {
-	return eu().find((t) => t.type === e);
+], ou = { due_now: [3, 2] };
+function su(e) {
+	return iu().find((t) => t.type === e);
 }
-function iu(e, t = [], n = 16, r = 9) {
-	let i = ru(e), a = {};
+function cu(e, t = [], n = 16, r = 9) {
+	let i = su(e), a = {};
 	for (let e of i?.options ?? []) a[e.key] = e.default;
-	let [o, s] = nu[e] ?? [1, 1];
+	let [o, s] = ou[e] ?? [1, 1];
 	if (n < o || r < s) return null;
 	let c = Math.max(o, Math.min(Math.round((i?.defaultW ?? 2) * n / 16), n)), l = Math.max(s, Math.min(Math.round((i?.defaultH ?? 2) * r / 9), r));
 	for (;;) {
-		let i = Zl(t, n, r, c, l);
+		let i = tu(t, n, r, c, l);
 		if (i) return {
 			id: ps(),
 			type: e,
@@ -25791,19 +25822,19 @@ function iu(e, t = [], n = 16, r = 9) {
 		(c >= l ? c > o : l <= s) ? --c : --l;
 	}
 }
-function au(e = 16, t = 9) {
-	let n = iu("clock", [], e, t), r = iu("due_now", [n], e, t);
+function lu(e = 16, t = 9) {
+	let n = cu("clock", [], e, t), r = cu("due_now", [n], e, t);
 	return r ? [n, r] : [n];
 }
-function ou(e, t) {
+function uu(e, t) {
 	let n = e ?? [], r = t.trim().toLowerCase();
 	return r && n.find((e) => e.name.toLowerCase() === r || e.id === t) || n[0];
 }
-function su(e) {
+function du(e) {
 	return `${location.origin}${location.pathname}?wall=${encodeURIComponent(e.name)}`;
 }
 // src/boopli-wizard.ts
-var cu = {
+var fu = {
 	first: [
 		"welcome",
 		"phone",
@@ -25853,13 +25884,13 @@ var cu = {
 	],
 	ladders: ["lad_start", "done"],
 	wall: ["wall_start", "done"]
-}, lu = [
+}, pu = [
 	"spk_pick",
 	"spk_ding",
 	"spk_speech",
 	"spk_alarm",
 	"alarm_devices"
-], uu = () => ({
+], mu = () => ({
 	first: x("wizard.first_setup"),
 	phone: x("wizard.phone_setup"),
 	quiet: x("wizard.quiet_hours_setup"),
@@ -25873,7 +25904,7 @@ var cu = {
 	ai: x("wizard.ai_help_setup"),
 	ladders: x("common.nudge_it_your_way"),
 	wall: x("common.wall_board")
-}), du = 10, fu = 30, pu = () => ({
+}), hu = 10, gu = 30, _u = () => ({
 	welcome: x("wizard.welcome"),
 	phone: x("wizard.your_phone"),
 	phone_detail: x("wizard.phone_details"),
@@ -25906,16 +25937,16 @@ var cu = {
 	lad_delete: x("wizard.delete_a_ladder"),
 	wall_start: x("wizard.which_board"),
 	done: x("common.all_set")
-}), mu = [
+}), vu = [
 	"phone_detail",
 	"lights_detail",
 	"spk_when",
 	"alarm_detail"
-], hu = () => [{
+], yu = () => [{
 	value: "quiet",
 	label: x("common.quiet"),
 	text: x("wizard.only_shown_in_boopli_never_nudges")
-}], gu = () => [
+}], bu = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -25932,7 +25963,7 @@ var cu = {
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], _u = () => [
+], xu = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -25945,7 +25976,7 @@ var cu = {
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], vu = () => [
+], Su = () => [
 	{
 		value: "alexa",
 		label: x("common.alexa_sound")
@@ -25958,7 +25989,7 @@ var cu = {
 		value: "bundled",
 		label: x("speakers.built_in_sound")
 	}
-], yu = [
+], Cu = [
 	0,
 	1,
 	2,
@@ -25966,7 +25997,7 @@ var cu = {
 	4,
 	5,
 	6
-], bu = class extends v {
+], wu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -26002,11 +26033,11 @@ var cu = {
 	}
 	willUpdate() {
 		if (this._started || !this.snapshot) return;
-		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = cu[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
+		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = fu[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
 		let e = this.startAt;
-		if (this._first && lu.includes(e)) {
+		if (this._first && pu.includes(e)) {
 			let e = this._steps.indexOf("speaker_gate");
-			this._steps.splice(e + 1, 0, ...lu);
+			this._steps.splice(e + 1, 0, ...pu);
 		}
 		let t = this._steps.indexOf(e);
 		this._index = t >= 0 ? t : 0;
@@ -26100,7 +26131,7 @@ var cu = {
 					...this._steps.slice(this._index + 1)
 				]), this._rungAt(this._nudgesBefore(this._index + 1))), t === "gate" && (this._steps = [
 					...this._steps.slice(0, this._index + 1),
-					...lu,
+					...pu,
 					...this._steps.slice(this._index + 1)
 				]);
 				let n = Math.max(0, Math.min(this._index + e, this._steps.length - 1));
@@ -26191,7 +26222,7 @@ var cu = {
 		}
 		let n = this._boardName.trim();
 		if (!n) throw Error(x("wizard.give_the_new_board_a_name"));
-		if (t.length >= du) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: du }));
+		if (t.length >= hu) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: hu }));
 		if (t.some((e) => e.name.toLowerCase() === n.toLowerCase())) throw Error(x("wizard.there_is_already_a_board_called", { name: n }));
 		let r = {
 			id: ps(),
@@ -26199,7 +26230,7 @@ var cu = {
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: au(16, 9)
+			tiles: lu(16, 9)
 		};
 		this._boardId = r.id, this._boardPick = r.id, this._set({ boards: [...t, r] });
 	}
@@ -26235,7 +26266,7 @@ var cu = {
 				];
 				return;
 			}
-			if (e.length >= fu) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: fu }));
+			if (e.length >= gu) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: gu }));
 			this._ladderId = "", this._ladderName = "", this._steps = [
 				"lad_start",
 				"lad_name",
@@ -26298,7 +26329,7 @@ var cu = {
 			}));
 			return;
 		}
-		if ((e.ladders ?? []).length >= fu) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: fu }));
+		if ((e.ladders ?? []).length >= gu) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: gu }));
 		let n = ps();
 		this._ladderId = n, this._createdId = n, this._set({ ladders: [...e.ladders ?? [], {
 			id: n,
@@ -26325,7 +26356,7 @@ var cu = {
 		}));
 	}
 	_title(e, t) {
-		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : pu()[e];
+		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : _u()[e];
 	}
 	_renderLadStart(e) {
 		let t = e.ladders ?? [], n = t.length === 0, r = t.filter((e) => !e.id.startsWith("standard_")), i = (e, t, n, r = !1) => m`<label class="inline option">
@@ -26339,7 +26370,7 @@ var cu = {
       <span><b>${t}</b> <span class="muted small">${n}</span></span>
     </label>`;
 		return m`
-      ${i("create", x("wizard.create_a_ladder"), t.length >= fu ? x("wizard.you_have_ladders_the_most", { max_ladders: fu }) : x("wizard.a_new_list_of_nudges"), t.length >= fu)}
+      ${i("create", x("wizard.create_a_ladder"), t.length >= gu ? x("wizard.you_have_ladders_the_most", { max_ladders: gu }) : x("wizard.a_new_list_of_nudges"), t.length >= gu)}
       ${i("edit", x("wizard.edit_a_ladder"), x(n ? "wizard.you_have_no_ladders_yet" : "wizard.change_its_name_its_nudges_or"), n)}
       ${i("delete", x("wizard.delete_a_ladder"), r.length === 0 ? x("wizard.only_your_own_ladders_can_be") : x("wizard.remove_one_of_your_own_that"), r.length === 0)}
       ${this._ladderAction !== "create" && !n ? m`<div class="field">
@@ -26454,7 +26485,7 @@ var cu = {
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(yu.map((e) => [String(e), { ...rs }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries(Cu.map((e) => [String(e), { ...rs }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -26480,7 +26511,7 @@ var cu = {
 		let e = this._draft.quiet_hours, t = e.days[0] ?? null;
 		this._set({ quiet_hours: {
 			...e,
-			days: Object.fromEntries(yu.map((e) => [String(e), t ? { ...t } : null]))
+			days: Object.fromEntries(Cu.map((e) => [String(e), t ? { ...t } : null]))
 		} });
 	}
 	async _try(e, t) {
@@ -26580,7 +26611,7 @@ var cu = {
 			level: n.target.value
 		} : e) })}
               >
-                ${gu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
+                ${bu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
               </select>
             </label>
             <button type="button" @click=${() => this._try(`phone:${t.service}`, () => Zt(this.hass, t))}>${x("wizard.send_a_test")}</button>
@@ -26605,7 +26636,7 @@ var cu = {
       </label>
       ${t.enabled ? m`
             <div class="days">
-              ${yu.map((e) => {
+              ${Cu.map((e) => {
 			let n = t.days[String(e)] ?? null;
 			return m`<div class="dayrow">
                   <span class="dayname">${O()[e]}</span>
@@ -26668,7 +26699,7 @@ var cu = {
         </div>
       </div>
       <p>${x("wizard.how_should_new_chores_nudge_you")}</p>
-      ${[...hu(), ...(e.ladders ?? []).map((e) => ({
+      ${[...yu(), ...(e.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: Z(e),
 			text: m`
@@ -26815,7 +26846,7 @@ var cu = {
 			kind: t.target.value,
 			sound: t.target.value === "bundled" ? e === "cue" ? "ding" : "alarm" : ""
 		})}>
-                ${vu().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
+                ${Su().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
               </select>
             </label>
             ${i.kind === "alexa" ? yc(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
@@ -26863,7 +26894,7 @@ var cu = {
 			}));
 		}}
               >
-                ${_u().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
+                ${xu().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
               </select>
             </label>
             <label class="num">
@@ -27132,7 +27163,7 @@ var cu = {
       ${t.length === 0 ? m`<p class="muted">${x("wizard.nothing_changed")}</p>` : m`<ul>${t.map((e) => m`<li>${e}</li>`)}</ul>`}
       ${this.wizard === "wall" && this._board() ? m`<p>${x("wizard.next_put_the_tiles_where_you")}</p>
             <p><button type="button" class="primary" ?disabled=${this._busy} @click=${() => this._editOnWall()}>${x("wizard.edit_it_on_the_wall")}</button></p>
-            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: su(this._board()) })}</p>` : _}
+            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: du(this._board()) })}</p>` : _}
       <p class="muted small">
         ${x("wizard.everything_can_be_changed_again_in")}
       </p>
@@ -27182,7 +27213,7 @@ var cu = {
 		return m`
       <div class="shell">
         <nav class="rail" aria-label=${x("common.steps")}>
-          <div class="rail-title">${uu()[this.wizard]}</div>
+          <div class="rail-title">${mu()[this.wizard]}</div>
           ${this._steps.map((e, t) => m`<button
               type="button"
               class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}"
@@ -27205,7 +27236,7 @@ var cu = {
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / this._steps.length * 100}%"></div></div>
           <h2>${this._title(t, this._index)}</h2>
-          ${mu.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
+          ${vu.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -27539,25 +27570,25 @@ var cu = {
     `];
 	}
 };
-customElements.define("boopli-wizard", bu);
+customElements.define("boopli-wizard", wu);
 // node_modules/lit-html/static.js
-var xu = Symbol.for(""), Su = (e) => {
-	if (e?.r === xu) return e?._$litStatic$;
-}, Cu = (e) => ({
+var Tu = Symbol.for(""), Eu = (e) => {
+	if (e?.r === Tu) return e?._$litStatic$;
+}, Du = (e) => ({
 	_$litStatic$: e,
-	r: xu
-}), wu = /* @__PURE__ */ new Map(), Tu = ((e) => (t, ...n) => {
+	r: Tu
+}), Ou = /* @__PURE__ */ new Map(), ku = ((e) => (t, ...n) => {
 	let r = n.length, i, a, o = [], s = [], c, l = 0, u = !1;
 	for (; l < r;) {
-		for (c = t[l]; l < r && (a = n[l], (i = Su(a)) !== void 0);) c += i + t[++l], u = !0;
+		for (c = t[l]; l < r && (a = n[l], (i = Eu(a)) !== void 0);) c += i + t[++l], u = !0;
 		l !== r && s.push(a), o.push(c), l++;
 	}
 	if (l === r && o.push(t[r]), u) {
 		let e = o.join("$$lit$$");
-		(t = wu.get(e)) === void 0 && (o.raw = o, wu.set(e, t = o)), n = s;
+		(t = Ou.get(e)) === void 0 && (o.raw = o, Ou.set(e, t = o)), n = s;
 	}
 	return e(t, ...n);
-})(m), Eu = 3e4, Du = class extends v {
+})(m), Au = 3e4, ju = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -27580,7 +27611,7 @@ var xu = Symbol.for(""), Su = (e) => {
 		super(), this._onVisible = () => {
 			document.visibilityState === "visible" && this._keepAwake();
 		}, this._wake = () => {
-			this._awakeUntil = Date.now() + Eu, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
+			this._awakeUntil = Date.now() + Au, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
 		}, this._down = (e) => {
 			if (!this.pickable || e.button > 0 || this._drag) return;
 			let t = e.target, n = t.dataset?.id, r = this._board();
@@ -27616,7 +27647,7 @@ var xu = Symbol.for(""), Su = (e) => {
 				...i,
 				w: Math.max(1, Math.min(r.cx - i.x + 1, r.cols - i.x)),
 				h: Math.max(1, Math.min(r.cy - i.y + 1, r.rows - i.y))
-			}, o = Xl(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
+			}, o = eu(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
 			o && (this._live = o);
 		}, this._up = (e) => {
 			let t = this._drag;
@@ -27659,7 +27690,7 @@ var xu = Symbol.for(""), Su = (e) => {
 		} catch {}
 	}
 	_board() {
-		return this.board ?? ou(this.snapshot?.settings?.boards, this.boardName);
+		return this.board ?? uu(this.snapshot?.settings?.boards, this.boardName);
 	}
 	render() {
 		let e = this._board();
@@ -27675,16 +27706,16 @@ var xu = Symbol.for(""), Su = (e) => {
       <div class="stage">
       <div class="grid" style="--cols:${e.columns};--rows:${e.rows}" @pointerdown=${this._down} @pointermove=${this._move} @pointerup=${this._up} @pointercancel=${this._cancel}>
         ${this.pickable ? this._ghosts(e) : _}
-        ${(this._live ?? e.tiles).filter((e) => !!ru(e.type)).map((e) => m`<div
+        ${(this._live ?? e.tiles).filter((e) => !!su(e.type)).map((e) => m`<div
               class="cell ${this.selectedId === e.id ? "selected" : ""} ${this._drag?.id === e.id ? "dragging" : ""}"
               style="--x:${e.x};--y:${e.y};--w:${e.w};--h:${e.h}"
-            >${Tu`<${Cu(`wall-tile-${e.type.replace(/_/g, "-")}`)}
+            >${ku`<${Du(`wall-tile-${e.type.replace(/_/g, "-")}`)}
               .hass=${this.hass}
               .snapshot=${this.snapshot}
               .nowMs=${this.nowMs}
               .options=${e.options}
               .preview=${this.preview}
-            ></${Cu(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
+            ></${Du(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
                   <span class="handle" data-id=${e.id} data-resize title=${x("wall.drag_to_resize")}></span>
                   <button type="button" class="del" aria-label=${x("wall.remove_this_tile")} title=${x("wall.remove_this_tile")} @click=${() => this.dispatchEvent(new CustomEvent("tile-remove", {
 			detail: e.id,
@@ -27958,9 +27989,9 @@ var xu = Symbol.for(""), Su = (e) => {
   `;
 	}
 };
-customElements.define("boopli-wall", Du);
+customElements.define("boopli-wall", ju);
 // src/boopli-wall-edit.ts
-var Ou = 10, ku = 30, Au = 40, ju = [
+var Mu = 10, Nu = 30, Pu = 40, Fu = [
 	"sensor",
 	"binary_sensor",
 	"light",
@@ -27977,11 +28008,11 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 	"automation",
 	"person",
 	"media_player"
-], Mu = () => [
+], Iu = () => [
 	["dim", x("wall_edit.dim_the_screen")],
 	["black", x("wall_edit.black_with_a_small_clock")],
 	["off", x("wall_edit.keep_as_it_is")]
-], Nu = () => [
+], Lu = () => [
 	[
 		"window",
 		x("wall_edit.this_window"),
@@ -27997,10 +28028,10 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 		x("wall_edit.upright"),
 		x("wall_edit.a_tablet_hung_upright_9_16")
 	]
-], Pu = {
+], Ru = {
 	wide: [1280, 720],
 	tall: [720, 1280]
-}, Fu = class extends v {
+}, zu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -28035,7 +28066,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 		let e = this.snapshot.settings.boards ?? [];
 		if (this._boards && (this._dirty || JSON.stringify(e) === this._base)) return;
 		let t = structuredClone(e), n = this._boards ? this._id : "";
-		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || ou(t, this.boardName)?.id || t[0]?.id || "";
+		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || uu(t, this.boardName)?.id || t[0]?.id || "";
 	}
 	_merged(e) {
 		let t = this._boards ?? [], n = new Map(JSON.parse(this._base).map((e) => [e.id, e])), r = new Map([...n].map(([e, t]) => [e, JSON.stringify(t)])), i = new Map(t.map((e) => [e.id, e])), a = [];
@@ -28081,7 +28112,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 		return this._cur?.tiles.find((e) => e.id === this._sel);
 	}
 	_screen() {
-		return this._view === "window" ? this._win : Pu[this._view];
+		return this._view === "window" ? this._win : Ru[this._view];
 	}
 	_edit(e) {
 		let t = this._cur;
@@ -28098,7 +28129,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 	_pick(e) {
 		this._sel = e.detail;
 		let t = this._cur?.tiles.find((t) => t.id === e.detail)?.type ?? "";
-		this._modal = ru(t)?.options.length ? "tile" : "";
+		this._modal = su(t)?.options.length ? "tile" : "";
 	}
 	_uniqueName(e) {
 		let t = new Set((this._boards ?? []).map((e) => e.name.toLowerCase()));
@@ -28108,14 +28139,14 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 		return `${e} ${n}`;
 	}
 	_newBoard() {
-		if (!this._boards || this._boards.length >= Ou) return;
+		if (!this._boards || this._boards.length >= Mu) return;
 		let e = {
 			id: ps(),
 			name: this._uniqueName(x("wall_edit.my_board")),
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: au(16, 9)
+			tiles: lu(16, 9)
 		};
 		this._boards = [...this._boards, e], this._id = e.id, this._sel = "";
 	}
@@ -28126,12 +28157,12 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 	_addTile(e) {
 		let t = this._cur;
 		if (!t) return;
-		if (t.tiles.length >= ku) {
-			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: ku }), this._modal = "";
+		if (t.tiles.length >= Nu) {
+			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: Nu }), this._modal = "";
 			return;
 		}
-		let n = iu(e, t.tiles, t.columns, t.rows);
-		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = ru(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
+		let n = cu(e, t.tiles, t.columns, t.rows);
+		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = su(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
 	}
 	_remove(e = this._sel) {
 		this._edit((t) => t.tiles = t.tiles.filter((t) => t.id !== e)), e === this._sel && (this._sel = ""), this._modal = "";
@@ -28142,7 +28173,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 	_resize(e, t) {
 		let n = this._cur, r = this._tile;
 		if (!n || !r) return;
-		let i = Xl(n.tiles.map((i) => i.id === r.id ? {
+		let i = eu(n.tiles.map((i) => i.id === r.id ? {
 			...i,
 			w: Math.max(1, Math.min(e, n.columns - i.x)),
 			h: Math.max(1, Math.min(t, n.rows - i.y))
@@ -28155,7 +28186,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 			columns: e,
 			rows: t
 		};
-		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = Yl(n.tiles), o = Jl(n.tiles);
+		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = $l(n.tiles), o = Ql(n.tiles);
 		return r < a || i < o ? (this._error = x("wall_edit.some_tiles_reach_to_column_and", {
 			columns: a,
 			rows: o
@@ -28172,7 +28203,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 	_scaleGrid(e) {
 		let t = this._cur;
 		if (!t) return;
-		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = Ql(t.tiles, n);
+		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = nu(t.tiles, n);
 		!Number.isInteger(r) || !Number.isInteger(i) || r < 2 || i < 2 || r > 32 || i > 18 ? this._error = e ? x("wall_edit.by_is_the_finest_grid", {
 			columns_max: 32,
 			rows_max: 18
@@ -28237,7 +28268,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 				this._setOption(t.key, e);
 			});
 			case "color": {
-				let i = (e.options.style ?? "new") === "old", a = Al.test(String(n)), o = jl(e.type, n);
+				let i = (e.options.style ?? "new") === "old", a = Al.test(String(n)), o = Fl(e.type, n);
 				return m`<fieldset class="field color" ?disabled=${i}>
           <legend>${t.label}</legend>
           <label class="inline"><input type="radio" name=${r} .checked=${!a} @change=${() => this._setOption(t.key, "")} /> ${x("wall_tiles.color_standard")}</label>
@@ -28249,7 +28280,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
         </fieldset>`;
 			}
 			case "entity": {
-				let i = Y(this.hass, t.domains ?? ju), a = `dl-${e.id}-${t.key}`;
+				let i = Y(this.hass, t.domains ?? Fu), a = `dl-${e.id}-${t.key}`;
 				return m`<div class="field"><label for=${r}>${t.label}</label>
           <input id=${r} list=${a} placeholder=${x("wall_edit.start_typing_a_name")} .value=${String(n)}
             @change=${(e) => this._setOption(t.key, e.target.value.trim())} />
@@ -28257,13 +28288,13 @@ var Ou = 10, ku = 30, Au = 40, ju = [
           ${n && !this.hass?.states[String(n)] ? m`<div class="error small">${x("wall_edit.was_not_found", { value: String(n) })}</div>` : _}</div>`;
 			}
 			default: return m`<div class="field"><label for=${r}>${t.label}</label>
-          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${Au} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
+          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${Pu} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
 		}
 	}
 	_renderTileModal(e) {
 		let t = this._tile;
 		if (!t) return _;
-		let n = ru(t.type);
+		let n = su(t.type);
 		return m`
       <div class="mhead"><h2>${D(n?.icon ?? "shape-outline")} ${n?.label ?? t.type}</h2></div>
       ${n?.options.length ? m`<div class="opts">${n.options.map((e) => this._renderField(t, e))}</div>` : _}
@@ -28283,7 +28314,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
       <div class="mhead"><h2>${D("monitor-dashboard")} ${x("wall_edit.this_board")}</h2></div>
       <div class="field">
         <label for="bname">${x("common.name")}</label>
-        <input id="bname" maxlength=${Au} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
+        <input id="bname" maxlength=${Pu} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
       </div>
       <div class="srow">
         ${this._numField("bcols", x("wall_edit.columns"), e.columns, 2, 32, (t) => this._setGrid(t, e.rows).columns)}
@@ -28298,13 +28329,13 @@ var Ou = 10, ku = 30, Au = 40, ju = [
       <div class="field">
         <label for="bnight">${x("wall_edit.at_night")}</label>
         <select id="bnight" @change=${(e) => this._edit((t) => t.night = e.target.value)}>
-          ${Mu().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
+          ${Iu().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
         </select>
       </div>
       <p class="muted small">${x("wall_edit.night_is_when_quiet_hours_are")}</p>
-      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: su(e) })}</p>
+      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: du(e) })}</p>
       <div class="mfoot">
-        <button ?disabled=${(this._boards?.length ?? 0) >= Ou} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
+        <button ?disabled=${(this._boards?.length ?? 0) >= Mu} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
         <button class="danger" ?disabled=${(this._boards?.length ?? 0) < 2} @click=${() => this._deleteBoard()}>${x("wall_edit.delete_this_board")}</button>
         <span class="spacer"></span>
         <button class="primary" @click=${() => this._modal = ""}>${x("common.done")}</button>
@@ -28315,7 +28346,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
 		return m`
       <div class="mhead"><h2>${x("wall_edit.add_a_tile")}</h2></div>
       <div class="adds" role="group" aria-label=${x("wall_edit.add_a_tile_2")}>
-        ${eu().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
+        ${iu().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
       </div>
       <div class="mfoot"><span class="spacer"></span><button @click=${() => this._modal = ""}>${x("common.cancel")}</button></div>
     `;
@@ -28338,7 +28369,7 @@ var Ou = 10, ku = 30, Au = 40, ju = [
           <button @click=${() => this._modal = "board"}>${D("cog-outline")} ${x("wall_edit.board")}</button>
           <button @click=${() => this._modal = "add"}>${x("wall_edit.add_tile")}</button>
           <div class="views" role="group" aria-label=${x("wall_edit.show_it_as")}>
-            ${Nu().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
+            ${Lu().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
           </div>
           <span class="hint muted small">${x("wall_edit.drag_to_move_drag_the_corner")}</span>
           <span class="spacer"></span>
@@ -28636,15 +28667,15 @@ var Ou = 10, ku = 30, Au = 40, ju = [
   `;
 	}
 };
-customElements.define("boopli-wall-edit", Fu);
+customElements.define("boopli-wall-edit", zu);
 // src/boopli-panel.ts
-var Iu = new URL("./slime.png", "" + import.meta.url).href, Lu = () => ({
+var Bu = new URL("./slime.png", "" + import.meta.url).href, Vu = () => ({
 	today: x("wall_tile_calendar.today"),
 	chores: x("common.chores"),
 	badges: x("badges.title"),
 	home: x("panel.my_home"),
 	settings: x("common.settings")
-}), Ru = class extends v {
+}), Hu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -28739,7 +28770,7 @@ var Iu = new URL("./slime.png", "" + import.meta.url).href, Lu = () => ({
 	}
 	_tabs() {
 		let e = q(this._snapshot);
-		return Object.keys(Lu()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
+		return Object.keys(Vu()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
 	}
 	_dropRevoked() {
 		let e = q(this._snapshot), t = !1;
@@ -28878,7 +28909,7 @@ var Iu = new URL("./slime.png", "" + import.meta.url).href, Lu = () => ({
 		return m`
       <header>
         ${this.narrow ? m`<button class="menu" aria-label=${x("panel.open_sidebar")} @click=${this._toggleSidebar}>${D("menu")}</button>` : _}
-        <img class="logo" src=${Iu} alt="" width="32" height="32" />
+        <img class="logo" src=${Bu} alt="" width="32" height="32" />
         <h1>${x("wizard.boopli")}</h1>
         ${this._snapshot?.version ? m`<span class="ver">${x("panel.version", { version: this._snapshot.version })}</span>` : _}
         <nav>
@@ -28886,12 +28917,12 @@ var Iu = new URL("./slime.png", "" + import.meta.url).href, Lu = () => ({
               class="tab ${t === e && !this._wizard ? "on" : ""}"
               @click=${() => this._selectTab(e)}
             >
-              ${Lu()[e]}
+              ${Vu()[e]}
               ${n[e] ? m`<span class="dot" title=${x("panel.unsaved_changes")} aria-label=${x("panel.unsaved_changes")}></span>` : _}
             </button>`)}
         </nav>
         <span class="grow"></span>
-        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(ou(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
+        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(uu(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
       </header>
       ${this._renderAwayBar()}
       <main
@@ -29099,5 +29130,5 @@ var Iu = new URL("./slime.png", "" + import.meta.url).href, Lu = () => ({
     `];
 	}
 };
-customElements.define("boopli-panel", Ru);
-export { Ru as BoopliPanel };
+customElements.define("boopli-panel", Hu);
+export { Hu as BoopliPanel };

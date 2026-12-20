@@ -1,6 +1,6 @@
 import { LitElement, css, unsafeCSS, type PropertyValues } from "lit";
 import { BOOPLI_FONT } from "./fonts";
-import { tileHue } from "./wall-hues";
+import { buttonInk, labelTakesHue, tileHue } from "./wall-hues";
 import type { Hass, Snapshot, TileOptions } from "./types";
 
 /**
@@ -43,7 +43,11 @@ export class WallTile extends LitElement {
     super.willUpdate(changed);
     if (!changed.has("options")) return;
     this.toggleAttribute("old", this.text("style", "new") === "old");
-    this.style.setProperty("--hue", tileHue(this.tileType, this.options.color));
+    const hue = tileHue(this.tileType, this.options.color);
+    this.style.setProperty("--hue", hue);
+    // any colour can be picked, so the text on it is chosen to stay readable
+    this.style.setProperty("--hue-ink", buttonInk(hue));
+    this.toggleAttribute("plain-label", !labelTakesHue(hue));
   }
 
   /** An option as text, a number or a yes/no (the saved value, else the fallback). */
@@ -78,7 +82,7 @@ export const wallTileStyles = css`
     --btn-edge: color-mix(in srgb, var(--hue) 35%, var(--divider-color));
     --main-bg: linear-gradient(180deg, color-mix(in srgb, var(--hue) 100%, #fff 12%), color-mix(in srgb, var(--hue) 74%, #000));
     --main-edge: color-mix(in srgb, var(--hue) 55%, #000);
-    --main-ink: #fff;
+    --main-ink: var(--hue-ink, #fff); /* white, or dark on a light colour */
     --line: color-mix(in srgb, var(--hue) 22%, var(--divider-color)); /* thin lines between rows */
     --glow: var(--hue); /* the glow of something that is on */
     display: block;
@@ -120,6 +124,10 @@ export const wallTileStyles = css`
     font-weight: 600;
     font-size: clamp(12px, 3.2cqw, 18px);
     margin-bottom: 4px;
+  }
+  /* a very dark colour of its own would make the label too dim: then it stays grey */
+  :host([plain-label]) .label {
+    color: var(--secondary-text-color);
   }
   :host([old]) .label {
     color: var(--secondary-text-color);
