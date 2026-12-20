@@ -1,5 +1,6 @@
-import { LitElement, css, unsafeCSS } from "lit";
+import { LitElement, css, unsafeCSS, type PropertyValues } from "lit";
 import { BOOPLI_FONT } from "./fonts";
+import { buttonInk, labelTakesHue, tileHue, toHex } from "./wall-hues";
 import type { Hass, Snapshot, TileOptions } from "./types";
 
 /**
@@ -32,6 +33,31 @@ export class WallTile extends LitElement {
     this.preview = false;
   }
 
+  /** The tile's type, from its element name: wall-tile-due-now is due_now. */
+  protected get tileType(): string {
+    return this.localName.replace(/^wall-tile-/, "").replace(/-/g, "_");
+  }
+
+  /** Every tile has a style (the new card look, or the old flat one) and, in the new look, a colour. */
+  protected willUpdate(changed: PropertyValues): void {
+    super.willUpdate(changed);
+    // the theme can change (light / dark) while the options stay: then the label is checked again
+    const themes = this.hass?.themes;
+    if (!changed.has("options") && themes === this._themes) return;
+    this._themes = themes;
+    this.toggleAttribute("old", this.text("style", "new") === "old");
+    const hue = tileHue(this.tileType, this.options.color);
+    this.style.setProperty("--hue", hue);
+    // any colour can be picked, so the text on it is chosen to stay readable, in the theme's own colours
+    this.style.setProperty("--hue-ink", buttonInk(hue));
+    const theme = getComputedStyle(this);
+    const card = toHex(theme.getPropertyValue("--card-background-color")) ?? "#1c1c1c";
+    // a see-through text colour is checked as it looks on the card
+    const text = toHex(theme.getPropertyValue("--primary-text-color"), card) ?? undefined;
+    this.toggleAttribute("plain-label", !labelTakesHue(hue, text, card));
+  }
+  private _themes?: unknown;
+
   /** An option as text, a number or a yes/no (the saved value, else the fallback). */
   protected text(key: string, fallback = ""): string {
     const v = this.options[key];
@@ -47,21 +73,53 @@ export class WallTile extends LitElement {
   }
 }
 
-/** The look every tile shares: no box, a thin line on top, text that grows with the tile. Same language as Today. */
+/**
+ * The look every tile shares, with text that grows with the tile. The new look is a card like the ones
+ * on Today: round corners, an edge and a soft gradient, all made from one colour (--hue, set from the
+ * tile's options). The old look ([old]) has no box, only a thin line on top. A tile that needs other
+ * room inside sets `padding` on its :host; that wins in both looks.
+ */
 export const wallTileStyles = css`
   :host {
+    --pane: var(--card-background-color, #1c1c1c);
+    /* the room inside and the corners shrink on a small screen, so a small tile keeps its content */
+    --pad: clamp(6px, 1.4vmin, 12px) clamp(8px, 1.6vmin, 14px);
+    /* the buttons take the tile's colour: the main one fully, the others a hint of it (variables, so a
+       tile's own button rules still win) */
+    --btn-bg: color-mix(in srgb, var(--hue) 8%, transparent);
+    --btn-edge: color-mix(in srgb, var(--hue) 35%, var(--divider-color));
+    --main-bg: linear-gradient(180deg, color-mix(in srgb, var(--hue) 100%, #fff 12%), color-mix(in srgb, var(--hue) 74%, #000));
+    --main-edge: color-mix(in srgb, var(--hue) 55%, #000);
+    --main-ink: var(--hue-ink, #fff); /* white, or dark on a light colour */
+    --line: color-mix(in srgb, var(--hue) 22%, var(--divider-color)); /* thin lines between rows */
+    --glow: var(--hue); /* the glow of something that is on */
     display: block;
     container-type: size; /* the text grows with the width and shrinks with the height of the tile */
     height: 100%;
     min-height: 0;
     overflow: hidden;
     color: var(--primary-text-color);
+    padding: var(--pad);
+    border-radius: clamp(10px, 2.2vmin, 18px);
+    border: 1px solid color-mix(in srgb, var(--hue) 45%, transparent);
+    background: linear-gradient(155deg, color-mix(in srgb, var(--hue) 20%, var(--pane)), var(--pane) 62%);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    font-family: ${unsafeCSS(BOOPLI_FONT)};
+  }
+  :host([old]) {
+    --pad: 12px 8px 0;
+    --btn-bg: transparent;
+    --btn-edge: var(--divider-color);
+    --main-bg: var(--boopli-accent, var(--primary-color));
+    --main-edge: var(--boopli-accent-deep, #2a6e8a);
+    --main-ink: var(--boopli-accent-ink, var(--text-primary-color, #fff));
+    --line: var(--divider-color);
+    --glow: var(--boopli-accent, var(--primary-color));
     background: none;
     border: 0;
     border-top: 3px solid var(--divider-color);
     border-radius: 0;
-    padding: 12px 8px 0;
-    font-family: ${unsafeCSS(BOOPLI_FONT)};
+    box-shadow: none;
   }
   :host([hidden]) {
     display: none;
@@ -70,9 +128,18 @@ export const wallTileStyles = css`
     box-sizing: border-box;
   }
   .label {
-    color: var(--secondary-text-color);
+    color: color-mix(in srgb, var(--hue) 55%, var(--primary-text-color));
+    font-weight: 600;
     font-size: clamp(12px, 3.2cqw, 18px);
     margin-bottom: 4px;
+  }
+  /* a very dark colour of its own would make the label too dim: then it stays grey */
+  :host([plain-label]) .label {
+    color: var(--secondary-text-color);
+  }
+  :host([old]) .label {
+    color: var(--secondary-text-color);
+    font-weight: normal;
   }
   .huge {
     font-size: clamp(24px, min(18cqw, 38cqh), 120px);
@@ -103,8 +170,8 @@ export const wallTileStyles = css`
     font: inherit;
     cursor: pointer;
     color: var(--primary-text-color);
-    background: transparent;
-    border: 1px solid var(--divider-color);
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-edge);
     border-radius: 14px;
     padding: 10px 16px;
     min-height: 52px;
@@ -112,11 +179,11 @@ export const wallTileStyles = css`
   }
   /* The chunky button, like Done on Today: a thick darker edge that sinks when pressed. */
   button.primary {
-    background: var(--boopli-accent, var(--primary-color));
+    background: var(--main-bg);
     border: 0;
-    border-bottom: 6px solid var(--boopli-accent-deep, #2a6e8a);
+    border-bottom: 6px solid var(--main-edge);
     border-radius: 16px;
-    color: var(--boopli-accent-ink, var(--text-primary-color, #fff));
+    color: var(--main-ink);
     font-weight: 600;
     transition: transform 0.08s, border-bottom-width 0.08s;
   }

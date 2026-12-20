@@ -16,13 +16,14 @@ import { t } from "./i18n";
  * The list of tiles. A tile of type `due_now` is the element `wall-tile-due-now` (underscores become dashes).
  * To add a tile of your own: write its element (copy wall-tile-note.ts), import it
  * above, and add one entry here. The board settings build their forms from `options`, and the backend
- * checks the same options (TILE_OPTIONS in engine.py), so add them there too.
+ * checks the same options (TILE_OPTIONS in engine.py), so add them there too. Give it a standard colour
+ * in wall-hues.ts. Every tile also gets the common options (style and colour) on its own.
  */
 
 export interface OptionField {
   key: string;
   label: string;
-  kind: "choice" | "int" | "bool" | "text" | "entity";
+  kind: "choice" | "int" | "bool" | "text" | "entity" | "color"; // color: "" (the standard one) or "#rrggbb"
   default: string | number | boolean;
   choices?: [string, string][];
   min?: number;
@@ -41,7 +42,15 @@ export interface TileDef {
   options: OptionField[];
 }
 
-export const TILE_DEFS = (): TileDef[] => [
+/** The options every tile has, after its own: the look (new card or old flat) and, for the new look, a colour. */
+const COMMON_OPTIONS = (): OptionField[] => [
+  { key: "style", label: t("wall_tiles.style"), kind: "choice", default: "new", choices: [["new", t("wall_tiles.style_new")], ["old", t("wall_tiles.style_old")]] },
+  { key: "color", label: t("wall_tiles.color"), kind: "color", default: "" },
+];
+
+export const TILE_DEFS = (): TileDef[] => OWN_DEFS().map((d) => ({ ...d, options: [...d.options, ...COMMON_OPTIONS()] }));
+
+const OWN_DEFS = (): TileDef[] => [
   {
     type: "clock",
     label: t("wall_tiles.clock"),

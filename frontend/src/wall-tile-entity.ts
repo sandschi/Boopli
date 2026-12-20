@@ -102,7 +102,7 @@ export class WallTileEntity extends WallTile {
         border-radius: 12px;
       }
       .on .icon {
-        filter: drop-shadow(0 0 8px var(--boopli-accent, var(--primary-color)));
+        filter: drop-shadow(0 0 8px var(--glow));
       }
       .big {
         text-transform: capitalize;

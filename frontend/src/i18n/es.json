@@ -1392,7 +1392,15 @@
     "hours_24": "Formato de 24 horas",
     "hours_12": "Formato de 12 horas (AM/PM)",
     "tap_switches_it": "Usar la acción de la entidad",
-    "tap_does_nothing": "Mostrar solo el estado"
+    "tap_does_nothing": "Mostrar solo el estado",
+    "style": "Aspecto",
+    "style_new": "Nuevo (tarjeta)",
+    "style_old": "Antiguo (plano)",
+    "color": "Color",
+    "color_standard": "Predeterminado",
+    "color_own": "Color propio",
+    "pick_a_color": "Elegir un color",
+    "color_only_in_the_new_style": "El color solo se ve con el aspecto nuevo."
   },
   "errors": {
     "a_backup_can_have_at_most_chores_efae": "Una copia de seguridad admite hasta {max_chores} tareas.",
