@@ -1,6 +1,6 @@
 import { LitElement, css, unsafeCSS, type PropertyValues } from "lit";
 import { BOOPLI_FONT } from "./fonts";
-import { buttonInk, labelTakesHue, tileHue } from "./wall-hues";
+import { buttonInk, labelTakesHue, tileHue, toHex } from "./wall-hues";
 import type { Hass, Snapshot, TileOptions } from "./types";
 
 /**
@@ -41,14 +41,22 @@ export class WallTile extends LitElement {
   /** Every tile has a style (the new card look, or the old flat one) and, in the new look, a colour. */
   protected willUpdate(changed: PropertyValues): void {
     super.willUpdate(changed);
-    if (!changed.has("options")) return;
+    // the theme can change (light / dark) while the options stay: then the label is checked again
+    const themes = this.hass?.themes;
+    if (!changed.has("options") && themes === this._themes) return;
+    this._themes = themes;
     this.toggleAttribute("old", this.text("style", "new") === "old");
     const hue = tileHue(this.tileType, this.options.color);
     this.style.setProperty("--hue", hue);
-    // any colour can be picked, so the text on it is chosen to stay readable
+    // any colour can be picked, so the text on it is chosen to stay readable, in the theme's own colours
     this.style.setProperty("--hue-ink", buttonInk(hue));
-    this.toggleAttribute("plain-label", !labelTakesHue(hue));
+    const theme = getComputedStyle(this);
+    const card = toHex(theme.getPropertyValue("--card-background-color")) ?? "#1c1c1c";
+    // a see-through text colour is checked as it looks on the card
+    const text = toHex(theme.getPropertyValue("--primary-text-color"), card) ?? undefined;
+    this.toggleAttribute("plain-label", !labelTakesHue(hue, text, card));
   }
+  private _themes?: unknown;
 
   /** An option as text, a number or a yes/no (the saved value, else the fallback). */
   protected text(key: string, fallback = ""): string {

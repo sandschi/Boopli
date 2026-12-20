@@ -502,6 +502,7 @@ export interface Hass {
   services: Record<string, Record<string, unknown>>;
   callWS<T = unknown>(msg: Record<string, unknown>): Promise<T>;
   connected?: boolean; // false while the connection to Home Assistant is down
+  themes?: unknown; // a new object when the theme (or light / dark) changes; the wall tiles look at its colours then
   callService?(domain: string, service: string, data?: Record<string, unknown>, target?: Record<string, unknown>): Promise<unknown>;
   callApi?<T = unknown>(method: string, path: string, data?: Record<string, unknown>): Promise<T>;
   connection: {

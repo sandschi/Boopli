@@ -42,15 +42,45 @@ export function buttonInk(hue: string): string {
 }
 
 /**
- * Whether a tile's label can take its colour. The label is the colour mixed with the light text colour
- * (55 to 45) on a dark card; with a very dark colour (black, navy, ...) that mix is too dim to read, so
- * the label stays the normal grey then.
+ * A colour as the theme gives it ("#rgb", "#rgba", "#rrggbb", "#rrggbbaa", "rgb(...)", "rgba(...)") as
+ * "#rrggbb", or null. A see-through colour is laid onto `under` first, so it is the colour you see.
  */
-export function labelTakesHue(hue: string): boolean {
-  const mix = [1, 3, 5]
-    .map((i) => Math.round(parseInt(hue.slice(i, i + 2), 16) * 0.55 + 0xe1 * 0.45).toString(16).padStart(2, "0"))
-    .join("");
-  return contrast(luminance(`#${mix}`), luminance("#1c1c1c")) >= 4.5;
+export function toHex(value: string, under?: string): string | null {
+  const v = value.trim().toLowerCase();
+  let rgb: number[];
+  let alpha = 1;
+  if (/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(v)) {
+    const long = v.length <= 5 ? [...v.slice(1)].map((c) => c + c).join("") : v.slice(1);
+    const parts = [0, 2, 4, 6].map((i) => parseInt(long.slice(i, i + 2), 16));
+    rgb = parts.slice(0, 3);
+    if (long.length === 8) alpha = parts[3] / 255;
+  } else {
+    const m = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?/.exec(v);
+    if (!m) return null;
+    rgb = m.slice(1, 4).map((n) => Math.min(255, Number(n)));
+    if (m[4] !== undefined) alpha = Math.min(1, Number(m[4]) / (m[5] ? 100 : 1));
+  }
+  const hex = "#" + rgb.map((c) => Math.round(c).toString(16).padStart(2, "0")).join("");
+  return under && alpha < 1 ? mix(hex, under, alpha) : hex;
+}
+
+/** Two "#rrggbb" colours mixed, `share` of the first (like CSS color-mix). */
+function mix(a: string, b: string, share: number): string {
+  const parts = [1, 3, 5].map((i) => {
+    const c = parseInt(a.slice(i, i + 2), 16) * share + parseInt(b.slice(i, i + 2), 16) * (1 - share);
+    return Math.round(c).toString(16).padStart(2, "0");
+  });
+  return "#" + parts.join("");
+}
+
+/**
+ * Whether a tile's label can take its colour. The label is the colour mixed with the theme's text colour
+ * (55 to 45), on the card tinted with the colour at the top. When that is too weak to read (black on a
+ * dark theme, white or yellow on a light one, ...), the label stays the normal grey. `text` and `card`
+ * are the theme's colours; without them a dark theme is assumed.
+ */
+export function labelTakesHue(hue: string, text = "#e1e1e1", card = "#1c1c1c"): boolean {
+  return contrast(luminance(mix(hue, text, 0.55)), luminance(mix(hue, card, 0.2))) >= 4.5;
 }
 
 /** The colour a tile is drawn in: its own when it has a good one, else the standard one of its type. */
