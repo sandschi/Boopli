@@ -144,6 +144,19 @@ def test_a_run_away_mode_paused_is_not_nudging():
     a.steps[0].nudge_count = b.steps[0].nudge_count = 1
     assert engine.button_step([a, b], now) == (b, b.steps[0])
     assert engine.button_step([a, b], now, frozenset({b.id})) == (a, a.steps[0])
+    a.steps[0].nudge_count = 0  # nothing nudging: the newest step, but never one that is paused
+    assert engine.button_step([a, b], now, frozenset({b.id})) == (a, a.steps[0])
+    assert engine.button_step([a, b], now, frozenset({a.id, b.id})) is None  # only paused chores: nothing happens
+
+
+def test_a_general_button_leaves_a_paused_chore_alone(monkeypatch):
+    manager, ticks = make_manager(monkeypatch)
+    manager.settings.buttons = [engine.ButtonCfg(BUTTON, "", engine.DOES_SNOOZE)]
+    run = start(manager, one_step_chore("paused"))
+    manager.away = engine.Away(active=True)
+    press(manager)
+    assert run.steps[0].snoozed_until is None
+    assert ticks == []
 
 
 # --- the manager ---------------------------------------------------------------------------
