@@ -29,9 +29,15 @@ Dans les Paramètres et l’éditeur de tâches, une barre apparaît en bas de l
 
 ## Tous les paramètres sur une seule page
 
-Les cartes sont réparties en trois groupes. **Appareils** contient **Téléphone**, **Lampes de rappel**, **Enceintes** et **Appareils d’alarme**. **Délais** contient **Heures calmes**, **Report et délais**, **Séries de rappels** et **Où tu es**. **Options en plus** contient **Ton animal et la couleur d’accent**, **Wallboard**, **Aide de l’IA**, **Sauvegarde** et **Langue**. La plupart des cartes ont deux boutons : **Pas à pas** pour suivre un guide et **Avancé** pour ouvrir la fenêtre de la carte. Sur la carte **Wallboard**, **Modifier le Wallboard** ouvre le Wallboard en mode modification. Dans la fenêtre Avancé, **Enregistrer et fermer** enregistre tes changements et ferme la fenêtre. **Abandonner et fermer** annule les changements faits dans cette fenêtre. **Garder pour plus tard** ferme la fenêtre et conserve tes changements en brouillon.
+Les cartes sont réparties en trois groupes. **Appareils** contient **Téléphone**, **Lampes de rappel**, **Enceintes**, **Appareils d’alarme** et **Boutons**. **Délais** contient **Heures calmes**, **Report et délais**, **Séries de rappels** et **Où tu es**. **Options en plus** contient **Ton animal et la couleur d’accent**, **Wallboard**, **Aide de l’IA**, **Sauvegarde** et **Langue**. La plupart des cartes ont deux boutons : **Pas à pas** pour suivre un guide et **Avancé** pour ouvrir la fenêtre de la carte. Sur la carte **Wallboard**, **Modifier le Wallboard** ouvre le Wallboard en mode modification. Dans la fenêtre Avancé, **Enregistrer et fermer** enregistre tes changements et ferme la fenêtre. **Abandonner et fermer** annule les changements faits dans cette fenêtre. **Garder pour plus tard** ferme la fenêtre et conserve tes changements en brouillon.
 
 
+
+## Des boutons pour toutes les tâches
+
+La carte **Boutons** règle des boutons qui marchent pour toutes les tâches, par exemple un bouton Zigbee près de la porte. Choisis le bouton (une entité `event`, `input_button` ou `button`), si tu veux un seul type d’appui, et ce que fait un appui : **coche l’étape comme terminée** ou **reporte l’étape**. Un même bouton peut faire les deux, par exemple un appui simple pour terminer et un double appui pour reporter.
+
+Il s’agit toujours de l’étape pour laquelle Boopli te fait un rappel en ce moment. S’il y en a plusieurs, la plus récente. Si aucun rappel n’est encore parti, la dernière étape à faire. S’il n’y a rien à faire, un appui ne fait rien. Si une étape a le même bouton dans sa propre section **Se termine automatiquement quand…**, le réglage de l’étape l’emporte.
 
 ## Recommencer la configuration
 

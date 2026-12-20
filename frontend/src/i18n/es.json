@@ -889,6 +889,23 @@
     "now": "{device}: ahora <b>{state}</b>",
     "add_a_condition_that_makes_this_step_ready": "Añade una condición para que este paso quede listo."
   },
+  "buttons": {
+    "title": "Botones",
+    "intro": "Un botón para todas las tareas: al pulsarlo, marca como hecho el paso del que Boopli te está enviando un recordatorio ahora, o lo pospone. Práctico para un botón Zigbee junto a la puerta.",
+    "which_step": "Siempre se refiere al paso del que Boopli te está enviando un recordatorio ahora. Si hay varios, el más reciente. Si aún no hay recordatorio, el paso más reciente que toca hacer. Si no toca nada, pulsarlo no hace nada. Si este mismo botón está en «Se completa automáticamente cuando…» de un paso, ese paso va primero.",
+    "none_yet": "Aún no hay botones.",
+    "new_button": "Botón nuevo",
+    "add_a_button": "+ Añadir un botón",
+    "a_press": "Al pulsarlo",
+    "does_done": "marca el paso como hecho",
+    "does_snooze": "pospone el paso",
+    "does_done_short": "hecho",
+    "does_snooze_short": "posponer",
+    "summary_press": "{name} ({press}): {does}",
+    "summary_any": "{name}: {does}",
+    "snooze_note": "El siguiente recordatorio espera entonces el tiempo configurado en «Posponer y tiempos». Un botón que pospone nunca inicia la tarea automáticamente.",
+    "a_button_snoozes": "Un botón lo pospone"
+  },
   "wait": {
     "waiting_time_used": "Tiempo de espera transcurrido",
     "stop_waiting": "Dejar de esperar",
@@ -1262,7 +1279,10 @@
     "hours_range": "de {start} a {stop}",
     "no_limit": "sin límite",
     "any_time": "a cualquier hora",
-    "not_set": "sin configurar"
+    "not_set": "sin configurar",
+    "button_added": "Botón añadido: {button}",
+    "button_removed": "Botón quitado: {button}",
+    "button_changed": "Botón ahora: {button}"
   },
   "helpers": {
     "alexa_media_player": "Alexa Media Player",

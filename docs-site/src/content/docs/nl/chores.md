@@ -37,7 +37,7 @@ Bij elke stap in het bewerkscherm kun je **Vanzelf klaar als…** instellen. Zod
 
 - **Een entiteit verandert.** Kies een entiteit en een status (`on`, `open`, `home`…), of een getal waar de waarde boven of onder moet komen. Je kunt ook instellen hoeveel minuten dat zo moet blijven. Bijvoorbeeld: een deursensor meldt een open deur, of het bodemvocht stijgt boven 40.
 - **Iemand scant een NFC-tag.** Kies een tag uit de lijst van Home Assistant of kies **Nu scannen** en houd je telefoon tegen de tag.
-- **Iemand drukt op een knop.** Kies een entiteit van het type `event`, `input_button` of `button`. Je kunt ook kiezen hoe iemand op de knop drukt, bijvoorbeeld één of twee keer.
+- **Iemand drukt op een knop.** Kies een entiteit van het type `event`, `input_button` of `button`. Je kunt ook kiezen hoe iemand op de knop drukt, bijvoorbeeld één of twee keer. Bij **Een druk** kies je of de knop **de stap afvinkt** of **de stap uitstelt**. Een knop die uitstelt, start de taak nooit vanzelf. Voor één knop voor alle taken, zie [Knoppen voor alle taken](/Boopli/nl/setup/#knoppen-voor-alle-taken).
 
 Standaard moet er **na het begin van de stap** iets gebeuren. Een deur die al openstaat rondt de stap “Zet de deur open om te drogen” dus niet af. Kies onder de voorwaarde **Laat de voorwaarde meetellen als die bij de start van de stap al klopt**. Zo tellen bijvoorbeeld ramen die al dicht zijn mee. Als je geen tijd hebt ingesteld waarin de voorwaarde moet blijven kloppen, is de stap meteen klaar en krijg je geen seintje.
 

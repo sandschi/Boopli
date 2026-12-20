@@ -37,7 +37,7 @@ Beim Bearbeiten einer Aufgabe hat jeder Schritt den optionalen Abschnitt **Erled
 
 - **Eine Entität ändert sich**. Wähle eine beliebige Entität und einen Zustand (`on`, `open`, `home`…) oder einen Wert, den sie über- oder unterschreiten muss. Du kannst auch angeben, wie viele Minuten die Bedingung erfüllt bleiben muss. Zum Beispiel meldet ein Türsensor, dass die Tür offen ist, oder die Bodenfeuchte steigt über 40.
 - **Ein NFC-Tag wird gescannt**. Wähle einen Tag aus der Liste in Home Assistant. Oder wähle **Jetzt scannen** und halte dein Handy an den Tag.
-- **Eine Taste wird gedrückt**. Wähle eine beliebige Entität vom Typ `event`, `input_button` oder `button`. Du kannst auch festlegen, dass nur eine bestimmte Art zählt, etwa einfaches oder doppeltes Drücken.
+- **Eine Taste wird gedrückt**. Wähle eine beliebige Entität vom Typ `event`, `input_button` oder `button`. Du kannst auch festlegen, dass nur eine bestimmte Art zählt, etwa einfaches oder doppeltes Drücken. Unter **Ein Druck** wählst du, ob die Taste **den Schritt abhakt** oder **den Schritt verschiebt**. Eine Taste, die verschiebt, startet die Aufgabe nie von selbst. Eine Taste für alle Aufgaben findest du unter [Tasten für alle Aufgaben](/Boopli/de/setup/#tasten-für-alle-aufgaben).
 
 Standardmäßig muss ein Auslöser **nach dem Start des Schritts** eintreten. Eine Tür, die schon offen steht, erledigt also den Schritt „Zum Trocknen öffnen“ nicht. Unter der Bedingung kannst du **Zählt auch, wenn die Bedingung beim Start des Schritts schon erfüllt ist** wählen. So zählen zum Beispiel Fenster, die schon geschlossen sind. Wenn du keine Dauer für die Bedingung eingestellt hast, erledigt sich der Schritt sofort und ohne Stups.
 

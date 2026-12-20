@@ -37,7 +37,7 @@ Dans l’éditeur de tâches, chaque étape a une section facultative **Se termi
 
 - **Une entité change**. Choisis une entité et un état (`on`, `open`, `home`…), ou un seuil au-dessus ou en dessous duquel sa valeur doit passer. Tu peux aussi préciser combien de minutes la condition doit rester vraie. Par exemple, un capteur de porte passe à l’état ouvert ou l’humidité du sol dépasse 40.
 - **Une étiquette NFC est scannée**. Choisis une étiquette dans la liste de Home Assistant ou sélectionne **Scanner maintenant**, puis approche ton téléphone de l’étiquette.
-- **Un bouton est actionné**. Choisis une entité `event`, `input_button` ou `button`. Tu peux aussi choisir un seul type d’appui (simple ou double).
+- **Un bouton est actionné**. Choisis une entité `event`, `input_button` ou `button`. Tu peux aussi choisir un seul type d’appui (simple ou double). Dans **Un appui**, tu choisis si le bouton **coche l’étape comme terminée** ou **reporte l’étape**. Un bouton qui reporte ne démarre jamais la tâche automatiquement. Pour un bouton qui marche pour toutes les tâches, vois [Des boutons pour toutes les tâches](/Boopli/fr/setup/#des-boutons-pour-toutes-les-tâches).
 
 Par défaut, un déclencheur doit se produire **après le début de l’étape**. Par exemple, une porte déjà ouverte ne termine pas l’étape « ouvrir la porte pour laisser sécher ». Sous la condition, sélectionne **Compter la condition si elle est déjà remplie au début de l’étape**. Des fenêtres déjà fermées comptent alors aussi. Si tu n’as pas réglé de durée pour cette condition, l’étape se termine tout de suite, sans rappel.
 

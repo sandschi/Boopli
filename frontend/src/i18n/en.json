@@ -889,6 +889,23 @@
     "now": "{device}: now <b>{state}</b>",
     "add_a_condition_that_makes_this_step_ready": "Add a condition that makes this step ready."
   },
+  "buttons": {
+    "title": "Buttons",
+    "intro": "A button for every chore: a press marks the step Boopli is nudging you about as done, or snoozes it. Handy for a Zigbee button by the door.",
+    "which_step": "It always means the step Boopli is nudging you about right now. If there are several, the newest one. If nothing is nudging yet, the newest step whose turn it is. When nothing is due, a press does nothing. If a step has this same button under Finishes by itself when…, that step takes the press first.",
+    "none_yet": "No buttons yet.",
+    "new_button": "New button",
+    "add_a_button": "+ Add a button",
+    "a_press": "A press",
+    "does_done": "marks the step as done",
+    "does_snooze": "snoozes the step",
+    "does_done_short": "done",
+    "does_snooze_short": "snooze",
+    "summary_press": "{name} ({press}): {does}",
+    "summary_any": "{name}: {does}",
+    "snooze_note": "The next nudge then waits as long as set under Snooze and timing. A button that snoozes never starts the chore by itself.",
+    "a_button_snoozes": "A button snoozes it"
+  },
   "wait": {
     "waiting_time_used": "Waiting time used",
     "stop_waiting": "Stop waiting",
@@ -1262,7 +1279,10 @@
     "hours_range": "{start} to {stop}",
     "no_limit": "no limit",
     "any_time": "any time",
-    "not_set": "not set"
+    "not_set": "not set",
+    "button_added": "Button added: {button}",
+    "button_removed": "Button removed: {button}",
+    "button_changed": "Button now: {button}"
   },
   "helpers": {
     "alexa_media_player": "Alexa Media Player",
@@ -1376,6 +1396,7 @@
   },
   "errors": {
     "a_backup_can_have_at_most_chores_efae": "A backup can have at most {max_chores} chores.",
+    "a_button_either_marks_the_step_done_529a": "A button either marks the step done or snoozes it.",
     "a_chore_can_ask_at_most_questions_61df": "A chore can ask at most {max_questions} questions.",
     "a_chore_can_have_at_most_steps_8780": "A chore can have at most {max_steps} steps.",
     "a_chore_needs_a_name_4f84": "A chore needs a name.",
@@ -1469,6 +1490,7 @@
     "has_two_tiles_with_the_same_id_7762": "'{name}' has two tiles with the same id.",
     "home_assistant_has_no_ai_task_yet_6931": "Home Assistant has no AI Task yet. Set up an AI agent first.",
     "home_assistant_has_no_web_address_that_c239": "Home Assistant has no web address that Claude can reach. Fill in the Home Assistant address under Ask Claude, or set the external URL in Home Assistant.",
+    "is_in_the_list_twice_for_the_8c98": "'{entity_id}' is in the list twice for the same press.",
     "it_is_already_on_62a3": "It is already on.",
     "it_is_still_blinking_13d1": "It is still blinking.",
     "keep_between_1_and_wall_boards_f423": "Keep between 1 and {board_max} wall boards.",
@@ -1485,7 +1507,9 @@
     "on_the_field_for_this_tile_type_b19a": "On “{name},” the {key} field for this tile (type: {type}) can have up to {extra} characters.",
     "one_of_the_photos_could_not_be_6c36": "One of the photos could not be read.",
     "one_of_the_photos_is_too_big_1568": "One of the photos is too big. Try a smaller one.",
+    "only_a_button_can_snooze_a_step_bda7": "Only a button can snooze a step.",
     "only_jpeg_or_png_photos_work_045e": "Only JPEG or PNG photos work.",
+    "pick_a_button_an_event_input_button_dc51": "Pick a button (an event, input_button or button entity).",
     "pick_a_light_first_9a5b": "Pick a light first.",
     "pick_a_pet_from_the_list_a356": "Pick a pet from the list.",
     "pick_a_siren_switch_or_script_first_5318": "Pick a siren, switch or script first.",
@@ -1509,6 +1533,7 @@
     "start_558f": "start",
     "started_96da": "started",
     "starts_at_nudge_must_be_to_6549": "'Starts at nudge' must be {start_at_min} to {start_at_max}.",
+    "step_a_button_that_snoozes_cannot_be_073d": "Step '{title}': a button that snoozes cannot be a wait condition.",
     "step_can_only_start_the_chore_by_7825": "Step '{title}' can only start the chore by itself when it finishes by itself or waits for something.",
     "step_dd83": "Step '{title}': {error}",
     "step_points_to_a_question_that_does_860a": "Step '{title}' points to a question that does not exist.",
@@ -1583,6 +1608,7 @@
     "you_already_have_that_e082": "You already have that.",
     "you_can_edit_the_built_in_nudge_e705": "You can edit the built-in nudge sequence “{gone}.” Keep it in your list.",
     "you_can_have_at_most_sounds_of_0a92": "You can have at most {extra_sounds_max} sounds of your own.",
+    "you_can_have_up_to_buttons_63eb": "You can have up to {buttons_max} buttons.",
     "you_can_have_up_to_nudge_sequences_bd4a": "You can have up to {ladder_max} nudge sequences.",
     "you_cannot_put_that_in_the_room_bfca": "You cannot put that in the room.",
     "you_have_no_food_of_that_size_a44a": "You have no food of that size.",

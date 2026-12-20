@@ -37,7 +37,7 @@ In the chore editor, every step has an optional **Finishes by itself when…** s
 
 - **An entity changes.** Pick any entity and a state (`on`, `open`, `home`…), or a number it must go above or below, and optionally how many minutes it must stay that way. Example: a door sensor opens, or soil moisture goes above 40.
 - **An NFC tag is scanned.** Pick a tag from Home Assistant's tag list, or select **Scan now** and hold your phone to the tag.
-- **A button is pressed.** Any `event`, `input_button` or `button` entity, optionally only one kind of press (single, double).
+- **A button is pressed.** Any `event`, `input_button` or `button` entity, optionally only one kind of press (single, double). Under **A press** you choose whether it **marks the step as done** or **snoozes the step**. A button that snoozes never starts the chore by itself. For one button that works for every chore, see [Buttons for every chore](/Boopli/setup/#buttons-for-every-chore).
 
 By default a trigger has to happen **after the step starts**, so a door that was already open does not finish "open it to dry". Below the condition, select **Count the condition if it’s already met when the step starts** to include cases like windows that are already shut. If you haven’t set a time for the condition to stay true, the step finishes right away without a nudge.
 

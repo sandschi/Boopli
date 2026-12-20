@@ -22,6 +22,17 @@ export interface Trigger {
   for_minutes: number; // state: it has to hold this long
   tag_id: string; // tag
   press: string; // button: a specific press type, empty = any
+  does?: ButtonDoes; // button: a press finishes the step (default) or snoozes it
+}
+
+/** What a press of a button does. */
+export type ButtonDoes = "done" | "snooze";
+
+/** A general button (Settings): a press marks the step Boopli is nudging about as done, or snoozes it. */
+export interface ButtonCfg {
+  entity_id: string; // an event, input_button or button entity
+  press: string; // a specific press type, empty = any
+  does: ButtonDoes;
 }
 
 export type StepSize = "small" | "medium" | "big";
@@ -272,6 +283,7 @@ export interface Settings {
   ai: AiSettings;
   question_wait_minutes?: number; // how long the first nudge waits for the questions
   check_in_minutes?: number; // after "On it": when Boopli asks "still on it?"
+  buttons?: ButtonCfg[]; // general buttons: done or snooze for what is nudging
 }
 
 /** Optional AI help: splitting tasks into small steps with your own Home Assistant AI agent. */

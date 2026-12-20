@@ -889,6 +889,23 @@
     "now": "{device} : état actuel <b>{state}</b>",
     "add_a_condition_that_makes_this_step_ready": "Ajoute une condition pour que cette étape soit prête."
   },
+  "buttons": {
+    "title": "Boutons",
+    "intro": "Un bouton pour toutes les tâches : un appui coche l’étape pour laquelle Boopli te fait un rappel en ce moment, ou la reporte. Pratique pour un bouton Zigbee près de la porte.",
+    "which_step": "Il s’agit toujours de l’étape pour laquelle Boopli te fait un rappel en ce moment. S’il y en a plusieurs, la plus récente. Si aucun rappel n’est encore parti, la dernière étape à faire. S’il n’y a rien à faire, un appui ne fait rien. Si ce même bouton figure dans « Se termine automatiquement quand… » d’une étape, c’est cette étape qui passe en premier.",
+    "none_yet": "Aucun bouton pour l’instant.",
+    "new_button": "Nouveau bouton",
+    "add_a_button": "+ Ajouter un bouton",
+    "a_press": "Un appui",
+    "does_done": "coche l’étape comme terminée",
+    "does_snooze": "reporte l’étape",
+    "does_done_short": "terminé",
+    "does_snooze_short": "reporter",
+    "summary_press": "{name} ({press}) : {does}",
+    "summary_any": "{name} : {does}",
+    "snooze_note": "Le prochain rappel attend alors la durée réglée dans « Report et délais ». Un bouton qui reporte ne démarre jamais la tâche automatiquement.",
+    "a_button_snoozes": "Un bouton la reporte"
+  },
   "wait": {
     "waiting_time_used": "Temps d’attente écoulé",
     "stop_waiting": "Arrêter d’attendre",
@@ -1262,7 +1279,10 @@
     "hours_range": "{start} à {stop}",
     "no_limit": "sans limite",
     "any_time": "à toute heure",
-    "not_set": "non défini"
+    "not_set": "non défini",
+    "button_added": "Bouton ajouté : {button}",
+    "button_removed": "Bouton retiré : {button}",
+    "button_changed": "Bouton maintenant : {button}"
   },
   "helpers": {
     "alexa_media_player": "Alexa Media Player",

@@ -29,9 +29,15 @@ On the Settings page and in the chore editor, a bar sticks to the bottom of the 
 
 ## Settings are one calm page
 
-Cards are in three groups. **Devices** has **Phone**, **Lights for nudges**, **Speakers** and **Alarm devices**. **Timing** has **Quiet hours**, **Snooze and timing**, **Nudge sequences** and **Where you are**. **Extras** has **Your pet and accent color**, **Wall board**, **AI help**, **Backup** and **Language**. Most cards have two buttons, **Guide me** (a step-by-step guide) and **Advanced** (a window for that card). On the **Wall board** card, **Edit on the wall** opens the wall board in edit mode. The Advanced window has **Save and close**, **Discard and close** (throws away what you changed in that window) and **Keep for later** (closes it and keeps your changes as an unsaved draft).
+Cards are in three groups. **Devices** has **Phone**, **Lights for nudges**, **Speakers**, **Alarm devices** and **Buttons**. **Timing** has **Quiet hours**, **Snooze and timing**, **Nudge sequences** and **Where you are**. **Extras** has **Your pet and accent color**, **Wall board**, **AI help**, **Backup** and **Language**. Most cards have two buttons, **Guide me** (a step-by-step guide) and **Advanced** (a window for that card). On the **Wall board** card, **Edit on the wall** opens the wall board in edit mode. The Advanced window has **Save and close**, **Discard and close** (throws away what you changed in that window) and **Keep for later** (closes it and keeps your changes as an unsaved draft).
 
 
+
+## Buttons for every chore
+
+The **Buttons** card sets up buttons that work for every chore, for example a Zigbee button by the door. Pick the button (an `event`, `input_button` or `button` entity), optionally one kind of press, and what a press does: **marks the step as done** or **snoozes the step**. One button can do both, for example a single press for done and a double press for snooze.
+
+A press always means the step Boopli is nudging you about right now. If there are several, the newest one. If nothing is nudging yet, the newest step whose turn it is. When nothing is due, a press does nothing. When a step has the same button under its own **Finishes by itself when…**, the step’s own setting wins.
 
 ## Start again
 
