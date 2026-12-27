@@ -3108,8 +3108,17 @@ TILE_TEXT_MAX = 300
 RETIRED_TILE_TYPES = ("away",)  # tiles that no longer exist; boards that still have one lose it (away mode is a bar now)
 
 # type -> option -> (kind, default, extra). Kinds: choice (extra: the choices), int (extra: min, max),
-# bool, text (extra: the longest), entity (extra: the allowed domains, or None for any).
-TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
+# bool, text (extra: the longest), entity (extra: the allowed domains, or None for any), color ("" for
+# the tile's standard colour, or "#rrggbb"; anything else becomes "").
+# Every type also has the options in TILE_COMMON_OPTIONS: the look (the new card or the old flat one) and,
+# for the new look, a colour of its own.
+TILE_STYLES = ("new", "old")
+TILE_COMMON_OPTIONS: dict[str, tuple[str, Any, Any]] = {
+    "style": ("choice", "new", TILE_STYLES),
+    "color": ("color", "", None),
+}
+HEX_COLOR = re.compile(r"^#[0-9a-f]{6}$")
+_TILE_OWN_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     "clock": {"format": ("choice", "24h", ("24h", "12h")), "date": ("bool", True, None)},
     "pet": {},
     "due_now": {},
@@ -3124,9 +3133,15 @@ TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     "camera": {"entity_id": ("entity", "", ("camera",)), "refresh_s": ("int", 10, (5, 300))},
     "note": {"text": ("text", "", TILE_TEXT_MAX), "big": ("bool", False, None)},
 }
+TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
+    tile_type: {**own, **TILE_COMMON_OPTIONS} for tile_type, own in _TILE_OWN_OPTIONS.items()
+}
 
 
 def _tile_option(kind: str, default: Any, value: Any) -> Any:
+    if kind == "color":
+        color = str(value).strip().lower() if isinstance(value, str) else ""
+        return color if HEX_COLOR.match(color) else default
     if kind == "int":
         return _int(value, default)
     if kind == "bool":

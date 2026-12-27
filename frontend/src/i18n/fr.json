@@ -1392,7 +1392,15 @@
     "hours_24": "Format 24 h",
     "hours_12": "Format 12 h (AM/PM)",
     "tap_switches_it": "Utiliser l’action de l’entité",
-    "tap_does_nothing": "Afficher seulement l’état"
+    "tap_does_nothing": "Afficher seulement l’état",
+    "style": "Apparence",
+    "style_new": "Nouvelle (carte)",
+    "style_old": "Ancienne (plate)",
+    "color": "Couleur",
+    "color_standard": "Par défaut",
+    "color_own": "Couleur personnalisée",
+    "pick_a_color": "Choisir une couleur",
+    "color_only_in_the_new_style": "La couleur ne s’affiche qu’avec la nouvelle apparence."
   },
   "errors": {
     "a_backup_can_have_at_most_chores_efae": "Une sauvegarde peut contenir au maximum {max_chores} tâches.",

@@ -4,6 +4,7 @@ import { errorMessage, saveSettings } from "./api";
 import "./boopli-wall";
 import { entityIds, friendlyName, newLadderId } from "./helpers";
 import { COLUMNS_MAX, COLUMNS_MIN, ROWS_MAX, ROWS_MIN, bottom, right, scaleTiles, settle } from "./wall-layout";
+import { HEX_COLOR, tileHue } from "./wall-hues";
 import { TILE_DEFS, boardLink, newTile, pickBoard, starterTiles, tileDef, type OptionField } from "./wall-tiles";
 import { icon } from "./icon";
 import type { Board, Hass, NightMode, Snapshot, Tile } from "./types";
@@ -419,6 +420,23 @@ export class BoopliWallEdit extends LitElement {
         return this._numField(id, f.label, Number(value), f.min ?? 0, f.max ?? 999, (n) => {
           this._setOption(f.key, n);
         });
+      case "color": {
+        // The standard colour of the tile's type, or one of its own. It only counts in the new look.
+        const off = (tile.options.style ?? "new") === "old";
+        const own = HEX_COLOR.test(String(value));
+        const shown = tileHue(tile.type, value);
+        return html`<fieldset class="field color" ?disabled=${off}>
+          <legend>${f.label}</legend>
+          <label class="inline"><input type="radio" name=${id} .checked=${!own} @change=${() => this._setOption(f.key, "")} /> ${t("wall_tiles.color_standard")}</label>
+          <label class="inline"><input type="radio" name=${id} .checked=${own} @change=${() => this._setOption(f.key, shown)} /> ${t("wall_tiles.color_own")}</label>
+          ${own
+            ? html`<div class="colorpick"><input type="color" aria-label=${t("wall_tiles.pick_a_color")} .value=${shown}
+                  @input=${(e: Event) => this._setOption(f.key, (e.target as HTMLInputElement).value.toLowerCase())} />
+                <span class="small muted">${shown}</span></div>`
+            : nothing}
+          ${off ? html`<div class="small muted">${t("wall_tiles.color_only_in_the_new_style")}</div>` : nothing}
+        </fieldset>`;
+      }
       case "entity": {
         const ids = entityIds(this.hass, f.domains ?? ANY_DOMAINS);
         const list = `dl-${tile.id}-${f.key}`;
@@ -725,7 +743,7 @@ export class BoopliWallEdit extends LitElement {
       align-items: center;
       margin: 6px 0;
     }
-    input:not([type="checkbox"]),
+    input:not([type="checkbox"]):not([type="radio"]),
     select,
     textarea {
       font: inherit;
@@ -736,6 +754,33 @@ export class BoopliWallEdit extends LitElement {
       border: 1px solid var(--divider-color);
       border-radius: 8px;
       max-width: 100%;
+    }
+    /* the colour of a tile: standard or its own, with the browser's colour picker */
+    fieldset.color {
+      border: 0;
+      padding: 0;
+      margin: 0 0 6px;
+      min-width: 0;
+      gap: 0;
+    }
+    fieldset.color legend {
+      padding: 0;
+      font-size: 15px;
+      color: var(--secondary-text-color);
+    }
+    fieldset.color:disabled {
+      opacity: 0.5;
+    }
+    .colorpick {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0 0 26px;
+    }
+    .colorpick input[type="color"] {
+      width: 56px;
+      padding: 2px;
+      cursor: pointer;
     }
     .opts {
       display: grid;

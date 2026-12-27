@@ -41,15 +41,39 @@ def test_boards_survive_saving_and_loading():
     again = engine.Settings.from_dict(engine.to_dict(s))
     desk = again.boards[1]
     assert (desk.name, desk.columns, desk.night) == ("Desk", 3, "black")
-    assert desk.tiles[0].options == {"text": "Hi", "big": True}
+    assert desk.tiles[0].options == {"text": "Hi", "big": True, "style": "new", "color": ""}
     assert engine.validate_settings(again) is None
 
 
 def test_every_tile_gets_its_default_options():
     t = engine.Tile.from_dict({"type": "coming_up"})
-    assert t.options == {"count": 3}
+    assert t.options == {"count": 3, "style": "new", "color": ""}
     t = engine.Tile.from_dict({"type": "clock", "options": {"junk": 1}})
-    assert t.options == {"format": "24h", "date": True}  # unknown options are dropped
+    assert t.options == {"format": "24h", "date": True, "style": "new", "color": ""}  # unknown options are dropped
+
+
+def test_every_tile_type_has_a_look_and_a_colour():
+    for tile_type in engine.TILE_OPTIONS:
+        t = engine.Tile.from_dict({"type": tile_type})
+        assert (t.options["style"], t.options["color"]) == ("new", ""), tile_type
+
+
+def test_a_tile_keeps_the_old_look_and_its_own_colour():
+    s = engine.Settings.from_dict({})
+    s.boards.append(board(name="Desk", tiles=[{"type": "pet", "options": {"style": "old", "color": "#E0567A "}}]))
+    again = engine.Settings.from_dict(engine.to_dict(s))
+    assert again.boards[1].tiles[0].options == {"style": "old", "color": "#e0567a"}  # small letters, no spaces
+    assert engine.validate_settings(again) is None
+
+
+def test_a_colour_that_is_no_colour_becomes_the_standard_one():
+    for bad in ("red", "#e0567", "#e0567a0", "e0567a", "#ggg000", 123, None, ["#e0567a"]):
+        t = engine.Tile.from_dict({"type": "clock", "options": {"color": bad}})
+        assert t.options["color"] == "", bad
+
+
+def test_an_unknown_look_is_refused():
+    assert "style" in engine.validate_boards([board(tiles=[{"type": "clock", "options": {"style": "fancy"}}])])
 
 
 def test_there_has_to_be_a_board():
