@@ -15297,6 +15297,16 @@ var Fs = 60, Is = class extends v {
 	disconnectedCallback() {
 		super.disconnectedCallback(), this._stopListening();
 	}
+	willUpdate(e) {
+		let t = e.get("value");
+		if (!t) return;
+		let n = (e) => [
+			e.entity_id,
+			e.device_id ?? "",
+			e.press
+		].join("\n");
+		n(t) !== n(this.value) && (this._stopListening(), this._note = "");
+	}
 	async _load() {
 		if (this.hass) try {
 			this._devices = await At(this.hass);

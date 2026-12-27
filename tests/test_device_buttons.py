@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).parents[1]))
 
 from custom_components.boopli import device_buttons, engine, manager as manager_module  # noqa: E402
 from homeassistant.util import dt as dt_util  # noqa: E402
+from homeassistant.util.async_ import create_eager_task  # noqa: E402
 
 REMOTE = "remote-1"
 ON = "mqtt|action|on"
@@ -143,6 +144,7 @@ def test_while_the_panel_learns_a_press_nothing_else_happens(manager, monkeypatc
 
     async def listen(_hass, _device_id, heard):
         heard(ON)
+        manager._device_pressed(REMOTE, ON)  # pressed while Boopli is still setting up the listening
         return lambda: removed.append(1)
 
     monkeypatch.setattr(manager_module, "async_listen_to_device", listen)
@@ -221,7 +223,12 @@ class Bench:
         monkeypatch.setattr(device_buttons, "_async_press_configs", configs)
         monkeypatch.setattr(device_buttons, "_async_attach", attach)
         monkeypatch.setattr(device_buttons, "async_call_later", later)
-        hass = SimpleNamespace(async_create_background_task=lambda coro, _name: asyncio.get_running_loop().create_task(coro))
+
+        def background(coro, name, eager_start=True):  # starts tasks the way Home Assistant does
+            loop = asyncio.get_running_loop()
+            return create_eager_task(coro, name=name, loop=loop) if eager_start else loop.create_task(coro, name=name)
+
+        hass = SimpleNamespace(async_create_background_task=background)
         self.buttons = device_buttons.DeviceButtons(hass, lambda device_id, press: self.pressed.append((device_id, press)))
 
     async def settle(self):
@@ -246,6 +253,19 @@ def test_a_remote_that_is_not_ready_is_tried_again(monkeypatch):
         assert len(bench.delays) == 5  # no further try
         bench.fire[ON]()
         assert bench.pressed == [(REMOTE, ON)]
+
+    asyncio.run(run())
+
+
+def test_a_remote_that_is_gone_does_not_block_a_new_one(monkeypatch):
+    async def run():
+        bench = Bench(monkeypatch)
+        bench.buttons.watch(frozenset({("gone", ON)}))
+        await bench.settle()
+        bench.ready = True
+        bench.buttons.watch(frozenset({(REMOTE, ON)}))
+        await bench.settle()
+        assert bench.attached == [ON]
 
     asyncio.run(run())
 

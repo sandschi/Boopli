@@ -1,4 +1,4 @@
-import { LitElement, html, css, nothing } from "lit";
+import { LitElement, html, css, nothing, type PropertyValues } from "lit";
 import { errorMessage, listButtonDevices, listenToButton } from "./api";
 import { buttonEntities, buttonName, pressLabel, pressTypes } from "./button-names";
 import { sharedStyles } from "./styles";
@@ -44,6 +44,16 @@ export class BoopliButtonPicker extends LitElement {
   disconnectedCallback(): void {
     super.disconnectedCallback();
     this._stopListening();
+  }
+
+  willUpdate(changed: PropertyValues<this>): void {
+    // An entry above was removed and this row now shows another button: a press must not land there.
+    const old = changed.get("value");
+    if (!old) return;
+    const key = (v: ButtonSource) => [v.entity_id, v.device_id ?? "", v.press].join("\n");
+    if (key(old) === key(this.value)) return;
+    this._stopListening();
+    this._note = "";
   }
 
   private async _load(): Promise<void> {

@@ -172,7 +172,10 @@ class DeviceButtons:
         self._cancel_retry()
         if self._task or not self._missing():
             return  # a running task looks again before it ends
-        self._task = self.hass.async_create_background_task(self._async_attach_missing(), "boopli device buttons")
+        # Not eager: a remote that is gone is answered at once, and the task would end before it is stored here.
+        self._task = self.hass.async_create_background_task(
+            self._async_attach_missing(), "boopli device buttons", eager_start=False
+        )
 
     async def _async_attach_missing(self) -> None:
         tried: set[tuple[str, str]] = set()

@@ -1081,8 +1081,14 @@ class BoopliManager:
         Until the returned function is called, the button does nothing else in Boopli.
         """
         source = device_id or entity_id
+        self._learning.append(source)  # before the wait: a quick press must not finish a step
         if device_id:
-            remove = await async_listen_to_device(self.hass, device_id, heard)
+            remove = None
+            try:
+                remove = await async_listen_to_device(self.hass, device_id, heard)
+            finally:
+                if remove is None:
+                    self._learning.remove(source)
             if remove is None:
                 raise BoopliError("Boopli can’t detect presses on this button right now.")
         else:
@@ -1095,7 +1101,6 @@ class BoopliManager:
                     heard(str(new.attributes.get("event_type") or ""))
 
             remove = async_track_state_change_event(self.hass, [entity_id], changed)
-        self._learning.append(source)
 
         @callback
         def stop() -> None:
