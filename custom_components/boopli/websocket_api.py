@@ -77,6 +77,8 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_step_on_it)
     websocket_api.async_register_command(hass, ws_step_not_on_it)
     websocket_api.async_register_command(hass, ws_settings_save)
+    websocket_api.async_register_command(hass, ws_button_devices)
+    websocket_api.async_register_command(hass, ws_button_listen)
     websocket_api.async_register_command(hass, ws_setup_save)
     websocket_api.async_register_command(hass, ws_schedule_preview)
     websocket_api.async_register_command(hass, ws_ai_questions)
@@ -569,6 +571,64 @@ def ws_settings_save(
         return
     # The ladders as saved (a new device may have been added to the standard ones), so a screen keeping its own copy can follow.
     connection.send_result(msg["id"], {"ladders": manager.snapshot()["settings"]["ladders"]})
+
+
+@_access(ACCESS_ALL)
+@websocket_api.websocket_command({vol.Required("type"): "boopli/button_devices"})
+@websocket_api.async_response
+async def ws_button_devices(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """The remotes that have presses but no entity, to pick as a button."""
+    manager = _manager(hass)
+    if manager is None:
+        _not_loaded(connection, msg)
+        return
+    connection.send_result(msg["id"], {"devices": await manager.async_button_devices()})
+
+
+@_access(ACCESS_ALL)
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "boopli/button_listen",
+        vol.Exclusive("device_id", "button"): str,
+        vol.Exclusive("entity_id", "button"): str,
+    }
+)
+@websocket_api.async_response
+async def ws_button_listen(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Send every press of one button ("press it now") until the panel unsubscribes."""
+    manager = _manager(hass)
+    if manager is None:
+        _not_loaded(connection, msg)
+        return
+    stop: Callable[[], None] | None = None
+    closed = False
+
+    @callback
+    def unsubscribe() -> None:
+        nonlocal closed
+        closed = True
+        if stop is not None:
+            stop()
+
+    @callback
+    def heard(press: str) -> None:
+        connection.send_message(websocket_api.event_message(msg["id"], {"press": press}))
+
+    connection.subscriptions[msg["id"]] = unsubscribe  # before the wait: the panel may close meanwhile
+    try:
+        stop = await manager.async_learn_press(msg.get("device_id", ""), msg.get("entity_id", ""), heard)
+    except BoopliError as err:
+        connection.subscriptions.pop(msg["id"], None)
+        _send_error(connection, msg, "invalid", err)
+        return
+    if closed:
+        stop()
+        return
+    connection.send_result(msg["id"])
 
 
 @_access(ACCESS_ALL)

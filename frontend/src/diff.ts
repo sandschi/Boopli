@@ -155,7 +155,7 @@ export function diffSettings(before: Settings, after: Settings, hass?: Hass): st
   });
 
   // General buttons: one line for each button and press that was added, removed or now does something else.
-  const buttonKey = (b: ButtonCfg) => `${b.entity_id}|${b.press}`;
+  const buttonKey = (b: ButtonCfg) => `${b.device_id || b.entity_id}|${b.press}`;
   const buttons = byKey(before.buttons ?? [], after.buttons ?? [], buttonKey);
   buttons.added.forEach((b) => out.push(t("diff.button_added", { button: describeButton(hass, b) })));
   buttons.removed.forEach((b) => out.push(t("diff.button_removed", { button: describeButton(hass, b) })));

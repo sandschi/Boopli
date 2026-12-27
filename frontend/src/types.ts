@@ -23,16 +23,29 @@ export interface Trigger {
   tag_id: string; // tag
   press: string; // button: a specific press type, empty = any
   does?: ButtonDoes; // button: a press finishes the step (default) or snoozes it
+  device_id?: string; // button: a remote without an entity of its own (then there is no entity_id)
 }
 
 /** What a press of a button does. */
 export type ButtonDoes = "done" | "snooze";
 
 /** A general button (Settings): a press marks the step Boopli is nudging about as done, or snoozes it. */
-export interface ButtonCfg {
-  entity_id: string; // an event, input_button or button entity
-  press: string; // a specific press type, empty = any
+export interface ButtonCfg extends ButtonSource {
   does: ButtonDoes;
+}
+
+/** Which button and which press: an entity, or a remote that has none ("mqtt|action|on" is a press of a device). */
+export interface ButtonSource {
+  entity_id: string; // an event, input_button or button entity
+  device_id?: string; // a remote without an entity of its own
+  press: string; // a specific press type, empty = any (a device always needs one)
+}
+
+/** A remote without an entity for its presses, as the integration lists it. */
+export interface ButtonDevice {
+  device_id: string;
+  name: string;
+  presses: string[];
 }
 
 export type StepSize = "small" | "medium" | "big";
@@ -498,7 +511,8 @@ export interface Hass {
   user?: { name?: string };
   language?: string; // the language of the person (for example "de"), also used for the panel texts
   states: Record<string, HassState>;
-  entities?: Record<string, { platform?: string }>; // which integration an entity belongs to
+  entities?: Record<string, { platform?: string; entity_category?: string }>; // which integration an entity belongs to
+  devices?: Record<string, { name?: string | null; name_by_user?: string | null }>;
   services: Record<string, Record<string, unknown>>;
   callWS<T = unknown>(msg: Record<string, unknown>): Promise<T>;
   connected?: boolean; // false while the connection to Home Assistant is down

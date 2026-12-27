@@ -97,7 +97,9 @@ def test_general_buttons_are_checked():
 def test_settings_keep_the_buttons():
     settings = engine.Settings.from_dict({"buttons": [{"entity_id": BUTTON, "press": "double", "does": "snooze"}]})
     assert settings.buttons == [engine.ButtonCfg(BUTTON, "double", engine.DOES_SNOOZE)]
-    assert engine.to_dict(settings)["buttons"] == [{"entity_id": BUTTON, "press": "double", "does": "snooze"}]
+    assert engine.to_dict(settings)["buttons"] == [
+        {"entity_id": BUTTON, "press": "double", "does": "snooze", "device_id": ""}
+    ]
     assert engine.Settings.from_dict({}).buttons == []
 
 

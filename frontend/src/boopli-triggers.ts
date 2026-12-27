@@ -1,7 +1,8 @@
 import { LitElement, html, css, nothing } from "lit";
 import { errorMessage } from "./api";
+import "./boopli-button-picker";
 import { sharedStyles } from "./styles";
-import type { ButtonDoes, Hass, Trigger, TriggerKind } from "./types";
+import type { ButtonDoes, ButtonSource, Hass, Trigger, TriggerKind } from "./types";
 import { t, rich } from "./i18n";
 
 interface TagInfo {
@@ -20,8 +21,6 @@ const STATE_CHOICES: Record<string, string[]> = {
   person: ["home", "not_home"],
   device_tracker: ["home", "not_home"],
 };
-
-const BUTTON_DOMAINS = ["event", "input_button", "button"];
 
 type Condition = "state" | "above" | "below" | "between";
 
@@ -45,6 +44,7 @@ export function blankTrigger(kind: TriggerKind): Trigger {
     tag_id: "",
     press: "",
     does: "done",
+    device_id: "",
   };
 }
 
@@ -118,10 +118,8 @@ export class BoopliTriggers extends LitElement {
     this._emit(this.triggers.filter((_, i) => i !== index));
   }
 
-  private _entityIds(domains?: string[]): string[] {
-    return Object.keys(this.hass?.states ?? {})
-      .filter((id) => !domains || domains.includes(id.split(".")[0]))
-      .sort();
+  private _entityIds(): string[] {
+    return Object.keys(this.hass?.states ?? {}).sort();
   }
 
   private _friendly(entityId: string): string {
@@ -336,45 +334,12 @@ export class BoopliTriggers extends LitElement {
   }
 
   private _renderButton(trig: Trigger, index: number) {
-    const current = this.hass?.states[trig.entity_id];
-    const types = current?.attributes?.event_types;
     return html`
-      <div class="field">
-        <label for="t${index}-button">${t("triggers.which_button")}</label>
-        <input
-          id="t${index}-button"
-          list="buttons-list"
-          placeholder=${t("triggers.start_typing_a_name_for_example_2")}
-          .value=${trig.entity_id}
-          @change=${(e: Event) =>
-            this._patch(index, { entity_id: (e.target as HTMLInputElement).value.trim() })}
-        />
-        ${trig.entity_id && !current
-          ? html`<div class="warn small">${t("triggers.not_found_right_now_check_the")}</div>`
-          : nothing}
-      </div>
-      <div class="field">
-        <label for="t${index}-press">${t("triggers.only_this_kind_of_press_empty")}</label>
-        <input
-          id="t${index}-press"
-          placeholder=${t("triggers.for_example_single_or_double")}
-          .value=${trig.press}
-          @input=${(e: Event) => this._patch(index, { press: (e.target as HTMLInputElement).value })}
-        />
-        ${Array.isArray(types) && types.length
-          ? html`<div class="chips">
-              ${types.map(
-                (p) => html`<button
-                  type="button"
-                  class="chip ${trig.press === p ? "on" : ""}"
-                  @click=${() => this._patch(index, { press: p })}
-                >
-                  ${String(p)}
-                </button>`
-              )}
-            </div>`
-          : nothing}
-      </div>
+      <boopli-button-picker
+        .hass=${this.hass}
+        .value=${trig}
+        @button-change=${(e: CustomEvent<ButtonSource>) => this._patch(index, e.detail)}
+      ></boopli-button-picker>
       ${this.purpose === "finish"
         ? html`<div class="field">
             <label for="t${index}-does">${t("buttons.a_press")}</label>
@@ -403,11 +368,6 @@ export class BoopliTriggers extends LitElement {
     return html`
       <datalist id="states-list">
         ${this._entityIds().map((id) => html`<option value=${id}>${this._friendly(id)}</option>`)}
-      </datalist>
-      <datalist id="buttons-list">
-        ${this._entityIds(BUTTON_DOMAINS).map(
-          (id) => html`<option value=${id}>${this._friendly(id)}</option>`
-        )}
       </datalist>
       ${this.triggers.length === 0
         ? html`<div class="muted small">

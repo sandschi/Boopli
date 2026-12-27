@@ -6,6 +6,8 @@ import type {
   AiQuestion,
   AiStep,
   AlarmDeviceCfg,
+  ButtonDevice,
+  ButtonSource,
   ClaudeStatus,
   ChoreDraft,
   ChoreQuestion,
@@ -34,6 +36,17 @@ export interface TestResult {
 
 export function saveSettings(hass: Hass, settings: Settings): Promise<{ ladders?: Settings["ladders"] } | void> {
   return hass.callWS({ type: "boopli/settings_save", settings });
+}
+
+/** The remotes that have presses but no entity for them. */
+export async function listButtonDevices(hass: Hass): Promise<ButtonDevice[]> {
+  return (await hass.callWS<{ devices: ButtonDevice[] }>({ type: "boopli/button_devices" })).devices;
+}
+
+/** Hear every press of one button until the returned function is called. Meanwhile it does nothing else in Boopli. */
+export function listenToButton(hass: Hass, button: ButtonSource, heard: (press: string) => void): Promise<() => void> {
+  const source = button.device_id ? { device_id: button.device_id } : { entity_id: button.entity_id };
+  return hass.connection.subscribeMessage<{ press: string }>((message) => heard(message.press), { type: "boopli/button_listen", ...source });
 }
 
 /** An administrator chooses what everyone else may do: 1 use, 2 also edit notes, 3 everything else. */
