@@ -297,21 +297,25 @@ class Trigger:
 
     kind: str = TRIGGER_STATE
     entity_id: str = ""  # state and button
+    device_id: str = ""  # button: a remote without an entity of its own (then there is no entity_id)
     mode: str = MODE_HAPPENS  # state only; tags and buttons always "happen"
     state: str = ""  # state: the state to wait for, for example "on" or "open"
     above: float | None = None  # state: a number the value must be above
     below: float | None = None  # state: a number the value must be below
     for_minutes: int = 0  # state: it has to hold this long
     tag_id: str = ""  # tag
-    press: str = ""  # button: a specific event_type, empty = any press
+    press: str = ""  # button: a specific event_type, empty = any press; for a device see join_press
     does: str = DOES_DONE  # button: a press finishes the step ("done") or snoozes it ("snooze")
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Trigger:
+        kind = str(d.get("kind", TRIGGER_STATE))
+        device_id = str(d.get("device_id") or "").strip() if kind == TRIGGER_BUTTON else ""
         return cls(
             does=str(d.get("does") or DOES_DONE).strip(),
-            kind=str(d.get("kind", TRIGGER_STATE)),
-            entity_id=str(d.get("entity_id", "")).strip(),
+            kind=kind,
+            entity_id="" if device_id else str(d.get("entity_id", "")).strip(),
+            device_id=device_id,
             mode=str(d.get("mode", MODE_HAPPENS)),
             state=str(d.get("state", "")).strip(),
             above=_float_or_none(d.get("above")),
@@ -1344,6 +1348,8 @@ def validate_trigger(t: Trigger) -> str | None:
         return "Only a button can snooze a step."
     if t.kind == TRIGGER_TAG:
         return None if t.tag_id else "Pick an NFC tag."
+    if t.kind == TRIGGER_BUTTON and t.device_id:
+        return None if split_press(t.press) else "Select which type of press counts for this button."
     domain, _, name = t.entity_id.partition(".")
     if not domain or not name:
         return "Pick an entity."
@@ -2011,6 +2017,17 @@ def tag_matches(t: Trigger, tag_id: str) -> bool:
     return t.kind == TRIGGER_TAG and bool(t.tag_id) and t.tag_id == tag_id
 
 
+def join_press(domain: str, kind: str, subtype: str) -> str:
+    """One press of a remote without an entity, as it is saved: "mqtt|action|on"."""
+    return f"{domain}|{kind}|{subtype}"
+
+
+def split_press(press: str) -> tuple[str, str, str] | None:
+    """The integration, type and subtype of a saved press of a device, or None when it is not one."""
+    parts = press.split("|", 2)
+    return (parts[0], parts[1], parts[2]) if len(parts) == 3 and all(parts) else None
+
+
 def button_pressed(
     t: Trigger, old: str | None, new: str | None, event_type: str | None
 ) -> bool:
@@ -2065,7 +2082,7 @@ def trigger_reason(t: Trigger, name: str, state: str | None = None) -> str:
     if t.kind == TRIGGER_TAG:
         return f"NFC tag {name or t.tag_id} scanned"
     if t.kind == TRIGGER_BUTTON:
-        return f"{name or t.entity_id} pressed"
+        return f"{name or t.entity_id or t.device_id} pressed"
     name = name or t.entity_id
     if t.state:
         return f"{name} is {t.state}"
@@ -2226,7 +2243,9 @@ def catch_trigger(t: Trigger) -> Trigger:
 
 def trigger_key(t: Trigger) -> str:
     """What a trigger listens to, to see when one thing fits more than one chore."""
-    return f"tag:{t.tag_id}" if t.kind == TRIGGER_TAG else t.entity_id
+    if t.kind == TRIGGER_TAG:
+        return f"tag:{t.tag_id}"
+    return f"device:{t.device_id}" if t.device_id else t.entity_id
 
 
 def sort_catches(hits: list[CatchHit]) -> tuple[list[CatchHit], list[list[CatchHit]]]:
@@ -3332,17 +3351,26 @@ class ButtonCfg:
     entity_id: str = ""  # an event, input_button or button entity
     press: str = ""  # a specific event_type, empty = any press
     does: str = DOES_DONE  # "done" or "snooze"
+    device_id: str = ""  # a remote without an entity of its own (then there is no entity_id)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> ButtonCfg:
+        device_id = str(d.get("device_id") or "").strip()
         return cls(
-            entity_id=str(d.get("entity_id", "")).strip(),
+            entity_id="" if device_id else str(d.get("entity_id", "")).strip(),
             press=str(d.get("press", "")).strip(),
             does=str(d.get("does") or DOES_DONE).strip(),
+            device_id=device_id,
         )
 
     def trigger(self) -> Trigger:
-        return Trigger(kind=TRIGGER_BUTTON, entity_id=self.entity_id, press=self.press, does=self.does)
+        return Trigger(
+            kind=TRIGGER_BUTTON,
+            entity_id=self.entity_id,
+            device_id=self.device_id,
+            press=self.press,
+            does=self.does,
+        )
 
 
 def validate_buttons(buttons: list[ButtonCfg]) -> str | None:
@@ -3352,10 +3380,18 @@ def validate_buttons(buttons: list[ButtonCfg]) -> str | None:
     seen: dict[str, set[str]] = {}
     for button in buttons:
         domain, _, rest = button.entity_id.partition(".")
-        if domain not in BUTTON_DOMAINS or not rest:
+        if not button.device_id and (domain not in BUTTON_DOMAINS or not rest):
             return "Pick a button (an event, input_button or button entity)."
         if button.does not in DOES_VALUES:
             return "A button either marks the step done or snoozes it."
+        if button.device_id:
+            if not split_press(button.press):
+                return "Select which type of press counts for this button."
+            taken = seen.setdefault(f"device:{button.device_id}", set())
+            if button.press in taken:
+                return "This button is listed twice with the same type of press."
+            taken.add(button.press)
+            continue
         presses = seen.setdefault(button.entity_id, set())
         # "any press" overlaps every other press of the same button
         if button.press in presses or (presses and (not button.press or "" in presses)):
@@ -4475,6 +4511,15 @@ def check_backup_selection(
                     Msg("The backup is missing the nudge sequence “{name},” which {users} use. Import the chores too, or choose another nudge style for them first.", name=ladder.name, users=', '.join(users))
                 )
     return None
+
+
+def button_devices(settings: Settings | None, chores: Iterable[Chore] | None) -> set[str]:
+    """The devices (remotes without an entity) that buttons and steps point to."""
+    found = {button.device_id for button in settings.buttons} if settings is not None else set()
+    for chore in chores or []:
+        for step in chore.steps:
+            found.update(trigger.device_id for trigger in [*step.triggers, *step.wait_for])
+    return found - {""}
 
 
 def backup_references(settings: Settings | None, chores: Iterable[Chore] | None) -> tuple[list[str], list[str]]:

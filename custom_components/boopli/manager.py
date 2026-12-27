@@ -32,7 +32,7 @@ from homeassistant.exceptions import (
     ServiceNotFound,
     ServiceValidationError,
 )
-from homeassistant.helpers import area_registry as ar
+from homeassistant.helpers import area_registry as ar, device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.network import NoURLAvailableError, get_url
 from homeassistant.helpers.event import (
@@ -46,6 +46,7 @@ from homeassistant.util.file import write_utf8_file_atomic
 
 from . import breakdown, engine, routine
 from .const import ACCESS_ALL, ACCESS_DEFAULT, ACCESS_NOTES, ACCESS_USE, DOMAIN
+from .device_buttons import DeviceButtons, async_list_device_buttons, async_listen_to_device, device_name
 from .errors import BoopliError, Msg
 from .nudger import BoopliNudger
 
@@ -146,6 +147,8 @@ class BoopliManager:
         self._trigger_entities: frozenset[str] = frozenset()
         self._unsub_trigger_states: CALLBACK_TYPE | None = None
         self._unsub_tags: CALLBACK_TYPE | None = None
+        self._device_buttons = DeviceButtons(hass, self._device_pressed)  # remotes without an entity
+        self._learning: list[str] = []  # buttons the panel listens to ("press it now"): they do nothing else
         # Auto-Catch: chores that are not running, watched through the triggers of their steps
         # (chore, step, action, index, the trigger itself): a changed condition is watched afresh
         self._catch_watches: dict[tuple[str, str, str, int, str], engine.TriggerWatch] = {}
@@ -244,6 +247,7 @@ class BoopliManager:
         if self._unsub_tags:
             self._unsub_tags()
             self._unsub_tags = None
+        self._device_buttons.stop()
         if self._unsub_alarm_retry:
             self._unsub_alarm_retry()
             self._unsub_alarm_retry = None
@@ -909,6 +913,9 @@ class BoopliManager:
         watched = [triggers for _run, _step, triggers, _offset, _action in self._watched()]
         watched += [triggers for _chore, _step, triggers, _action in self._catchable(dt_util.utcnow())]
         watched.append([button.trigger() for button in self.settings.buttons])  # general buttons: always
+        self._device_buttons.watch(
+            frozenset((t.device_id, t.press) for triggers in watched for t in triggers if t.device_id)
+        )
         wanted = frozenset(
             t.entity_id
             for triggers in watched
@@ -931,6 +938,39 @@ class BoopliManager:
         entity_id = event.data.get("entity_id", "")
         old = event.data.get("old_state")
         new = event.data.get("new_state")
+        if entity_id in self._learning:
+            return
+        self._triggers_changed(
+            lambda t: t.entity_id == entity_id,
+            lambda t: self._is_press(t, old, new),
+            new.state if new else None,
+            lambda: self._friendly(entity_id),
+        )
+
+    @callback
+    def _device_pressed(self, device_id: str, press: str) -> None:
+        """A remote without an entity of its own was pressed."""
+        if device_id in self._learning:
+            return
+        self._triggers_changed(
+            lambda t: t.device_id == device_id,
+            lambda t: t.press == press,
+            None,
+            lambda: device_name(self.hass, device_id),
+        )
+
+    def _triggers_changed(
+        self,
+        is_source: Callable[[engine.Trigger], bool],
+        is_press: Callable[[engine.Trigger], bool],
+        state: str | None,
+        name: Callable[[], str],
+    ) -> None:
+        """An entity changed or a remote was pressed: finish, release, snooze or catch what waits for it.
+
+        `is_source` says whether a trigger listens to it, `is_press` whether it is the press a button
+        trigger waits for. `state` is the entity's new state.
+        """
         now = dt_util.utcnow()
         events: list[engine.Event] = []
         need_tick = False
@@ -939,10 +979,10 @@ class BoopliManager:
         catchable = self._catchable(now)
         for run, step, triggers, offset, action in self._watched():
             for index, trigger in enumerate(triggers):
-                if trigger.entity_id != entity_id:
+                if not is_source(trigger):
                     continue
                 if trigger.kind == engine.TRIGGER_BUTTON:
-                    if self._is_press(trigger, old, new):
+                    if is_press(trigger):
                         pressed = True
                         if trigger.does == engine.DOES_SNOOZE:
                             if action == "finish" and self._snooze_step(run, step.step_id, now):
@@ -953,7 +993,7 @@ class BoopliManager:
                             step.step_id,
                             action,
                             now,
-                            engine.trigger_reason(trigger, self._friendly(entity_id)),
+                            engine.trigger_reason(trigger, name()),
                         )
                         break
                 elif trigger.kind == engine.TRIGGER_STATE:
@@ -961,16 +1001,16 @@ class BoopliManager:
                     # a sensor that reports every few seconds must not wake us each time.
                     watch = self._watches.get((run.id, step.step_id, index + offset))
                     was = watch is not None and (watch.since is not None or watch.blocked)
-                    is_now = engine.state_matches(trigger, new.state if new else None)
+                    is_now = engine.state_matches(trigger, state)
                     if watch is None or was != is_now:
                         need_tick = True
         hits: list[engine.CatchHit] = []
         for chore, step, triggers, action in catchable:
             for index, trigger in enumerate(triggers):
-                if trigger.entity_id != entity_id:
+                if not is_source(trigger):
                     continue
                 if trigger.kind == engine.TRIGGER_BUTTON:
-                    if self._is_press(trigger, old, new):
+                    if is_press(trigger):
                         pressed = True
                         hits.append(
                             engine.CatchHit(
@@ -978,19 +1018,19 @@ class BoopliManager:
                                 step.id,
                                 action,
                                 engine.trigger_key(trigger),
-                                engine.trigger_reason(trigger, self._friendly(entity_id)),
+                                engine.trigger_reason(trigger, name()),
                             )
                         )
                         break
                 elif trigger.kind == engine.TRIGGER_STATE:
                     watch = self._catch_watches.get(self._catch_key(chore, step, action, index, trigger))
                     was = watch is not None and (watch.since is not None or watch.blocked)
-                    is_now = engine.state_matches(trigger, new.state if new else None)
+                    is_now = engine.state_matches(trigger, state)
                     if watch is None or was != is_now:
                         need_tick = True
         events += self._apply_catches(hits, now)
         if not pressed:
-            done, snoozed = self._general_button(entity_id, old, new, now)
+            done, snoozed = self._general_button(lambda t: is_source(t) and is_press(t), name, now)
             events += done
             need_tick = need_tick or snoozed
         if events:
@@ -1008,16 +1048,13 @@ class BoopliManager:
         )
 
     def _general_button(
-        self, entity_id: str, old: State | None, new: State | None, now: datetime
+        self, is_press: Callable[[engine.Trigger], bool], name: Callable[[], str], now: datetime
     ) -> tuple[list[engine.Event], bool]:
         """A general button (Settings) was pressed: finish or snooze the step Boopli is nudging about.
 
         Returns the events and whether a step was snoozed.
         """
-        button = next(
-            (b for b in self.settings.buttons if b.entity_id == entity_id and self._is_press(b.trigger(), old, new)),
-            None,
-        )
+        button = next((b for b in self.settings.buttons if is_press(b.trigger())), None)
         if button is None:
             return [], False
         runs = list(self.runs.values())
@@ -1028,8 +1065,52 @@ class BoopliManager:
         run, step = target
         if button.does == engine.DOES_SNOOZE:
             return [], self._snooze_step(run, step.step_id, now)
-        reason = engine.trigger_reason(button.trigger(), self._friendly(entity_id))
+        reason = engine.trigger_reason(button.trigger(), name())
         return self._finish_step(run, step.step_id, now, engine.BY_AUTO, reason), False
+
+    async def async_button_devices(self) -> list[dict[str, Any]]:
+        """The remotes without an entity that can be picked as a button (and the ones in use)."""
+        used = engine.button_devices(self.settings, self.chores.values())
+        return await async_list_device_buttons(self.hass, used)
+
+    async def async_learn_press(
+        self, device_id: str, entity_id: str, heard: Callable[[str], None]
+    ) -> CALLBACK_TYPE:
+        """Tell `heard` each press of one button, so the panel can fill in the kind of press.
+
+        Until the returned function is called, the button does nothing else in Boopli.
+        """
+        source = device_id or entity_id
+        self._learning.append(source)  # before the wait: a quick press must not finish a step
+        if device_id:
+            remove = None
+            try:
+                remove = await async_listen_to_device(self.hass, device_id, heard)
+            finally:
+                if remove is None:
+                    self._learning.remove(source)
+            if remove is None:
+                raise BoopliError("Boopli can’t detect presses on this button right now.")
+        else:
+            any_press = engine.Trigger(kind=engine.TRIGGER_BUTTON, entity_id=entity_id)
+
+            @callback
+            def changed(event: HAEvent) -> None:
+                new = event.data.get("new_state")
+                if self._is_press(any_press, event.data.get("old_state"), new):
+                    heard(str(new.attributes.get("event_type") or ""))
+
+            remove = async_track_state_change_event(self.hass, [entity_id], changed)
+
+        @callback
+        def stop() -> None:
+            nonlocal remove
+            if remove is not None:
+                remove()
+                remove = None
+                self._learning.remove(source)
+
+        return stop
 
     @callback
     def _tag_scanned(self, event: HAEvent) -> None:
@@ -2247,6 +2328,10 @@ class BoopliManager:
             backup.chores if "chores" in chosen else None,
         )
         missing_entities = [e for e in entities if self.hass.states.get(e) is None]
+        devices = engine.button_devices(
+            backup.settings if "settings" in chosen else None, backup.chores if "chores" in chosen else None
+        )
+        missing_entities += sorted(d for d in devices if dr.async_get(self.hass).async_get(d) is None)
         missing_services = [s for s in services if not self.hass.services.has_service("notify", s)]
         runs_ended = 0
         if "chores" in chosen and backup.chores is not None:

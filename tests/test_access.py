@@ -64,6 +64,8 @@ EXPECTED = {
     "settings_save": ACCESS_ALL,
     "setup_save": ACCESS_ALL,
     "schedule_preview": ACCESS_ALL,
+    "button_devices": ACCESS_ALL,
+    "button_listen": ACCESS_ALL,
     "ai_questions": ACCESS_ALL,
     "ai_steps": ACCESS_ALL,
     "ai_defaults": ACCESS_ALL,

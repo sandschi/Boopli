@@ -35,7 +35,7 @@ Cards are in three groups. **Devices** has **Phone**, **Lights for nudges**, **S
 
 ## Buttons for every chore
 
-The **Buttons** card sets up buttons that work for every chore, for example a Zigbee button by the door. Pick the button (an `event`, `input_button` or `button` entity), optionally one kind of press, and what a press does: **marks the step as done** or **snoozes the step**. One button can do both, for example a single press for done and a double press for snooze.
+On the **Buttons** card, you can set up a button for every chore, like a Zigbee button by the door. Select an `event`, `input_button`, or `button` entity. If you like, you can limit it to one type of press. Zigbee2MQTT and ZHA remotes like the IKEA RODRET work even without an entity. Boopli lists them by their device name in Home Assistant. If your remote is missing, press each button on it once, then select **Refresh**. For a remote without an entity, select one type of press. The remote sends one signal when you hold a button and another when you let go. Select **Detect by pressing**, then press the button the way you want. Boopli fills in the type of press for you. Under **A press**, select **marks the step as done** or **snoozes the step**. One button can do both. For example, press once for done and twice for snooze.
 
 A press always means the step Boopli is nudging you about right now. If there are several, the newest one. If nothing is nudging yet, the newest step whose turn it is. When nothing is due, a press does nothing. When a step has the same button under its own **Finishes by itself when…**, the step’s own setting wins.
 
