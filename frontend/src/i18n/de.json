@@ -1400,7 +1400,7 @@
     "color_standard": "Standard",
     "color_own": "Eigene Farbe",
     "pick_a_color": "Farbe wählen",
-    "color_only_in_the_new_style": "Die Farbe gibt es nur beim neuen Aussehen."
+    "color_only_in_the_new_style": "Die gewählte Farbe siehst du nur beim neuen Aussehen."
   },
   "errors": {
     "a_backup_can_have_at_most_chores_efae": "Ein Backup kann höchstens {max_chores} Aufgaben enthalten.",
