@@ -24936,8 +24936,8 @@ var Q = class extends v {
 		this._themes = t, this.toggleAttribute("old", this.text("style", "new") === "old");
 		let n = Ll(this.tileType, this.options.color);
 		this.style.setProperty("--hue", n), this.style.setProperty("--hue-ink", Nl(n));
-		let r = getComputedStyle(this), i = Pl(r.getPropertyValue("--card-background-color")) ?? "#1c1c1c", a = Pl(r.getPropertyValue("--primary-text-color"), i) ?? void 0;
-		this.toggleAttribute("plain-label", !Il(n, a, i));
+		let r = getComputedStyle(this), i = Pl(r.getPropertyValue("--card-background-color")), a = i && Pl(r.getPropertyValue("--primary-text-color"), i);
+		this.toggleAttribute("plain-label", !i || !a || !Il(n, a, i));
 	}
 	text(e, t = "") {
 		let n = this.options[e];

@@ -51,10 +51,11 @@ export class WallTile extends LitElement {
     // any colour can be picked, so the text on it is chosen to stay readable, in the theme's own colours
     this.style.setProperty("--hue-ink", buttonInk(hue));
     const theme = getComputedStyle(this);
-    const card = toHex(theme.getPropertyValue("--card-background-color")) ?? "#1c1c1c";
-    // a see-through text colour is checked as it looks on the card
-    const text = toHex(theme.getPropertyValue("--primary-text-color"), card) ?? undefined;
-    this.toggleAttribute("plain-label", !labelTakesHue(hue, text, card));
+    // a see-through text colour is checked as it looks on the card; a theme colour that cannot be read
+    // (a name, hsl(...), ...) is not guessed: the label stays grey then
+    const card = toHex(theme.getPropertyValue("--card-background-color"));
+    const text = card && toHex(theme.getPropertyValue("--primary-text-color"), card);
+    this.toggleAttribute("plain-label", !card || !text || !labelTakesHue(hue, text, card));
   }
   private _themes?: unknown;
 
