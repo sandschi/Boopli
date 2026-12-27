@@ -1,6 +1,6 @@
 import { LitElement, html, css, nothing, type PropertyValues } from "lit";
 import { errorMessage, listButtonDevices, listenToButton } from "./api";
-import { buttonEntities, buttonName, pressLabel, pressTypes } from "./button-names";
+import { buttonEntities, buttonName, deviceHint, pressLabel, pressTypes } from "./button-names";
 import { sharedStyles } from "./styles";
 import type { ButtonDevice, ButtonSource, Hass } from "./types";
 import { t } from "./i18n";
@@ -27,6 +27,7 @@ export class BoopliButtonPicker extends LitElement {
   declare _note: string;
   private _stop?: () => void;
   private _timer?: number;
+  private _kept = ""; // the press before the last pick: still offered when the button itself cannot name its presses
   private _round = 0; // each start and stop of listening is a new round: late answers of an old one are ignored
 
   constructor() {
@@ -54,6 +55,7 @@ export class BoopliButtonPicker extends LitElement {
     if (key(old) === key(this.value)) return;
     this._stopListening();
     this._note = "";
+    if (old.entity_id !== this.value.entity_id || (old.device_id ?? "") !== (this.value.device_id ?? "")) this._kept = "";
   }
 
   private async _load(): Promise<void> {
@@ -79,6 +81,7 @@ export class BoopliButtonPicker extends LitElement {
   private _pickPress(press: string): void {
     this._stopListening();
     this._note = "";
+    this._kept = this.value.press || this._kept;
     this._emit({ entity_id: this.value.entity_id, device_id: this.value.device_id ?? "", press });
   }
 
@@ -124,9 +127,12 @@ export class BoopliButtonPicker extends LitElement {
     const v = this.value;
     const device = v.device_id ? this._devices?.find((d) => d.device_id === v.device_id) : undefined;
     const current = v.device_id ? `d:${v.device_id}` : v.entity_id ? `e:${v.entity_id}` : "";
+    const devices = this._devices ?? [];
+    const hint = (d: ButtonDevice) =>
+      deviceHint(this.hass, d.device_id, devices.filter((o) => o.name === d.name).map((o) => o.device_id));
     const options = [
       ...buttonEntities(this.hass).map((id) => ({ value: `e:${id}`, name: buttonName(this.hass, { entity_id: id, press: "" }), id })),
-      ...(this._devices ?? []).map((d) => ({ value: `d:${d.device_id}`, name: d.name, id: d.presses[0].split("|")[0] })),
+      ...devices.map((d) => ({ value: `d:${d.device_id}`, name: d.name, id: hint(d) })),
     ].sort((a, b) => a.name.localeCompare(b.name));
     if (current && !options.some((o) => o.value === current))
       options.unshift({ value: current, name: buttonName(this.hass, v), id: v.entity_id || (v.device_id ?? "") });
@@ -134,7 +140,7 @@ export class BoopliButtonPicker extends LitElement {
     const missing = v.device_id ? this._devices !== undefined && !device : !!v.entity_id && !this.hass?.states[v.entity_id];
 
     const presses = v.device_id ? (device?.presses ?? []) : pressTypes(this.hass, v.entity_id);
-    const shown = v.press && !presses.includes(v.press) ? [...presses, v.press] : presses;
+    const shown = [...new Set([...presses, this._kept, v.press])].filter((p) => p);
 
     return html`
       <div class="field">

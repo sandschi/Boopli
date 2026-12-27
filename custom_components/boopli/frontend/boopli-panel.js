@@ -15230,11 +15230,15 @@ function ks(e, t) {
 	let n = e?.devices?.[t.device_id];
 	return n?.name_by_user || n?.name || t.device_id;
 }
-function As(e, t) {
+function As(e, t, n) {
+	let r = (t) => e?.areas?.[e?.devices?.[t]?.area_id ?? ""]?.name ?? "", i = r(t);
+	return i && n.every((e) => e === t || r(e) !== i) ? i : t.slice(-6);
+}
+function js(e, t) {
 	let n = e?.states[t]?.attributes?.event_types;
 	return Array.isArray(n) ? n.map(String) : [];
 }
-var js = {
+var Ms = {
 	single: "buttons.press_single",
 	double: "buttons.press_double",
 	triple: "buttons.press_triple",
@@ -15250,31 +15254,31 @@ var js = {
 	remote_button_triple_press: "buttons.press_triple",
 	remote_button_long_press: "buttons.press_hold",
 	remote_button_long_release: "buttons.press_release"
-}, Ms = (e) => {
+}, Ns = (e) => {
 	let t = e.replace(/_/g, " ").trim();
 	return t.charAt(0).toUpperCase() + t.slice(1);
 };
-function Ns(e, t) {
+function Ps(e, t) {
 	let n = e.split("|"), r = n.length >= 3, i = r ? n[1] : "", a = r ? n.slice(2).join("|") : e, o = (e) => t.some((t) => t.split("|").slice(2).join("|") === e);
 	if (a === "brightness_move_up" && o("on")) return x("buttons.press_on_held");
 	if (a === "brightness_move_down" && o("off")) return x("buttons.press_off_held");
 	if (r && i !== "action") return x("buttons.press_of", {
-		button: Ms(a),
-		press: js[i] ? x(js[i]) : Ms(i)
+		button: Ns(a),
+		press: Ms[i] ? x(Ms[i]) : Ns(i)
 	});
-	if (js[a]) return x(js[a]);
+	if (Ms[a]) return x(Ms[a]);
 	let s = /^(.+)_(single|double|triple|hold|long|release)$/.exec(a);
 	return s ? x("buttons.press_of", {
-		button: Ms(s[1]),
-		press: x(js[s[2]])
-	}) : Ms(a);
+		button: Ns(s[1]),
+		press: x(Ms[s[2]])
+	}) : Ns(a);
 }
-function Ps(e, t = [e]) {
-	let n = Ns(e, t);
-	return t.filter((e) => Ns(e, t) === n).length > 1 ? `${n} (${e.split("|").slice(-1)[0]})` : n;
+function Fs(e, t = [e]) {
+	let n = Ps(e, t);
+	return t.filter((e) => Ps(e, t) === n).length > 1 ? `${n} (${e.split("|").slice(-1)[0]})` : n;
 }
 // src/boopli-button-picker.ts
-var Fs = 60, Is = class extends v {
+var Is = 60, Ls = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15285,7 +15289,7 @@ var Fs = 60, Is = class extends v {
 		};
 	}
 	constructor() {
-		super(), this._round = 0, this.value = {
+		super(), this._kept = "", this._round = 0, this.value = {
 			entity_id: "",
 			device_id: "",
 			press: ""
@@ -15305,7 +15309,7 @@ var Fs = 60, Is = class extends v {
 			e.device_id ?? "",
 			e.press
 		].join("\n");
-		n(t) !== n(this.value) && (this._stopListening(), this._note = "");
+		n(t) !== n(this.value) && (this._stopListening(), this._note = "", (t.entity_id !== this.value.entity_id || (t.device_id ?? "") !== (this.value.device_id ?? "")) && (this._kept = ""));
 	}
 	async _load() {
 		if (this.hass) try {
@@ -15331,7 +15335,7 @@ var Fs = 60, Is = class extends v {
 		});
 	}
 	_pickPress(e) {
-		this._stopListening(), this._note = "", this._emit({
+		this._stopListening(), this._note = "", this._kept = this.value.press || this._kept, this._emit({
 			entity_id: this.value.entity_id,
 			device_id: this.value.device_id ?? "",
 			press: e
@@ -15354,48 +15358,52 @@ var Fs = 60, Is = class extends v {
 			}
 			this._stop = t, this._timer = window.setTimeout(() => {
 				this._stopListening(), this._note = x("buttons.heard_nothing");
-			}, Fs * 1e3);
+			}, Is * 1e3);
 		} catch (t) {
 			if (e !== this._round) return;
 			this._stopListening(), this._note = C(t);
 		}
 	}
 	render() {
-		let e = this.value, t = e.device_id ? this._devices?.find((t) => t.device_id === e.device_id) : void 0, n = e.device_id ? `d:${e.device_id}` : e.entity_id ? `e:${e.entity_id}` : "", r = [...Os(this.hass).map((e) => ({
+		let e = this.value, t = e.device_id ? this._devices?.find((t) => t.device_id === e.device_id) : void 0, n = e.device_id ? `d:${e.device_id}` : e.entity_id ? `e:${e.entity_id}` : "", r = this._devices ?? [], i = (e) => As(this.hass, e.device_id, r.filter((t) => t.name === e.name).map((e) => e.device_id)), a = [...Os(this.hass).map((e) => ({
 			value: `e:${e}`,
 			name: ks(this.hass, {
 				entity_id: e,
 				press: ""
 			}),
 			id: e
-		})), ...(this._devices ?? []).map((e) => ({
+		})), ...r.map((e) => ({
 			value: `d:${e.device_id}`,
 			name: e.name,
-			id: e.presses[0].split("|")[0]
+			id: i(e)
 		}))].sort((e, t) => e.name.localeCompare(t.name));
-		n && !r.some((e) => e.value === n) && r.unshift({
+		n && !a.some((e) => e.value === n) && a.unshift({
 			value: n,
 			name: ks(this.hass, e),
 			id: e.entity_id || (e.device_id ?? "")
 		});
-		let i = (e) => r.filter((t) => t.name === e).length > 1, a = e.device_id ? this._devices !== void 0 && !t : !!e.entity_id && !this.hass?.states[e.entity_id], o = e.device_id ? t?.presses ?? [] : As(this.hass, e.entity_id), s = e.press && !o.includes(e.press) ? [...o, e.press] : o;
+		let o = (e) => a.filter((t) => t.name === e).length > 1, s = e.device_id ? this._devices !== void 0 && !t : !!e.entity_id && !this.hass?.states[e.entity_id], c = e.device_id ? t?.presses ?? [] : js(this.hass, e.entity_id), l = [.../* @__PURE__ */ new Set([
+			...c,
+			this._kept,
+			e.press
+		])].filter((e) => e);
 		return m`
       <div class="field">
         <label for="button">${x("triggers.which_button")}</label>
         <select id="button" @change=${(e) => this._pick(e.target.value)}>
           <option value="" .selected=${!n}>${x("buttons.pick_a_button")}</option>
-          ${r.map((e) => m`<option value=${e.value} .selected=${e.value === n}>${i(e.name) ? `${e.name} (${e.id})` : e.name}</option>`)}
+          ${a.map((e) => m`<option value=${e.value} .selected=${e.value === n}>${o(e.name) ? `${e.name} (${e.id})` : e.name}</option>`)}
         </select>
-        ${a ? m`<div class="warn small">${x("buttons.not_found")}</div>` : _}
+        ${s ? m`<div class="warn small">${x("buttons.not_found")}</div>` : _}
         ${n ? _ : m`<div class="muted small">
               ${x("buttons.not_in_the_list")}
               <button type="button" class="chip" @click=${() => this._load()}>${x("buttons.refresh")}</button>
             </div>`}
       </div>
-      ${s.length ? m`<div class="field" role="group" aria-labelledby="press">
+      ${l.length ? m`<div class="field" role="group" aria-labelledby="press">
             <label id="press">${x("buttons.which_press")}</label>
             <div class="chips">
-              ${e.device_id ? _ : this._chip("", x("buttons.any_press"))} ${s.map((e) => this._chip(e, Ps(e, s)))}
+              ${e.device_id ? _ : this._chip("", x("buttons.any_press"))} ${l.map((e) => this._chip(e, Fs(e, l)))}
             </div>
             <div class="detect">
               ${this._listening ? m`<span role="status">${x("buttons.press_now")}</span>
@@ -15441,9 +15449,9 @@ var Fs = 60, Is = class extends v {
     `];
 	}
 };
-customElements.define("boopli-button-picker", Is);
+customElements.define("boopli-button-picker", Ls);
 // src/boopli-triggers.ts
-var Ls = {
+var Rs = {
 	binary_sensor: ["on", "off"],
 	switch: ["on", "off"],
 	input_boolean: ["on", "off"],
@@ -15453,10 +15461,10 @@ var Ls = {
 	person: ["home", "not_home"],
 	device_tracker: ["home", "not_home"]
 };
-function Rs(e) {
+function zs(e) {
 	return e.state ? "state" : e.above !== null && e.below !== null ? "between" : e.below === null ? e.above === null ? "state" : "above" : "below";
 }
-function zs(e) {
+function Bs(e) {
 	return {
 		kind: e,
 		entity_id: "",
@@ -15471,7 +15479,7 @@ function zs(e) {
 		device_id: ""
 	};
 }
-var Bs = class extends v {
+var Vs = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15513,7 +15521,7 @@ var Bs = class extends v {
 		} : n));
 	}
 	_add(e) {
-		this._emit([...this.triggers, zs(e)]);
+		this._emit([...this.triggers, Bs(e)]);
 	}
 	_remove(e) {
 		this._cancelScan(), this._emit(this.triggers.filter((t, n) => n !== e));
@@ -15568,7 +15576,7 @@ var Bs = class extends v {
 		}
 	}
 	_renderState(e, t) {
-		let n = e.entity_id.split(".")[0], r = this.hass?.states[e.entity_id], i = Ls[n] ?? [], a = Rs(e);
+		let n = e.entity_id.split(".")[0], r = this.hass?.states[e.entity_id], i = Rs[n] ?? [], a = zs(e);
 		return m`
       <div class="field">
         <label for="t${t}-entity">${x("triggers.which_entity")}</label>
@@ -15811,13 +15819,13 @@ var Bs = class extends v {
     `];
 	}
 };
-customElements.define("boopli-triggers", Bs);
+customElements.define("boopli-triggers", Vs);
 // src/boopli-picture.ts
-var Vs = /\.(jpe?g|png|gif)$/i, Hs = /^camera\.[a-z0-9_]+$/;
-function Us(e) {
-	return Hs.test(e) && !Vs.test(e);
+var Hs = /\.(jpe?g|png|gif)$/i, Us = /^camera\.[a-z0-9_]+$/;
+function Ws(e) {
+	return Us.test(e) && !Hs.test(e);
 }
-var Ws = class extends v {
+var Gs = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15831,7 +15839,7 @@ var Ws = class extends v {
 		super(), this._timer = 0, this._seq = 0, this._seeded = !1, this._emitted = null, this.value = "", this._mode = "none", this._src = "", this._note = "";
 	}
 	willUpdate(e) {
-		this._seeded ? e.has("value") && this.value && this.value !== this._emitted && (this._mode = Us(this.value) ? "camera" : "file") : (this._seeded = !0, this._mode = this.value ? Us(this.value) ? "camera" : "file" : "none"), e.has("value") && this._preview();
+		this._seeded ? e.has("value") && this.value && this.value !== this._emitted && (this._mode = Ws(this.value) ? "camera" : "file") : (this._seeded = !0, this._mode = this.value ? Ws(this.value) ? "camera" : "file" : "none"), e.has("value") && this._preview();
 	}
 	disconnectedCallback() {
 		window.clearTimeout(this._timer), super.disconnectedCallback();
@@ -15854,7 +15862,7 @@ var Ws = class extends v {
 			if (this._mode === "camera") {
 				let e = this.hass?.states[t]?.attributes?.entity_picture;
 				typeof e == "string" && e ? this._src = e : this._note = x("picture.this_camera_gives_no_picture_right");
-			} else Vs.test(t) ? this._timer = window.setTimeout(async () => {
+			} else Hs.test(t) ? this._timer = window.setTimeout(async () => {
 				try {
 					let n = await this.hass?.callWS({
 						type: "media_source/resolve_media",
@@ -15869,7 +15877,7 @@ var Ws = class extends v {
 		}
 	}
 	render() {
-		let e = Y(this.hass, ["camera"]), t = e.length > 0 || Us(this.value);
+		let e = Y(this.hass, ["camera"]), t = e.length > 0 || Ws(this.value);
 		return m`
       <div class="row">
         <span class="muted small">${x("picture.picture_in_the_phone_notification_optional")}</span>
@@ -15951,9 +15959,9 @@ var Ws = class extends v {
     `];
 	}
 };
-customElements.define("boopli-picture", Ws);
+customElements.define("boopli-picture", Gs);
 // src/boopli-schedule-days.ts
-var Gs = [
+var Ks = [
 	0,
 	1,
 	2,
@@ -15961,13 +15969,13 @@ var Gs = [
 	4,
 	5,
 	6
-], Ks = 6;
-function qs(e) {
+], qs = 6;
+function Js(e) {
 	if (e.length === 0) return "09:00";
 	let [t, n] = e[e.length - 1].split(":").map(Number);
 	return `${String(Math.min(23, (t || 0) + 4)).padStart(2, "0")}:${String(n || 0).padStart(2, "0")}`;
 }
-var Js = class extends v {
+var Ys = class extends v {
 	static {
 		this.properties = {
 			days: { attribute: !1 },
@@ -15998,7 +16006,7 @@ var Js = class extends v {
 		n && this._setDay(e, this._times(e).map((e, r) => r === t ? n : e));
 	}
 	_shownDays() {
-		return this.onlyActive ? Gs.filter((e) => this._times(e).length > 0) : Gs;
+		return this.onlyActive ? Ks.filter((e) => this._times(e).length > 0) : Ks;
 	}
 	render() {
 		let e = this._shownDays();
@@ -16012,7 +16020,7 @@ var Js = class extends v {
                   <input
                     type="checkbox"
                     .checked=${a}
-                    @change=${(e) => this._setDay(t, e.target.checked ? [qs([])] : [])}
+                    @change=${(e) => this._setDay(t, e.target.checked ? [Js([])] : [])}
                   />
                   ${x("schedule_days.runs")}
                 </label>`}
@@ -16036,7 +16044,7 @@ var Js = class extends v {
                             ✕
                           </button>` : _}
                     </span>`)}
-                  ${r.length < Ks ? m`<button type="button" class="chip" @click=${() => this._setDay(t, [...r, qs(r)])}>${x("schedule_days.time")}</button>` : _}
+                  ${r.length < qs ? m`<button type="button" class="chip" @click=${() => this._setDay(t, [...r, Js(r)])}>${x("schedule_days.time")}</button>` : _}
                 </div>` : m`<span class="muted small">${x("schedule_days.no_run_this_day")}</span>`}
             ${i === null ? _ : m`<button
                   type="button"
@@ -16111,9 +16119,9 @@ var Js = class extends v {
     `];
 	}
 };
-customElements.define("boopli-schedule-days", Js);
+customElements.define("boopli-schedule-days", Ys);
 // src/boopli-schedule-wizard.ts
-var Ys = {
+var Xs = {
 	none: ["how", "done"],
 	schedule: [
 		"how",
@@ -16128,14 +16136,14 @@ var Ys = {
 		"preview",
 		"done"
 	]
-}, Xs = () => ({
+}, Zs = () => ({
 	how: x("schedule_wizard.how_often"),
 	days: x("schedule_wizard.which_days"),
 	times: x("schedule_wizard.what_time_on_each_day"),
 	interval: x("schedule_wizard.every_how_many_days"),
 	preview: x("schedule_wizard.the_next_runs"),
 	done: x("common.all_set")
-}), Zs = () => [
+}), Qs = () => [
 	{
 		value: "none",
 		label: x("common.on_demand"),
@@ -16151,7 +16159,7 @@ var Ys = {
 		label: x("schedule_wizard.every_few_days_after_i_finish"),
 		text: x("schedule_wizard.it_comes_back_a_number_of")
 	}
-], Qs = [
+], $s = [
 	0,
 	1,
 	2,
@@ -16159,7 +16167,7 @@ var Ys = {
 	4,
 	5,
 	6
-], $s = class extends v {
+], ec = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -16181,7 +16189,7 @@ var Ys = {
 		!this._draft && this.repeat && (this._before = structuredClone(this.repeat), this._draft = structuredClone(this.repeat));
 	}
 	get _steps() {
-		return Ys[this._draft?.type ?? "none"];
+		return Xs[this._draft?.type ?? "none"];
 	}
 	get _step() {
 		return this._steps[Math.min(this._index, this._steps.length - 1)];
@@ -16198,7 +16206,7 @@ var Ys = {
 		(t[String(e)] ?? []).length > 0 ? delete t[String(e)] : t[String(e)] = ["09:00"], this._patch({ days: t });
 	}
 	_activeDays() {
-		return Qs.filter((e) => (this._draft?.days[String(e)] ?? []).length > 0);
+		return $s.filter((e) => (this._draft?.days[String(e)] ?? []).length > 0);
 	}
 	async _next() {
 		if (!this.hass || !this._draft || this._busy) return;
@@ -16239,7 +16247,7 @@ var Ys = {
 	_renderHow(e) {
 		return m`
       <p>${this.choreName ? S("schedule_wizard.how_often_should_named", { chore: this.choreName }) : x("schedule_wizard.how_often_should_this_chore")}</p>
-      ${Zs().map((t) => m`<label class="inline option">
+      ${Qs().map((t) => m`<label class="inline option">
           <input
             type="radio"
             name="how"
@@ -16255,7 +16263,7 @@ var Ys = {
 		return m`
       <p>${x("schedule_wizard.tap_the_days_it_should_come")}</p>
       <div class="chips">
-        ${Qs.map((e) => m`<button
+        ${$s.map((e) => m`<button
             type="button"
             class="chip big ${t.includes(e) ? "on" : ""}"
             aria-pressed=${t.includes(e)}
@@ -16268,7 +16276,7 @@ var Ys = {
         <button
           type="button"
           class="chip"
-          @click=${() => this._patch({ days: Object.fromEntries(Qs.map((t) => [String(t), e.days[String(t)]?.length ? e.days[String(t)] : ["09:00"]])) })}
+          @click=${() => this._patch({ days: Object.fromEntries($s.map((t) => [String(t), e.days[String(t)]?.length ? e.days[String(t)] : ["09:00"]])) })}
         >
           ${x("schedule_wizard.every_day")}
         </button>
@@ -16368,7 +16376,7 @@ var Ys = {
           <div class="rail-title">${this.choreName ? x("schedule_wizard.schedule_named", { chore: this.choreName }) : x("schedule_wizard.schedule")}</div>
           ${t.map((e, t) => m`<div class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}">
               <span class="mark">${t < this._index ? "✓" : t + 1}</span>
-              <span>${Xs()[e]}</span>
+              <span>${Zs()[e]}</span>
             </div>`)}
         </nav>
         <section class="card main">
@@ -16380,7 +16388,7 @@ var Ys = {
             <button type="button" class="link" @click=${() => this._cancel()}>${x("common.close")}</button>
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / t.length * 100}%"></div></div>
-          <h2>${Xs()[n]}</h2>
+          <h2>${Zs()[n]}</h2>
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -16561,14 +16569,14 @@ var Ys = {
     `];
 	}
 };
-customElements.define("boopli-schedule-wizard", $s);
+customElements.define("boopli-schedule-wizard", ec);
 // src/boopli-wait.ts
-var ec = 30;
-function tc(e) {
+var tc = 30;
+function nc(e) {
 	let t = Math.max(0, Math.round(e));
 	return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 }
-var nc = class extends v {
+var rc = class extends v {
 	static {
 		this.properties = {
 			label: { type: String },
@@ -16585,7 +16593,7 @@ var nc = class extends v {
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._since = Date.now(), this._elapsed = 0, this._timer = window.setInterval(() => {
-			this._elapsed = (Date.now() - this._since) / 1e3, !this._eggShown && this._elapsed >= ec && (this._eggShown = !0, this._egg = !0);
+			this._elapsed = (Date.now() - this._since) / 1e3, !this._eggShown && this._elapsed >= tc && (this._eggShown = !0, this._egg = !0);
 		}, 500);
 	}
 	disconnectedCallback() {
@@ -16614,8 +16622,8 @@ var nc = class extends v {
         <div class="fill" style="width:${e * 100}%"></div>
       </div>
       <div class="time">
-        <span>${x("wait.so_far", { time: tc(this._elapsed) })}</span>
-        <span>${x("wait.gives_up_after", { time: tc(this.max) })}</span>
+        <span>${x("wait.so_far", { time: nc(this._elapsed) })}</span>
+        <span>${x("wait.gives_up_after", { time: nc(this.max) })}</span>
       </div>
       <div class="hint">${this._hint()}</div>
       ${this.stoppable ? m`<button type="button" class="link" @click=${() => this.dispatchEvent(new CustomEvent("stop-waiting", {
@@ -16724,10 +16732,10 @@ var nc = class extends v {
   `;
 	}
 };
-customElements.define("boopli-wait", nc);
+customElements.define("boopli-wait", rc);
 // src/photos.ts
-var rc = 8e5;
-async function ic(e) {
+var ic = 8e5;
+async function ac(e) {
 	let t = URL.createObjectURL(e);
 	try {
 		let e = await new Promise((e, n) => {
@@ -16743,7 +16751,7 @@ async function ic(e) {
 			a.width = Math.max(1, Math.round(e.naturalWidth * i)), a.height = Math.max(1, Math.round(e.naturalHeight * i));
 			let o = a.getContext("2d");
 			if (!o) throw Error(x("photos.this_browser_cannot_prepare_photos"));
-			if (o.drawImage(e, 0, 0, a.width, a.height), n = a.toDataURL("image/jpeg", r), n.length <= rc) break;
+			if (o.drawImage(e, 0, 0, a.width, a.height), n = a.toDataURL("image/jpeg", r), n.length <= ic) break;
 		}
 		return n;
 	} finally {
@@ -16751,7 +16759,7 @@ async function ic(e) {
 	}
 }
 // src/boopli-breakdown.ts
-var ac = () => [
+var oc = () => [
 	{
 		value: "small",
 		letter: x("breakdown.letter_small"),
@@ -16770,11 +16778,11 @@ var ac = () => [
 		label: x("breakdown.big_hard_or_long"),
 		blubs: 20
 	}
-], oc = {
+], sc = {
 	small: 10,
 	medium: 15,
 	big: 20
-}, sc = 20, cc = 50, lc = class extends v {
+}, cc = 20, lc = 50, uc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -16904,7 +16912,7 @@ var ac = () => [
 		this._error = "", this._looking = !0;
 		try {
 			let n = [];
-			for (let r of Array.from(e).slice(0, t)) n.push(await ic(r));
+			for (let r of Array.from(e).slice(0, t)) n.push(await ac(r));
 			this._photos = [...this._photos, ...n], e.length > t && (this._error = x("breakdown.up_to_photos_the_rest_were", { max_photos: 4 }));
 		} catch (e) {
 			this._error = C(e);
@@ -17068,7 +17076,7 @@ var ac = () => [
 		let n = ++this._askId;
 		if (await this._guess(), n !== this._askId) return;
 		let r = await this._ask(() => Rt(this.hass, this._task.trim(), this.kind, this._answers, this._notes, this._rooms, this._scene, t), this._questions.length ? "interview" : "task");
-		r && (this._steps = r.steps.slice(0, cc), this._checks = this.kind === "recurring" ? r.questions ?? [] : [], r.summary && !this._notes.includes(r.summary) && (this._notes = [this._notes, r.summary].filter(Boolean).join("\n")), this._phase = "review");
+		r && (this._steps = r.steps.slice(0, lc), this._checks = this.kind === "recurring" ? r.questions ?? [] : [], r.summary && !this._notes.includes(r.summary) && (this._notes = [this._notes, r.summary].filter(Boolean).join("\n")), this._phase = "review");
 	}
 	_patchStep(e, t) {
 		this._steps = this._steps.map((n, r) => r === e ? {
@@ -17086,7 +17094,7 @@ var ac = () => [
 		this._steps = this._steps.filter((t, n) => n !== e);
 	}
 	_add(e) {
-		if (this._steps.length >= cc) return;
+		if (this._steps.length >= lc) return;
 		let t = this._steps[e]?.group ?? "", n = [...this._steps];
 		n.splice(e + 1, 0, {
 			title: "",
@@ -17248,7 +17256,7 @@ var ac = () => [
     ></boopli-wait>`;
 	}
 	_blubs() {
-		return this._steps.reduce((e, t) => e + oc[t.size], 0) + sc;
+		return this._steps.reduce((e, t) => e + sc[t.size], 0) + cc;
 	}
 	_renderStep(e, t) {
 		return m`
@@ -17263,7 +17271,7 @@ var ac = () => [
           @input=${(e) => this._patchStep(t, { title: e.target.value })}
         />
         <span class="sizes" role="group" aria-label=${x("breakdown.size")}>
-          ${ac().map((n) => m`<button
+          ${oc().map((n) => m`<button
               type="button"
               class="chip size ${e.size === n.value ? "on" : ""}"
               title=${x("breakdown.blubs", {
@@ -17280,7 +17288,7 @@ var ac = () => [
         <span class="tools">
           <button type="button" aria-label=${x("ladders.move_up")} ?disabled=${t === 0} @click=${() => this._move(t, -1)}>↑</button>
           <button type="button" aria-label=${x("ladders.move_down")} ?disabled=${t === this._steps.length - 1} @click=${() => this._move(t, 1)}>↓</button>
-          <button type="button" aria-label=${x("breakdown.add_a_step_after_this")} ?disabled=${this._steps.length >= cc} @click=${() => this._add(t)}>+</button>
+          <button type="button" aria-label=${x("breakdown.add_a_step_after_this")} ?disabled=${this._steps.length >= lc} @click=${() => this._add(t)}>+</button>
           <button type="button" aria-label=${x("common.remove")} @click=${() => this._remove(t)}>✕</button>
         </span>
       </div>
@@ -17317,7 +17325,7 @@ var ac = () => [
       ${this._renderChecks()}
       <div class="steps">${e.map((e, t) => this._renderStep(e, t))}</div>
       <div class="inline-actions">
-        <button type="button" ?disabled=${e.length >= cc} @click=${() => this._add(e.length - 1)}>${x("breakdown.add_a_step")}</button>
+        <button type="button" ?disabled=${e.length >= lc} @click=${() => this._add(e.length - 1)}>${x("breakdown.add_a_step")}</button>
         <button type="button" ?disabled=${this._busy} @click=${() => this._loadSteps()}>${x("breakdown.try_again")}</button>
         ${T(this.snapshot) && E(this.snapshot) ? m`<button type="button" ?disabled=${this._busy} @click=${() => this._loadSteps("claude")}>
               ${D("creation")} ${x("breakdown.ask_claude_instead")}
@@ -17683,16 +17691,16 @@ var ac = () => [
     `];
 	}
 };
-customElements.define("boopli-breakdown", lc);
+customElements.define("boopli-breakdown", uc);
 // src/boopli-chore-editor.ts
-var uc = 8;
-function dc(e) {
+var dc = 8;
+function fc(e) {
 	return (e.triggers ?? []).some((e) => e.does !== "snooze") || (e.wait_for ?? []).length > 0;
 }
-var fc = () => [{
+var pc = () => [{
 	value: "quiet",
 	label: x("chore_editor.quiet_only_shown_in_boopli_no")
-}], pc = () => [
+}], mc = () => [
 	{
 		minutes: 0,
 		label: x("chore_editor.no_wait")
@@ -17713,7 +17721,7 @@ var fc = () => [{
 		minutes: 180,
 		label: x("chore_editor.wait_h", { n: 3 })
 	}
-], mc = () => [
+], hc = () => [
 	{
 		value: "none",
 		label: x("chore_editor.on_demand_i_start_it")
@@ -17726,7 +17734,7 @@ var fc = () => [{
 		value: "every_n_days",
 		label: x("chore_editor.every_n_days_after_i_finish")
 	}
-], hc = Object.fromEntries([
+], gc = Object.fromEntries([
 	0,
 	1,
 	2,
@@ -17734,7 +17742,7 @@ var fc = () => [{
 	4,
 	5,
 	6
-].map((e) => [String(e), ["09:00"]])), gc = class extends v {
+].map((e) => [String(e), ["09:00"]])), _c = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -17841,7 +17849,7 @@ var fc = () => [{
 		})), o = [...n, ...(e.questions ?? []).map((e) => ({
 			...e,
 			id: i.get(e.id) ?? e.id
-		}))].slice(0, uc), s = this.draft.steps.filter((e) => e.title.trim() !== ""), c = t ? [...s, ...a] : a;
+		}))].slice(0, dc), s = this.draft.steps.filter((e) => e.title.trim() !== ""), c = t ? [...s, ...a] : a;
 		this._update({
 			steps: c.slice(0, 50),
 			notes: e.notes,
@@ -17850,7 +17858,7 @@ var fc = () => [{
 	}
 	_addQuestion() {
 		let e = [...this.draft.questions ?? []];
-		e.length >= uc || (e.push({
+		e.length >= dc || (e.push({
 			id: `q${Math.random().toString(36).slice(2, 8)}`,
 			text: ""
 		}), this._update({ questions: e }));
@@ -17898,7 +17906,7 @@ var fc = () => [{
 					title: e.title.trim(),
 					only_if: e.only_if && n.has(e.only_if) ? e.only_if : "",
 					image: (e.image ?? "").trim(),
-					starts_chore: !!e.starts_chore && dc(e)
+					starts_chore: !!e.starts_chore && fc(e)
 				}))
 			}, i = !1, a = this.draft, o = this._given, s = JSON.stringify(a), c = await rn(this.hass, r);
 			return this._given === o ? JSON.stringify(this.draft) === s ? e ? this._close() : (this._update({
@@ -17935,14 +17943,14 @@ var fc = () => [{
           id="repeat"
           .value=${e.type}
           @change=${(t) => {
-			let n = t.target.value, r = n === "schedule" && Object.keys(e.days).length === 0 ? hc : e.days;
+			let n = t.target.value, r = n === "schedule" && Object.keys(e.days).length === 0 ? gc : e.days;
 			this._updateRepeat({
 				type: n,
 				days: r
 			});
 		}}
         >
-          ${mc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.type}>${t.label}</option>`)}
+          ${hc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.type}>${t.label}</option>`)}
         </select>
       </div>
       ${e.type === "schedule" ? m`<div class="field">
@@ -18037,7 +18045,7 @@ var fc = () => [{
             ${(t.wait_for ?? []).length > 0 ? x("chore_editor.longest_it_waits_0_as_long") : x("chore_editor.wait_before_this_step")}
           </span>
           <div class="chips">
-            ${pc().map((n) => m`<button
+            ${mc().map((n) => m`<button
                 type="button"
                 class="chip ${t.wait_minutes === n.minutes ? "on" : ""}"
                 @click=${() => this._updateStep(e, { wait_minutes: n.minutes })}
@@ -18095,7 +18103,7 @@ var fc = () => [{
             @triggers-change=${(t) => this._updateStep(e, { triggers: t.detail })}
           ></boopli-triggers>
         </details>
-        ${dc(t) ? m`<div class="field check starts-chore">
+        ${fc(t) ? m`<div class="field check starts-chore">
               <label class="inline">
                 <input
                   type="checkbox"
@@ -18161,7 +18169,7 @@ var fc = () => [{
             .value=${gs(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
             @change=${(e) => this._update({ nudge_style: e.target.value })}
           >
-            ${[...fc(), ...(this.snapshot?.settings?.ladders ?? []).map((e) => ({
+            ${[...pc(), ...(this.snapshot?.settings?.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: e.id.startsWith("standard_") ? Z(e) : x("chore_editor.my_own_ladder", { name: e.name })
 		}))].map((t) => m`<option
@@ -18236,7 +18244,7 @@ var fc = () => [{
               />
               <button type="button" aria-label=${x("chore_editor.remove_this_question")} @click=${() => this._removeQuestion(e.id)}>✕</button>
             </div>`)}
-          <button type="button" ?disabled=${(e.questions ?? []).length >= uc} @click=${() => this._addQuestion()}>
+          <button type="button" ?disabled=${(e.questions ?? []).length >= dc} @click=${() => this._addQuestion()}>
             ${x("chore_editor.add_a_question")}
           </button>
         </details>
@@ -18475,21 +18483,21 @@ var fc = () => [{
     `];
 	}
 };
-customElements.define("boopli-chore-editor", gc);
+customElements.define("boopli-chore-editor", _c);
 // src/templates.ts
-function _c(e) {
-	let t = new Set(e), n = yc().map((e) => e.draft.name), r = wt(() => yc().map((e) => e.draft.name));
+function vc(e) {
+	let t = new Set(e), n = bc().map((e) => e.draft.name), r = wt(() => bc().map((e) => e.draft.name));
 	return (e) => {
 		let i = n.indexOf(e);
 		return t.has(e) || i >= 0 && r.some((e) => t.has(e[i]));
 	};
 }
-var vc = {
+var yc = {
 	type: "none",
 	time: "09:00",
 	every_n_days: 1,
 	days: {}
-}, yc = () => [
+}, bc = () => [
 	{
 		label: x("templates.dishwasher"),
 		draft: {
@@ -18498,7 +18506,7 @@ var vc = {
 			enabled: !0,
 			one_off: !1,
 			repeat: {
-				...vc,
+				...yc,
 				days: {}
 			},
 			steps: [
@@ -18529,7 +18537,7 @@ var vc = {
 			enabled: !0,
 			one_off: !1,
 			repeat: {
-				...vc,
+				...yc,
 				days: {}
 			},
 			steps: [
@@ -18598,7 +18606,7 @@ var vc = {
 		}
 	}
 ];
-function bc() {
+function xc() {
 	return {
 		name: "",
 		where: "home",
@@ -18617,7 +18625,7 @@ function bc() {
 	};
 }
 // src/boopli-chores.ts
-var xc = class extends v {
+var Sc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -18792,7 +18800,7 @@ var xc = class extends v {
 		let e = this.snapshot.time_zone, t = new Set(this.snapshot.runs.map((e) => e.chore_id)), n = [...this.snapshot.chores].sort((e, t) => e.name.localeCompare(t.name)), r = q(this.snapshot).all;
 		return m`
       ${r ? m`<div class="toolbar">
-        <button class="primary" @click=${() => this._editing = bc()}>
+        <button class="primary" @click=${() => this._editing = xc()}>
           ${D("plus")} ${x("chores.new_chore")}
         </button>
         <button
@@ -18808,7 +18816,7 @@ var xc = class extends v {
 
       ${r ? m`<div class="templates">
         <span class="muted small">${x("chores.start_from_a_template")}</span>
-        ${yc().map((e) => m`<button
+        ${bc().map((e) => m`<button
             class="chip"
             @click=${() => this._editing = structuredClone(e.draft)}
           >
@@ -18921,12 +18929,12 @@ var xc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-chores", xc);
+customElements.define("boopli-chores", Sc);
 // node_modules/lit-html/directive-helpers.js
-var { I: Sc } = Ge, Cc = (e) => e.strings === void 0, wc = {}, Tc = (e, t = wc) => e._$AH = t, Ec = nt(class extends rt {
+var { I: Cc } = Ge, wc = (e) => e.strings === void 0, Tc = {}, Ec = (e, t = Tc) => e._$AH = t, Dc = nt(class extends rt {
 	constructor(e) {
 		if (super(e), e.type !== tt.PROPERTY && e.type !== tt.ATTRIBUTE && e.type !== tt.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-		if (!Cc(e)) throw Error("`live` bindings can only contain a single expression");
+		if (!wc(e)) throw Error("`live` bindings can only contain a single expression");
 	}
 	render(e) {
 		return e;
@@ -18939,9 +18947,9 @@ var { I: Sc } = Ge, Cc = (e) => e.strings === void 0, wc = {}, Tc = (e, t = wc) 
 		} else if (e.type === tt.BOOLEAN_ATTRIBUTE) {
 			if (!!t === n.hasAttribute(r)) return g;
 		} else if (e.type === tt.ATTRIBUTE && n.getAttribute(r) === t + "") return g;
-		return Tc(e), t;
+		return Ec(e), t;
 	}
-}), Dc = [
+}), Oc = [
 	[
 		"amzn_sfx_scifi_alarm_01",
 		"Scifi Alarm (1)",
@@ -19024,21 +19032,21 @@ var { I: Sc } = Ge, Cc = (e) => e.strings === void 0, wc = {}, Tc = (e, t = wc) 
 	id: e,
 	name: t,
 	seconds: n
-})), Oc = new Set(Dc.map((e) => e.id)), kc = (e) => {
+})), kc = new Set(Oc.map((e) => e.id)), Ac = (e) => {
 	let t = e.id.replace(/^amzn_sfx_/, "");
 	return Ot(`common.alexa_snd_${t}`) ? x(`common.alexa_snd_${t}`) : e.name;
-}, Ac = (e, t) => e.localeCompare(t, A(), { numeric: !0 });
-function jc(e, t, n) {
-	let r = Oc.has(e), i = Dc.map((e) => ({
+}, jc = (e, t) => e.localeCompare(t, A(), { numeric: !0 });
+function Mc(e, t, n) {
+	let r = kc.has(e), i = Oc.map((e) => ({
 		...e,
-		label: kc(e)
-	})).sort((e, t) => Ac(e.label, t.label));
+		label: Ac(e)
+	})).sort((e, t) => jc(e.label, t.label));
 	return m`
     <label class="num wide">
       ${x("common.alexa_sound_which")}
       <select @change=${(e) => t(e.target.value)}>
-        ${r ? _ : m`<option value="" .selected=${Ec(!0)} disabled>${x(e ? "common.alexa_sound_own_in_use" : "common.alexa_sound_pick")}</option>`}
-        ${i.map((t) => m`<option value=${t.id} .selected=${Ec(t.id === e)}>${t.label} · ${t.seconds.toFixed(1)} s</option>`)}
+        ${r ? _ : m`<option value="" .selected=${Dc(!0)} disabled>${x(e ? "common.alexa_sound_own_in_use" : "common.alexa_sound_pick")}</option>`}
+        ${i.map((t) => m`<option value=${t.id} .selected=${Dc(t.id === e)}>${t.label} · ${t.seconds.toFixed(1)} s</option>`)}
       </select>
     </label>
     ${n ? m`<div class="soundtest">
@@ -19048,18 +19056,18 @@ function jc(e, t, n) {
   `;
 }
 // src/boopli-speakers.ts
-var Mc = "amzn_sfx_scifi_alarm_01", Nc = "amzn_sfx_doorbell_chime_01", Pc = [
+var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
 	"siren",
 	"switch",
 	"input_boolean",
 	"script"
-], Fc = () => [{
+], Ic = () => [{
 	value: "alexa",
 	label: x("common.alexa_sound")
 }, {
 	value: "file",
 	label: x("common.file_in_my_media_folder")
-}], Ic = () => [
+}], Lc = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -19072,7 +19080,7 @@ var Mc = "amzn_sfx_scifi_alarm_01", Nc = "amzn_sfx_doorbell_chime_01", Pc = [
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], Lc = class extends v {
+], Rc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -19174,7 +19182,7 @@ var Mc = "amzn_sfx_scifi_alarm_01", Nc = "amzn_sfx_doorbell_chime_01", Pc = [
 			cue: {
 				enabled: !0,
 				kind: n ? "alexa" : "bundled",
-				sound: n ? Nc : "ding",
+				sound: n ? Pc : "ding",
 				start_at: 1,
 				seconds: 30,
 				repeat_s: 5
@@ -19182,7 +19190,7 @@ var Mc = "amzn_sfx_scifi_alarm_01", Nc = "amzn_sfx_doorbell_chime_01", Pc = [
 			alarm: {
 				enabled: !0,
 				kind: n ? "alexa" : "bundled",
-				sound: n ? Mc : "alarm",
+				sound: n ? Nc : "alarm",
 				start_at: 4,
 				seconds: 30,
 				repeat_s: 5
@@ -19297,10 +19305,10 @@ var Mc = "amzn_sfx_scifi_alarm_01", Nc = "amzn_sfx_doorbell_chime_01", Pc = [
       <label class="num wide">
         ${x("common.sound_type")}
         <select .value=${e} @change=${(e) => r(e.target.value)}>
-          ${Fc().map((t) => m`<option value=${t.value} ?selected=${t.value === e}>${t.label}</option>`)}
+          ${Ic().map((t) => m`<option value=${t.value} ?selected=${t.value === e}>${t.label}</option>`)}
         </select>
       </label>
-      ${e === "alexa" ? jc(t, i, a) : m`<label class="num wide">
+      ${e === "alexa" ? Mc(t, i, a) : m`<label class="num wide">
             ${x("speakers.file_for_example_boopli_mp3", { example: n })}
             <input type="text" .value=${t} placeholder=${`boopli/${n}.mp3`} @change=${(e) => i(e.target.value.trim())} />
           </label>`}
@@ -19358,7 +19366,7 @@ var Mc = "amzn_sfx_scifi_alarm_01", Nc = "amzn_sfx_doorbell_chime_01", Pc = [
     </label>`;
 	}
 	_speakerBody(e) {
-		let t = e.speech, n = e.entity_id, r = t.route !== "tts", i = this._targets(t.route, t.target), a = Ic().find((e) => e.value === t.route)?.label ?? t.route, o = i.find((e) => e.value === t.target)?.label ?? x("speakers.no_device_chosen_yet"), s = !!this._open["spk:" + n], c = [
+		let t = e.speech, n = e.entity_id, r = t.route !== "tts", i = this._targets(t.route, t.target), a = Lc().find((e) => e.value === t.route)?.label ?? t.route, o = i.find((e) => e.value === t.target)?.label ?? x("speakers.no_device_chosen_yet"), s = !!this._open["spk:" + n], c = [
 			...t.route === "alexa_media" ? [{
 				level: "speech_chime",
 				label: x("speakers.test_announcement")
@@ -19394,7 +19402,7 @@ var Mc = "amzn_sfx_scifi_alarm_01", Nc = "amzn_sfx_doorbell_chime_01", Pc = [
                 <label class="num wide">
                   ${x("speakers.what_kind_of_speaker")}
                   <select aria-label=${x("speakers.what_kind_of_speaker")} @change=${(e) => this._setRoute(n, e.target.value)}>
-                    ${Ic().map((e) => m`<option value=${e.value} ?selected=${e.value === t.route}>${e.label}</option>`)}
+                    ${Lc().map((e) => m`<option value=${e.value} ?selected=${e.value === t.route}>${e.label}</option>`)}
                   </select>
                 </label>
                 <label class="num wide">
@@ -19616,7 +19624,7 @@ var Mc = "amzn_sfx_scifi_alarm_01", Nc = "amzn_sfx_doorbell_chime_01", Pc = [
 		}
 	}
 	_renderDevices(e) {
-		let t = e.alarm_devices.map((e) => e.entity_id), n = this._ids(Pc, t);
+		let t = e.alarm_devices.map((e) => e.entity_id), n = this._ids(Fc, t);
 		return m`
       <section class="card">
         <h2>${D("bell-ring-outline")} ${x("speakers.alarm_devices")}</h2>
@@ -19929,19 +19937,19 @@ var Mc = "amzn_sfx_scifi_alarm_01", Nc = "amzn_sfx_doorbell_chime_01", Pc = [
     `];
 	}
 };
-customElements.define("boopli-speakers", Lc);
-function Rc(e, t) {
+customElements.define("boopli-speakers", Rc);
+function zc(e, t) {
 	let n = ks(e, t), r = t.does === "snooze" ? x("buttons.does_snooze_short") : x("buttons.does_done_short");
 	return t.press ? x("buttons.summary_press", {
 		name: n,
-		press: Ps(t.press),
+		press: Fs(t.press),
 		does: r
 	}) : x("buttons.summary_any", {
 		name: n,
 		does: r
 	});
 }
-var zc = class extends v {
+var Bc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -20049,9 +20057,9 @@ var zc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-buttons", zc);
+customElements.define("boopli-buttons", Bc);
 // src/boopli-rung.ts
-var Bc = 1, Vc = 720, Hc = () => [
+var Vc = 1, Hc = 720, Uc = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -20069,7 +20077,7 @@ var Bc = 1, Vc = 720, Hc = () => [
 		label: x("rung.max_volume")
 	}
 ];
-function Uc(e, t = []) {
+function Wc(e, t = []) {
 	let n = [], r = e.speech?.route !== "tts", i = (e) => !!e?.sound && (e.kind !== "alexa" || r);
 	i(e.cue) && n.push({
 		value: "cue",
@@ -20090,7 +20098,7 @@ function Uc(e, t = []) {
 		label: x("rung.alarm")
 	}), n;
 }
-var Wc = class extends v {
+var Gc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -20149,10 +20157,10 @@ var Wc = class extends v {
 	_setGap(e) {
 		let t = Math.round(Number(e.value));
 		if (e.value.trim() === "" || Number.isNaN(t)) {
-			e.value = String(this.rung?.gap ?? Bc);
+			e.value = String(this.rung?.gap ?? Vc);
 			return;
 		}
-		let n = Math.min(Vc, Math.max(Bc, t));
+		let n = Math.min(Hc, Math.max(Vc, t));
 		e.value = String(n), this._change((e) => e.gap = n);
 	}
 	render() {
@@ -20164,8 +20172,8 @@ var Wc = class extends v {
             ${x("rung.wait")}
             <input
               type="number"
-              min=${Bc}
-              max=${Vc}
+              min=${Vc}
+              max=${Hc}
               .value=${String(t.gap)}
               aria-label=${x("ladders.minutes_before_nudge", { n })}
               @change=${(e) => this._setGap(e.target)}
@@ -20186,7 +20194,7 @@ var Wc = class extends v {
               @change=${(t) => this._setPhone(e.service, t.target.value)}
             >
               <option value="" ?selected=${!t.phones[e.service]}>${x("rung.off")}</option>
-              ${Hc().map((n) => m`<option value=${n.value} ?selected=${t.phones[e.service] === n.value}>${n.label}</option>`)}
+              ${Uc().map((n) => m`<option value=${n.value} ?selected=${t.phones[e.service] === n.value}>${n.label}</option>`)}
             </select>
           </label>`)}
         ${e.lights.map((e) => {
@@ -20226,7 +20234,7 @@ var Wc = class extends v {
           </div>`;
 		})}
         ${e.speakers.map((r) => {
-			let i = Uc(r, e.sounds), a = t.speakers[r.entity_id], o = J(this.hass, r.entity_id);
+			let i = Wc(r, e.sounds), a = t.speakers[r.entity_id], o = J(this.hass, r.entity_id);
 			return m`<label class="dev">
             <span>${D("volume-high")} ${o}</span>
             <select
@@ -20333,16 +20341,16 @@ var Wc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-rung", Wc);
+customElements.define("boopli-rung", Gc);
 // src/boopli-ladders.ts
-var Gc = 30, Kc = 12, qc = 1, Jc = 720, Yc = 40, Xc = () => [{
+var Kc = 30, qc = 12, Jc = 1, Yc = 720, Xc = 40, Zc = () => [{
 	value: "quiet",
 	label: x("ladders.quiet_no_nudges")
 }];
-function Zc(e) {
+function Qc(e) {
 	return structuredClone(e);
 }
-var Qc = class extends v {
+var $c = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -20387,7 +20395,7 @@ var Qc = class extends v {
 	}
 	_add() {
 		let e = this.settings;
-		if (!e || this._ladders.length >= Gc) return;
+		if (!e || this._ladders.length >= Kc) return;
 		let t = {
 			gap: 5,
 			phones: Object.fromEntries(e.phones.map((e) => [e.service, e.level])),
@@ -20411,9 +20419,9 @@ var Qc = class extends v {
 	}
 	_addRung(e) {
 		this._edit(e, (e) => {
-			if (e.rungs.length >= Kc) return;
+			if (e.rungs.length >= qc) return;
 			let t = e.rungs[e.rungs.length - 1];
-			e.rungs.push(t ? Zc(t) : {
+			e.rungs.push(t ? Qc(t) : {
 				gap: 5,
 				phones: {},
 				lights: {},
@@ -20424,7 +20432,7 @@ var Qc = class extends v {
 	}
 	_duplicateRung(e, t) {
 		this._edit(e, (e) => {
-			e.rungs.length >= Kc || e.rungs.splice(t + 1, 0, Zc(e.rungs[t]));
+			e.rungs.length >= qc || e.rungs.splice(t + 1, 0, Qc(e.rungs[t]));
 		});
 	}
 	_removeRung(e, t) {
@@ -20445,7 +20453,7 @@ var Qc = class extends v {
 			r && (n.value = String(r.gap));
 			return;
 		}
-		let i = Math.min(Jc, Math.max(qc, r));
+		let i = Math.min(Yc, Math.max(Jc, r));
 		n.value = String(i), this._editRung(e, t, (e) => e.gap = i);
 	}
 	_who(e) {
@@ -20461,7 +20469,7 @@ var Qc = class extends v {
 				t.push(x("ladders.not_set_up_any_more", { device: J(this.hass, n) }));
 				continue;
 			}
-			let i = Uc(e, this.settings?.sounds).find((e) => e.value === r)?.label ?? r;
+			let i = Wc(e, this.settings?.sounds).find((e) => e.value === r)?.label ?? r;
 			t.push(`${J(this.hass, n)} (${i.toLowerCase()})`);
 		}
 		for (let n of e.alarms) t.push(x("ladders.alarm", { device: J(this.hass, n) }));
@@ -20484,8 +20492,8 @@ var Qc = class extends v {
               ${x(n === 0 ? "ladders.right_away_then_repeats_every" : "rung.wait")}
               <input
                 type="number"
-                min=${qc}
-                max=${Jc}
+                min=${Jc}
+                max=${Yc}
                 .value=${String(t.gap)}
                 aria-label=${x("ladders.minutes_before_nudge", { n: n + 1 })}
                 @change=${(t) => this._setGap(e.id, n, t.target)}
@@ -20497,7 +20505,7 @@ var Qc = class extends v {
           @click=${() => this._moveRung(e.id, n, -1)}>↑</button>
         <button class="chip" title=${x("ladders.move_down")} aria-label=${x("ladders.move_nudge_down", { n: n + 1 })} ?disabled=${n === e.rungs.length - 1}
           @click=${() => this._moveRung(e.id, n, 1)}>↓</button>
-        <button class="chip" title=${x("ladders.copy_this_nudge")} aria-label=${x("ladders.copy_nudge", { n: n + 1 })} ?disabled=${e.rungs.length >= Kc}
+        <button class="chip" title=${x("ladders.copy_this_nudge")} aria-label=${x("ladders.copy_nudge", { n: n + 1 })} ?disabled=${e.rungs.length >= qc}
           @click=${() => this._duplicateRung(e.id, n)}>⧉</button>
         <button class="chip" title=${x("ladders.remove_this_nudge")} aria-label=${x("ladders.remove_nudge", { n: n + 1 })} ?disabled=${!r}
           @click=${() => this._removeRung(e.id, n)}>✕</button>
@@ -20517,17 +20525,17 @@ var Qc = class extends v {
         <label for="name-${e.id}">${x("common.name")}</label>
         <input
           id="name-${e.id}"
-          maxlength=${Yc}
+          maxlength=${Xc}
           .value=${Z(e)}
           @input=${(t) => this._edit(e.id, (e) => e.name = t.target.value)}
         />
       </div>
       ${e.rungs.map((t, n) => this._renderRung(e, t, n))}
       <div class="row">
-        <button ?disabled=${e.rungs.length >= Kc} @click=${() => this._addRung(e.id)}>${x("ladders.add_a_nudge")}</button>
+        <button ?disabled=${e.rungs.length >= qc} @click=${() => this._addRung(e.id)}>${x("ladders.add_a_nudge")}</button>
         <span class="muted small">${x("ladders.of", {
 			count: e.rungs.length,
-			max_nudges: Kc
+			max_nudges: qc
 		})}</span>
       </div>
       <div class="field">
@@ -20561,7 +20569,7 @@ var Qc = class extends v {
           id="default-style"
           @change=${(e) => this._patch(t, { default_style: e.target.value })}
         >
-          ${Xc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.default_style}>${t.label}</option>`)}
+          ${Zc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.default_style}>${t.label}</option>`)}
           ${t.map((t) => m`<option value=${`ladder:${t.id}`} ?selected=${`ladder:${t.id}` === e.default_style}>
               ${Z(t) || x("ladders.no_name")}
 
@@ -20586,7 +20594,7 @@ var Qc = class extends v {
 		})}
       ${this._note ? m`<div class="error" role="alert">${this._note}</div>` : _}
       <div class="row">
-        <button class="primary" ?disabled=${t.length >= Gc} @click=${() => this._add()}>${x("ladders.new_ladder")}</button>
+        <button class="primary" ?disabled=${t.length >= Kc} @click=${() => this._add()}>${x("ladders.new_ladder")}</button>
       </div>
     </section>`;
 	}
@@ -20683,9 +20691,9 @@ var Qc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-ladders", Qc);
+customElements.define("boopli-ladders", $c);
 // src/boopli-pet-picker.ts
-var $c = class extends v {
+var el = class extends v {
 	static {
 		this.properties = {
 			value: { type: String },
@@ -20798,9 +20806,9 @@ var $c = class extends v {
     `];
 	}
 };
-customElements.define("boopli-pet-picker", $c);
+customElements.define("boopli-pet-picker", el);
 // src/boopli-pet-preview.ts
-var el = () => [
+var tl = () => [
 	{
 		value: "levelup",
 		label: x("pet_preview.level_up")
@@ -20817,7 +20825,7 @@ var el = () => [
 		value: "done",
 		label: x("pet_preview.step_done")
 	}
-], tl = () => [
+], nl = () => [
 	{
 		value: "",
 		label: x("pet_preview.nothing")
@@ -20830,7 +20838,7 @@ var el = () => [
 		value: "typing",
 		label: x("pet_preview.typing")
 	}
-], nl = class extends v {
+], rl = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -20900,13 +20908,13 @@ var el = () => [
           <div class="group">
             <div class="label">${x("pet_preview.busy_with")}</div>
             <div class="chips">
-              ${tl().map((e) => this._chip(e.label, this._activity === e.value, () => this._activity = e.value))}
+              ${nl().map((e) => this._chip(e.label, this._activity === e.value, () => this._activity = e.value))}
             </div>
           </div>
           <div class="group">
             <div class="label">${x("pet_preview.moments_they_play_once")}</div>
             <div class="chips">
-              ${el().map((e) => m`<button type="button" class="chip" @click=${() => this._play(e.value)}>${e.label}</button>`)}
+              ${tl().map((e) => m`<button type="button" class="chip" @click=${() => this._play(e.value)}>${e.label}</button>`)}
             </div>
           </div>
           <div class="group row">
@@ -21029,9 +21037,9 @@ var el = () => [
     `];
 	}
 };
-customElements.define("boopli-pet-preview", nl);
+customElements.define("boopli-pet-preview", rl);
 // src/diff.ts
-function rl(e, t, n) {
+function il(e, t, n) {
 	let r = new Map(e.map((e) => [n(e), e])), i = new Map(t.map((e) => [n(e), e]));
 	return {
 		added: [...i].filter(([e]) => !r.has(e)).map(([, e]) => e),
@@ -21042,7 +21050,7 @@ function rl(e, t, n) {
 		}))
 	};
 }
-function il(e, t, n, r) {
+function al(e, t, n, r) {
 	let i = [];
 	return t.enabled !== n.enabled && i.push(x("diff.sound_state", {
 		name: e,
@@ -21065,14 +21073,14 @@ function il(e, t, n, r) {
 		after: n.repeat_s
 	}))), i;
 }
-function al(e, t) {
-	let n = [...il(x("diff.sound_ding"), e.cue, t.cue, !1), ...il(x("diff.sound_alarm"), e.alarm, t.alarm, !0)];
+function ol(e, t) {
+	let n = [...al(x("diff.sound_ding"), e.cue, t.cue, !1), ...al(x("diff.sound_alarm"), e.alarm, t.alarm, !0)];
 	return e.speech.enabled !== t.speech.enabled && n.push(x("diff.speech_state", { state: t.speech.enabled ? x("common.state_on") : x("common.state_off") })), t.speech.enabled && ((e.speech.target !== t.speech.target || e.speech.route !== t.speech.route) && n.push(x("diff.speech_goes_to", { target: t.speech.target || x("diff.nothing") })), e.speech.start_at !== t.speech.start_at && n.push(x("diff.speech_starts_at_nudge", {
 		before: e.speech.start_at,
 		after: t.speech.start_at
 	}))), n;
 }
-function ol(e, t, n) {
+function sl(e, t, n) {
 	let r = (e) => J(n, e), i = [];
 	e.pet_name !== t.pet_name && i.push(x("diff.pet_name", {
 		before: e.pet_name,
@@ -21084,7 +21092,7 @@ function ol(e, t, n) {
 		before: e.accent || x("diff.the_pets_own"),
 		after: t.accent || x("diff.the_pets_own")
 	}));
-	let a = rl(e.phones, t.phones, (e) => e.service);
+	let a = il(e.phones, t.phones, (e) => e.service);
 	a.added.forEach((e) => i.push(x("diff.phone_added", {
 		phone: X(e.service),
 		level: fs()[e.level] ?? e.level
@@ -21136,7 +21144,7 @@ function ol(e, t, n) {
 		let t = (e.sounds ?? []).find((e) => e.id === n.id);
 		t && (t.name !== n.name || t.kind !== n.kind || t.sound !== n.sound) && i.push(x("diff.sound_changed", { name: n.name }));
 	}
-	let u = rl(e.boards ?? [], t.boards ?? [], (e) => e.id);
+	let u = il(e.boards ?? [], t.boards ?? [], (e) => e.id);
 	u.added.forEach((e) => i.push(x("diff.wall_board_added_tiles", {
 		name: e.name,
 		count: e.tiles.length
@@ -21156,7 +21164,7 @@ function ol(e, t, n) {
 			t: t.tiles
 		}) && i.push(x("diff.wall_board_changed", { name: t.name }));
 	});
-	let d = rl(e.ladders ?? [], t.ladders ?? [], (e) => e.id);
+	let d = il(e.ladders ?? [], t.ladders ?? [], (e) => e.id);
 	d.added.forEach((e) => i.push(x("diff.nudge_ladder_added_nudges", {
 		name: Z(e),
 		count: e.rungs.length
@@ -21172,7 +21180,7 @@ function ol(e, t, n) {
 			x: t.repeat_last
 		}) && i.push(x("diff.nudge_ladder_changed", { name: Z(t) }));
 	});
-	let ee = rl(e.lights, t.lights, (e) => e.entity_id);
+	let ee = il(e.lights, t.lights, (e) => e.entity_id);
 	ee.added.forEach((e) => i.push(x("diff.reminder_light_added", {
 		name: r(e.entity_id),
 		light: bs(e)
@@ -21196,12 +21204,12 @@ function ol(e, t, n) {
 			after: t.start_at
 		}));
 	});
-	let te = rl(e.speakers, t.speakers, (e) => e.entity_id);
-	te.added.forEach((e) => i.push(x("diff.speaker_added", { name: r(e.entity_id) }))), te.removed.forEach((e) => i.push(x("diff.speaker_removed", { name: r(e.entity_id) }))), te.kept.forEach(({ before: e, after: t }) => al(e, t).forEach((e) => i.push(`${r(t.entity_id)}: ${e}`))), e.speech_template !== t.speech_template && i.push(x("diff.spoken_sentence", {
+	let te = il(e.speakers, t.speakers, (e) => e.entity_id);
+	te.added.forEach((e) => i.push(x("diff.speaker_added", { name: r(e.entity_id) }))), te.removed.forEach((e) => i.push(x("diff.speaker_removed", { name: r(e.entity_id) }))), te.kept.forEach(({ before: e, after: t }) => ol(e, t).forEach((e) => i.push(`${r(t.entity_id)}: ${e}`))), e.speech_template !== t.speech_template && i.push(x("diff.spoken_sentence", {
 		before: e.speech_template,
 		after: t.speech_template
 	}));
-	let ne = rl(e.alarm_devices, t.alarm_devices, (e) => e.entity_id);
+	let ne = il(e.alarm_devices, t.alarm_devices, (e) => e.entity_id);
 	ne.added.forEach((e) => i.push(x("diff.alarm_device_added", { name: r(e.entity_id) }))), ne.removed.forEach((e) => i.push(x("diff.alarm_device_removed", { name: r(e.entity_id) }))), ne.kept.forEach(({ before: e, after: t }) => {
 		e.seconds !== t.seconds && i.push(x("diff.on_for_s", {
 			name: r(t.entity_id),
@@ -21213,9 +21221,9 @@ function ol(e, t, n) {
 			after: t.start_at
 		}));
 	});
-	let f = rl(e.buttons ?? [], t.buttons ?? [], (e) => `${e.device_id || e.entity_id}|${e.press}`);
-	if (f.added.forEach((e) => i.push(x("diff.button_added", { button: Rc(n, e) }))), f.removed.forEach((e) => i.push(x("diff.button_removed", { button: Rc(n, e) }))), f.kept.forEach(({ before: e, after: t }) => {
-		e.does !== t.does && i.push(x("diff.button_changed", { button: Rc(n, t) }));
+	let f = il(e.buttons ?? [], t.buttons ?? [], (e) => `${e.device_id || e.entity_id}|${e.press}`);
+	if (f.added.forEach((e) => i.push(x("diff.button_added", { button: zc(n, e) }))), f.removed.forEach((e) => i.push(x("diff.button_removed", { button: zc(n, e) }))), f.kept.forEach(({ before: e, after: t }) => {
+		e.does !== t.does && i.push(x("diff.button_changed", { button: zc(n, t) }));
 	}), e.ai.enabled !== t.ai.enabled && i.push(x("diff.ai_help_state", {
 		before: e.ai.enabled ? x("common.state_on") : x("common.state_off"),
 		after: t.ai.enabled ? x("common.state_on") : x("common.state_off")
@@ -21246,7 +21254,7 @@ function ol(e, t, n) {
 	return i;
 }
 // src/boopli-backup.ts
-var sl = 8388608, cl = ".adhd", ll = () => ({
+var cl = 8388608, ll = ".adhd", ul = () => ({
 	settings: {
 		title: x("common.settings"),
 		text: x("backup.devices_timing_nudge_ladders_wall_boards")
@@ -21264,11 +21272,11 @@ var sl = 8388608, cl = ".adhd", ll = () => ({
 		text: x("backup.your_pets_level_and_xp_and")
 	}
 });
-function ul() {
+function dl() {
 	let e = /* @__PURE__ */ new Date(), t = (e) => String(e).padStart(2, "0");
 	return `${e.getFullYear()}-${t(e.getMonth() + 1)}-${t(e.getDate())}`;
 }
-var dl = class extends v {
+var fl = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -21301,7 +21309,7 @@ var dl = class extends v {
 	}
 	async _download(e) {
 		if (!this.hass) return null;
-		let t = await Pt(this.hass, e), n = `boopli-backup-${ul()}${cl}`, r = URL.createObjectURL(new Blob([JSON.stringify(t, null, 2)], { type: "application/octet-stream" })), i = document.createElement("a");
+		let t = await Pt(this.hass, e), n = `boopli-backup-${dl()}${ll}`, r = URL.createObjectURL(new Blob([JSON.stringify(t, null, 2)], { type: "application/octet-stream" })), i = document.createElement("a");
 		return i.href = r, i.download = n, document.body.appendChild(i), i.click(), i.remove(), window.setTimeout(() => URL.revokeObjectURL(r), 1e4), n;
 	}
 	async _export() {
@@ -21333,7 +21341,7 @@ var dl = class extends v {
 	async _choose(e) {
 		let t = e.target.files?.[0];
 		if (!t || !this.hass) return;
-		if (this._error = "", this._failure = "", this._file = null, this._preview = null, this._copyName = "", t.size > sl) {
+		if (this._error = "", this._failure = "", this._file = null, this._preview = null, this._copyName = "", t.size > cl) {
 			this._error = x("backup.this_file_is_too_big_to");
 			return;
 		}
@@ -21368,7 +21376,7 @@ var dl = class extends v {
 			try {
 				let e = await It(this.hass, this._file.data, this._parts);
 				this._done = [
-					x("backup.imported_list", { list: e.imported.map((e) => ll()[e].title.toLowerCase()).join(", ") }),
+					x("backup.imported_list", { list: e.imported.map((e) => ul()[e].title.toLowerCase()).join(", ") }),
 					...e.imported.includes("chores") ? [x("backup.chores_set_up_now", { count: e.chores })] : [],
 					...e.runs_ended ? [x("backup.runs_ended_with_replaced", { count: e.runs_ended })] : []
 				];
@@ -21382,15 +21390,15 @@ var dl = class extends v {
 	_renderParts(e, t) {
 		let n = (e) => t ? e === "settings" ? x("backup.wall_boards_and_text", {
 			count: t.boards,
-			text: ll()[e].text
+			text: ul()[e].text
 		}) : e === "chores" ? x("backup.count_chores", { count: t.chores }) : e === "home" ? x("backup.count_rooms", { count: t.rooms }) : x("backup.level_things_done_on_record", {
 			level: t.level,
 			history: t.history
-		}) : ll()[e].text;
+		}) : ul()[e].text;
 		return m`<div class="parts" role="group" aria-label=${x("backup.what_to_include")}>
       ${Nt.filter((t) => e.includes(t)).map((e) => m`<label class="part">
           <input type="checkbox" .checked=${this._parts.includes(e)} ?disabled=${this._busy} @change=${(t) => this._toggle(e, t.target.checked)} />
-          <span><b>${ll()[e].title}</b><br /><span class="muted small">${n(e)}</span></span>
+          <span><b>${ul()[e].title}</b><br /><span class="muted small">${n(e)}</span></span>
         </label>`)}
     </div>`;
 	}
@@ -21398,7 +21406,7 @@ var dl = class extends v {
 		let e = this.snapshot?.settings, t = this._preview?.settings;
 		if (!e || !t || !this._parts.includes("settings")) return [];
 		try {
-			return ol(e, t, this.hass);
+			return sl(e, t, this.hass);
 		} catch {
 			return null;
 		}
@@ -21409,7 +21417,7 @@ var dl = class extends v {
       <p>${x("backup.save_your_setup_to_one_file")}</p>
       ${this._renderParts([...Nt])}
       <p class="muted small">
-        ${S("backup.the_file_ends_in_and_is", { extension: cl })}
+        ${S("backup.the_file_ends_in_and_is", { extension: ll })}
       </p>
       <div class="foot">
         <button class="primary" ?disabled=${this._busy || !this._parts.length} @click=${() => this._export()}>${this._busy ? x("common.saving") : x("backup.download_backup")}</button>
@@ -21422,8 +21430,8 @@ var dl = class extends v {
 		return m`
       <h2>${D("content-save-outline")} ${x("common.import_a_backup")}</h2>
       <div class="field">
-        <label for="file">${x("backup.choose_a_backup_file", { extension: cl })}</label>
-        <input id="file" type="file" accept="${cl},.json,application/json" ?disabled=${this._busy} @change=${(e) => void this._choose(e)} />
+        <label for="file">${x("backup.choose_a_backup_file", { extension: ll })}</label>
+        <input id="file" type="file" accept="${ll},.json,application/json" ?disabled=${this._busy} @change=${(e) => void this._choose(e)} />
       </div>
       ${e && this._file ? m`
             <p class="muted small">
@@ -21579,9 +21587,9 @@ var dl = class extends v {
     `];
 	}
 };
-customElements.define("boopli-backup", dl);
+customElements.define("boopli-backup", fl);
 // src/boopli-claude-guide.ts
-var fl = class extends v {
+var pl = class extends v {
 	static {
 		this.properties = {
 			snapshot: { attribute: !1 },
@@ -21669,9 +21677,9 @@ var fl = class extends v {
     `];
 	}
 };
-customElements.define("boopli-claude-guide", fl);
+customElements.define("boopli-claude-guide", pl);
 // src/boopli-claude.ts
-var pl = class extends v {
+var ml = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -21847,15 +21855,15 @@ var pl = class extends v {
     `];
 	}
 };
-customElements.define("boopli-claude", pl);
+customElements.define("boopli-claude", ml);
 // src/accent.ts
-var ml = {
+var hl = {
 	slime: "#5ee05a",
 	bear: "#d79563",
 	dog: "#f5b544",
 	fox: "#f28a30",
 	cat: "#a894e8"
-}, hl = () => [
+}, gl = () => [
 	{
 		name: x("accent.green"),
 		hex: "#5ee05a"
@@ -21888,45 +21896,45 @@ var ml = {
 		name: x("accent.gold"),
 		hex: "#f5b544"
 	}
-], gl = /^#[0-9a-f]{6}$/i;
-function _l(e) {
-	return typeof e == "string" && gl.test(e);
+], _l = /^#[0-9a-f]{6}$/i;
+function vl(e) {
+	return typeof e == "string" && _l.test(e);
 }
-function vl(e, t) {
-	return _l(t) ? t.toLowerCase() : ml[e ?? "slime"] ?? ml.slime;
+function yl(e, t) {
+	return vl(t) ? t.toLowerCase() : hl[e ?? "slime"] ?? hl.slime;
 }
-function yl(e) {
+function bl(e) {
 	return [
 		1,
 		3,
 		5
 	].map((t) => parseInt(e.slice(t, t + 2), 16));
 }
-function bl(e) {
-	let [t, n, r] = yl(e).map((e) => {
+function xl(e) {
+	let [t, n, r] = bl(e).map((e) => {
 		let t = e / 255;
 		return t <= .03928 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
 	});
 	return .2126 * t + .7152 * n + .0722 * r;
 }
-function xl(e) {
-	let t = bl(e), n = (t + .05) / (bl("#14210f") + .05), r = 1.05 / (t + .05);
+function Sl(e) {
+	let t = xl(e), n = (t + .05) / (xl("#14210f") + .05), r = 1.05 / (t + .05);
 	return Math.max(n, r) < 4.5 ? "#000000" : n >= r ? "#14210f" : "#ffffff";
 }
-function Sl(e) {
-	let [t, n, r] = yl(e).map((e) => Math.round(e * .62));
+function Cl(e) {
+	let [t, n, r] = bl(e).map((e) => Math.round(e * .62));
 	return `#${[
 		t,
 		n,
 		r
 	].map((e) => e.toString(16).padStart(2, "0")).join("")}`;
 }
-function Cl(e, t, n) {
-	let r = vl(t, n);
-	e.style.setProperty("--boopli-accent", r), e.style.setProperty("--boopli-accent-ink", xl(r)), e.style.setProperty("--boopli-accent-deep", Sl(r));
+function wl(e, t, n) {
+	let r = yl(t, n);
+	e.style.setProperty("--boopli-accent", r), e.style.setProperty("--boopli-accent-ink", Sl(r)), e.style.setProperty("--boopli-accent-deep", Cl(r));
 }
 // src/boopli-settings.ts
-var wl = "@address", Tl = () => ({
+var Tl = "@address", El = () => ({
 	phone: {
 		icon: "cellphone",
 		title: x("settings.phone"),
@@ -22026,7 +22034,7 @@ var wl = "@address", Tl = () => ({
 		title: x("settings.language"),
 		keys: []
 	}
-}), El = () => [
+}), Dl = () => [
 	{
 		title: x("settings.devices"),
 		areas: [
@@ -22057,7 +22065,7 @@ var wl = "@address", Tl = () => ({
 			"language"
 		]
 	}
-], Dl = El().flatMap((e) => e.areas), Ol = () => [
+], Ol = Dl().flatMap((e) => e.areas), kl = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -22074,16 +22082,16 @@ var wl = "@address", Tl = () => ({
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], kl = () => [{
+], Al = () => [{
 	value: "blink",
 	label: x("rung.blink")
 }, {
 	value: "indicator",
 	label: x("settings.indicator_lamp_on_until_done")
-}], Al = {
+}], jl = {
 	start: "07:00",
 	stop: "22:00"
-}, jl = class extends v {
+}, Ml = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -22110,7 +22118,7 @@ var wl = "@address", Tl = () => ({
 		super(), this._justSaved = !1, this._lastDirty = !1, this._flashTimer = 0, this._addLight = "", this._busy = !1, this._message = "", this._languageNote = "", this._error = "", this._notes = {}, this._modal = "", this._flash = "", this._defaults = null, this._aiNote = "", this._claudeOpen = !1, this._accessBusy = !1, this._accessError = "", this._accessOpen = !1, this._backup = "";
 	}
 	willUpdate() {
-		this._draft && Cl(this, this._draft.pet_kind, this._draft.accent);
+		this._draft && wl(this, this._draft.pet_kind, this._draft.accent);
 		let e = this.snapshot?.settings;
 		if (e) {
 			if (!this._draft || !this._base) this._base = structuredClone(e), this._draft = structuredClone(e);
@@ -22288,7 +22296,7 @@ var wl = "@address", Tl = () => ({
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(O().map((e, t) => [String(t), { ...Al }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries(O().map((e, t) => [String(t), { ...jl }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -22341,7 +22349,7 @@ var wl = "@address", Tl = () => ({
                     .value=${n?.level ?? "normal"}
                     @change=${(e) => this._setPhoneLevel(t, e.target.value)}
                   >
-                    ${Ol().map((e) => m`<option value=${e.value} ?selected=${e.value === (n?.level ?? "normal")}>${e.label}</option>`)}
+                    ${kl().map((e) => m`<option value=${e.value} ?selected=${e.value === (n?.level ?? "normal")}>${e.label}</option>`)}
                   </select>
                   <button @click=${() => this._testPhone(t)}>${x("common.test")}</button>
                 </div>
@@ -22372,7 +22380,7 @@ var wl = "@address", Tl = () => ({
                 .value=${e.mode}
                 @change=${(e) => this._setLightMode(n, e.target.value)}
               >
-                ${kl().map((t) => m`<option value=${t.value} ?selected=${t.value === e.mode}>${t.label}</option>`)}
+                ${Al().map((t) => m`<option value=${t.value} ?selected=${t.value === e.mode}>${t.label}</option>`)}
               </select>
               ${ms(this.hass, n) ? m`<input
                     type="color"
@@ -22466,7 +22474,7 @@ var wl = "@address", Tl = () => ({
                       <input
                         type="checkbox"
                         .checked=${r === null}
-                        @change=${(e) => this._setDay(n, e.target.checked ? null : { ...Al })}
+                        @change=${(e) => this._setDay(n, e.target.checked ? null : { ...jl })}
                       />
                       ${x("common.no_limit")}
                     </label>
@@ -22547,7 +22555,7 @@ var wl = "@address", Tl = () => ({
     `;
 	}
 	_renderAccent(e) {
-		let t = vl(e.pet_kind, ""), n = _l(e.accent) ? e.accent.toLowerCase() : "", r = (e) => this._set({ accent: e });
+		let t = yl(e.pet_kind, ""), n = vl(e.accent) ? e.accent.toLowerCase() : "", r = (e) => this._set({ accent: e });
 		return m`<div class="field">
       <label id="accent-label">${x("settings.accent_colour")}</label>
       <div class="swatches" role="group" aria-labelledby="accent-label">
@@ -22561,7 +22569,7 @@ var wl = "@address", Tl = () => ({
         >
           ${x("settings.pets_colour")}
         </button>
-        ${hl().map((e) => m`<button
+        ${gl().map((e) => m`<button
             type="button"
             class="acc dot ${n === e.hex ? "on" : ""}"
             style="--sw:${e.hex}"
@@ -22783,7 +22791,7 @@ var wl = "@address", Tl = () => ({
 				name: n(e.entity_id),
 				seconds: e.seconds
 			})) : [x("settings.no_alarm_devices_yet")];
-			case "buttons": return (t.buttons ?? []).length ? (t.buttons ?? []).map((e) => Rc(this.hass, e)) : [x("buttons.none_yet")];
+			case "buttons": return (t.buttons ?? []).length ? (t.buttons ?? []).map((e) => zc(this.hass, e)) : [x("buttons.none_yet")];
 			case "quiet": return [vs(t.quiet_hours)];
 			case "timing": return [
 				x("settings.snooze_minutes", { snooze_minutes: t.snooze_minutes }),
@@ -22817,7 +22825,7 @@ var wl = "@address", Tl = () => ({
 			case "pet": return [x("settings.the", {
 				pet_name: t.pet_name,
 				value: go(t.pet_kind).label
-			}), _l(t.accent) ? x("settings.accent_colour_2", { value: t.accent.toLowerCase() }) : x("settings.accent_colour_your_pets_own")];
+			}), vl(t.accent) ? x("settings.accent_colour_2", { value: t.accent.toLowerCase() }) : x("settings.accent_colour_your_pets_own")];
 			case "backup": return [x("settings.save_your_whole_setup_to_one")];
 			case "language":
 			case "access": return [];
@@ -22825,7 +22833,7 @@ var wl = "@address", Tl = () => ({
 		}
 	}
 	_renderLanguageCard() {
-		let e = Tl().language, t = mt(), n = [...yt(), ct], r = new URLSearchParams(location.search).get("lang") ?? "", i = r ? wl : t;
+		let e = El().language, t = mt(), n = [...yt(), ct], r = new URLSearchParams(location.search).get("lang") ?? "", i = r ? Tl : t;
 		return m`<section id="card-language" class="card area">
       <div class="card-head">
         <span class="card-icon">${D(e.icon)}</span>
@@ -22838,7 +22846,7 @@ var wl = "@address", Tl = () => ({
           .value=${i}
           @change=${(e) => {
 			let t = e.target, n = t.value;
-			if (n === wl) return;
+			if (n === Tl) return;
 			if (this.renderRoot.querySelector("boopli-away")?.editing) {
 				t.value = i, this._languageNote = x("settings.language_save_first");
 				return;
@@ -22851,7 +22859,7 @@ var wl = "@address", Tl = () => ({
 			r.searchParams.delete("lang"), history.replaceState(null, "", r), location.reload();
 		}}
         >
-          ${r ? m`<option value=${wl} selected>${x("settings.language_from_address", { code: r })}</option>` : _}
+          ${r ? m`<option value=${Tl} selected>${x("settings.language_from_address", { code: r })}</option>` : _}
           <option value="" ?selected=${i === ""}>${x("settings.language_same_as_home_assistant")}</option>
           ${n.map((e) => m`<option value=${e} ?selected=${i === e}>${xt(e)}</option>`)}
         </select>
@@ -22863,7 +22871,7 @@ var wl = "@address", Tl = () => ({
 		return e === "backup" || e === "access" ? q(this.snapshot).admin : !0;
 	}
 	_renderAccessCard() {
-		let e = Tl().access, t = q(this.snapshot).level, n = [
+		let e = El().access, t = q(this.snapshot).level, n = [
 			{
 				value: 1,
 				label: x("settings.access_use"),
@@ -22911,7 +22919,7 @@ var wl = "@address", Tl = () => ({
                     <input
                       type="radio"
                       name="access"
-                      .checked=${Ec(t === e.value)}
+                      .checked=${Dc(t === e.value)}
                       ?disabled=${this._accessBusy}
                       @change=${() => void this._setAccess(e.value)}
                     />
@@ -22939,7 +22947,7 @@ var wl = "@address", Tl = () => ({
 	_card(e, t) {
 		if (e === "language") return this._renderLanguageCard();
 		if (e === "access") return this._renderAccessCard();
-		let n = Tl()[e], r = this._changed(...n.keys);
+		let n = El()[e], r = this._changed(...n.keys);
 		return m`<section id="card-${e}" class="card area ${e === "pet" ? "accented" : ""} ${r ? "changed" : ""} ${this._flash === e ? "flash" : ""}">
       <div class="card-head">
         <span class="card-icon">${D(n.icon)}</span>
@@ -22949,7 +22957,7 @@ var wl = "@address", Tl = () => ({
         </h3>
       </div>
       <div class="summary">
-        ${this._summary(e, t).map((n) => m`<div class=${this._dimLines().includes(n) ? "muted" : ""}>${e === "pet" && _l(t.accent) && n === this._summary(e, t)[1] ? m`<span class="accent-dot"></span>` : _}${n}</div>`)}
+        ${this._summary(e, t).map((n) => m`<div class=${this._dimLines().includes(n) ? "muted" : ""}>${e === "pet" && vl(t.accent) && n === this._summary(e, t)[1] ? m`<span class="accent-dot"></span>` : _}${n}</div>`)}
       </div>
       <div class="buttons">
         ${e === "backup" ? m`<button type="button" class="textlink" aria-label=${x("common.export_a_backup")} @click=${() => this._backup = "export"}>${x("settings.export")}</button>
@@ -23007,7 +23015,7 @@ var wl = "@address", Tl = () => ({
 		}
 	}
 	_renderModal(e) {
-		let t = this._modal ? Tl()[this._modal] : null;
+		let t = this._modal ? El()[this._modal] : null;
 		return m`<dialog
       aria-labelledby="win-title"
       @cancel=${(e) => {
@@ -23045,12 +23053,12 @@ var wl = "@address", Tl = () => ({
 	}
 	_renderSaveBar() {
 		if (!this._isDirty()) return _;
-		let e = Dl.filter((e) => this._changed(...Tl()[e].keys));
+		let e = Ol.filter((e) => this._changed(...El()[e].keys));
 		return m`${this._error && !this._modal ? m`<div class="error" role="alert">${this._error}</div>` : _}
       <div class="savebar" role="status">
         <div class="where">
           <b aria-hidden="true">●</b> ${x("settings.unsaved_changes_in")}
-          ${e.map((e) => m`<button type="button" class="chip where-chip" @click=${() => this._show(e)}>${Tl()[e].title}</button>`)}
+          ${e.map((e) => m`<button type="button" class="chip where-chip" @click=${() => this._show(e)}>${El()[e].title}</button>`)}
         </div>
         <span class="spacer"></span>
         <button class="primary" ?disabled=${this._busy} @click=${() => this._save()}>${x("common.save")}</button>
@@ -23063,7 +23071,7 @@ var wl = "@address", Tl = () => ({
       <section class="card away-card ${this.snapshot?.away?.active ? "on" : ""}">
         <boopli-away .hass=${this.hass} .snapshot=${this.snapshot}></boopli-away>
       </section>
-      ${El().map((t) => m`<h2 class="group">${t.title}</h2>
+      ${Dl().map((t) => m`<h2 class="group">${t.title}</h2>
           <div class="cards">${t.areas.filter((e) => this._shown(e)).map((t) => this._card(t, e))}</div>`)}
       <p class="muted small">
         ${x("settings.want_to_do_all_of_it")}
@@ -23582,13 +23590,13 @@ var wl = "@address", Tl = () => ({
     `];
 	}
 };
-customElements.define("boopli-settings", jl);
+customElements.define("boopli-settings", Ml);
 // src/boopli-home.ts
-var Ml = 2e3;
-function Nl() {
+var Nl = 2e3;
+function Pl() {
 	return `r${Math.random().toString(36).slice(2, 10)}`;
 }
-var Pl = class extends v {
+var Fl = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -23660,7 +23668,7 @@ var Pl = class extends v {
 		e && this._draft && (this._draft = {
 			...this._draft,
 			rooms: [...this._draft.rooms, {
-				id: Nl(),
+				id: Pl(),
 				name: e,
 				area_id: "",
 				notes: "",
@@ -23735,7 +23743,7 @@ var Pl = class extends v {
 		this._patchTool({ working: !0 });
 		try {
 			let t = [];
-			for (let r of Array.from(e).slice(0, n)) t.push(await ic(r));
+			for (let r of Array.from(e).slice(0, n)) t.push(await ac(r));
 			let i = this._tool;
 			if (i?.kind !== "photos" || i.roomId !== r) return;
 			this._patchTool({ photos: [...i.photos, ...t] }), e.length > n && (this._error = x("home.up_to_photos_per_room_the", { max_photos: 4 }));
@@ -23858,12 +23866,12 @@ var Pl = class extends v {
 		if (e?.kind !== "flat" || !this._draft) return;
 		let t = [...this._draft.rooms], n = 0;
 		for (let r of e.items) {
-			let e = r.notes.trim().slice(0, Ml);
+			let e = r.notes.trim().slice(0, Nl);
 			r.on && e && (n += 1, r.id && t.some((e) => e.id === r.id) ? t = t.map((t) => t.id === r.id ? {
 				...t,
 				notes: e
 			} : t) : t.push({
-				id: Nl(),
+				id: Pl(),
 				name: r.name,
 				area_id: "",
 				notes: e,
@@ -23952,7 +23960,7 @@ var Pl = class extends v {
 	}
 	_acceptNotes() {
 		let e = this._iv;
-		e && (this._patchRoom(e.roomId, { notes: e.result.trim().slice(0, Ml) }), this._iv = null);
+		e && (this._patchRoom(e.roomId, { notes: e.result.trim().slice(0, Nl) }), this._iv = null);
 	}
 	_renderQuestion(e, t, n) {
 		let r = n.picked[t] ?? [];
@@ -24217,7 +24225,7 @@ var Pl = class extends v {
         id="n-${e.id}"
         class="notes"
         rows="5"
-        maxlength=${Ml}
+        maxlength=${Nl}
         placeholder=${x("home.for_example_dishwasher_is_under_the")}
         .value=${e.notes}
         @input=${(t) => this._patchRoom(e.id, { notes: t.target.value })}
@@ -24646,15 +24654,15 @@ var Pl = class extends v {
     `];
 	}
 };
-customElements.define("boopli-home", Pl);
+customElements.define("boopli-home", Fl);
 // src/boopli-badges.ts
-var Fl = {
+var Il = {
 	steps: "#4f9cf0",
 	chores: "#2fc4a4",
 	meals: "#f2a03d",
 	streak: "#f0614a",
 	level: "#a46bf0"
-}, Il = "#e0a84a", Ll = class extends v {
+}, Ll = "#e0a84a", Rl = class extends v {
 	static {
 		this.properties = { snapshot: { attribute: !1 } };
 	}
@@ -24695,7 +24703,7 @@ var Fl = {
       <div class="series">
         ${t.series.map((e) => {
 			let r = t.counts[e.stat] ?? 0, i = (t) => n.has(`${e.id}_${K[t]}`), a = e.targets.findIndex((e, t) => !i(t)), o = a === -1 ? void 0 : e.targets[a], s = e.targets.filter((e, t) => i(t)).length, c = s > 0 ? K[Math.max(...e.targets.map((e, t) => i(t) ? t : -1))] : "", l = a > 0 ? e.targets[a - 1] : 0, u = o === void 0 ? 100 : Math.max(0, Math.min(100, (r - l) / (o - l) * 100)), d = ko(e.id), ee = a === -1 ? So.legendary : So[K[a]];
-			return m`<section class="card top-${c}" style=${`--hue:${Fl[e.id] ?? Il}`}>
+			return m`<section class="card top-${c}" style=${`--hue:${Il[e.id] ?? Ll}`}>
             <span class="mark" aria-hidden="true">${D(d)}</span>
             <div class="head">
               <span class="seal" aria-hidden="true">${D(d)}</span>
@@ -24728,7 +24736,7 @@ var Fl = {
       <ul class="singles">
         ${r.map((e) => {
 			let t = n.has(e.id);
-			return m`<li class=${t ? "got" : ""} style=${`--hue:${Il}`}>
+			return m`<li class=${t ? "got" : ""} style=${`--hue:${Ll}`}>
             <span class="medal small" style=${t ? `background:${Co.legendary}` : ""} aria-hidden="true">${D(ko(e.id))}</span>
             <span>${x(t ? `news.single_${e.id}` : `badges.hint_${e.id}`)}</span>
           </li>`;
@@ -25100,9 +25108,9 @@ var Fl = {
     `];
 	}
 };
-customElements.define("boopli-badges", Ll);
+customElements.define("boopli-badges", Rl);
 // src/wall-hues.ts
-var Rl = {
+var zl = {
 	clock: "#8793a6",
 	note: "#8793a6",
 	camera: "#8793a6",
@@ -25112,8 +25120,8 @@ var Rl = {
 	pet: "#f2a03d",
 	calendar: "#a46bf0",
 	entity: "#4caf50"
-}, zl = "#8793a6", Bl = /^#[0-9a-f]{6}$/;
-function Vl(e) {
+}, Bl = "#8793a6", Vl = /^#[0-9a-f]{6}$/;
+function Hl(e) {
 	let [t, n, r] = [
 		1,
 		3,
@@ -25124,13 +25132,13 @@ function Vl(e) {
 	});
 	return .2126 * t + .7152 * n + .0722 * r;
 }
-function Hl(e, t) {
+function Ul(e, t) {
 	return (Math.max(e, t) + .05) / (Math.min(e, t) + .05);
 }
-function Ul(e) {
-	return Vl(e) > .5 ? "#1a1a1a" : "#fff";
+function Wl(e) {
+	return Hl(e) > .5 ? "#1a1a1a" : "#fff";
 }
-function Wl(e, t) {
+function Gl(e, t) {
 	let n = e.trim().toLowerCase(), r, i = 1;
 	if (/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(n)) {
 		let e = n.length <= 5 ? [...n.slice(1)].map((e) => e + e).join("") : n.slice(1), t = [
@@ -25146,9 +25154,9 @@ function Wl(e, t) {
 		r = e.slice(1, 4).map((e) => Math.min(255, Number(e))), e[4] !== void 0 && (i = Math.min(1, Number(e[4]) / (e[5] ? 100 : 1)));
 	}
 	let a = "#" + r.map((e) => Math.round(e).toString(16).padStart(2, "0")).join("");
-	return t && i < 1 ? Gl(a, t, i) : a;
+	return t && i < 1 ? Kl(a, t, i) : a;
 }
-function Gl(e, t, n) {
+function Kl(e, t, n) {
 	return "#" + [
 		1,
 		3,
@@ -25158,12 +25166,12 @@ function Gl(e, t, n) {
 		return Math.round(i).toString(16).padStart(2, "0");
 	}).join("");
 }
-function Kl(e, t = "#e1e1e1", n = "#1c1c1c") {
-	return Hl(Vl(Gl(e, t, .55)), Vl(Gl(e, n, .2))) >= 4.5;
+function ql(e, t = "#e1e1e1", n = "#1c1c1c") {
+	return Ul(Hl(Kl(e, t, .55)), Hl(Kl(e, n, .2))) >= 4.5;
 }
-function ql(e, t) {
+function Jl(e, t) {
 	let n = typeof t == "string" ? t.trim().toLowerCase() : "";
-	return Bl.test(n) ? n : Rl[e] ?? zl;
+	return Vl.test(n) ? n : zl[e] ?? Bl;
 }
 // src/wall-tile.ts
 var Q = class extends v {
@@ -25187,10 +25195,10 @@ var Q = class extends v {
 		let t = this.hass?.themes;
 		if (!e.has("options") && t === this._themes) return;
 		this._themes = t, this.toggleAttribute("old", this.text("style", "new") === "old");
-		let n = ql(this.tileType, this.options.color);
-		this.style.setProperty("--hue", n), this.style.setProperty("--hue-ink", Ul(n));
-		let r = getComputedStyle(this), i = Wl(r.getPropertyValue("--card-background-color")), a = i && Wl(r.getPropertyValue("--primary-text-color"), i);
-		this.toggleAttribute("plain-label", !i || !a || !Kl(n, a, i));
+		let n = Jl(this.tileType, this.options.color);
+		this.style.setProperty("--hue", n), this.style.setProperty("--hue-ink", Wl(n));
+		let r = getComputedStyle(this), i = Gl(r.getPropertyValue("--card-background-color")), a = i && Gl(r.getPropertyValue("--primary-text-color"), i);
+		this.toggleAttribute("plain-label", !i || !a || !ql(n, a, i));
 	}
 	text(e, t = "") {
 		let n = this.options[e];
@@ -25323,7 +25331,7 @@ var Q = class extends v {
     color: var(--error-color, #db4437);
     font-size: clamp(12px, 3.2cqw, 18px);
   }
-`, Jl = class extends Q {
+`, Yl = class extends Q {
 	render() {
 		let e = this.snapshot?.time_zone, t = new Date(this.nowMs || Date.now()), n = new Intl.DateTimeFormat(A(), {
 			timeZone: e,
@@ -25347,9 +25355,9 @@ var Q = class extends v {
 		this.styles = [$, o``];
 	}
 };
-customElements.define("wall-tile-clock", Jl);
+customElements.define("wall-tile-clock", Yl);
 // src/wall-tile-pet.ts
-var Yl = class extends Q {
+var Xl = class extends Q {
 	render() {
 		let e = this.snapshot?.pet;
 		if (!e) return m`<div class="center muted normal">${x("common.loading")}</div>`;
@@ -25391,9 +25399,9 @@ var Yl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-pet", Yl);
+customElements.define("wall-tile-pet", Xl);
 // src/wall-tile-due.ts
-var Xl = class extends Q {
+var Zl = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -25487,9 +25495,9 @@ var Xl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-due-now", Xl);
+customElements.define("wall-tile-due-now", Zl);
 // src/wall-tile-next.ts
-var Zl = class extends Q {
+var Ql = class extends Q {
 	render() {
 		if (!this.snapshot) return m`<div class="center muted normal">${x("common.loading")}</div>`;
 		let e = this.snapshot.time_zone, t = tr(this.snapshot, this.nowMs), n = [
@@ -25532,9 +25540,9 @@ var Zl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-coming-up", Zl);
+customElements.define("wall-tile-coming-up", Ql);
 // src/wall-tile-entity.ts
-var Ql = {
+var $l = {
 	light: ["homeassistant", "toggle"],
 	switch: ["homeassistant", "toggle"],
 	input_boolean: ["homeassistant", "toggle"],
@@ -25546,7 +25554,7 @@ var Ql = {
 	scene: ["scene", "turn_on"],
 	button: ["button", "press"],
 	input_button: ["input_button", "press"]
-}, $l = {
+}, eu = {
 	light: "lightbulb-outline",
 	switch: "power-plug-outline",
 	input_boolean: "toggle-switch-outline",
@@ -25561,9 +25569,9 @@ var Ql = {
 	button: "gesture-tap-button",
 	person: "account-outline",
 	media_player: "speaker"
-}, eu = class extends Q {
+}, tu = class extends Q {
 	_tap() {
-		let e = this.text("entity_id"), t = Ql[e.split(".")[0]];
+		let e = this.text("entity_id"), t = $l[e.split(".")[0]];
 		if (this.preview || !this.hass?.callService || !t || this.text("tap", "toggle") !== "toggle") return;
 		let [n, r] = t;
 		this.hass.callService(n, r, { entity_id: e });
@@ -25571,7 +25579,7 @@ var Ql = {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_entity.pick_an_entity_in_the_board")}</div>`;
-		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = Ql[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D($l[n] ?? "shape-outline")}</div>
+		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = $l[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D(eu[n] ?? "shape-outline")}</div>
       <div>
         <div class="label">${r}</div>
         <div class="big">${t ? `${t.state}${i}` : x("wall_tile_entity.not_found")}</div>
@@ -25618,9 +25626,9 @@ var Ql = {
     `];
 	}
 };
-customElements.define("wall-tile-entity", eu);
+customElements.define("wall-tile-entity", tu);
 // src/wall-tile-weather.ts
-var tu = {
+var nu = {
 	"clear-night": "weather-night",
 	cloudy: "weather-cloudy",
 	exceptional: "alert-outline",
@@ -25636,7 +25644,7 @@ var tu = {
 	sunny: "weather-sunny",
 	windy: "weather-windy",
 	"windy-variant": "weather-windy-variant"
-}, nu = class extends Q {
+}, ru = class extends Q {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_weather.pick_a_weather_entity_in_the")}</div>`;
@@ -25644,7 +25652,7 @@ var tu = {
 		if (!t) return m`<div class="center muted normal">${x("wall_tile_weather.weather_not_found")}</div>`;
 		let n = t.attributes, r = n.temperature === void 0 ? "" : `${n.temperature}${n.temperature_unit ?? "°"}`, i = n.humidity === void 0 ? "" : x("wall_tile_weather.humidity", { percent: n.humidity });
 		return m`<div class="w">
-      <div class="huge sky">${D(tu[t.state] ?? "thermometer")}</div>
+      <div class="huge sky">${D(nu[t.state] ?? "thermometer")}</div>
       <div>
         <div class="big">${r}</div>
         <div class="normal">${t.state.replace(/-/g, " ")}</div>
@@ -25673,9 +25681,9 @@ var tu = {
     `];
 	}
 };
-customElements.define("wall-tile-weather", nu);
+customElements.define("wall-tile-weather", ru);
 // src/wall-tile-calendar.ts
-function ru(e, t) {
+function iu(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
@@ -25690,7 +25698,7 @@ function ru(e, t) {
 		time: `${n.hour}:${n.minute}`
 	};
 }
-var iu = 6e5, au = 7, ou = class extends Q {
+var au = 6e5, ou = 7, su = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -25702,7 +25710,7 @@ var iu = 6e5, au = 7, ou = class extends Q {
 		super(), this._loadedFor = "", this._seq = 0, this._events = [], this._error = "";
 	}
 	connectedCallback() {
-		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), iu);
+		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), au);
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), window.clearInterval(this._timer);
@@ -25718,7 +25726,7 @@ var iu = 6e5, au = 7, ou = class extends Q {
 		}
 		if (!this.hass?.callApi || !e && this._loadedFor === t) return;
 		this._loadedFor !== t && (this._events = [], this._error = ""), this._loadedFor = t;
-		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + au * 864e5);
+		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + ou * 864e5);
 		try {
 			let e = await this.hass.callApi("GET", `calendars/${t}?start=${encodeURIComponent(r.toISOString())}&end=${encodeURIComponent(i.toISOString())}`);
 			if (n !== this._seq) return;
@@ -25736,7 +25744,7 @@ var iu = 6e5, au = 7, ou = class extends Q {
 				}
 				let n = Date.parse(e.start.dateTime);
 				if (Number.isNaN(n)) return null;
-				let { day: r } = ru(n, a);
+				let { day: r } = iu(n, a);
 				return {
 					title: t,
 					at: n,
@@ -25752,7 +25760,7 @@ var iu = 6e5, au = 7, ou = class extends Q {
 		let t = this.snapshot?.time_zone, n = (e) => {
 			let t = /* @__PURE__ */ new Date(`${e}T12:00:00Z`);
 			return t.setUTCDate(t.getUTCDate() + 1), t.toISOString().slice(0, 10);
-		}, r = ru(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(A(), {
+		}, r = iu(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(A(), {
 			timeZone: "UTC",
 			weekday: "short",
 			day: "numeric",
@@ -25767,7 +25775,7 @@ var iu = 6e5, au = 7, ou = class extends Q {
 	}
 	render() {
 		if (!this.text("entity_id")) return m`<div class="center muted normal">${x("wall_tile_calendar.pick_a_calendar_in_the_board")}</div>`;
-		let e = ru(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
+		let e = iu(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
 		return m`<div class="label">${x("wall_tile_calendar.calendar")}</div>
       ${this._error ? m`<div class="error">${this._error}</div>` : t.length ? t.map((e) => m`<div class="row normal"><span class="t">${e.title}</span><span class="muted small">${this._when(e)}</span></div>`) : m`<div class="normal muted">${x("wall_tile_calendar.nothing_in_the_next_week")}</div>`}`;
 	}
@@ -25790,9 +25798,9 @@ var iu = 6e5, au = 7, ou = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-calendar", ou);
+customElements.define("wall-tile-calendar", su);
 // src/wall-tile-camera.ts
-var su = class extends Q {
+var cu = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -25833,9 +25841,9 @@ var su = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-camera", su);
+customElements.define("wall-tile-camera", cu);
 // src/wall-tile-note.ts
-var cu = class extends Q {
+var lu = class extends Q {
 	render() {
 		let e = this.text("text").trim();
 		return e ? m`<div class="center"><div class=${this.flag("big") ? "big" : "normal"}>${e}</div></div>` : m`<div class="center muted normal">${x("wall_tile_note.write_a_note_in_the_board")}</div>`;
@@ -25844,18 +25852,18 @@ var cu = class extends Q {
 		this.styles = [$, o`.center div { white-space: pre-line; }`];
 	}
 };
-customElements.define("wall-tile-note", cu);
+customElements.define("wall-tile-note", lu);
 // src/wall-layout.ts
-function lu(e, t) {
+function uu(e, t) {
 	return e.x < t.x + t.w && t.x < e.x + e.w && e.y < t.y + t.h && t.y < e.y + e.h;
 }
-function uu(e) {
+function du(e) {
 	return e.reduce((e, t) => Math.max(e, t.y + t.h), 0);
 }
-function du(e) {
+function fu(e) {
 	return e.reduce((e, t) => Math.max(e, t.x + t.w), 0);
 }
-function fu(e, t, n = "") {
+function pu(e, t, n = "") {
 	let r = e.map((e) => ({
 		...e,
 		options: e.options
@@ -25864,7 +25872,7 @@ function fu(e, t, n = "") {
 	let o = r.filter((e) => e !== a).sort((e, t) => e.y - t.y || e.x - t.x);
 	for (let e of o) {
 		for (;;) {
-			let t = i.filter((t) => lu(t, e));
+			let t = i.filter((t) => uu(t, e));
 			if (!t.length) break;
 			e.y = Math.max(...t.map((e) => e.y + e.h));
 		}
@@ -25873,9 +25881,9 @@ function fu(e, t, n = "") {
 	}
 	return r;
 }
-function pu(e, t, n, r, i) {
+function mu(e, t, n, r, i) {
 	r = Math.min(r, t);
-	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => lu({
+	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => uu({
 		x: n,
 		y: a,
 		w: r,
@@ -25886,7 +25894,7 @@ function pu(e, t, n, r, i) {
 	};
 	return null;
 }
-function mu(e, t) {
+function hu(e, t) {
 	return t === 2 ? e.map((e) => ({
 		...e,
 		x: e.x * 2,
@@ -25902,7 +25910,7 @@ function mu(e, t) {
 	}));
 }
 // src/wall-tiles.ts
-var hu = () => [{
+var gu = () => [{
 	key: "style",
 	label: x("wall_tiles.style"),
 	kind: "choice",
@@ -25913,10 +25921,10 @@ var hu = () => [{
 	label: x("wall_tiles.color"),
 	kind: "color",
 	default: ""
-}], gu = () => _u().map((e) => ({
+}], _u = () => vu().map((e) => ({
 	...e,
-	options: [...e.options, ...hu()]
-})), _u = () => [
+	options: [...e.options, ...gu()]
+})), vu = () => [
 	{
 		type: "clock",
 		label: x("wall_tiles.clock"),
@@ -26079,18 +26087,18 @@ var hu = () => [{
 			default: !1
 		}]
 	}
-], vu = { due_now: [3, 2] };
-function yu(e) {
-	return gu().find((t) => t.type === e);
+], yu = { due_now: [3, 2] };
+function bu(e) {
+	return _u().find((t) => t.type === e);
 }
-function bu(e, t = [], n = 16, r = 9) {
-	let i = yu(e), a = {};
+function xu(e, t = [], n = 16, r = 9) {
+	let i = bu(e), a = {};
 	for (let e of i?.options ?? []) a[e.key] = e.default;
-	let [o, s] = vu[e] ?? [1, 1];
+	let [o, s] = yu[e] ?? [1, 1];
 	if (n < o || r < s) return null;
 	let c = Math.max(o, Math.min(Math.round((i?.defaultW ?? 2) * n / 16), n)), l = Math.max(s, Math.min(Math.round((i?.defaultH ?? 2) * r / 9), r));
 	for (;;) {
-		let i = pu(t, n, r, c, l);
+		let i = mu(t, n, r, c, l);
 		if (i) return {
 			id: hs(),
 			type: e,
@@ -26103,19 +26111,19 @@ function bu(e, t = [], n = 16, r = 9) {
 		(c >= l ? c > o : l <= s) ? --c : --l;
 	}
 }
-function xu(e = 16, t = 9) {
-	let n = bu("clock", [], e, t), r = bu("due_now", [n], e, t);
+function Su(e = 16, t = 9) {
+	let n = xu("clock", [], e, t), r = xu("due_now", [n], e, t);
 	return r ? [n, r] : [n];
 }
-function Su(e, t) {
+function Cu(e, t) {
 	let n = e ?? [], r = t.trim().toLowerCase();
 	return r && n.find((e) => e.name.toLowerCase() === r || e.id === t) || n[0];
 }
-function Cu(e) {
+function wu(e) {
 	return `${location.origin}${location.pathname}?wall=${encodeURIComponent(e.name)}`;
 }
 // src/boopli-wizard.ts
-var wu = {
+var Tu = {
 	first: [
 		"welcome",
 		"phone",
@@ -26165,13 +26173,13 @@ var wu = {
 	],
 	ladders: ["lad_start", "done"],
 	wall: ["wall_start", "done"]
-}, Tu = [
+}, Eu = [
 	"spk_pick",
 	"spk_ding",
 	"spk_speech",
 	"spk_alarm",
 	"alarm_devices"
-], Eu = () => ({
+], Du = () => ({
 	first: x("wizard.first_setup"),
 	phone: x("wizard.phone_setup"),
 	quiet: x("wizard.quiet_hours_setup"),
@@ -26185,7 +26193,7 @@ var wu = {
 	ai: x("wizard.ai_help_setup"),
 	ladders: x("common.nudge_it_your_way"),
 	wall: x("common.wall_board")
-}), Du = 10, Ou = 30, ku = () => ({
+}), Ou = 10, ku = 30, Au = () => ({
 	welcome: x("wizard.welcome"),
 	phone: x("wizard.your_phone"),
 	phone_detail: x("wizard.phone_details"),
@@ -26218,16 +26226,16 @@ var wu = {
 	lad_delete: x("wizard.delete_a_ladder"),
 	wall_start: x("wizard.which_board"),
 	done: x("common.all_set")
-}), Au = [
+}), ju = [
 	"phone_detail",
 	"lights_detail",
 	"spk_when",
 	"alarm_detail"
-], ju = () => [{
+], Mu = () => [{
 	value: "quiet",
 	label: x("common.quiet"),
 	text: x("wizard.only_shown_in_boopli_never_nudges")
-}], Mu = () => [
+}], Nu = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -26244,7 +26252,7 @@ var wu = {
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], Nu = () => [
+], Pu = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -26257,7 +26265,7 @@ var wu = {
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], Pu = () => [
+], Fu = () => [
 	{
 		value: "alexa",
 		label: x("common.alexa_sound")
@@ -26270,7 +26278,7 @@ var wu = {
 		value: "bundled",
 		label: x("speakers.built_in_sound")
 	}
-], Fu = [
+], Iu = [
 	0,
 	1,
 	2,
@@ -26278,7 +26286,7 @@ var wu = {
 	4,
 	5,
 	6
-], Iu = class extends v {
+], Lu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -26314,16 +26322,16 @@ var wu = {
 	}
 	willUpdate() {
 		if (this._started || !this.snapshot) return;
-		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = wu[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
+		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = Tu[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
 		let e = this.startAt;
-		if (this._first && Tu.includes(e)) {
+		if (this._first && Eu.includes(e)) {
 			let e = this._steps.indexOf("speaker_gate");
-			this._steps.splice(e + 1, 0, ...Tu);
+			this._steps.splice(e + 1, 0, ...Eu);
 		}
 		let t = this._steps.indexOf(e);
 		this._index = t >= 0 ? t : 0;
-		let n = _c(this.snapshot.chores.map((e) => e.name));
-		this._picked = yc().filter((e) => !n(e.draft.name)).map((e) => e.label), this.snapshot.settings.speakers.length === 1 && (this._speaker = this.snapshot.settings.speakers[0].entity_id), this._enter();
+		let n = vc(this.snapshot.chores.map((e) => e.name));
+		this._picked = bc().filter((e) => !n(e.draft.name)).map((e) => e.label), this.snapshot.settings.speakers.length === 1 && (this._speaker = this.snapshot.settings.speakers[0].entity_id), this._enter();
 	}
 	_set(e) {
 		this._draft &&= {
@@ -26412,7 +26420,7 @@ var wu = {
 					...this._steps.slice(this._index + 1)
 				]), this._rungAt(this._nudgesBefore(this._index + 1))), t === "gate" && (this._steps = [
 					...this._steps.slice(0, this._index + 1),
-					...Tu,
+					...Eu,
 					...this._steps.slice(this._index + 1)
 				]);
 				let n = Math.max(0, Math.min(this._index + e, this._steps.length - 1));
@@ -26450,7 +26458,7 @@ var wu = {
 			this._busy = !0, this._error = "";
 			try {
 				if (await kt(this.hass, this._draft), this._first) {
-					for (let e of yc().filter((e) => this._picked.includes(e.label))) await rn(this.hass, {
+					for (let e of bc().filter((e) => this._picked.includes(e.label))) await rn(this.hass, {
 						...e.draft,
 						repeat: {
 							type: "none",
@@ -26503,7 +26511,7 @@ var wu = {
 		}
 		let n = this._boardName.trim();
 		if (!n) throw Error(x("wizard.give_the_new_board_a_name"));
-		if (t.length >= Du) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: Du }));
+		if (t.length >= Ou) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: Ou }));
 		if (t.some((e) => e.name.toLowerCase() === n.toLowerCase())) throw Error(x("wizard.there_is_already_a_board_called", { name: n }));
 		let r = {
 			id: hs(),
@@ -26511,7 +26519,7 @@ var wu = {
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: xu(16, 9)
+			tiles: Su(16, 9)
 		};
 		this._boardId = r.id, this._boardPick = r.id, this._set({ boards: [...t, r] });
 	}
@@ -26547,7 +26555,7 @@ var wu = {
 				];
 				return;
 			}
-			if (e.length >= Ou) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Ou }));
+			if (e.length >= ku) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: ku }));
 			this._ladderId = "", this._ladderName = "", this._steps = [
 				"lad_start",
 				"lad_name",
@@ -26610,7 +26618,7 @@ var wu = {
 			}));
 			return;
 		}
-		if ((e.ladders ?? []).length >= Ou) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Ou }));
+		if ((e.ladders ?? []).length >= ku) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: ku }));
 		let n = hs();
 		this._ladderId = n, this._createdId = n, this._set({ ladders: [...e.ladders ?? [], {
 			id: n,
@@ -26637,7 +26645,7 @@ var wu = {
 		}));
 	}
 	_title(e, t) {
-		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : ku()[e];
+		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : Au()[e];
 	}
 	_renderLadStart(e) {
 		let t = e.ladders ?? [], n = t.length === 0, r = t.filter((e) => !e.id.startsWith("standard_")), i = (e, t, n, r = !1) => m`<label class="inline option">
@@ -26651,7 +26659,7 @@ var wu = {
       <span><b>${t}</b> <span class="muted small">${n}</span></span>
     </label>`;
 		return m`
-      ${i("create", x("wizard.create_a_ladder"), t.length >= Ou ? x("wizard.you_have_ladders_the_most", { max_ladders: Ou }) : x("wizard.a_new_list_of_nudges"), t.length >= Ou)}
+      ${i("create", x("wizard.create_a_ladder"), t.length >= ku ? x("wizard.you_have_ladders_the_most", { max_ladders: ku }) : x("wizard.a_new_list_of_nudges"), t.length >= ku)}
       ${i("edit", x("wizard.edit_a_ladder"), x(n ? "wizard.you_have_no_ladders_yet" : "wizard.change_its_name_its_nudges_or"), n)}
       ${i("delete", x("wizard.delete_a_ladder"), r.length === 0 ? x("wizard.only_your_own_ladders_can_be") : x("wizard.remove_one_of_your_own_that"), r.length === 0)}
       ${this._ladderAction !== "create" && !n ? m`<div class="field">
@@ -26766,7 +26774,7 @@ var wu = {
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(Fu.map((e) => [String(e), { ...as }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries(Iu.map((e) => [String(e), { ...as }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -26792,7 +26800,7 @@ var wu = {
 		let e = this._draft.quiet_hours, t = e.days[0] ?? null;
 		this._set({ quiet_hours: {
 			...e,
-			days: Object.fromEntries(Fu.map((e) => [String(e), t ? { ...t } : null]))
+			days: Object.fromEntries(Iu.map((e) => [String(e), t ? { ...t } : null]))
 		} });
 	}
 	async _try(e, t) {
@@ -26892,7 +26900,7 @@ var wu = {
 			level: n.target.value
 		} : e) })}
               >
-                ${Mu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
+                ${Nu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
               </select>
             </label>
             <button type="button" @click=${() => this._try(`phone:${t.service}`, () => $t(this.hass, t))}>${x("wizard.send_a_test")}</button>
@@ -26917,7 +26925,7 @@ var wu = {
       </label>
       ${t.enabled ? m`
             <div class="days">
-              ${Fu.map((e) => {
+              ${Iu.map((e) => {
 			let n = t.days[String(e)] ?? null;
 			return m`<div class="dayrow">
                   <span class="dayname">${O()[e]}</span>
@@ -26980,7 +26988,7 @@ var wu = {
         </div>
       </div>
       <p>${x("wizard.how_should_new_chores_nudge_you")}</p>
-      ${[...ju(), ...(e.ladders ?? []).map((e) => ({
+      ${[...Mu(), ...(e.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: Z(e),
 			text: m`
@@ -27127,10 +27135,10 @@ var wu = {
 			kind: t.target.value,
 			sound: t.target.value === "bundled" ? e === "cue" ? "ding" : "alarm" : ""
 		})}>
-                ${Pu().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
+                ${Fu().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
               </select>
             </label>
-            ${i.kind === "alexa" ? jc(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
+            ${i.kind === "alexa" ? Mc(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
                     ${x("wizard.file_in_the_media_folder_or")}
                     <input .value=${i.sound} @input=${(t) => this._patchSound(e, { sound: t.target.value })} />
                   </label>
@@ -27175,7 +27183,7 @@ var wu = {
 			}));
 		}}
               >
-                ${Nu().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
+                ${Pu().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
               </select>
             </label>
             <label class="num">
@@ -27289,13 +27297,13 @@ var wu = {
     `;
 	}
 	_renderChores() {
-		let e = _c((this.snapshot?.chores ?? []).map((e) => e.name));
+		let e = vc((this.snapshot?.chores ?? []).map((e) => e.name));
 		return m`
       <p>
         ${x("wizard.some_chores_to_start_with_untick")}
       </p>
       <div class="list">
-        ${yc().map((t) => {
+        ${bc().map((t) => {
 			let n = e(t.draft.name);
 			return m`<label class="inline option">
             <input
@@ -27438,13 +27446,13 @@ var wu = {
 		})));
 	}
 	_renderDone(e) {
-		let t = this._baseline ? ol(this._baseline, e, this.hass) : [], n = yc().filter((e) => this._picked.includes(e.label)).map((e) => e.draft.name);
+		let t = this._baseline ? sl(this._baseline, e, this.hass) : [], n = bc().filter((e) => this._picked.includes(e.label)).map((e) => e.draft.name);
 		return this._first && n.length && t.push(x("wizard.chores_added", { join: n.join(", ") })), m`
       <p>${S(this._first ? "wizard.what_changed_before_setup" : "wizard.what_changed_in_setup")}</p>
       ${t.length === 0 ? m`<p class="muted">${x("wizard.nothing_changed")}</p>` : m`<ul>${t.map((e) => m`<li>${e}</li>`)}</ul>`}
       ${this.wizard === "wall" && this._board() ? m`<p>${x("wizard.next_put_the_tiles_where_you")}</p>
             <p><button type="button" class="primary" ?disabled=${this._busy} @click=${() => this._editOnWall()}>${x("wizard.edit_it_on_the_wall")}</button></p>
-            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: Cu(this._board()) })}</p>` : _}
+            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: wu(this._board()) })}</p>` : _}
       <p class="muted small">
         ${x("wizard.everything_can_be_changed_again_in")}
       </p>
@@ -27494,7 +27502,7 @@ var wu = {
 		return m`
       <div class="shell">
         <nav class="rail" aria-label=${x("common.steps")}>
-          <div class="rail-title">${Eu()[this.wizard]}</div>
+          <div class="rail-title">${Du()[this.wizard]}</div>
           ${this._steps.map((e, t) => m`<button
               type="button"
               class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}"
@@ -27517,7 +27525,7 @@ var wu = {
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / this._steps.length * 100}%"></div></div>
           <h2>${this._title(t, this._index)}</h2>
-          ${Au.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
+          ${ju.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -27851,25 +27859,25 @@ var wu = {
     `];
 	}
 };
-customElements.define("boopli-wizard", Iu);
+customElements.define("boopli-wizard", Lu);
 // node_modules/lit-html/static.js
-var Lu = Symbol.for(""), Ru = (e) => {
-	if (e?.r === Lu) return e?._$litStatic$;
-}, zu = (e) => ({
+var Ru = Symbol.for(""), zu = (e) => {
+	if (e?.r === Ru) return e?._$litStatic$;
+}, Bu = (e) => ({
 	_$litStatic$: e,
-	r: Lu
-}), Bu = /* @__PURE__ */ new Map(), Vu = ((e) => (t, ...n) => {
+	r: Ru
+}), Vu = /* @__PURE__ */ new Map(), Hu = ((e) => (t, ...n) => {
 	let r = n.length, i, a, o = [], s = [], c, l = 0, u = !1;
 	for (; l < r;) {
-		for (c = t[l]; l < r && (a = n[l], (i = Ru(a)) !== void 0);) c += i + t[++l], u = !0;
+		for (c = t[l]; l < r && (a = n[l], (i = zu(a)) !== void 0);) c += i + t[++l], u = !0;
 		l !== r && s.push(a), o.push(c), l++;
 	}
 	if (l === r && o.push(t[r]), u) {
 		let e = o.join("$$lit$$");
-		(t = Bu.get(e)) === void 0 && (o.raw = o, Bu.set(e, t = o)), n = s;
+		(t = Vu.get(e)) === void 0 && (o.raw = o, Vu.set(e, t = o)), n = s;
 	}
 	return e(t, ...n);
-})(m), Hu = 3e4, Uu = class extends v {
+})(m), Uu = 3e4, Wu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -27892,7 +27900,7 @@ var Lu = Symbol.for(""), Ru = (e) => {
 		super(), this._onVisible = () => {
 			document.visibilityState === "visible" && this._keepAwake();
 		}, this._wake = () => {
-			this._awakeUntil = Date.now() + Hu, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
+			this._awakeUntil = Date.now() + Uu, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
 		}, this._down = (e) => {
 			if (!this.pickable || e.button > 0 || this._drag) return;
 			let t = e.target, n = t.dataset?.id, r = this._board();
@@ -27928,7 +27936,7 @@ var Lu = Symbol.for(""), Ru = (e) => {
 				...i,
 				w: Math.max(1, Math.min(r.cx - i.x + 1, r.cols - i.x)),
 				h: Math.max(1, Math.min(r.cy - i.y + 1, r.rows - i.y))
-			}, o = fu(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
+			}, o = pu(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
 			o && (this._live = o);
 		}, this._up = (e) => {
 			let t = this._drag;
@@ -27971,7 +27979,7 @@ var Lu = Symbol.for(""), Ru = (e) => {
 		} catch {}
 	}
 	_board() {
-		return this.board ?? Su(this.snapshot?.settings?.boards, this.boardName);
+		return this.board ?? Cu(this.snapshot?.settings?.boards, this.boardName);
 	}
 	render() {
 		let e = this._board();
@@ -27987,16 +27995,16 @@ var Lu = Symbol.for(""), Ru = (e) => {
       <div class="stage">
       <div class="grid" style="--cols:${e.columns};--rows:${e.rows}" @pointerdown=${this._down} @pointermove=${this._move} @pointerup=${this._up} @pointercancel=${this._cancel}>
         ${this.pickable ? this._ghosts(e) : _}
-        ${(this._live ?? e.tiles).filter((e) => !!yu(e.type)).map((e) => m`<div
+        ${(this._live ?? e.tiles).filter((e) => !!bu(e.type)).map((e) => m`<div
               class="cell ${this.selectedId === e.id ? "selected" : ""} ${this._drag?.id === e.id ? "dragging" : ""}"
               style="--x:${e.x};--y:${e.y};--w:${e.w};--h:${e.h}"
-            >${Vu`<${zu(`wall-tile-${e.type.replace(/_/g, "-")}`)}
+            >${Hu`<${Bu(`wall-tile-${e.type.replace(/_/g, "-")}`)}
               .hass=${this.hass}
               .snapshot=${this.snapshot}
               .nowMs=${this.nowMs}
               .options=${e.options}
               .preview=${this.preview}
-            ></${zu(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
+            ></${Bu(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
                   <span class="handle" data-id=${e.id} data-resize title=${x("wall.drag_to_resize")}></span>
                   <button type="button" class="del" aria-label=${x("wall.remove_this_tile")} title=${x("wall.remove_this_tile")} @click=${() => this.dispatchEvent(new CustomEvent("tile-remove", {
 			detail: e.id,
@@ -28270,9 +28278,9 @@ var Lu = Symbol.for(""), Ru = (e) => {
   `;
 	}
 };
-customElements.define("boopli-wall", Uu);
+customElements.define("boopli-wall", Wu);
 // src/boopli-wall-edit.ts
-var Wu = 10, Gu = 30, Ku = 40, qu = [
+var Gu = 10, Ku = 30, qu = 40, Ju = [
 	"sensor",
 	"binary_sensor",
 	"light",
@@ -28289,11 +28297,11 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 	"automation",
 	"person",
 	"media_player"
-], Ju = () => [
+], Yu = () => [
 	["dim", x("wall_edit.dim_the_screen")],
 	["black", x("wall_edit.black_with_a_small_clock")],
 	["off", x("wall_edit.keep_as_it_is")]
-], Yu = () => [
+], Xu = () => [
 	[
 		"window",
 		x("wall_edit.this_window"),
@@ -28309,10 +28317,10 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 		x("wall_edit.upright"),
 		x("wall_edit.a_tablet_hung_upright_9_16")
 	]
-], Xu = {
+], Zu = {
 	wide: [1280, 720],
 	tall: [720, 1280]
-}, Zu = class extends v {
+}, Qu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -28347,7 +28355,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 		let e = this.snapshot.settings.boards ?? [];
 		if (this._boards && (this._dirty || JSON.stringify(e) === this._base)) return;
 		let t = structuredClone(e), n = this._boards ? this._id : "";
-		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || Su(t, this.boardName)?.id || t[0]?.id || "";
+		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || Cu(t, this.boardName)?.id || t[0]?.id || "";
 	}
 	_merged(e) {
 		let t = this._boards ?? [], n = new Map(JSON.parse(this._base).map((e) => [e.id, e])), r = new Map([...n].map(([e, t]) => [e, JSON.stringify(t)])), i = new Map(t.map((e) => [e.id, e])), a = [];
@@ -28393,7 +28401,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 		return this._cur?.tiles.find((e) => e.id === this._sel);
 	}
 	_screen() {
-		return this._view === "window" ? this._win : Xu[this._view];
+		return this._view === "window" ? this._win : Zu[this._view];
 	}
 	_edit(e) {
 		let t = this._cur;
@@ -28410,7 +28418,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 	_pick(e) {
 		this._sel = e.detail;
 		let t = this._cur?.tiles.find((t) => t.id === e.detail)?.type ?? "";
-		this._modal = yu(t)?.options.length ? "tile" : "";
+		this._modal = bu(t)?.options.length ? "tile" : "";
 	}
 	_uniqueName(e) {
 		let t = new Set((this._boards ?? []).map((e) => e.name.toLowerCase()));
@@ -28420,14 +28428,14 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 		return `${e} ${n}`;
 	}
 	_newBoard() {
-		if (!this._boards || this._boards.length >= Wu) return;
+		if (!this._boards || this._boards.length >= Gu) return;
 		let e = {
 			id: hs(),
 			name: this._uniqueName(x("wall_edit.my_board")),
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: xu(16, 9)
+			tiles: Su(16, 9)
 		};
 		this._boards = [...this._boards, e], this._id = e.id, this._sel = "";
 	}
@@ -28438,12 +28446,12 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 	_addTile(e) {
 		let t = this._cur;
 		if (!t) return;
-		if (t.tiles.length >= Gu) {
-			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: Gu }), this._modal = "";
+		if (t.tiles.length >= Ku) {
+			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: Ku }), this._modal = "";
 			return;
 		}
-		let n = bu(e, t.tiles, t.columns, t.rows);
-		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = yu(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
+		let n = xu(e, t.tiles, t.columns, t.rows);
+		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = bu(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
 	}
 	_remove(e = this._sel) {
 		this._edit((t) => t.tiles = t.tiles.filter((t) => t.id !== e)), e === this._sel && (this._sel = ""), this._modal = "";
@@ -28454,7 +28462,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 	_resize(e, t) {
 		let n = this._cur, r = this._tile;
 		if (!n || !r) return;
-		let i = fu(n.tiles.map((i) => i.id === r.id ? {
+		let i = pu(n.tiles.map((i) => i.id === r.id ? {
 			...i,
 			w: Math.max(1, Math.min(e, n.columns - i.x)),
 			h: Math.max(1, Math.min(t, n.rows - i.y))
@@ -28467,7 +28475,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 			columns: e,
 			rows: t
 		};
-		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = du(n.tiles), o = uu(n.tiles);
+		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = fu(n.tiles), o = du(n.tiles);
 		return r < a || i < o ? (this._error = x("wall_edit.some_tiles_reach_to_column_and", {
 			columns: a,
 			rows: o
@@ -28484,7 +28492,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 	_scaleGrid(e) {
 		let t = this._cur;
 		if (!t) return;
-		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = mu(t.tiles, n);
+		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = hu(t.tiles, n);
 		!Number.isInteger(r) || !Number.isInteger(i) || r < 2 || i < 2 || r > 32 || i > 18 ? this._error = e ? x("wall_edit.by_is_the_finest_grid", {
 			columns_max: 32,
 			rows_max: 18
@@ -28549,7 +28557,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 				this._setOption(t.key, e);
 			});
 			case "color": {
-				let i = (e.options.style ?? "new") === "old", a = Bl.test(String(n)), o = ql(e.type, n);
+				let i = (e.options.style ?? "new") === "old", a = Vl.test(String(n)), o = Jl(e.type, n);
 				return m`<fieldset class="field color" ?disabled=${i}>
           <legend>${t.label}</legend>
           <label class="inline"><input type="radio" name=${r} .checked=${!a} @change=${() => this._setOption(t.key, "")} /> ${x("wall_tiles.color_standard")}</label>
@@ -28561,7 +28569,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
         </fieldset>`;
 			}
 			case "entity": {
-				let i = Y(this.hass, t.domains ?? qu), a = `dl-${e.id}-${t.key}`;
+				let i = Y(this.hass, t.domains ?? Ju), a = `dl-${e.id}-${t.key}`;
 				return m`<div class="field"><label for=${r}>${t.label}</label>
           <input id=${r} list=${a} placeholder=${x("wall_edit.start_typing_a_name")} .value=${String(n)}
             @change=${(e) => this._setOption(t.key, e.target.value.trim())} />
@@ -28569,13 +28577,13 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
           ${n && !this.hass?.states[String(n)] ? m`<div class="error small">${x("wall_edit.was_not_found", { value: String(n) })}</div>` : _}</div>`;
 			}
 			default: return m`<div class="field"><label for=${r}>${t.label}</label>
-          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${Ku} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
+          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${qu} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
 		}
 	}
 	_renderTileModal(e) {
 		let t = this._tile;
 		if (!t) return _;
-		let n = yu(t.type);
+		let n = bu(t.type);
 		return m`
       <div class="mhead"><h2>${D(n?.icon ?? "shape-outline")} ${n?.label ?? t.type}</h2></div>
       ${n?.options.length ? m`<div class="opts">${n.options.map((e) => this._renderField(t, e))}</div>` : _}
@@ -28595,7 +28603,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
       <div class="mhead"><h2>${D("monitor-dashboard")} ${x("wall_edit.this_board")}</h2></div>
       <div class="field">
         <label for="bname">${x("common.name")}</label>
-        <input id="bname" maxlength=${Ku} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
+        <input id="bname" maxlength=${qu} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
       </div>
       <div class="srow">
         ${this._numField("bcols", x("wall_edit.columns"), e.columns, 2, 32, (t) => this._setGrid(t, e.rows).columns)}
@@ -28610,13 +28618,13 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
       <div class="field">
         <label for="bnight">${x("wall_edit.at_night")}</label>
         <select id="bnight" @change=${(e) => this._edit((t) => t.night = e.target.value)}>
-          ${Ju().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
+          ${Yu().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
         </select>
       </div>
       <p class="muted small">${x("wall_edit.night_is_when_quiet_hours_are")}</p>
-      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: Cu(e) })}</p>
+      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: wu(e) })}</p>
       <div class="mfoot">
-        <button ?disabled=${(this._boards?.length ?? 0) >= Wu} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
+        <button ?disabled=${(this._boards?.length ?? 0) >= Gu} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
         <button class="danger" ?disabled=${(this._boards?.length ?? 0) < 2} @click=${() => this._deleteBoard()}>${x("wall_edit.delete_this_board")}</button>
         <span class="spacer"></span>
         <button class="primary" @click=${() => this._modal = ""}>${x("common.done")}</button>
@@ -28627,7 +28635,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
 		return m`
       <div class="mhead"><h2>${x("wall_edit.add_a_tile")}</h2></div>
       <div class="adds" role="group" aria-label=${x("wall_edit.add_a_tile_2")}>
-        ${gu().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
+        ${_u().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
       </div>
       <div class="mfoot"><span class="spacer"></span><button @click=${() => this._modal = ""}>${x("common.cancel")}</button></div>
     `;
@@ -28650,7 +28658,7 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
           <button @click=${() => this._modal = "board"}>${D("cog-outline")} ${x("wall_edit.board")}</button>
           <button @click=${() => this._modal = "add"}>${x("wall_edit.add_tile")}</button>
           <div class="views" role="group" aria-label=${x("wall_edit.show_it_as")}>
-            ${Yu().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
+            ${Xu().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
           </div>
           <span class="hint muted small">${x("wall_edit.drag_to_move_drag_the_corner")}</span>
           <span class="spacer"></span>
@@ -28948,15 +28956,15 @@ var Wu = 10, Gu = 30, Ku = 40, qu = [
   `;
 	}
 };
-customElements.define("boopli-wall-edit", Zu);
+customElements.define("boopli-wall-edit", Qu);
 // src/boopli-panel.ts
-var Qu = new URL("./slime.png", "" + import.meta.url).href, $u = () => ({
+var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 	today: x("wall_tile_calendar.today"),
 	chores: x("common.chores"),
 	badges: x("badges.title"),
 	home: x("panel.my_home"),
 	settings: x("common.settings")
-}), ed = class extends v {
+}), td = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -29051,7 +29059,7 @@ var Qu = new URL("./slime.png", "" + import.meta.url).href, $u = () => ({
 	}
 	_tabs() {
 		let e = q(this._snapshot);
-		return Object.keys($u()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
+		return Object.keys(ed()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
 	}
 	_dropRevoked() {
 		let e = q(this._snapshot), t = !1;
@@ -29105,7 +29113,7 @@ var Qu = new URL("./slime.png", "" + import.meta.url).href, $u = () => ({
 	willUpdate(e) {
 		if (e.has("hass") && this.hass && _t(this.hass.language), e.has("_snapshot")) {
 			let e = this._snapshot?.settings;
-			Cl(this, e?.pet_kind, e?.accent);
+			wl(this, e?.pet_kind, e?.accent);
 		}
 	}
 	updated() {
@@ -29190,7 +29198,7 @@ var Qu = new URL("./slime.png", "" + import.meta.url).href, $u = () => ({
 		return m`
       <header>
         ${this.narrow ? m`<button class="menu" aria-label=${x("panel.open_sidebar")} @click=${this._toggleSidebar}>${D("menu")}</button>` : _}
-        <img class="logo" src=${Qu} alt="" width="32" height="32" />
+        <img class="logo" src=${$u} alt="" width="32" height="32" />
         <h1>${x("wizard.boopli")}</h1>
         ${this._snapshot?.version ? m`<span class="ver">${x("panel.version", { version: this._snapshot.version })}</span>` : _}
         <nav>
@@ -29198,12 +29206,12 @@ var Qu = new URL("./slime.png", "" + import.meta.url).href, $u = () => ({
               class="tab ${t === e && !this._wizard ? "on" : ""}"
               @click=${() => this._selectTab(e)}
             >
-              ${$u()[e]}
+              ${ed()[e]}
               ${n[e] ? m`<span class="dot" title=${x("panel.unsaved_changes")} aria-label=${x("panel.unsaved_changes")}></span>` : _}
             </button>`)}
         </nav>
         <span class="grow"></span>
-        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(Su(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
+        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(Cu(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
       </header>
       ${this._renderAwayBar()}
       <main
@@ -29411,5 +29419,5 @@ var Qu = new URL("./slime.png", "" + import.meta.url).href, $u = () => ({
     `];
 	}
 };
-customElements.define("boopli-panel", ed);
-export { ed as BoopliPanel };
+customElements.define("boopli-panel", td);
+export { td as BoopliPanel };

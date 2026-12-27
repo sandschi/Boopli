@@ -21,6 +21,13 @@ export function buttonName(hass: Hass | undefined, b: ButtonSource): string {
   return device?.name_by_user || device?.name || b.device_id;
 }
 
+/** What tells two remotes of the same name apart: the room, or the end of the device id when the room does not. */
+export function deviceHint(hass: Hass | undefined, deviceId: string, sameName: string[]): string {
+  const room = (id: string) => hass?.areas?.[hass?.devices?.[id]?.area_id ?? ""]?.name ?? "";
+  const mine = room(deviceId);
+  return mine && sameName.every((id) => id === deviceId || room(id) !== mine) ? mine : deviceId.slice(-6);
+}
+
 /** The press types an event entity reports ("single", "double", ...). */
 export function pressTypes(hass: Hass | undefined, entityId: string): string[] {
   const types = hass?.states[entityId]?.attributes?.event_types;

@@ -512,7 +512,8 @@ export interface Hass {
   language?: string; // the language of the person (for example "de"), also used for the panel texts
   states: Record<string, HassState>;
   entities?: Record<string, { platform?: string; entity_category?: string }>; // which integration an entity belongs to
-  devices?: Record<string, { name?: string | null; name_by_user?: string | null }>;
+  devices?: Record<string, { name?: string | null; name_by_user?: string | null; area_id?: string | null }>;
+  areas?: Record<string, { name?: string }>;
   services: Record<string, Record<string, unknown>>;
   callWS<T = unknown>(msg: Record<string, unknown>): Promise<T>;
   connected?: boolean; // false while the connection to Home Assistant is down
