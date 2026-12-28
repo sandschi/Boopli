@@ -15,13 +15,47 @@ from . import engine
 from .errors import BoopliError
 
 
+def _full_size(node: yaml.Node, sizes: dict[int, int | None]) -> int:
+    """How big a piece of YAML is once every alias (*name) in it is written out. An alias costs a few
+    characters but can stand for a lot, also for other aliases, so this is counted before it is built."""
+    known = sizes.get(id(node), 0)
+    if known is None:
+        raise ValueError("an alias that contains itself")
+    if known:
+        return known
+    sizes[id(node)] = None  # being counted
+    size = 1
+    if isinstance(node, yaml.ScalarNode):
+        size += len(node.value)
+    elif isinstance(node, yaml.MappingNode):
+        size += sum(_full_size(key, sizes) + _full_size(value, sizes) for key, value in node.value)
+    else:
+        size += sum(_full_size(item, sizes) for item in node.value)
+    sizes[id(node)] = size
+    return size
+
+
+def _load(code: str) -> Any:
+    """yaml.safe_load, but code that would grow far beyond what a tile can keep is refused first."""
+    loader = yaml.SafeLoader(code)
+    try:
+        node = loader.get_single_node()
+        if node is None:
+            return None
+        if _full_size(node, {}) > engine.TILE_CARD_MAX * 2:
+            raise BoopliError("This card code is too long.")
+        return loader.construct_document(node)
+    finally:
+        loader.dispose()
+
+
 def config_from_code(code: str) -> str:
     """The JSON text to keep for card code a person typed or pasted (YAML, or JSON, which is YAML too).
     Only plain values: tags such as !secret and !include are refused."""
     if len(code) > engine.TILE_CARD_MAX * 2:  # YAML can be longer than the JSON it becomes
         raise BoopliError("This card code is too long.")
     try:
-        config = yaml.safe_load(code)
+        config = _load(code)
         text = json.dumps(config, ensure_ascii=False, allow_nan=False, default=str)
     except (yaml.YAMLError, ValueError, TypeError, RecursionError) as err:
         raise BoopliError("This is not valid card code. Check the spaces at the start of each line.") from err

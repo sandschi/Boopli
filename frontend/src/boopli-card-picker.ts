@@ -65,6 +65,8 @@ export class BoopliCardPicker extends LitElement {
   private _loading = false;
   private _cards = new Map<string, HaCard>(); // the cards shown, by config
   private _coded?: string; // the config the code in the box belongs to
+  private _typed = 0; // counts what is typed in the box
+  private _picks = 0; // counts the cards selected
 
   constructor() {
     super();
@@ -117,11 +119,14 @@ export class BoopliCardPicker extends LitElement {
   private _make?: (config: HaCardConfig) => HaCard;
 
   private async _showCode(config: string): Promise<void> {
+    const typed = this._typed;
     const shown = config && this.hass ? await cardCode(this.hass, { config }).catch(() => null) : null;
-    if (this._coded === config) this._code = shown?.code ?? "";
+    // what was typed meanwhile stays
+    if (this._coded === config && this._typed === typed) this._code = shown?.code ?? "";
   }
 
   private _pick(config: string): void {
+    this._picks += 1;
     this._error = "";
     this.dispatchEvent(new CustomEvent("card-pick", { detail: config, bubbles: true, composed: true }));
   }
@@ -130,8 +135,10 @@ export class BoopliCardPicker extends LitElement {
     if (!this.hass || this._busy) return;
     this._busy = true;
     this._error = "";
+    const picks = this._picks;
     try {
-      this._pick((await cardCode(this.hass, { code: this._code })).config);
+      const { config } = await cardCode(this.hass, { code: this._code });
+      if (this._picks === picks) this._pick(config); // a card selected meanwhile wins
     } catch (err) {
       this._error = errorMessage(err);
     } finally {
@@ -184,7 +191,10 @@ export class BoopliCardPicker extends LitElement {
       <details>
         <summary>${t("card_picker.advanced")}</summary>
         <label for="code">${t("card_picker.code")}</label>
-        <textarea id="code" rows="8" spellcheck="false" .value=${this._code} @input=${(e: Event) => (this._code = (e.target as HTMLTextAreaElement).value)}></textarea>
+        <textarea id="code" rows="8" spellcheck="false" .value=${this._code} @input=${(e: Event) => {
+          this._typed += 1;
+          this._code = (e.target as HTMLTextAreaElement).value;
+        }}></textarea>
         <p class="muted">${t("card_picker.code_help")}</p>
         ${this._error ? html`<p class="error" role="alert">${this._error}</p>` : nothing}
         <button type="button" ?disabled=${this._busy || !this._code.trim()} @click=${() => this._useCode()}>${t("card_picker.use_code")}</button>

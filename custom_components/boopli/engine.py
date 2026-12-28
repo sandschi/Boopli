@@ -3163,10 +3163,15 @@ TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
 }
 
 
+def _no_constant(name: str) -> None:
+    """NaN and Infinity: Python reads them, but they are no JSON and a browser refuses them."""
+    raise ValueError(name)
+
+
 def is_card_config(text: str) -> bool:
     """Whether a text is the config of a dashboard card: a JSON object that says its type."""
     try:
-        config = json.loads(text)
+        config = json.loads(text, parse_constant=_no_constant)
     except (ValueError, RecursionError):
         return False
     return isinstance(config, dict) and isinstance(config.get("type"), str) and bool(config["type"].strip())

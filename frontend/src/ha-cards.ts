@@ -17,26 +17,39 @@ type HelperWindow = Window & { loadCardHelpers?: () => Promise<CardHelpers> };
 
 const RESOURCES_MS = 8000; // a resource that hangs must not keep the built-in cards away
 
-let ready: Promise<CardHelpers> | undefined;
+let helpers: Promise<CardHelpers> | undefined;
+let resources: Promise<void> | undefined; // the last try to load the custom cards
+let missing = false; // that try did not get all of them
+let trying = false; // it is still going on
+const loaded = new Set<string>(); // the resources that are there
 
 /**
  * What builds the cards of Home Assistant, with the custom cards the person installed. A screen that opens
  * Boopli directly never loaded a dashboard, so both are missing there and are loaded here, once.
  */
-export function cardHelpers(hass: Hass): Promise<CardHelpers> {
-  ready ??= load(hass).catch((e) => {
-    ready = undefined; // the next tile tries again
+export async function cardHelpers(hass: Hass): Promise<CardHelpers> {
+  helpers ??= loadHelpers().catch((e) => {
+    helpers = undefined; // the next tile tries again
     throw e;
   });
-  return ready;
+  resources ??= loadResources(hass);
+  const [made] = await Promise.all([helpers, Promise.race([resources, new Promise((done) => window.setTimeout(done, RESOURCES_MS))])]);
+  return made;
 }
 
-async function load(hass: Hass): Promise<CardHelpers> {
+/**
+ * The connection is back: get the custom cards that could not be loaded before. A tile that waits for one
+ * is told by Home Assistant (`ll-rebuild`) as soon as the card is there.
+ */
+export function retryResources(hass: Hass): void {
+  if (missing && !trying) resources = loadResources(hass);
+}
+
+async function loadHelpers(): Promise<CardHelpers> {
   const w = window as HelperWindow;
   if (!w.loadCardHelpers) await loadDashboardCode();
   if (!w.loadCardHelpers) throw new Error("no card helpers");
-  const [helpers] = await Promise.all([w.loadCardHelpers(), loadResources(hass)]);
-  return helpers;
+  return w.loadCardHelpers();
 }
 
 /** Up to 2026.11 the helpers arrive with the code of the dashboards: have Home Assistant's own loader fetch it. */
@@ -54,22 +67,41 @@ async function loadDashboardCode(): Promise<void> {
 
 /** The custom cards (and styles) the person added to their dashboards. One that fails does not stop the others. */
 async function loadResources(hass: Hass): Promise<void> {
-  const list = await hass.callWS<Resource[]>({ type: "lovelace/resources" }).catch(() => [] as Resource[]);
-  const all = Promise.allSettled(list.map(loadResource));
-  await Promise.race([all, new Promise((done) => window.setTimeout(done, RESOURCES_MS))]);
+  trying = true;
+  missing = false;
+  try {
+    const list = await hass.callWS<Resource[]>({ type: "lovelace/resources" });
+    await Promise.all(
+      list
+        .filter((r) => !loaded.has(r.url))
+        .map((r) =>
+          loadResource(r).then(
+            () => loaded.add(r.url),
+            () => (missing = true)
+          )
+        )
+    );
+  } catch {
+    missing = true; // not even the list came
+  } finally {
+    trying = false;
+  }
 }
 
-function loadResource(r: Resource): Promise<unknown> {
+async function loadResource(r: Resource): Promise<unknown> {
   const url = new URL(r.url, location.origin).href;
   if (r.type === "module") return import(/* @vite-ignore */ url);
   const css = r.type === "css";
-  if (!css && r.type !== "js") return Promise.resolve();
+  if (!css && r.type !== "js") return undefined;
   const there = [...document.querySelectorAll<HTMLScriptElement | HTMLLinkElement>(css ? "link" : "script")];
-  if (there.some((el) => ("src" in el ? el.src : el.href) === url)) return Promise.resolve(); // a dashboard loaded it already
+  if (there.some((el) => ("src" in el ? el.src : el.href) === url)) return undefined; // a dashboard loaded it already
   return new Promise((done, fail) => {
     const el = css ? Object.assign(document.createElement("link"), { rel: "stylesheet", href: url }) : Object.assign(document.createElement("script"), { src: url });
     el.onload = done;
-    el.onerror = fail;
+    el.onerror = (e) => {
+      el.remove(); // else the next try takes it for loaded
+      fail(e);
+    };
     document.head.appendChild(el);
   });
 }

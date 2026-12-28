@@ -54,7 +54,7 @@ def test_a_card_tile_needs_a_card():
     assert "Select a Home Assistant card" in check("")
 
 
-@pytest.mark.parametrize("bad", ["{broken", "[]", '"tile"', "{}", '{"type": 5}', '{"type": " "}', "[" * 5000])
+@pytest.mark.parametrize("bad", ["{broken", "[]", '"tile"', "{}", '{"type": 5}', '{"type": " "}', '{"type": "tile", "x": NaN}', '{"type": "tile", "x": -Infinity}', "[" * 5000])
 def test_a_config_that_is_no_card_is_refused(bad):
     assert "not valid" in check(bad)
 
@@ -88,6 +88,25 @@ def test_code_that_is_too_long_is_refused():
     for size in (engine.TILE_CARD_MAX, engine.TILE_CARD_MAX * 3):
         with pytest.raises(BoopliError, match="too long"):
             cards.config_from_code("type: markdown\ncontent: " + "x" * size)
+
+
+def test_an_alias_works_in_card_code():
+    code = "type: entities\nentities:\n  - &desk {entity: light.desk, name: Desk}\n  - *desk\n  - {<<: *desk, name: Lamp}\n"
+    desk = {"entity": "light.desk", "name": "Desk"}
+    assert json.loads(cards.config_from_code(code))["entities"] == [desk, desk, {"entity": "light.desk", "name": "Lamp"}]
+
+
+@pytest.mark.parametrize(("first", "row"), [("[x, x]", "[{}]"), ("{x: 1}", "{{<<: [{}]}}")])
+def test_aliases_that_blow_up_are_refused_without_building_them(first, row):
+    lines = ["type: tile", f"a0: &a0 {first}"]
+    lines += [f"a{i}: &a{i} " + row.format(", ".join([f"*a{i - 1}"] * 10)) for i in range(1, 30)]  # 10 to the power of 29
+    with pytest.raises(BoopliError, match="too long"):
+        cards.config_from_code("\n".join(lines))
+
+
+def test_an_alias_that_contains_itself_is_refused():
+    with pytest.raises(BoopliError, match="not valid card code"):
+        cards.config_from_code("type: tile\nx: &x [*x]")
 
 
 def test_a_person_cannot_add_or_change_a_card():

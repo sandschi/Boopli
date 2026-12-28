@@ -1,6 +1,6 @@
 import { css, html, type PropertyValues } from "lit";
 import { WallTile, wallTileStyles } from "./wall-tile";
-import { cardHelpers, type HaCard, type HaCardConfig } from "./ha-cards";
+import { cardHelpers, retryResources, type HaCard, type HaCardConfig } from "./ha-cards";
 import { t } from "./i18n";
 
 /** Any card of a Home Assistant dashboard, custom cards too. Options: config (the card's config as JSON text, see boopli-card-picker.ts). */
@@ -22,6 +22,7 @@ export class WallTileHaCard extends WallTile {
     const down = this.hass?.connected === false;
     const back = this._down && !down;
     this._down = down;
+    if (back && this.hass && text) retryResources(this.hass);
     if (this.hass && (text !== this._built || (back && this._state === "failed"))) {
       this._built = text;
       void this._build(text);
