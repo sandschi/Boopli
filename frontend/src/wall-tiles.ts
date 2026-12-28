@@ -7,6 +7,7 @@ import "./wall-tile-weather";
 import "./wall-tile-calendar";
 import "./wall-tile-camera";
 import "./wall-tile-note";
+import "./wall-tile-ha-card";
 import { newLadderId } from "./helpers";
 import { firstFit } from "./wall-layout";
 import type { Board, Tile, TileOptions } from "./types";
@@ -131,6 +132,15 @@ const OWN_DEFS = (): TileDef[] => [
       { key: "text", label: t("wall_tiles.text"), kind: "text", default: "", long: true },
       { key: "big", label: t("wall_tiles.big_letters"), kind: "bool", default: false },
     ],
+  },
+  {
+    type: "ha_card",
+    label: t("wall_tiles.ha_card"),
+    icon: "view-dashboard-outline",
+    blurb: t("wall_tiles.any_card_from_your_dashboards"),
+    defaultW: 6,
+    defaultH: 4,
+    options: [{ key: "config", label: t("wall_tiles.card_code"), kind: "text", default: "", long: true }],
   },
 ];
 

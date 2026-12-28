@@ -3003,6 +3003,10 @@ var Xe = {
 		nothing_planned: "Nothing planned.",
 		at_time: "at {time}"
 	},
+	wall_tile_ha_card: {
+		pick_a_card: "Pick a card in the board settings.",
+		cannot_show: "This card cannot be shown."
+	},
 	wall_tile_note: { write_a_note_in_the_board: "Write a note in the board settings." },
 	wall_tile_weather: {
 		pick_a_weather_entity_in_the: "Pick a weather entity in the board settings.",
@@ -3199,6 +3203,9 @@ var Xe = {
 		new_picture_every_seconds: "Refresh interval (seconds)",
 		note: "Note",
 		some_words_you_write: "Some words you write.",
+		ha_card: "Home Assistant card",
+		any_card_from_your_dashboards: "Any card from your dashboards.",
+		card_code: "Card code",
 		text: "Text",
 		big_letters: "Big letters",
 		a_tap: "Tap action",
@@ -8690,7 +8697,7 @@ function D(e) {
 }
 // src/time.ts
 function O() {
-	let e = new Intl.DateTimeFormat(A(), {
+	let e = new Intl.DateTimeFormat(k(), {
 		weekday: "short",
 		timeZone: "UTC"
 	});
@@ -8704,7 +8711,7 @@ function O() {
 		6
 	].map((t) => e.format(new Date(Date.UTC(2024, 0, 1 + t))));
 }
-function k(e, t) {
+function Vn(e, t) {
 	return new Intl.DateTimeFormat("en-GB", {
 		timeZone: t,
 		hour: "2-digit",
@@ -8712,7 +8719,7 @@ function k(e, t) {
 		hourCycle: "h23"
 	}).format(new Date(e));
 }
-function Vn(e, t) {
+function Hn(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
@@ -8721,28 +8728,28 @@ function Vn(e, t) {
 	}).formatToParts(e).reduce((e, t) => (e[t.type] = t.value, e), {});
 	return `${n.year}-${n.month}-${n.day}`;
 }
-function Hn(e) {
+function Un(e) {
 	let [t, n, r] = e.split("-").map(Number);
 	return Math.round(Date.UTC(t, n - 1, r) / 864e5);
 }
-function A() {
+function k() {
 	let e = vt();
 	return e === "en" || e === "fancy" || e === "pseudo" ? "en-GB" : e;
 }
-function Un(e, t, n) {
-	let r = new Date(e), i = Hn(Vn(r, n)) - Hn(Vn(new Date(t), n)), a = k(e, n);
-	return i === 0 ? x("time.today", { time: a }) : i === 1 ? x("time.tomorrow", { time: a }) : `${new Intl.DateTimeFormat(A(), {
+function Wn(e, t, n) {
+	let r = new Date(e), i = Un(Hn(r, n)) - Un(Hn(new Date(t), n)), a = Vn(e, n);
+	return i === 0 ? x("time.today", { time: a }) : i === 1 ? x("time.tomorrow", { time: a }) : `${new Intl.DateTimeFormat(k(), {
 		timeZone: n,
 		weekday: "short",
 		day: "numeric",
 		month: "short"
 	}).format(r)}, ${a}`;
 }
-function Wn(e, t, n) {
+function Gn(e, t, n) {
 	let r = new Date(e);
-	return !Number.isNaN(r.getTime()) && Vn(r, n) === Vn(new Date(t), n);
+	return !Number.isNaN(r.getTime()) && Hn(r, n) === Hn(new Date(t), n);
 }
-function Gn(e) {
+function Kn(e) {
 	let t = Math.max(0, Math.round(e));
 	if (t < 1) return x("time.less_than_a_minute");
 	if (t < 60) return x("wizard.min", { m: t });
@@ -8752,14 +8759,14 @@ function Gn(e) {
 		m: r
 	});
 }
-function Kn(e, t) {
-	let n = (new Date(e).getTime() - t) / 6e4;
-	return n <= .5 ? x("time.any_moment_now") : x("time.in_duration", { duration: Gn(n) });
-}
 function qn(e, t) {
-	return x("time.since", { time: k(e, t) });
+	let n = (new Date(e).getTime() - t) / 6e4;
+	return n <= .5 ? x("time.any_moment_now") : x("time.in_duration", { duration: Kn(n) });
 }
-function Jn(e) {
+function Jn(e, t) {
+	return x("time.since", { time: Vn(e, t) });
+}
+function Yn(e) {
 	return e.length === 1 ? e[0] : e.length === 2 ? x("time.and_2", {
 		value: e[0],
 		value2: e[1]
@@ -8768,7 +8775,7 @@ function Jn(e) {
 		value: e[e.length - 1]
 	});
 }
-function Yn(e) {
+function Xn(e) {
 	let t = [], n = 0;
 	for (; n < 7;) {
 		let r = e[String(n)] ?? [];
@@ -8785,14 +8792,14 @@ function Yn(e) {
 			from: a[n],
 			to: a[i]
 		});
-		t.push(`${o} ${Jn(r)}`), n = i + 1;
+		t.push(`${o} ${Yn(r)}`), n = i + 1;
 	}
 	return t.length ? t.join(", ") : x("time.no_days_yet");
 }
-function Xn(e) {
+function Zn(e) {
 	switch (e.type) {
 		case "none": return x("common.on_demand");
-		case "schedule": return Yn(e.days);
+		case "schedule": return Xn(e.days);
 		case "every_n_days": return e.every_n_days === 1 ? x("time.every_day_after_you_finish_at", { time: e.time }) : x("time.days_after_you_finish_at", {
 			every_n_days: e.every_n_days,
 			time: e.time
@@ -8800,11 +8807,11 @@ function Xn(e) {
 	}
 }
 // src/boopli-away.ts
-function Zn(e, t, n) {
-	let [r, i, a] = Vn(/* @__PURE__ */ new Date(), n).split("-").map(Number);
+function Qn(e, t, n) {
+	let [r, i, a] = Hn(/* @__PURE__ */ new Date(), n).split("-").map(Number);
 	return `${new Date(Date.UTC(r, i - 1, a + e)).toISOString().slice(0, 10)}T${String(t).padStart(2, "0")}:00`;
 }
-function Qn(e, t) {
+function $n(e, t) {
 	let n = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
 		timeZone: t,
 		year: "numeric",
@@ -8816,14 +8823,14 @@ function Qn(e, t) {
 	}).formatToParts(new Date(e)).map((e) => [e.type, e.value]));
 	return `${n.year}-${n.month}-${n.day}T${n.hour}:${n.minute}`;
 }
-function $n(e, t, n, r) {
-	let i = e.until ? x("away.until_2", { when: Un(e.until, t, n) }) : x("away.until_you_turn_it_off");
+function er(e, t, n, r) {
+	let i = e.until ? x("away.until_2", { when: Wn(e.until, t, n) }) : x("away.until_you_turn_it_off");
 	return r || !e.start ? i : x("away.from_2", {
-		when: Un(e.start, t, n),
+		when: Wn(e.start, t, n),
 		until: i
 	});
 }
-var er = class extends v {
+var tr = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -8844,10 +8851,10 @@ var er = class extends v {
 		return this._changing;
 	}
 	constructor() {
-		super(), this._seeded = !1, this.nowMs = Date.now(), this._changing = !1, this._expanded = !1, this._later = !1, this._start = Zn(1, 8, "UTC"), this._open = !1, this._until = Zn(7, 18, "UTC"), this._keep = {}, this._busy = !1, this._error = "";
+		super(), this._seeded = !1, this.nowMs = Date.now(), this._changing = !1, this._expanded = !1, this._later = !1, this._start = Qn(1, 8, "UTC"), this._open = !1, this._until = Qn(7, 18, "UTC"), this._keep = {}, this._busy = !1, this._error = "";
 	}
 	willUpdate() {
-		!this._seeded && this.snapshot && (this._seeded = !0, this._start = Zn(1, 8, this.snapshot.time_zone), this._until = Zn(7, 18, this.snapshot.time_zone), this._seedKeep());
+		!this._seeded && this.snapshot && (this._seeded = !0, this._start = Qn(1, 8, this.snapshot.time_zone), this._until = Qn(7, 18, this.snapshot.time_zone), this._seedKeep());
 	}
 	_seedKeep() {
 		this._keep = Object.fromEntries(this._chores().map((e) => [e.id, e.keeps_going ?? !1]));
@@ -8857,7 +8864,7 @@ var er = class extends v {
 	}
 	_change(e) {
 		let t = this.snapshot?.time_zone ?? "UTC";
-		this._later = !!e.start && new Date(e.start).getTime() > Date.now(), e.start && (this._start = Qn(e.start, t)), this._open = !e.until, e.until && (this._until = Qn(e.until, t)), this._seedKeep(), this._error = "", this._changing = !0, this._expanded = !0;
+		this._later = !!e.start && new Date(e.start).getTime() > Date.now(), e.start && (this._start = $n(e.start, t)), this._open = !e.until, e.until && (this._until = $n(e.until, t)), this._seedKeep(), this._error = "", this._changing = !0, this._expanded = !0;
 	}
 	_toggle() {
 		let e = this._expanded || this._changing;
@@ -8890,7 +8897,7 @@ var er = class extends v {
 	_renderOn(e) {
 		let t = !!this.snapshot?.away_now, n = this.snapshot?.time_zone ?? "UTC";
 		return m`
-      <p>${$n(e, this.nowMs, n, t)}</p>
+      <p>${er(e, this.nowMs, n, t)}</p>
       <p class="muted small">
         ${x(t ? "common.nothing_starts_and_nothing_nudges_you" : "common.boopli_carries_on_as_usual_until")}
       </p>
@@ -8968,7 +8975,7 @@ var er = class extends v {
     `;
 	}
 	render() {
-		let e = this.snapshot?.away, t = this.snapshot?.time_zone ?? "UTC", n = !!this.snapshot?.away_now, r = this._expanded || this._changing, i = e?.active ? `${x(n ? "away.on" : "away.planned")}: ${$n(e, this.nowMs, t, n)}` : x("rung.off");
+		let e = this.snapshot?.away, t = this.snapshot?.time_zone ?? "UTC", n = !!this.snapshot?.away_now, r = this._expanded || this._changing, i = e?.active ? `${x(n ? "away.on" : "away.planned")}: ${er(e, this.nowMs, t, n)}` : x("rung.off");
 		return m`
       <div class="head-row">
         <button type="button" class="head" aria-expanded=${r} @click=${() => this._toggle()}>
@@ -9076,9 +9083,9 @@ var er = class extends v {
     `];
 	}
 };
-customElements.define("boopli-away", er);
+customElements.define("boopli-away", tr);
 // src/today.ts
-function tr(e, t) {
+function nr(e, t) {
 	let n = e.time_zone, r = e.runs.flatMap((e) => e.steps.filter((e) => e.status === "active").map((t) => ({
 		run: e,
 		step: t,
@@ -9086,7 +9093,7 @@ function tr(e, t) {
 		total: e.steps.length
 	}))).sort((e, t) => (e.step.active_at ? Date.parse(e.step.active_at) : Infinity) - (t.step.active_at ? Date.parse(t.step.active_at) : Infinity))[0] ?? null, i = [...e.runs].sort((e, t) => Date.parse(e.started_at) - Date.parse(t.started_at)), a = (e, t) => !(r && r.run.id === e.id && r.step.step_id === t.step_id), o = (e) => {
 		let n = "";
-		return e.status === "active" ? n = x("common.ready_now_hint") : e.status === "waiting" && e.active_at ? n = Kn(e.active_at, t) : e.status === "waiting" && (e.wait_for ?? []).length > 0 ? n = x("today.waits_for_something_to_happen") : e.wait_minutes > 0 && (n = x("today.after_the_step_before", { duration: Gn(e.wait_minutes) })), {
+		return e.status === "active" ? n = x("common.ready_now_hint") : e.status === "waiting" && e.active_at ? n = qn(e.active_at, t) : e.status === "waiting" && (e.wait_for ?? []).length > 0 ? n = x("today.waits_for_something_to_happen") : e.wait_minutes > 0 && (n = x("today.after_the_step_before", { duration: Kn(e.wait_minutes) })), {
 			stepId: e.step_id,
 			title: e.title,
 			status: e.status,
@@ -9106,16 +9113,16 @@ function tr(e, t) {
 		now: r,
 		ready: s,
 		groups: c,
-		dueToday: u.filter((e) => Wn(e.at, t, n)),
-		upcoming: u.filter((e) => !Wn(e.at, t, n) && Date.parse(e.at) > t)
+		dueToday: u.filter((e) => Gn(e.at, t, n)),
+		upcoming: u.filter((e) => !Gn(e.at, t, n) && Date.parse(e.at) > t)
 	};
 }
 // src/wall-night.ts
-function nr(e) {
+function rr(e) {
 	let t = /^\+?(\d+)\s*:\s*\+?(\d+)$/.exec(String(e).trim());
 	return !t || Number(t[1]) > 23 || Number(t[2]) > 59 ? NaN : Number(t[1]) * 60 + Number(t[2]);
 }
-function rr(e, t) {
+function ir(e, t) {
 	let n = new Intl.DateTimeFormat("en-GB", {
 		timeZone: t,
 		weekday: "short",
@@ -9136,115 +9143,115 @@ function rr(e, t) {
 		now: Number(n.hour) * 60 + Number(n.minute)
 	};
 }
-function ir(e, t, n) {
+function ar(e, t, n) {
 	if (!e?.enabled) return !1;
-	let { day: r, now: i } = rr(t, n), a = e.days?.[String(r)];
+	let { day: r, now: i } = ir(t, n), a = e.days?.[String(r)];
 	if (!a) return !1;
-	let o = nr(a.start), s = nr(a.stop);
+	let o = rr(a.start), s = rr(a.stop);
 	return Number.isNaN(o) || Number.isNaN(s) ? !1 : i < o || i >= s;
 }
-function ar(e) {
+function or(e) {
 	return `${String(Math.floor(e / 60)).padStart(2, "0")}:${String(e % 60).padStart(2, "0")}`;
 }
-function or(e, t, n) {
-	if (!ir(e, t, n)) return null;
-	let { day: r, now: i } = rr(t, n), a = e?.days?.[String(r)], o = a ? nr(a.start) : NaN;
+function sr(e, t, n) {
+	if (!ar(e, t, n)) return null;
+	let { day: r, now: i } = ir(t, n), a = e?.days?.[String(r)], o = a ? rr(a.start) : NaN;
 	if (!Number.isNaN(o) && i < o) return {
 		when: "today",
-		time: ar(o)
+		time: or(o)
 	};
-	let s = e?.days?.[String((r + 1) % 7)], c = s ? nr(s.start) : NaN;
+	let s = e?.days?.[String((r + 1) % 7)], c = s ? rr(s.start) : NaN;
 	return Number.isNaN(c) ? {
 		when: "midnight",
 		time: ""
 	} : {
 		when: "tomorrow",
-		time: ar(c)
+		time: or(c)
 	};
 }
-function sr(e) {
+function cr(e) {
 	return e.when === "today" ? x("common.quiet_hours_until", { time: e.time }) : e.when === "tomorrow" ? x("common.quiet_hours_until_tomorrow", { time: e.time }) : x("common.quiet_hours_until_midnight");
 }
 // src/room-art.ts
-var j = "#101010", cr = h`<svg viewBox="0 0 24 24" aria-hidden="true">
-  <path d="M12 3 L20 9 L12 21 L4 9 Z" fill="#5CE1E6" stroke=${j} stroke-width="2" stroke-linejoin="round"/>
+var A = "#101010", lr = h`<svg viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 3 L20 9 L12 21 L4 9 Z" fill="#5CE1E6" stroke=${A} stroke-width="2" stroke-linejoin="round"/>
   <path d="M4 9 H20 M9 9 L12 3 L15 9 M9 9 L12 21 M15 9 L12 21" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" opacity="0.75"/>
   <path d="M7.4 7 L9.6 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
-</svg>`, lr = h`<svg viewBox="0 0 56 32" aria-hidden="true">
+</svg>`, ur = h`<svg viewBox="0 0 56 32" aria-hidden="true">
   <ellipse cx="28" cy="28" rx="22" ry="3" fill="#000" opacity="0.2"/>
-  <g stroke=${j} stroke-width="2.5" fill="#FFF1D6">
+  <g stroke=${A} stroke-width="2.5" fill="#FFF1D6">
     <circle cx="9" cy="14" r="5.5"/><circle cx="9" cy="23" r="5.5"/>
     <circle cx="47" cy="14" r="5.5"/><circle cx="47" cy="23" r="5.5"/>
   </g>
-  <rect x="10" y="12" width="36" height="12" rx="5" fill="#FFF1D6" stroke=${j} stroke-width="2.5"/>
+  <rect x="10" y="12" width="36" height="12" rx="5" fill="#FFF1D6" stroke=${A} stroke-width="2.5"/>
   <rect x="6" y="14.5" width="8" height="7" fill="#FFF1D6"/>
   <rect x="42" y="14.5" width="8" height="7" fill="#FFF1D6"/>
   <path d="M16 16 H36" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-</svg>`, ur = h`<svg viewBox="0 0 48 36" aria-hidden="true">
-  <ellipse cx="24" cy="32" rx="18" ry="3" fill="#000" opacity="0.2"/>
-  <path d="M34 28 Q44 30 46 24 Q40 26 36 24" fill="none" stroke="#FF6FA5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="22" cy="19" r="12.5" fill="#FF6FA5" stroke=${j} stroke-width="2.5"/>
-  <path d="M12 14 Q22 22 32 12 M10 20 Q22 28 34 18 M14 27 Q24 29 31 25" fill="none" stroke="#FFC2DA" stroke-width="2" stroke-linecap="round"/>
 </svg>`, dr = h`<svg viewBox="0 0 48 36" aria-hidden="true">
   <ellipse cx="24" cy="32" rx="18" ry="3" fill="#000" opacity="0.2"/>
+  <path d="M34 28 Q44 30 46 24 Q40 26 36 24" fill="none" stroke="#FF6FA5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22" cy="19" r="12.5" fill="#FF6FA5" stroke=${A} stroke-width="2.5"/>
+  <path d="M12 14 Q22 22 32 12 M10 20 Q22 28 34 18 M14 27 Q24 29 31 25" fill="none" stroke="#FFC2DA" stroke-width="2" stroke-linecap="round"/>
+</svg>`, fr = h`<svg viewBox="0 0 48 36" aria-hidden="true">
+  <ellipse cx="24" cy="32" rx="18" ry="3" fill="#000" opacity="0.2"/>
   <g transform="rotate(-18 24 18)">
-    <path d="M12 18 Q12 6 24 5 Q36 6 36 18 Q36 31 24 31 Q12 31 12 18 Z" fill="#9A6A3F" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M12 18 Q12 6 24 5 Q36 6 36 18 Q36 31 24 31 Q12 31 12 18 Z" fill="#9A6A3F" stroke=${A} stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M13 12 Q18 15 24 12 Q30 15 35 12 M12 18 Q18 21 24 18 Q30 21 36 18 M13 24 Q18 27 24 24 Q30 27 35 24" fill="none" stroke="#C99663" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M24 5 L24 2" stroke=${j} stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M24 5 L24 2" stroke=${A} stroke-width="2.5" stroke-linecap="round"/>
   </g>
-</svg>`, fr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
-  <ellipse cx="24" cy="36" rx="18" ry="3" fill="#000" opacity="0.2"/>
-  <path d="M10 14 Q6 32 14 34 H34 Q42 32 38 14 Z" fill="#F5B83D" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M9 14 H39 V9 H9 Z" fill="#8A5A2B" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M10 14 Q12 22 15 20 Q17 25 20 20 Q23 24 26 20 Q30 23 33 19 Q36 22 38 14 Z" fill="#E8961E" stroke=${j} stroke-width="1.8" stroke-linejoin="round"/>
-  <rect x="15" y="23" width="18" height="8" rx="3" fill="#FFF1D6" stroke=${j} stroke-width="1.6"/>
-  <path d="M24 30.4 C19 27 19 24.6 21.6 24.6 C23 24.6 24 25.6 24 26.4 C24 25.6 25 24.6 26.4 24.6 C29 24.6 29 27 24 30.4 Z" fill="#E8505B" stroke=${j} stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M13 20 Q12 28 15 31" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
 </svg>`, pr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
+  <ellipse cx="24" cy="36" rx="18" ry="3" fill="#000" opacity="0.2"/>
+  <path d="M10 14 Q6 32 14 34 H34 Q42 32 38 14 Z" fill="#F5B83D" stroke=${A} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M9 14 H39 V9 H9 Z" fill="#8A5A2B" stroke=${A} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M10 14 Q12 22 15 20 Q17 25 20 20 Q23 24 26 20 Q30 23 33 19 Q36 22 38 14 Z" fill="#E8961E" stroke=${A} stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="15" y="23" width="18" height="8" rx="3" fill="#FFF1D6" stroke=${A} stroke-width="1.6"/>
+  <path d="M24 30.4 C19 27 19 24.6 21.6 24.6 C23 24.6 24 25.6 24 26.4 C24 25.6 25 24.6 26.4 24.6 C29 24.6 29 27 24 30.4 Z" fill="#E8505B" stroke=${A} stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13 20 Q12 28 15 31" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+</svg>`, mr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
   <ellipse cx="24" cy="36" rx="16" ry="3" fill="#000" opacity="0.2"/>
-  <circle cx="24" cy="20" r="14" fill="#B98CFF" stroke=${j} stroke-width="2.5"/>
+  <circle cx="24" cy="20" r="14" fill="#B98CFF" stroke=${A} stroke-width="2.5"/>
   <path d="M14 14 Q24 8 34 14 M11 22 Q24 30 37 22 M18 9 L18 31 M30 9 L30 31" fill="none" stroke="#E6D4FF" stroke-width="1.6" opacity="0.7"/>
   <path d="M17 12 Q20 9 24 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
   <path d="M36 8 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2 z" fill="#FFE45C"/>
   <path d="M10 12 l.9 2 2 .9 -2 .9 -.9 2 -.9 -2 -2 -.9 2 -.9 z" fill="#fff"/>
-</svg>`, mr = h`<svg viewBox="0 0 44 52" aria-hidden="true">
-  <path d="M22 2 L6 10 M22 2 L38 10" fill="none" stroke=${j} stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-  <rect x="4" y="8" width="36" height="40" rx="3" fill="#C98A5A" stroke=${j} stroke-width="2.5"/>
-  <rect x="9" y="13" width="26" height="30" rx="1.5" fill="#BDE7FF" stroke=${j} stroke-width="1.8"/>
-  <circle cx="27" cy="21" r="4.6" fill="#FFE45C" stroke=${j} stroke-width="1.6"/>
-  <path d="M9 43 L9 34 Q16 26 22 34 Q28 28 35 35 L35 43 Z" fill="#6FCF7F" stroke=${j} stroke-width="1.8" stroke-linejoin="round"/>
-</svg>`, hr = h`<svg viewBox="0 0 44 44" aria-hidden="true">
-  <circle cx="22" cy="22" r="19" fill="#FFF1D6" stroke=${j} stroke-width="3"/>
-  <circle cx="22" cy="22" r="14.5" fill="#fff" stroke=${j} stroke-width="1.4"/>
-  <path d="M22 9 V12 M22 32 V35 M9 22 H12 M32 22 H35" stroke=${j} stroke-width="2" stroke-linecap="round"/>
-  <path d="M22 22 V14" stroke=${j} stroke-width="2.6" stroke-linecap="round"/>
+</svg>`, hr = h`<svg viewBox="0 0 44 52" aria-hidden="true">
+  <path d="M22 2 L6 10 M22 2 L38 10" fill="none" stroke=${A} stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <rect x="4" y="8" width="36" height="40" rx="3" fill="#C98A5A" stroke=${A} stroke-width="2.5"/>
+  <rect x="9" y="13" width="26" height="30" rx="1.5" fill="#BDE7FF" stroke=${A} stroke-width="1.8"/>
+  <circle cx="27" cy="21" r="4.6" fill="#FFE45C" stroke=${A} stroke-width="1.6"/>
+  <path d="M9 43 L9 34 Q16 26 22 34 Q28 28 35 35 L35 43 Z" fill="#6FCF7F" stroke=${A} stroke-width="1.8" stroke-linejoin="round"/>
+</svg>`, gr = h`<svg viewBox="0 0 44 44" aria-hidden="true">
+  <circle cx="22" cy="22" r="19" fill="#FFF1D6" stroke=${A} stroke-width="3"/>
+  <circle cx="22" cy="22" r="14.5" fill="#fff" stroke=${A} stroke-width="1.4"/>
+  <path d="M22 9 V12 M22 32 V35 M9 22 H12 M32 22 H35" stroke=${A} stroke-width="2" stroke-linecap="round"/>
+  <path d="M22 22 V14" stroke=${A} stroke-width="2.6" stroke-linecap="round"/>
   <path d="M22 22 L28 25" stroke="#E8505B" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="22" cy="22" r="2" fill=${j}/>
-</svg>`, gr = h`<svg viewBox="0 0 40 64" aria-hidden="true">
+  <circle cx="22" cy="22" r="2" fill=${A}/>
+</svg>`, _r = h`<svg viewBox="0 0 40 64" aria-hidden="true">
   <ellipse cx="20" cy="60" rx="15" ry="3" fill="#000" opacity="0.2"/>
-  <path d="M20 40 Q8 34 7 16 Q19 18 20 40 Z" fill="#4FB36B" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M20 40 Q32 34 33 14 Q21 16 20 40 Z" fill="#6FCF7F" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M20 40 Q15 24 20 6 Q26 24 20 40 Z" fill="#3E9E5B" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M9 40 H31 L28 58 H12 Z" fill="#E08A5B" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M8 40 H32 V45 H8 Z" fill="#F2A878" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-</svg>`, _r = h`<svg viewBox="0 0 48 28" aria-hidden="true">
-  <path d="M5 8 Q24 2 43 8 Q46 14 43 20 Q24 26 5 20 Q2 14 5 8 Z" fill="#FF8FB5" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="24" cy="14" r="2.2" fill="#FFE0EC" stroke=${j} stroke-width="1.4"/>
-  <path d="M24 14 L9 9 M24 14 L9 19 M24 14 L39 9 M24 14 L39 19" stroke=${j} stroke-width="1.2" opacity="0.35"/>
-</svg>`, vr = h`<svg viewBox="0 0 24 32" aria-hidden="true">
+  <path d="M20 40 Q8 34 7 16 Q19 18 20 40 Z" fill="#4FB36B" stroke=${A} stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M20 40 Q32 34 33 14 Q21 16 20 40 Z" fill="#6FCF7F" stroke=${A} stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M20 40 Q15 24 20 6 Q26 24 20 40 Z" fill="#3E9E5B" stroke=${A} stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M9 40 H31 L28 58 H12 Z" fill="#E08A5B" stroke=${A} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M8 40 H32 V45 H8 Z" fill="#F2A878" stroke=${A} stroke-width="2.5" stroke-linejoin="round"/>
+</svg>`, vr = h`<svg viewBox="0 0 48 28" aria-hidden="true">
+  <path d="M5 8 Q24 2 43 8 Q46 14 43 20 Q24 26 5 20 Q2 14 5 8 Z" fill="#FF8FB5" stroke=${A} stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="24" cy="14" r="2.2" fill="#FFE0EC" stroke=${A} stroke-width="1.4"/>
+  <path d="M24 14 L9 9 M24 14 L9 19 M24 14 L39 9 M24 14 L39 19" stroke=${A} stroke-width="1.2" opacity="0.35"/>
+</svg>`, yr = h`<svg viewBox="0 0 24 32" aria-hidden="true">
   <path d="M12 14 Q11 24 12 31" fill="none" stroke="#3E9E5B" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M12 24 Q5 22 4 17 Q10 17 12 24 Z" fill="#6FCF7F" stroke=${j} stroke-width="1.5" stroke-linejoin="round"/>
-  <g fill="#FFB3D1" stroke=${j} stroke-width="1.6">
+  <path d="M12 24 Q5 22 4 17 Q10 17 12 24 Z" fill="#6FCF7F" stroke=${A} stroke-width="1.5" stroke-linejoin="round"/>
+  <g fill="#FFB3D1" stroke=${A} stroke-width="1.6">
     <circle cx="12" cy="5" r="3.6"/><circle cx="18" cy="10" r="3.6"/><circle cx="6" cy="10" r="3.6"/><circle cx="9" cy="16" r="3.6"/><circle cx="15" cy="16" r="3.6"/>
   </g>
-  <circle cx="12" cy="11" r="3.4" fill="#FFE45C" stroke=${j} stroke-width="1.6"/>
-</svg>`, yr = {
+  <circle cx="12" cy="11" r="3.4" fill="#FFE45C" stroke=${A} stroke-width="1.6"/>
+</svg>`, br = {
 	common: "#aeb4bc",
 	uncommon: "#7fcf8a",
 	rare: "#6aa8f0",
 	epic: "#b07fe0",
 	legendary: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)"
-}, br = {
+}, xr = {
 	steps: () => "<ellipse cx='8' cy='16' rx='3.2' ry='4.4'/><circle cx='5.8' cy='9.6' r='1.2'/><circle cx='8.2' cy='8.8' r='1.2'/><circle cx='10.6' cy='9.6' r='1.2'/><ellipse cx='17' cy='11' rx='3.2' ry='4.4'/><circle cx='14.8' cy='4.6' r='1.2'/><circle cx='17.2' cy='3.8' r='1.2'/><circle cx='19.6' cy='4.6' r='1.2'/>",
 	chores: (e) => "<path d='M17 3 L20 6 L12.5 13.5 L9.5 10.5 Z'/><path d='M9.5 10.5 L12.5 13.5 L9 21.5 L2.5 15 Z'/><path d='M7 14.2 L9.4 16.6 M5 16.2 L7.3 18.4' stroke='" + e + "' stroke-width='1.3' stroke-linecap='round'/>",
 	meals: (e) => "<ellipse cx='9' cy='9' rx='7.2' ry='5.6' transform='rotate(45 9 9)'/><path d='M13.5 13.5 L18 18' stroke='#fff' stroke-width='2.8' stroke-linecap='round'/><circle cx='19' cy='17' r='2.1'/><circle cx='17' cy='19' r='2.1'/><path d='M5.2 8 Q6.6 5.2 9.8 5' fill='none' stroke='" + e + "' stroke-width='1.4' stroke-linecap='round'/>",
@@ -9253,92 +9260,92 @@ var j = "#101010", cr = h`<svg viewBox="0 0 24 24" aria-hidden="true">
 	egg: () => "<circle cx='12' cy='13.5' r='7.5'/><path d='M4.8 9.5 L5.4 2.2 L11 6.6 Z M19.2 9.5 L18.6 2.2 L13 6.6 Z'/>",
 	first_chore: (e) => "<rect x='4.5' y='4' width='15' height='18.5' rx='2.2'/><rect x='8.5' y='1.8' width='7' height='4.4' rx='1.2'/><path d='M8 11 H16 M8 15 H16 M8 19 H13' stroke='" + e + "' stroke-width='1.6' stroke-linecap='round'/>",
 	setup: (e) => "<path d='M12 1.5 C16.5 5 17.5 10.5 16 16.5 H8 C6.5 10.5 7.5 5 12 1.5 Z'/><path d='M8 12 L4 17.5 L8 16.5 Z M16 12 L20 17.5 L16 16.5 Z'/><path d='M10.4 18 L12 23 L13.6 18 Z'/><circle cx='12' cy='9' r='2' fill='" + e + "'/>"
-}, xr = {
+}, Sr = {
 	egg: "#f4b183",
 	first_chore: "#7fc8bd",
 	setup: "#8f9cf0"
-}, Sr = (e) => e.startsWith("#") ? e : "#d9a62e";
-function Cr(e, t) {
-	let n = Sr(t), r = br[e](n), i = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='#fff' fill-opacity='0.78' transform='translate(2 2)'>" + r + "</g><g fill='#fff' fill-opacity='0.5' transform='translate(22 22) scale(0.7)'>" + r + "</g></svg>";
+}, Cr = (e) => e.startsWith("#") ? e : "#d9a62e";
+function wr(e, t) {
+	let n = Cr(t), r = xr[e](n), i = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='#fff' fill-opacity='0.78' transform='translate(2 2)'>" + r + "</g><g fill='#fff' fill-opacity='0.5' transform='translate(22 22) scale(0.7)'>" + r + "</g></svg>";
 	return "url(\"data:image/svg+xml," + encodeURIComponent(i) + "\") 0 0 / 38px 38px, " + t;
 }
-var wr = {};
+var Tr = {};
 for (let e of [
 	"steps",
 	"chores",
 	"meals",
 	"streak",
 	"level"
-]) for (let [t, n] of Object.entries(yr)) wr[`design_${e}_${t}`] = Cr(e, n);
-for (let [e, t] of Object.entries(xr)) wr[`design_${e}`] = Cr(e, t);
+]) for (let [t, n] of Object.entries(br)) Tr[`design_${e}_${t}`] = wr(e, n);
+for (let [e, t] of Object.entries(Sr)) Tr[`design_${e}`] = wr(e, t);
 // src/pet-work.ts
-var M = "#101010", Tr = {
+var j = "#101010", Er = {
 	levelup: 2800,
 	wake: 2600,
 	tap: 700,
 	done: 1700
 };
-function Er() {
+function Dr() {
 	return h`
     <ellipse class="smudge" cx="26" cy="191" rx="20" ry="4.5" fill="#6B4A2E" opacity="0.85"/>
-    <g class="tub"><ellipse cx="24" cy="178" rx="22" ry="6" fill="#BFE9FF" stroke=${M} stroke-width="3"/></g>
-    <g transform="translate(198 144)"><g class="bagfall">${Or()}</g></g>`;
-}
-function Dr() {
-	return h`<g class="tub">
-    <path d="M2 178 Q4 199 24 199 Q44 199 46 178 Q24 187 2 178 Z" fill="#5B8DEF" stroke=${M} stroke-width="3" stroke-linejoin="round"/>
-    <path d="M9 186 Q10 193 18 195" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
-    <circle class="suds s1" cx="11" cy="177" r="5" fill="#fff" stroke=${M} stroke-width="1.6"/>
-    <circle class="suds s2" cx="22" cy="173" r="6.5" fill="#fff" stroke=${M} stroke-width="1.6"/>
-    <circle class="suds s3" cx="35" cy="176" r="5" fill="#fff" stroke=${M} stroke-width="1.6"/>
-    <circle class="suds s4" cx="28" cy="179" r="3.6" fill="#fff" stroke=${M} stroke-width="1.4"/>
-  </g>`;
+    <g class="tub"><ellipse cx="24" cy="178" rx="22" ry="6" fill="#BFE9FF" stroke=${j} stroke-width="3"/></g>
+    <g transform="translate(198 144)"><g class="bagfall">${kr()}</g></g>`;
 }
 function Or() {
-	return h`<circle r="9" fill="#3F4A5A" stroke=${M} stroke-width="2.5"/>
-    <path d="M-4 -7 L0 -15 L4 -7 Z" fill="#3F4A5A" stroke=${M} stroke-width="2.2" stroke-linejoin="round"/>
+	return h`<g class="tub">
+    <path d="M2 178 Q4 199 24 199 Q44 199 46 178 Q24 187 2 178 Z" fill="#5B8DEF" stroke=${j} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M9 186 Q10 193 18 195" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+    <circle class="suds s1" cx="11" cy="177" r="5" fill="#fff" stroke=${j} stroke-width="1.6"/>
+    <circle class="suds s2" cx="22" cy="173" r="6.5" fill="#fff" stroke=${j} stroke-width="1.6"/>
+    <circle class="suds s3" cx="35" cy="176" r="5" fill="#fff" stroke=${j} stroke-width="1.6"/>
+    <circle class="suds s4" cx="28" cy="179" r="3.6" fill="#fff" stroke=${j} stroke-width="1.4"/>
+  </g>`;
+}
+function kr() {
+	return h`<circle r="9" fill="#3F4A5A" stroke=${j} stroke-width="2.5"/>
+    <path d="M-4 -7 L0 -15 L4 -7 Z" fill="#3F4A5A" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
     <path d="M-5 -2 Q-3 2 -5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.4"/>`;
 }
-function kr(e) {
+function Ar(e) {
 	let t = e.shoulders?.l ?? [46, 150], n = e.shoulders?.r ?? [154, 150], r = e.armD?.l ?? "M46 150 Q28 160 22 180", i = e.armD?.r ?? "M154 150 Q168 158 170 176";
 	return h`
     <g class="arm armL" style="transform-origin:${t[0]}px ${t[1]}px">
-      <path d=${r} fill="none" stroke=${e.ink ?? M} stroke-width=${13 * e.thick} stroke-linecap="round"/>
+      <path d=${r} fill="none" stroke=${e.ink ?? j} stroke-width=${13 * e.thick} stroke-linecap="round"/>
       <path d=${r} fill="none" stroke=${e.color} stroke-width=${7 * e.thick} stroke-linecap="round"/>
-      <circle cx="22" cy="180" r=${7.5 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>
-      <g class="cloth"><rect x="10" y="177" width="24" height="14" rx="4" transform="rotate(-8 22 184)" fill="#FFD84D" stroke=${M} stroke-width="2.5"/>
+      <circle cx="22" cy="180" r=${7.5 * e.thick} fill=${e.color} stroke=${e.ink ?? j} stroke-width="3"/>
+      <g class="cloth"><rect x="10" y="177" width="24" height="14" rx="4" transform="rotate(-8 22 184)" fill="#FFD84D" stroke=${j} stroke-width="2.5"/>
         <path d="M14 184 Q22 181 30 184" fill="none" stroke="#fff" stroke-width="2" opacity="0.6"/></g>
       <g class="sock" transform="translate(22 174)">
-        <path d="M-5 -14 h10 v14 q0 8 -9 8 h-8 q-5 0 -5 -5 q0 -5 5 -5 h7 z" fill="#fff" stroke=${M} stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M-5 -14 h10 v14 q0 8 -9 8 h-8 q-5 0 -5 -5 q0 -5 5 -5 h7 z" fill="#fff" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
         <path d="M-5 -9 h10 M-5 -5 h10" stroke="#E5484D" stroke-width="2"/>
       </g>
       <circle class="pop p1" cx="8" cy="172" r="4" fill="#fff" fill-opacity="0.5" stroke="#fff" stroke-width="1.6"/>
       <circle class="pop p2" cx="36" cy="170" r="3" fill="#fff" fill-opacity="0.5" stroke="#fff" stroke-width="1.6"/>
       <circle class="pop p3" cx="24" cy="164" r="5" fill="#fff" fill-opacity="0.5" stroke="#fff" stroke-width="1.6"/>
-      <path class="clean" d="M22 160 l2.4 5 5 2.4 -5 2.4 -2.4 5 -2.4 -5 -5 -2.4 5 -2.4 z" fill="#FFE45C" stroke=${M} stroke-width="1.2" stroke-linejoin="round"/>
+      <path class="clean" d="M22 160 l2.4 5 5 2.4 -5 2.4 -2.4 5 -2.4 -5 -5 -2.4 5 -2.4 z" fill="#FFE45C" stroke=${j} stroke-width="1.2" stroke-linejoin="round"/>
     </g>
     <g class="arm armR" style="transform-origin:${n[0]}px ${n[1]}px">
-      <path d=${i} fill="none" stroke=${e.ink ?? M} stroke-width=${13 * e.thick} stroke-linecap="round"/>
+      <path d=${i} fill="none" stroke=${e.ink ?? j} stroke-width=${13 * e.thick} stroke-linecap="round"/>
       <path d=${i} fill="none" stroke=${e.color} stroke-width=${7 * e.thick} stroke-linecap="round"/>
-      <circle cx="170" cy="177" r=${7.5 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>
-      <g class="bagarm" transform="translate(170 176)">${Or()}</g>
+      <circle cx="170" cy="177" r=${7.5 * e.thick} fill=${e.color} stroke=${e.ink ?? j} stroke-width="3"/>
+      <g class="bagarm" transform="translate(170 176)">${kr()}</g>
     </g>`;
 }
-function Ar() {
-	return h`${Dr()}<g class="bin" transform="translate(184 160)">
-    <path d="M0 6 L26 6 L23 32 L3 32 Z" fill="#9AA7B5" stroke=${M} stroke-width="3" stroke-linejoin="round"/>
-    <path d="M8 11 L9 28 M13 11 V28 M18 11 L17 28" stroke=${M} stroke-width="1.6" opacity="0.45" stroke-linecap="round"/>
-    <g class="lid"><rect x="-2" y="0" width="30" height="7" rx="3" fill="#7D8A99" stroke=${M} stroke-width="2.5"/></g>
+function jr() {
+	return h`${Or()}<g class="bin" transform="translate(184 160)">
+    <path d="M0 6 L26 6 L23 32 L3 32 Z" fill="#9AA7B5" stroke=${j} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M8 11 L9 28 M13 11 V28 M18 11 L17 28" stroke=${j} stroke-width="1.6" opacity="0.45" stroke-linecap="round"/>
+    <g class="lid"><rect x="-2" y="0" width="30" height="7" rx="3" fill="#7D8A99" stroke=${j} stroke-width="2.5"/></g>
   </g>`;
 }
-function jr(e) {
-	let t = h`<circle class="hand h1" cx="68" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>
-    <circle class="hand h2" cx="132" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>`;
+function Mr(e) {
+	let t = h`<circle class="hand h1" cx="68" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? j} stroke-width="3"/>
+    <circle class="hand h2" cx="132" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? j} stroke-width="3"/>`;
 	return h`
     ${e.typingBehind ? t : h``}
     <g class="laptop">
-      <rect x="56" y="184" width="88" height="7" rx="3.5" fill="#6B7486" stroke=${M} stroke-width="2.5"/>
-      <rect x="62" y="150" width="76" height="36" rx="6" fill="#3A4150" stroke=${M} stroke-width="3"/>
+      <rect x="56" y="184" width="88" height="7" rx="3.5" fill="#6B7486" stroke=${j} stroke-width="2.5"/>
+      <rect x="62" y="150" width="76" height="36" rx="6" fill="#3A4150" stroke=${j} stroke-width="3"/>
       <path d="M100 160 l2.6 5.4 5.9 .8 -4.3 4.1 1 5.9 -5.2 -2.8 -5.2 2.8 1 -5.9 -4.3 -4.1 5.9 -.8 z" fill="#8FA3BF" opacity="0.9"/>
     </g>
     ${e.typingBehind ? h`` : t}
@@ -9348,17 +9355,17 @@ function jr(e) {
       <text class="c3" x="122" y="62">01</text>
     </g>`;
 }
-function Mr(e) {
-	return e === "housework" ? Er() : h``;
-}
-function Nr(e, t) {
-	return e === "housework" ? kr(t) : h``;
+function Nr(e) {
+	return e === "housework" ? Dr() : h``;
 }
 function Pr(e, t) {
-	return e === "housework" ? Ar() : e === "typing" ? jr(t) : h``;
+	return e === "housework" ? Ar(t) : h``;
 }
-var Fr = "M0 -9 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 z";
-function Ir(e, t, n = {}) {
+function Fr(e, t) {
+	return e === "housework" ? jr() : e === "typing" ? Mr(t) : h``;
+}
+var Ir = "M0 -9 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 z";
+function Lr(e, t, n = {}) {
 	let r = n.mouth ?? [100, 153];
 	switch (e) {
 		case "levelup": return h`${[
@@ -9397,47 +9404,47 @@ function Ir(e, t, n = {}) {
 				-84,
 				"#7CFF5B"
 			]
-		].map(([e, t, n], r) => h`<g transform="translate(100 110)"><g class="burst" style="--dx:${e}px;--dy:${t}px;animation-delay:${.45 + r * .04}s"><path d=${Fr} fill=${n} stroke=${M} stroke-width="1.6" stroke-linejoin="round"/></g></g>`)}
-      <g transform="translate(0 ${n.badgeDy ?? 0})"><g class="badge"><rect x="100" y="16" width="96" height="28" rx="14" fill="#FFD166" stroke=${M} stroke-width="3"/>
+		].map(([e, t, n], r) => h`<g transform="translate(100 110)"><g class="burst" style="--dx:${e}px;--dy:${t}px;animation-delay:${.45 + r * .04}s"><path d=${Ir} fill=${n} stroke=${j} stroke-width="1.6" stroke-linejoin="round"/></g></g>`)}
+      <g transform="translate(0 ${n.badgeDy ?? 0})"><g class="badge"><rect x="100" y="16" width="96" height="28" rx="14" fill="#FFD166" stroke=${j} stroke-width="3"/>
         <text x="148" y="35" text-anchor="middle">${t || x("pet_work.level_up")}</text></g></g>`;
 		case "done": return h`<path class="spark d1" d="M30 90 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFE45C"/>
         <path class="spark d2" d="M170 80 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFE45C"/>
         <g transform="translate(0 ${n.xpDy ?? 0})"><text class="xp" x="100" y="70" text-anchor="middle">${t}</text></g>`;
-		case "tap": return h`<g transform="translate(0 ${n.heartDy ?? 0})"><path class="heart" d="M100 70 c-6 -9 -18 -2 -10 8 l10 9 l10 -9 c8 -10 -4 -17 -10 -8 z" fill="#FF6B8A" stroke=${M} stroke-width="2" stroke-linejoin="round"/></g>`;
-		case "wake": return h`<ellipse class="yawn" cx=${r[0]} cy=${r[1]} rx="9" ry="11" fill=${M}/>
+		case "tap": return h`<g transform="translate(0 ${n.heartDy ?? 0})"><path class="heart" d="M100 70 c-6 -9 -18 -2 -10 8 l10 9 l10 -9 c8 -10 -4 -17 -10 -8 z" fill="#FF6B8A" stroke=${j} stroke-width="2" stroke-linejoin="round"/></g>`;
+		case "wake": return h`<ellipse class="yawn" cx=${r[0]} cy=${r[1]} rx="9" ry="11" fill=${j}/>
         <g transform="translate(${r[0] - 100} ${r[1] - 153})"><path class="yawn tongue" d="M93 160 Q100 152 107 160 Q100 168 93 160 Z" fill="#FF6B8A"/></g>`;
 		default: return h``;
 	}
 }
-var N = 12;
-function P(e, t) {
+var M = 12;
+function N(e, t) {
 	return `@keyframes ${e}{${t.map(([e, t]) => `${e}%{${t}}`).join("")}}`;
 }
-function Lr(e, t, n, r, i) {
+function Rr(e, t, n, r, i) {
 	let a = [], o = 0;
 	for (let s = e; s <= t + .001; s += n) a.push([Math.round(s * 100) / 100, o++ % 2 ? i : r]);
 	return a;
 }
-var F = "transform:translate(0px,0px) rotate(0deg)", Rr = [
-	[0, F],
-	...Lr(2, 30, 2, "transform:translate(-5px,0px) rotate(-8deg)", "transform:translate(8px,0px) rotate(8deg)"),
-	[32, F],
-	[34, F],
-	...Lr(36, 62, 3.4, "transform:translate(0px,-5px) rotate(0deg)", "transform:translate(0px,6px) rotate(0deg)"),
-	[64, F],
-	[100, F]
-], zr = [
-	[0, `${F};opacity:0`],
-	[64, `${F};opacity:0`],
-	[66, `${F};opacity:1`],
-	[72, `${F};opacity:1`],
+var P = "transform:translate(0px,0px) rotate(0deg)", zr = [
+	[0, P],
+	...Rr(2, 30, 2, "transform:translate(-5px,0px) rotate(-8deg)", "transform:translate(8px,0px) rotate(8deg)"),
+	[32, P],
+	[34, P],
+	...Rr(36, 62, 3.4, "transform:translate(0px,-5px) rotate(0deg)", "transform:translate(0px,6px) rotate(0deg)"),
+	[64, P],
+	[100, P]
+], Br = [
+	[0, `${P};opacity:0`],
+	[64, `${P};opacity:0`],
+	[66, `${P};opacity:1`],
+	[72, `${P};opacity:1`],
 	[78, "transform:translate(14px,-4px) rotate(-62deg);opacity:1"],
 	[84, "transform:translate(14px,-4px) rotate(-62deg);opacity:1"],
-	[90, `${F};opacity:1`],
-	[98, `${F};opacity:1`],
-	[100, `${F};opacity:0`]
+	[90, `${P};opacity:1`],
+	[98, `${P};opacity:1`],
+	[100, `${P};opacity:0`]
 ];
-function Br(e, t) {
+function Vr(e, t) {
 	return [
 		[0, "opacity:0"],
 		[Math.max(.1, e - 1), "opacity:0"],
@@ -9447,7 +9454,7 @@ function Br(e, t) {
 		[100, "opacity:0"]
 	];
 }
-function Vr(e) {
+function Hr(e) {
 	return [
 		[0, "opacity:0;transform:scale(0.3) translate(0px,0px)"],
 		[e, "opacity:0;transform:scale(0.3) translate(0px,0px)"],
@@ -9456,15 +9463,15 @@ function Vr(e) {
 		[100, "opacity:0;transform:scale(1.5) translate(0px,-9px)"]
 	];
 }
-var Hr = o`
+var Ur = o`
   ${a([
-	P("arm-l", Rr),
-	P("arm-r", zr),
-	P("vis-cloth", Br(1, 31)),
-	P("vis-sock", Br(35, 63)),
-	P("vis-bagarm", Br(66, 79.5)),
-	P("vis-bin", Br(63, 98)),
-	P("vis-tub", [
+	N("arm-l", zr),
+	N("arm-r", Br),
+	N("vis-cloth", Vr(1, 31)),
+	N("vis-sock", Vr(35, 63)),
+	N("vis-bagarm", Vr(66, 79.5)),
+	N("vis-bin", Vr(63, 98)),
+	N("vis-tub", [
 		[0, "opacity:0;transform:scale(0.6)"],
 		[32, "opacity:0;transform:scale(0.6)"],
 		[34, "opacity:1;transform:scale(1)"],
@@ -9472,7 +9479,7 @@ var Hr = o`
 		[66, "opacity:0;transform:scale(0.6)"],
 		[100, "opacity:0;transform:scale(0.6)"]
 	]),
-	P("vis-smudge", [
+	N("vis-smudge", [
 		[0, "opacity:0.85"],
 		[8, "opacity:0.85"],
 		[30, "opacity:0"],
@@ -9480,17 +9487,17 @@ var Hr = o`
 		[99, "opacity:0.85"],
 		[100, "opacity:0.85"]
 	]),
-	P("pop-1", Vr(4)),
-	P("pop-2", Vr(12)),
-	P("pop-3", Vr(20)),
-	P("clean-star", [
+	N("pop-1", Hr(4)),
+	N("pop-2", Hr(12)),
+	N("pop-3", Hr(20)),
+	N("clean-star", [
 		[0, "opacity:0;transform:scale(0.2)"],
 		[59, "opacity:0;transform:scale(0.2)"],
 		[61, "opacity:1;transform:scale(1.1)"],
 		[64, "opacity:0;transform:scale(0.6)"],
 		[100, "opacity:0;transform:scale(0.2)"]
 	]),
-	P("bag-fall", [
+	N("bag-fall", [
 		[0, "opacity:0;transform:translateY(0px)"],
 		[79.4, "opacity:0;transform:translateY(0px)"],
 		[79.5, "opacity:1;transform:translateY(0px)"],
@@ -9498,7 +9505,7 @@ var Hr = o`
 		[84, "opacity:0;transform:translateY(24px)"],
 		[100, "opacity:0;transform:translateY(24px)"]
 	]),
-	P("lid", [
+	N("lid", [
 		[0, "transform:rotate(0deg)"],
 		[76, "transform:rotate(0deg)"],
 		[79, "transform:rotate(-38deg)"],
@@ -9506,14 +9513,14 @@ var Hr = o`
 		[89, "transform:rotate(0deg)"],
 		[100, "transform:rotate(0deg)"]
 	]),
-	P("look-work", [
+	N("look-work", [
 		[0, "transform:translateX(-4px)"],
 		[64, "transform:translateX(-4px)"],
 		[67, "transform:translateX(4px)"],
 		[98, "transform:translateX(4px)"],
 		[100, "transform:translateX(-4px)"]
 	]),
-	P("work-bounce", [
+	N("work-bounce", [
 		[0, "transform:scale(calc(1 + 0 * var(--k, 1)), calc(1 + 0 * var(--k, 1)))"],
 		[31, "transform:scale(calc(1 + 0 * var(--k, 1)), calc(1 + 0 * var(--k, 1)))"],
 		[33, "transform:scale(calc(1 + -0.05 * var(--k, 1)), calc(1 + 0.07 * var(--k, 1)))"],
@@ -9567,52 +9574,52 @@ var Hr = o`
 
   /* The housework routine: every part runs on the same 12 second loop. */
   .housework .armL {
-    animation: arm-l ${a(String(N))}s ease-in-out infinite;
+    animation: arm-l ${a(String(M))}s ease-in-out infinite;
   }
   .housework .armR {
-    animation: arm-r ${a(String(N))}s ease-in-out infinite;
+    animation: arm-r ${a(String(M))}s ease-in-out infinite;
   }
   .housework .cloth {
-    animation: vis-cloth ${a(String(N))}s linear infinite;
+    animation: vis-cloth ${a(String(M))}s linear infinite;
   }
   .housework .sock {
-    animation: vis-sock ${a(String(N))}s linear infinite;
+    animation: vis-sock ${a(String(M))}s linear infinite;
   }
   .housework .bagarm {
-    animation: vis-bagarm ${a(String(N))}s linear infinite;
+    animation: vis-bagarm ${a(String(M))}s linear infinite;
   }
   .housework .bin {
-    animation: vis-bin ${a(String(N))}s linear infinite;
+    animation: vis-bin ${a(String(M))}s linear infinite;
   }
   .housework .tub {
-    animation: vis-tub ${a(String(N))}s ease-out infinite;
+    animation: vis-tub ${a(String(M))}s ease-out infinite;
   }
   .housework .smudge {
-    animation: vis-smudge ${a(String(N))}s linear infinite;
+    animation: vis-smudge ${a(String(M))}s linear infinite;
   }
   .housework .pop.p1 {
-    animation: pop-1 ${a(String(N))}s linear infinite;
+    animation: pop-1 ${a(String(M))}s linear infinite;
   }
   .housework .pop.p2 {
-    animation: pop-2 ${a(String(N))}s linear infinite;
+    animation: pop-2 ${a(String(M))}s linear infinite;
   }
   .housework .pop.p3 {
-    animation: pop-3 ${a(String(N))}s linear infinite;
+    animation: pop-3 ${a(String(M))}s linear infinite;
   }
   .housework .clean {
-    animation: clean-star ${a(String(N))}s linear infinite;
+    animation: clean-star ${a(String(M))}s linear infinite;
   }
   .housework .bagfall {
-    animation: bag-fall ${a(String(N))}s linear infinite;
+    animation: bag-fall ${a(String(M))}s linear infinite;
   }
   .housework .lid {
-    animation: lid ${a(String(N))}s ease-in-out infinite;
+    animation: lid ${a(String(M))}s ease-in-out infinite;
   }
   .housework .eyes {
-    animation: look-work ${a(String(N))}s ease-in-out infinite;
+    animation: look-work ${a(String(M))}s ease-in-out infinite;
   }
   .housework .jelly {
-    animation: work-bounce ${a(String(N))}s ease-in-out infinite;
+    animation: work-bounce ${a(String(M))}s ease-in-out infinite;
   }
   .suds {
     transform-box: fill-box;
@@ -9751,7 +9758,7 @@ var Hr = o`
   }
   .badge text {
     font: 800 17px system-ui, sans-serif;
-    fill: ${a(M)};
+    fill: ${a(j)};
   }
   @keyframes badge {
     0% {
@@ -9796,7 +9803,7 @@ var Hr = o`
   .xp {
     font: 800 19px system-ui, sans-serif;
     fill: #fff;
-    stroke: ${a(M)};
+    stroke: ${a(j)};
     stroke-width: 4px;
     paint-order: stroke;
     animation: xp-rise 1.6s ease-out 1 both;
@@ -9904,52 +9911,52 @@ var Hr = o`
   .d2 {
     animation-delay: 0.2s;
   }
-`, Ur = "#101010";
-function Wr(e, t = {}) {
+`, Wr = "#101010";
+function Gr(e, t = {}) {
 	let n = t.z ?? [0, 0], r = t.tear ?? [0, 0];
 	switch (e) {
 		case "sleepy": return h`<g class="zzz" transform="translate(${n[0]} ${n[1]})"><text class="z z1" x="146" y="84">z</text><text class="z z2" x="158" y="64">z</text></g>`;
 		case "hibernating": return h`<g class="zzz slow" transform="translate(${n[0]} ${n[1]})"><text class="z z1" x="146" y="84">z</text><text class="z z2" x="158" y="64">z</text><text class="z z3" x="170" y="42">Z</text></g>`;
-		case "sad": return h`<g transform="translate(${r[0]} ${r[1]})"><path class="tear" d="M130 150 q-6 9 0 14 q6 -5 0 -14 z" fill="#5CC8FF" stroke=${Ur} stroke-width="2" stroke-linejoin="round"/></g>`;
+		case "sad": return h`<g transform="translate(${r[0]} ${r[1]})"><path class="tear" d="M130 150 q-6 9 0 14 q6 -5 0 -14 z" fill="#5CC8FF" stroke=${Wr} stroke-width="2" stroke-linejoin="round"/></g>`;
 		case "happy": return h`<path class="spark s1" d="M26 84 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5 z" fill="#FFE45C"/>
         <path class="spark s2" d="M176 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFE45C"/>
         <path class="spark s3" d="M168 118 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2 z" fill="#fff"/>`;
 		default: return h``;
 	}
 }
-function I(e, t, n) {
+function Kr(e, t, n) {
 	let r = (e, t) => parseInt(e.slice(1 + t * 2, 3 + t * 2), 16), i = (i) => Math.round(r(e, i) + (r(t, i) - r(e, i)) * n).toString(16).padStart(2, "0");
 	return `#${i(0)}${i(1)}${i(2)}`;
 }
-function Gr(e) {
+function qr(e) {
 	return [
 		["--fur", e],
-		["--fur-dark", I(e, "#000000", .22)],
-		["--fur-deep", I(e, "#000000", .5)],
-		["--fur-lt", I(e, "#ffffff", .3)],
-		["--fur-hi", I(e, "#ffffff", .7)],
-		["--fur-rim", I(e, "#ffffff", .35)],
-		["--fur-vest", I(e, "#ffffff", .1)],
-		["--fur-line", I(e, "#000000", .7)]
+		["--fur-dark", Kr(e, "#000000", .22)],
+		["--fur-deep", Kr(e, "#000000", .5)],
+		["--fur-lt", Kr(e, "#ffffff", .3)],
+		["--fur-hi", Kr(e, "#ffffff", .7)],
+		["--fur-rim", Kr(e, "#ffffff", .35)],
+		["--fur-vest", Kr(e, "#ffffff", .1)],
+		["--fur-line", Kr(e, "#000000", .7)]
 	].map(([e, t]) => `${e}:${t}`).join(";");
 }
-function Kr(e) {
+function Jr(e) {
 	let [t, n = ""] = e.split("|");
 	return {
 		color: t,
 		stripe: n
 	};
 }
-function qr(e, t) {
+function Yr(e, t) {
 	if (!e) return h``;
-	let { color: n, stripe: r } = Kr(e), i = t.x - t.w / 2, a = t.x + t.w / 2, o = t.y, s = I(n, "#000000", .25);
+	let { color: n, stripe: r } = Jr(e), i = t.x - t.w / 2, a = t.x + t.w / 2, o = t.y, s = Kr(n, "#000000", .25);
 	return h`<g class="scarf">
-    <path d="M${t.x + t.w * .12} ${o + 8} L${t.x + t.w * .12 + 3} ${o + 30} L${t.x + t.w * .12 + 16} ${o + 27} L${t.x + t.w * .12 + 12} ${o + 5} Z" fill=${s} stroke=${Ur} stroke-width="3" stroke-linejoin="round"/>
-    <path d="M${i} ${o - 6} Q${t.x} ${o + 10} ${a} ${o - 6} L${a - 2} ${o + 6} Q${t.x} ${o + 22} ${i + 2} ${o + 6} Z" fill=${n} stroke=${Ur} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${t.x + t.w * .12} ${o + 8} L${t.x + t.w * .12 + 3} ${o + 30} L${t.x + t.w * .12 + 16} ${o + 27} L${t.x + t.w * .12 + 12} ${o + 5} Z" fill=${s} stroke=${Wr} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${i} ${o - 6} Q${t.x} ${o + 10} ${a} ${o - 6} L${a - 2} ${o + 6} Q${t.x} ${o + 22} ${i + 2} ${o + 6} Z" fill=${n} stroke=${Wr} stroke-width="3" stroke-linejoin="round"/>
     <path d="M${i + t.w * .28} ${o + 2} L${i + t.w * .3} ${o + 14} M${i + t.w * .5} ${o + 5} L${i + t.w * .5} ${o + 17} M${i + t.w * .72} ${o + 2} L${i + t.w * .7} ${o + 14}" fill="none" stroke=${r || "#fff"} stroke-width=${r ? 4 : 2.4} stroke-linecap="round" opacity=${r ? 1 : .55}/>
   </g>`;
 }
-var Jr = o`
+var Xr = o`
   .pet-art {
     width: 100%;
     height: 100%;
@@ -10248,124 +10255,124 @@ var Jr = o`
       transform: translate(8px, -16px) scale(1.1);
     }
   }
-`, L = "#101010";
-function Yr(e, t, n, r) {
+`, F = "#101010";
+function Zr(e, t, n, r) {
 	return h`<polygon points=${Array.from({ length: 10 }, (r, i) => {
 		let a = -Math.PI / 2 + i * Math.PI / 5, o = i % 2 ? n * .45 : n;
 		return `${(e + o * Math.cos(a)).toFixed(1)},${(t + o * Math.sin(a)).toFixed(1)}`;
-	}).join(" ")} fill=${r} stroke=${L} stroke-width="2.5" stroke-linejoin="round"/>`;
+	}).join(" ")} fill=${r} stroke=${F} stroke-width="2.5" stroke-linejoin="round"/>`;
 }
-function Xr(e, t, n) {
+function Qr(e, t, n) {
 	return h`${Array.from({ length: 5 }, (r, i) => {
 		let a = -Math.PI / 2 + i * 2 * Math.PI / 5;
-		return h`<circle cx=${(e + 6.5 * Math.cos(a)).toFixed(1)} cy=${(t + 6.5 * Math.sin(a)).toFixed(1)} r="6" fill=${n} stroke=${L} stroke-width="2.5"/>`;
-	})}<circle cx=${e} cy=${t} r="4.5" fill="#FFE45C" stroke=${L} stroke-width="2"/>`;
+		return h`<circle cx=${(e + 6.5 * Math.cos(a)).toFixed(1)} cy=${(t + 6.5 * Math.sin(a)).toFixed(1)} r="6" fill=${n} stroke=${F} stroke-width="2.5"/>`;
+	})}<circle cx=${e} cy=${t} r="4.5" fill="#FFE45C" stroke=${F} stroke-width="2"/>`;
 }
-function Zr(e, t, n, r) {
-	return h`<ellipse cx="0" cy="0" rx="56" ry="10" fill=${t} stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    <path d="M-32 -2 L-36 -78 L36 -78 L32 -2 Z" fill=${e} stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    <ellipse cx="0" cy="-78" rx="36" ry="7" fill=${n} stroke=${L} stroke-width="4"/>
-    <path d="M-33 -22 L33 -22 L32.5 -8 L-32.5 -8 Z" fill=${r} stroke=${L} stroke-width="4" stroke-linejoin="round"/>
+function $r(e, t, n, r) {
+	return h`<ellipse cx="0" cy="0" rx="56" ry="10" fill=${t} stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-32 -2 L-36 -78 L36 -78 L32 -2 Z" fill=${e} stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="-78" rx="36" ry="7" fill=${n} stroke=${F} stroke-width="4"/>
+    <path d="M-33 -22 L33 -22 L32.5 -8 L-32.5 -8 Z" fill=${r} stroke=${F} stroke-width="4" stroke-linejoin="round"/>
     <path d="M-24 -70 L-22.5 -32" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.22"/>`;
 }
-var Qr = {
+var ei = {
 	steps: h`<ellipse cx="-3.5" cy="-1.5" rx="2.6" ry="4.2" fill="#fff" transform="rotate(-12 -3.5 -1.5)"/><ellipse cx="3.5" cy="2.5" rx="2.6" ry="4.2" fill="#fff" transform="rotate(12 3.5 2.5)"/>`,
 	chores: h`<path d="M-6 0 L-2 4.5 L6.5 -5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
 	meals: h`<path d="M-7.5 -1 H7.5 A7.5 6.5 0 0 1 -7.5 -1 Z" fill="#fff"/><path d="M-2 -4 q-2 -2 0 -4 M2.5 -4 q-2 -2 0 -4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,
 	streak: h`<path d="M0 -8 C4 -3 7 0 6 3.5 C5 7 2 8 0 8 C-2 8 -5 7 -6 3.5 C-7 0 -3 -2 -2 -6 C-1 -3 0 -2 1 -2 C1.5 -4 1 -6 0 -8 Z" fill="#fff"/>`,
 	level: h`<polygon points="0,-8 2.3,-2.7 8,-2.5 3.6,1.1 5,6.8 0,3.6 -5,6.8 -3.6,1.1 -8,-2.5 -2.3,-2.7" fill="#fff"/>`
 };
-function $r(e, t, n, r, i) {
-	return h`<circle cx=${t} cy=${n} r=${r} fill=${i} stroke=${L} stroke-width="4"/>
-    <g transform="translate(${t} ${n}) scale(${(r / 12).toFixed(2)})">${Qr[e]}</g>`;
+function ti(e, t, n, r, i) {
+	return h`<circle cx=${t} cy=${n} r=${r} fill=${i} stroke=${F} stroke-width="4"/>
+    <g transform="translate(${t} ${n}) scale(${(r / 12).toFixed(2)})">${ei[e]}</g>`;
 }
-var ei = (e, t, n, r, i = 3) => h`<circle cx=${e} cy=${t} r=${n} fill=${r} stroke=${L} stroke-width=${i}/>`, ti = {
-	steps: h`<path d="M-40 -14 L-36 -52 L-27 -24 L-18 -58 L-9 -26 L0 -68 L9 -26 L18 -58 L27 -24 L36 -52 L40 -14 Z" fill="#F3C941" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${ei(-36, -53, 4.5, "#4FB36B")}${ei(-18, -59, 4.5, "#4FB36B")}${ei(0, -69, 5, "#4FB36B")}${ei(18, -59, 4.5, "#4FB36B")}${ei(36, -53, 4.5, "#4FB36B")}
-    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#2F8F4E" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${$r("steps", 0, -28, 12, "#4FB36B")}`,
-	chores: h`<path d="M-36 -14 C-36 -54 36 -54 36 -14 Z" fill="#3E6FD0" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    <path d="M-36 -14 C-34 -46 -10 -56 0 -56 C10 -56 34 -46 36 -14 M0 -14 V-56" fill="none" stroke=${L} stroke-width="11" stroke-linecap="round"/>
+var ni = (e, t, n, r, i = 3) => h`<circle cx=${e} cy=${t} r=${n} fill=${r} stroke=${F} stroke-width=${i}/>`, ri = {
+	steps: h`<path d="M-40 -14 L-36 -52 L-27 -24 L-18 -58 L-9 -26 L0 -68 L9 -26 L18 -58 L27 -24 L36 -52 L40 -14 Z" fill="#F3C941" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${ni(-36, -53, 4.5, "#4FB36B")}${ni(-18, -59, 4.5, "#4FB36B")}${ni(0, -69, 5, "#4FB36B")}${ni(18, -59, 4.5, "#4FB36B")}${ni(36, -53, 4.5, "#4FB36B")}
+    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#2F8F4E" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${ti("steps", 0, -28, 12, "#4FB36B")}`,
+	chores: h`<path d="M-36 -14 C-36 -54 36 -54 36 -14 Z" fill="#3E6FD0" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-36 -14 C-34 -46 -10 -56 0 -56 C10 -56 34 -46 36 -14 M0 -14 V-56" fill="none" stroke=${F} stroke-width="11" stroke-linecap="round"/>
     <path d="M-36 -14 C-34 -46 -10 -56 0 -56 C10 -56 34 -46 36 -14 M0 -14 V-56" fill="none" stroke="#F3C941" stroke-width="5" stroke-linecap="round"/>
-    ${ei(0, -64, 8, "#F3C941", 4)}<path d="M0 -76 V-70 M-3 -73 H3" stroke=${L} stroke-width="3" stroke-linecap="round"/>
-    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#D9A62E" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${$r("chores", 0, -8, 11, "#4F86E0")}`,
-	meals: h`<path d="M-40 -12 C-50 -40 -24 -50 -20 -28 C-18 -54 18 -54 20 -28 C24 -50 50 -40 40 -12 Z" fill="#F0A36B" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    <rect x="-41" y="-16" width="82" height="18" rx="9" fill="#C8693A" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
+    ${ni(0, -64, 8, "#F3C941", 4)}<path d="M0 -76 V-70 M-3 -73 H3" stroke=${F} stroke-width="3" stroke-linecap="round"/>
+    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#D9A62E" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${ti("chores", 0, -8, 11, "#4F86E0")}`,
+	meals: h`<path d="M-40 -12 C-50 -40 -24 -50 -20 -28 C-18 -54 18 -54 20 -28 C24 -50 50 -40 40 -12 Z" fill="#F0A36B" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <rect x="-41" y="-16" width="82" height="18" rx="9" fill="#C8693A" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
     <circle cx="-30" cy="-7" r="3.5" fill="#FFF6EA"/><circle cx="-18" cy="-7" r="3.5" fill="#FFF6EA"/><circle cx="18" cy="-7" r="3.5" fill="#FFF6EA"/><circle cx="30" cy="-7" r="3.5" fill="#FFF6EA"/>
-    ${$r("meals", 0, -30, 12, "#F08A3C")}`,
-	streak: h`<path d="M-40 -10 C-50 -30 -38 -42 -30 -56 C-26 -42 -20 -38 -18 -32 C-18 -50 -8 -58 0 -74 C8 -58 18 -50 18 -32 C20 -38 26 -42 30 -56 C38 -42 50 -30 40 -10 Z" fill="#FF7A3C" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
+    ${ti("meals", 0, -30, 12, "#F08A3C")}`,
+	streak: h`<path d="M-40 -10 C-50 -30 -38 -42 -30 -56 C-26 -42 -20 -38 -18 -32 C-18 -50 -8 -58 0 -74 C8 -58 18 -50 18 -32 C20 -38 26 -42 30 -56 C38 -42 50 -30 40 -10 Z" fill="#FF7A3C" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-26 -12 C-30 -24 -22 -30 -20 -38 C-16 -30 -10 -28 -8 -24 C-8 -36 -2 -42 0 -52 C2 -42 8 -36 8 -24 C10 -28 16 -30 20 -38 C22 -30 30 -24 26 -12 Z" fill="#FFD24A"/>
-    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#B8323C" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${ei(-26, -7, 4, "#FFD24A", 2.5)}${ei(26, -7, 4, "#FFD24A", 2.5)}
-    ${$r("streak", 0, -7, 9, "#E8505B")}`,
-	level: h`<path d="M-40 -14 L-36 -40 L-20 -22 L0 -46 L20 -22 L36 -40 L40 -14 Z" fill="#D7DEE6" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
+    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#B8323C" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${ni(-26, -7, 4, "#FFD24A", 2.5)}${ni(26, -7, 4, "#FFD24A", 2.5)}
+    ${ti("streak", 0, -7, 9, "#E8505B")}`,
+	level: h`<path d="M-40 -14 L-36 -40 L-20 -22 L0 -46 L20 -22 L36 -40 L40 -14 Z" fill="#D7DEE6" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-30 -18 L-33 -32" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
-    ${Yr(0, -56, 15, "#F7D56A")}${Yr(-37, -43, 8, "#B07FE0")}${Yr(37, -43, 8, "#B07FE0")}
-    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#7A45B8" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${$r("level", 0, -7, 9, "#B07FE0")}`
-}, ni = 1.2, ri = (e) => h`<g transform="scale(${ni})">${ti[e]}</g>`, ii = {
-	hat_beanie: h`<circle cx="0" cy="-66" r="13" fill="#FFF3F3" stroke=${L} stroke-width="5"/>
-    <path d="M-44 0 C-46 -40 -26 -62 0 -62 C26 -62 46 -40 44 0 Z" fill="#E8505B" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
+    ${Zr(0, -56, 15, "#F7D56A")}${Zr(-37, -43, 8, "#B07FE0")}${Zr(37, -43, 8, "#B07FE0")}
+    <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#7A45B8" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${ti("level", 0, -7, 9, "#B07FE0")}`
+}, ii = 1.2, ai = (e) => h`<g transform="scale(${ii})">${ri[e]}</g>`, oi = {
+	hat_beanie: h`<circle cx="0" cy="-66" r="13" fill="#FFF3F3" stroke=${F} stroke-width="5"/>
+    <path d="M-44 0 C-46 -40 -26 -62 0 -62 C26 -62 46 -40 44 0 Z" fill="#E8505B" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-20 -8 C-22 -30 -14 -48 -6 -56 M20 -8 C22 -30 14 -48 6 -56" fill="none" stroke="#B83A44" stroke-width="3" stroke-linecap="round"/>
-    <rect x="-50" y="-14" width="100" height="22" rx="10" fill="#C8404A" stroke=${L} stroke-width="5"/>
+    <rect x="-50" y="-14" width="100" height="22" rx="10" fill="#C8404A" stroke=${F} stroke-width="5"/>
     <path d="M-34 -9 V3 M-20 -9 V3 M-6 -9 V3 M8 -9 V3 M22 -9 V3 M36 -9 V3" stroke="#9E2E37" stroke-width="3" stroke-linecap="round"/>`,
-	hat_cap: h`<path d="M-42 2 C-44 -36 -22 -52 0 -52 C22 -52 44 -36 42 2 Z" fill="#3E7BD6" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
+	hat_cap: h`<path d="M-42 2 C-44 -36 -22 -52 0 -52 C22 -52 44 -36 42 2 Z" fill="#3E7BD6" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
     <path d="M0 -50 V0" stroke="#2C5CA6" stroke-width="3"/>
-    <circle cx="-17" cy="-24" r="8" fill="#fff" stroke=${L} stroke-width="3"/>
-    <path d="M16 -4 C40 -14 72 -10 86 2 C70 10 40 10 16 6 Z" fill="#2C5CA6" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    <circle cx="0" cy="-53" r="5" fill="#2C5CA6" stroke=${L} stroke-width="3"/>`,
-	hat_party: h`<path d="M-34 2 L8 -84 L34 2 Q0 12 -34 2 Z" fill="#FF7FB0" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="-17" cy="-24" r="8" fill="#fff" stroke=${F} stroke-width="3"/>
+    <path d="M16 -4 C40 -14 72 -10 86 2 C70 10 40 10 16 6 Z" fill="#2C5CA6" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="0" cy="-53" r="5" fill="#2C5CA6" stroke=${F} stroke-width="3"/>`,
+	hat_party: h`<path d="M-34 2 L8 -84 L34 2 Q0 12 -34 2 Z" fill="#FF7FB0" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
     <circle cx="-12" cy="-14" r="6" fill="#FFE45C"/><circle cx="14" cy="-26" r="5" fill="#5CC8FF"/><circle cx="-1" cy="-46" r="5" fill="#FFE45C"/>
     <circle cx="18" cy="-4" r="5" fill="#5CC8FF"/><circle cx="6" cy="-66" r="4" fill="#5CC8FF"/>
-    <circle cx="8" cy="-88" r="9" fill="#FFE45C" stroke=${L} stroke-width="4"/>`,
-	hat_beret: h`<path d="M-40 2 C-40 -18 40 -18 40 2 Z" fill="#2E3266" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    <ellipse cx="-6" cy="-16" rx="58" ry="18" transform="rotate(-8 -6 -16)" fill="#3A3F7A" stroke=${L} stroke-width="5"/>
+    <circle cx="8" cy="-88" r="9" fill="#FFE45C" stroke=${F} stroke-width="4"/>`,
+	hat_beret: h`<path d="M-40 2 C-40 -18 40 -18 40 2 Z" fill="#2E3266" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="-6" cy="-16" rx="58" ry="18" transform="rotate(-8 -6 -16)" fill="#3A3F7A" stroke=${F} stroke-width="5"/>
     <path d="M-40 -18 C-30 -28 -10 -32 10 -30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
-    <path d="M-4 -33 q2 -10 9 -12" fill="none" stroke=${L} stroke-width="5" stroke-linecap="round"/>`,
+    <path d="M-4 -33 q2 -10 9 -12" fill="none" stroke=${F} stroke-width="5" stroke-linecap="round"/>`,
 	hat_bow: h`<g transform="translate(30 6) rotate(18)">
-      <path d="M0 0 C-10 -22 -36 -20 -32 0 C-36 20 -10 22 0 0 Z" fill="#FF7FB0" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-      <path d="M0 0 C10 -22 36 -20 32 0 C36 20 10 22 0 0 Z" fill="#FF7FB0" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
+      <path d="M0 0 C-10 -22 -36 -20 -32 0 C-36 20 -10 22 0 0 Z" fill="#FF7FB0" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+      <path d="M0 0 C10 -22 36 -20 32 0 C36 20 10 22 0 0 Z" fill="#FF7FB0" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
       <path d="M-20 -6 C-16 -10 -10 -10 -6 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-      <circle cx="0" cy="0" r="8" fill="#E05592" stroke=${L} stroke-width="4"/>
+      <circle cx="0" cy="0" r="8" fill="#E05592" stroke=${F} stroke-width="4"/>
     </g>`,
-	hat_straw: h`<ellipse cx="0" cy="-2" rx="74" ry="14" fill="#E9C46A" stroke=${L} stroke-width="5"/>
+	hat_straw: h`<ellipse cx="0" cy="-2" rx="74" ry="14" fill="#E9C46A" stroke=${F} stroke-width="5"/>
     <path d="M-62 -2 Q-56 4 -48 6 M-30 9 Q-24 11 -16 11 M16 11 Q24 11 30 9 M48 6 Q56 4 62 -2" fill="none" stroke="#C9A24A" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M-34 -4 C-36 -40 -22 -50 0 -50 C22 -50 36 -40 34 -4 Z" fill="#F1D07E" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    <path d="M-35 -15 C-12 -9 12 -9 35 -15 L35 -4 C12 2 -12 2 -35 -4 Z" fill="#E8505B" stroke=${L} stroke-width="4" stroke-linejoin="round"/>`,
-	hat_headphones: h`<path d="M-72 40 C-76 -10 -40 -30 0 -30 C40 -30 76 -10 72 40" fill="none" stroke=${L} stroke-width="15" stroke-linecap="round"/>
+    <path d="M-34 -4 C-36 -40 -22 -50 0 -50 C22 -50 36 -40 34 -4 Z" fill="#F1D07E" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-35 -15 C-12 -9 12 -9 35 -15 L35 -4 C12 2 -12 2 -35 -4 Z" fill="#E8505B" stroke=${F} stroke-width="4" stroke-linejoin="round"/>`,
+	hat_headphones: h`<path d="M-72 40 C-76 -10 -40 -30 0 -30 C40 -30 76 -10 72 40" fill="none" stroke=${F} stroke-width="15" stroke-linecap="round"/>
     <path d="M-72 40 C-76 -10 -40 -30 0 -30 C40 -30 76 -10 72 40" fill="none" stroke="#7A5CFF" stroke-width="7" stroke-linecap="round"/>
-    <rect x="-90" y="26" width="28" height="46" rx="12" fill="#7A5CFF" stroke=${L} stroke-width="5"/>
-    <rect x="62" y="26" width="28" height="46" rx="12" fill="#7A5CFF" stroke=${L} stroke-width="5"/>
+    <rect x="-90" y="26" width="28" height="46" rx="12" fill="#7A5CFF" stroke=${F} stroke-width="5"/>
+    <rect x="62" y="26" width="28" height="46" rx="12" fill="#7A5CFF" stroke=${F} stroke-width="5"/>
     <path d="M-82 36 V60 M82 36 V60" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
-	hat_flowers: h`<path d="M-54 0 Q0 -16 54 0" fill="none" stroke=${L} stroke-width="11" stroke-linecap="round"/>
+	hat_flowers: h`<path d="M-54 0 Q0 -16 54 0" fill="none" stroke=${F} stroke-width="11" stroke-linecap="round"/>
     <path d="M-54 0 Q0 -16 54 0" fill="none" stroke="#4FB36B" stroke-width="5" stroke-linecap="round"/>
-    <ellipse cx="-33" cy="-1" rx="7" ry="4" fill="#4FB36B" stroke=${L} stroke-width="2" transform="rotate(-30 -33 -1)"/>
-    <ellipse cx="33" cy="-1" rx="7" ry="4" fill="#4FB36B" stroke=${L} stroke-width="2" transform="rotate(30 33 -1)"/>
-    ${Xr(-46, -3, "#FF7FB0")}${Xr(-22, -10, "#FFFFFF")}${Xr(0, -13, "#B07FE0")}${Xr(22, -10, "#FF9F5C")}${Xr(46, -3, "#FF7FB0")}`,
-	hat_chef: h`<path d="M-30 -16 C-56 -20 -58 -58 -32 -60 C-30 -84 -4 -90 6 -76 C20 -92 48 -80 40 -58 C62 -54 58 -20 30 -16 Z" fill="#FFFFFF" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="-33" cy="-1" rx="7" ry="4" fill="#4FB36B" stroke=${F} stroke-width="2" transform="rotate(-30 -33 -1)"/>
+    <ellipse cx="33" cy="-1" rx="7" ry="4" fill="#4FB36B" stroke=${F} stroke-width="2" transform="rotate(30 33 -1)"/>
+    ${Qr(-46, -3, "#FF7FB0")}${Qr(-22, -10, "#FFFFFF")}${Qr(0, -13, "#B07FE0")}${Qr(22, -10, "#FF9F5C")}${Qr(46, -3, "#FF7FB0")}`,
+	hat_chef: h`<path d="M-30 -16 C-56 -20 -58 -58 -32 -60 C-30 -84 -4 -90 6 -76 C20 -92 48 -80 40 -58 C62 -54 58 -20 30 -16 Z" fill="#FFFFFF" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-12 -18 V-42 M10 -18 V-44" stroke="#CFCFCF" stroke-width="3" stroke-linecap="round"/>
-    <rect x="-34" y="-20" width="68" height="22" rx="4" fill="#F2F2F2" stroke=${L} stroke-width="5"/>`,
-	hat_tophat: Zr("#26262E", "#1E1E24", "#33333D", "#E8505B"),
-	hat_cowboy: h`<path d="M-34 -2 C-38 -30 -34 -56 -18 -58 C-8 -50 8 -50 18 -58 C34 -56 38 -30 34 -2 Z" fill="#B07A44" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    <path d="M-35 -15 Q0 -9 35 -15 L34.5 -5 Q0 1 -34.5 -5 Z" fill="#5A3A1E" stroke=${L} stroke-width="4" stroke-linejoin="round"/>
-    <path d="M-80 -16 C-68 6 -30 8 0 8 C30 8 68 6 80 -16 C66 -3 40 -5 0 -5 C-40 -5 -66 -3 -80 -16 Z" fill="#9A6A3A" stroke=${L} stroke-width="5" stroke-linejoin="round"/>`,
-	hat_pirate: h`<path d="M-68 -2 C-60 -40 -30 -62 0 -62 C30 -62 60 -40 68 -2 C40 -12 -40 -12 -68 -2 Z" fill="#1E1E24" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
+    <rect x="-34" y="-20" width="68" height="22" rx="4" fill="#F2F2F2" stroke=${F} stroke-width="5"/>`,
+	hat_tophat: $r("#26262E", "#1E1E24", "#33333D", "#E8505B"),
+	hat_cowboy: h`<path d="M-34 -2 C-38 -30 -34 -56 -18 -58 C-8 -50 8 -50 18 -58 C34 -56 38 -30 34 -2 Z" fill="#B07A44" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-35 -15 Q0 -9 35 -15 L34.5 -5 Q0 1 -34.5 -5 Z" fill="#5A3A1E" stroke=${F} stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-80 -16 C-68 6 -30 8 0 8 C30 8 68 6 80 -16 C66 -3 40 -5 0 -5 C-40 -5 -66 -3 -80 -16 Z" fill="#9A6A3A" stroke=${F} stroke-width="5" stroke-linejoin="round"/>`,
+	hat_pirate: h`<path d="M-68 -2 C-60 -40 -30 -62 0 -62 C30 -62 60 -40 68 -2 C40 -12 -40 -12 -68 -2 Z" fill="#1E1E24" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-62 -8 C-40 -18 40 -18 62 -8" fill="none" stroke="#E0B040" stroke-width="4" stroke-linecap="round"/>
     <path d="M-12 -24 L12 -46 M12 -24 L-12 -46" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
     <circle cx="0" cy="-38" r="10" fill="#fff"/><rect x="-5.5" y="-31" width="11" height="7" rx="2" fill="#fff"/>
-    <circle cx="-3.6" cy="-38" r="2.6" fill=${L}/><circle cx="3.6" cy="-38" r="2.6" fill=${L}/>`,
-	hat_wizard: h`<ellipse cx="0" cy="-2" rx="60" ry="12" fill="#4B2E8A" stroke=${L} stroke-width="5"/>
-    <path d="M-34 -6 C-24 -40 -6 -70 10 -92 C18 -102 32 -98 36 -88 C22 -86 16 -70 20 -50 C24 -30 30 -16 34 -6 Z" fill="#5B37A6" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${Yr(-10, -28, 7, "#FFE45C")}${Yr(12, -54, 5.5, "#FFE45C")}${Yr(14, -18, 4.5, "#FFE45C")}
+    <circle cx="-3.6" cy="-38" r="2.6" fill=${F}/><circle cx="3.6" cy="-38" r="2.6" fill=${F}/>`,
+	hat_wizard: h`<ellipse cx="0" cy="-2" rx="60" ry="12" fill="#4B2E8A" stroke=${F} stroke-width="5"/>
+    <path d="M-34 -6 C-24 -40 -6 -70 10 -92 C18 -102 32 -98 36 -88 C22 -86 16 -70 20 -50 C24 -30 30 -16 34 -6 Z" fill="#5B37A6" stroke=${F} stroke-width="5" stroke-linejoin="round"/>
+    ${Zr(-10, -28, 7, "#FFE45C")}${Zr(12, -54, 5.5, "#FFE45C")}${Zr(14, -18, 4.5, "#FFE45C")}
     <path d="M-34 -8 Q0 2 34 -8" fill="none" stroke="#FFE45C" stroke-width="4" stroke-linecap="round"/>`,
-	hat_tophat_gold: Zr("#E8B830", "#C9961C", "#F7D56A", "#1E1E24"),
-	crown_steps: ri("steps"),
-	crown_chores: ri("chores"),
-	crown_meals: ri("meals"),
-	crown_streak: ri("streak"),
-	crown_level: ri("level")
-}, ai = Object.keys(ii), oi = {
+	hat_tophat_gold: $r("#E8B830", "#C9961C", "#F7D56A", "#1E1E24"),
+	crown_steps: ai("steps"),
+	crown_chores: ai("chores"),
+	crown_meals: ai("meals"),
+	crown_streak: ai("streak"),
+	crown_level: ai("level")
+}, si = Object.keys(oi), ci = {
 	hat_beanie: [
 		-56,
 		-84,
@@ -10450,20 +10457,20 @@ var ei = (e, t, n, r, i = 3) => h`<circle cx=${e} cy=${t} r=${n} fill=${r} strok
 		120,
 		104
 	]
-}, si = [
+}, li = [
 	-60,
 	-96,
 	120,
 	104
 ];
-function ci(e, t) {
-	let n = e ? ii[e] : void 0;
+function ui(e, t) {
+	let n = e ? oi[e] : void 0;
 	return n ? h`<g class="hat" transform="translate(${t.x} ${t.y}) rotate(${t.tilt}) scale(${t.w / 100})">${n}</g>` : h``;
 }
-function li(e) {
-	return h`<svg viewBox=${(oi[e] ?? si).join(" ")} aria-hidden="true">${ii[e] ?? h``}</svg>`;
+function di(e) {
+	return h`<svg viewBox=${(ci[e] ?? li).join(" ")} aria-hidden="true">${oi[e] ?? h``}</svg>`;
 }
-var ui = {
+var fi = {
 	scarf_red: { scarf: "#E8505B" },
 	scarf_blue: { scarf: "#4F86E0" },
 	scarf_green: { scarf: "#4FB36B" },
@@ -10485,111 +10492,111 @@ var ui = {
 		knot: "#E8B830",
 		trim: "#E8B830"
 	} }
-}, di = Object.keys(ui);
-function fi(e) {
+}, pi = Object.keys(fi);
+function mi(e) {
 	return h`<path d="M0 0 L-20 -9 L-20 9 Z" fill=${e.wing} stroke=${e.edge} stroke-width="2.4" stroke-linejoin="round"/>
     <path d="M0 0 L20 -9 L20 9 Z" fill=${e.wing} stroke=${e.edge} stroke-width="2.4" stroke-linejoin="round"/>
     ${e.trim ? h`<path d="M-16 -5.5 L-16 5.5 M16 -5.5 L16 5.5" fill="none" stroke=${e.trim} stroke-width="2"/>` : h``}
     <circle cx="0" cy="0" r="5" fill=${e.knot} stroke=${e.edge} stroke-width="2.4"/>`;
 }
-function pi(e, t) {
-	let n = e ? ui[e] : void 0;
-	return n && "scarf" in n ? qr(n.scarf, t) : h``;
+function hi(e, t) {
+	let n = e ? fi[e] : void 0;
+	return n && "scarf" in n ? Yr(n.scarf, t) : h``;
 }
-function mi(e, t) {
-	let n = e ? ui[e] : void 0;
+function gi(e, t) {
+	let n = e ? fi[e] : void 0;
 	if (!n || !("bow" in n)) return h``;
 	let r = Math.min(1.5, Math.max(1.2, t.w / 45));
-	return h`<g class="bow" transform="translate(${t.x} ${t.y}) scale(${r.toFixed(3)})">${fi(n.bow)}</g>`;
+	return h`<g class="bow" transform="translate(${t.x} ${t.y}) scale(${r.toFixed(3)})">${mi(n.bow)}</g>`;
 }
-function hi(e) {
-	let t = ui[e];
+function _i(e) {
+	let t = fi[e];
 	return t && "scarf" in t ? t.scarf : "";
 }
-function gi(e) {
-	let t = ui[e];
-	return !t || !("bow" in t) ? "" : h`<svg viewBox="-24 -14 48 28" aria-hidden="true">${fi(t.bow)}</svg>`;
+function vi(e) {
+	let t = fi[e];
+	return !t || !("bow" in t) ? "" : h`<svg viewBox="-24 -14 48 28" aria-hidden="true">${mi(t.bow)}</svg>`;
 }
 // src/shop-art.ts
-var R = "#101010", _i = h`<svg viewBox="0 0 72 48" aria-hidden="true">
+var I = "#101010", yi = h`<svg viewBox="0 0 72 48" aria-hidden="true">
   <ellipse cx="36" cy="43.5" rx="31" ry="4" fill="#000" opacity="0.2"/>
-  <path d="M7 19 Q8 43 36 43 Q64 43 65 19 Z" fill="#4FB0F2" stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M7 19 Q8 43 36 43 Q64 43 65 19 Z" fill="#4FB0F2" stroke=${I} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M10 27 Q36 36 62 27 L60.5 33 Q36 41.5 11.5 33 Z" fill="#fff"/>
   <circle cx="36" cy="35" r="2.6" fill="#4FB0F2"/>
   <circle cx="31.8" cy="31.8" r="1.4" fill="#4FB0F2"/><circle cx="36" cy="30.6" r="1.4" fill="#4FB0F2"/><circle cx="40.2" cy="31.8" r="1.4" fill="#4FB0F2"/>
   <path d="M12 24 Q12.5 34 19 39" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
-  <ellipse cx="36" cy="19" rx="29" ry="8" fill="#D8F1FF" stroke=${R} stroke-width="2.5"/>
+  <ellipse cx="36" cy="19" rx="29" ry="8" fill="#D8F1FF" stroke=${I} stroke-width="2.5"/>
   <ellipse cx="36" cy="19.6" rx="23.5" ry="5.6" fill="#2F9BE8"/>
   <ellipse class="ripple" cx="36" cy="19.6" rx="7" ry="1.9" fill="none" stroke="#fff" stroke-width="1.4"/>
   <path d="M19 18.6 Q25 16.4 31 18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-</svg>`, vi = h`<svg viewBox="0 0 72 48" aria-hidden="true">
+</svg>`, bi = h`<svg viewBox="0 0 72 48" aria-hidden="true">
   <ellipse cx="36" cy="43.5" rx="31" ry="4" fill="#000" opacity="0.2"/>
-  <path d="M7 19 Q8 43 36 43 Q64 43 65 19 Z" fill="#F08A4B" stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M7 19 Q8 43 36 43 Q64 43 65 19 Z" fill="#F08A4B" stroke=${I} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M10 27 Q36 36 62 27 L60.5 33 Q36 41.5 11.5 33 Z" fill="#FFF1E2"/>
   <circle cx="36" cy="35" r="2.6" fill="#F08A4B"/>
   <circle cx="31.8" cy="31.8" r="1.4" fill="#F08A4B"/><circle cx="36" cy="30.6" r="1.4" fill="#F08A4B"/><circle cx="40.2" cy="31.8" r="1.4" fill="#F08A4B"/>
   <path d="M12 24 Q12.5 34 19 39" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
-  <ellipse cx="36" cy="19" rx="29" ry="8" fill="#FFE3C7" stroke=${R} stroke-width="2.5"/>
+  <ellipse cx="36" cy="19" rx="29" ry="8" fill="#FFE3C7" stroke=${I} stroke-width="2.5"/>
   <ellipse cx="36" cy="19.6" rx="23.5" ry="5.6" fill="#7A4A2A"/>
   <g class="kibble">
-    <circle style="--i:6" cx="23" cy="17" r="3.2" fill="#C98A5A" stroke=${R} stroke-width="1.5"/>
-    <circle style="--i:4" cx="30" cy="13.5" r="3.2" fill="#B6784A" stroke=${R} stroke-width="1.5"/>
-    <circle style="--i:1" cx="43" cy="13.8" r="3.2" fill="#C98A5A" stroke=${R} stroke-width="1.5"/>
-    <circle style="--i:0" cx="50" cy="17.2" r="3.2" fill="#B6784A" stroke=${R} stroke-width="1.5"/>
-    <circle style="--i:3" cx="36" cy="16" r="3.2" fill="#B6784A" stroke=${R} stroke-width="1.5"/>
-    <circle style="--i:5" cx="29" cy="20" r="3.2" fill="#C98A5A" stroke=${R} stroke-width="1.5"/>
-    <circle style="--i:2" cx="43" cy="20.4" r="3.2" fill="#C98A5A" stroke=${R} stroke-width="1.5"/>
+    <circle style="--i:6" cx="23" cy="17" r="3.2" fill="#C98A5A" stroke=${I} stroke-width="1.5"/>
+    <circle style="--i:4" cx="30" cy="13.5" r="3.2" fill="#B6784A" stroke=${I} stroke-width="1.5"/>
+    <circle style="--i:1" cx="43" cy="13.8" r="3.2" fill="#C98A5A" stroke=${I} stroke-width="1.5"/>
+    <circle style="--i:0" cx="50" cy="17.2" r="3.2" fill="#B6784A" stroke=${I} stroke-width="1.5"/>
+    <circle style="--i:3" cx="36" cy="16" r="3.2" fill="#B6784A" stroke=${I} stroke-width="1.5"/>
+    <circle style="--i:5" cx="29" cy="20" r="3.2" fill="#C98A5A" stroke=${I} stroke-width="1.5"/>
+    <circle style="--i:2" cx="43" cy="20.4" r="3.2" fill="#C98A5A" stroke=${I} stroke-width="1.5"/>
   </g>
-</svg>`, yi = (e) => h`<svg viewBox="0 0 28 20" aria-hidden="true" class="meal ${e ? "full" : "empty"}">
-  <path d="M3 8 Q4 18 14 18 Q24 18 25 8 Z" fill=${e ? "#F08A4B" : "none"} stroke=${e ? R : "currentColor"} stroke-width="2" stroke-linejoin="round" opacity=${e ? 1 : .55}/>
-  <ellipse cx="14" cy="8" rx="11" ry="3.4" fill=${e ? "#7A4A2A" : "none"} stroke=${e ? R : "currentColor"} stroke-width="2" opacity=${e ? 1 : .55}/>
-  ${e ? h`<circle cx="10.5" cy="6.4" r="2.2" fill="#C98A5A" stroke=${R} stroke-width="1.2"/><circle cx="16" cy="5.6" r="2.2" fill="#B6784A" stroke=${R} stroke-width="1.2"/><circle cx="19.5" cy="7.4" r="2" fill="#C98A5A" stroke=${R} stroke-width="1.2"/>` : ""}
-</svg>`, bi = h`<svg viewBox="0 0 32 32" aria-hidden="true" class="coin-art">
-  <circle cx="16" cy="16" r="14" fill="#FFC83D" stroke=${R} stroke-width="2"/>
+</svg>`, xi = (e) => h`<svg viewBox="0 0 28 20" aria-hidden="true" class="meal ${e ? "full" : "empty"}">
+  <path d="M3 8 Q4 18 14 18 Q24 18 25 8 Z" fill=${e ? "#F08A4B" : "none"} stroke=${e ? I : "currentColor"} stroke-width="2" stroke-linejoin="round" opacity=${e ? 1 : .55}/>
+  <ellipse cx="14" cy="8" rx="11" ry="3.4" fill=${e ? "#7A4A2A" : "none"} stroke=${e ? I : "currentColor"} stroke-width="2" opacity=${e ? 1 : .55}/>
+  ${e ? h`<circle cx="10.5" cy="6.4" r="2.2" fill="#C98A5A" stroke=${I} stroke-width="1.2"/><circle cx="16" cy="5.6" r="2.2" fill="#B6784A" stroke=${I} stroke-width="1.2"/><circle cx="19.5" cy="7.4" r="2" fill="#C98A5A" stroke=${I} stroke-width="1.2"/>` : ""}
+</svg>`, Si = h`<svg viewBox="0 0 32 32" aria-hidden="true" class="coin-art">
+  <circle cx="16" cy="16" r="14" fill="#FFC83D" stroke=${I} stroke-width="2"/>
   <circle cx="16" cy="16" r="10.6" fill="none" stroke="#FFE59A" stroke-width="1.6"/>
-  <path d="M16 6.8 C17.4 9.6 22.6 11.4 22.6 17.6 C22.6 21.6 19.8 24 16 24 C12.2 24 9.4 21.6 9.4 17.6 C9.4 11.4 14.6 9.6 16 6.8 Z" fill="#6BE04B" stroke=${R} stroke-width="1.6" stroke-linejoin="round"/>
-  <circle cx="13.2" cy="17.6" r="1.3" fill=${R}/><circle cx="18.8" cy="17.6" r="1.3" fill=${R}/>
-  <path d="M14 20.6 Q16 22.2 18 20.6" fill="none" stroke=${R} stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M16 6.8 C17.4 9.6 22.6 11.4 22.6 17.6 C22.6 21.6 19.8 24 16 24 C12.2 24 9.4 21.6 9.4 17.6 C9.4 11.4 14.6 9.6 16 6.8 Z" fill="#6BE04B" stroke=${I} stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="13.2" cy="17.6" r="1.3" fill=${I}/><circle cx="18.8" cy="17.6" r="1.3" fill=${I}/>
+  <path d="M14 20.6 Q16 22.2 18 20.6" fill="none" stroke=${I} stroke-width="1.2" stroke-linecap="round"/>
   <path d="M12.6 12.8 Q13.4 11.2 14.8 10.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-</svg>`, xi = () => m`<span class="coin" aria-hidden="true">${bi}</span>`, Si = h`<svg viewBox="0 0 120 64" aria-hidden="true">
+</svg>`, Ci = () => m`<span class="coin" aria-hidden="true">${Si}</span>`, wi = h`<svg viewBox="0 0 120 64" aria-hidden="true">
   <ellipse cx="60" cy="58" rx="56" ry="5" fill="#000" opacity="0.2"/>
-  <path d="M6 42 Q2 6 60 6 Q118 6 114 42 L114 52 Q60 64 6 52 Z" fill="#A98BFF" stroke=${R} stroke-width="3" stroke-linejoin="round"/>
+  <path d="M6 42 Q2 6 60 6 Q118 6 114 42 L114 52 Q60 64 6 52 Z" fill="#A98BFF" stroke=${I} stroke-width="3" stroke-linejoin="round"/>
   <path d="M14 34 Q18 14 60 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
-  <path d="M22 17 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="#FFE45C" stroke=${R} stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M60 9 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="#FFE45C" stroke=${R} stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M98 17 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="#FFE45C" stroke=${R} stroke-width="1.2" stroke-linejoin="round"/>
-  <ellipse cx="60" cy="42" rx="47" ry="13" fill="#E3D6FF" stroke=${R} stroke-width="2.5"/>
-  <rect x="12" y="26" width="31" height="17" rx="8.5" fill="#FFF1B8" stroke=${R} stroke-width="2.5"/>
-  <path d="M18 34 H37" stroke=${R} stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.4"/>
-</svg>`, Ci = h`<svg viewBox="0 0 120 64" aria-hidden="true">
+  <path d="M22 17 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="#FFE45C" stroke=${I} stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M60 9 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="#FFE45C" stroke=${I} stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M98 17 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="#FFE45C" stroke=${I} stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="42" rx="47" ry="13" fill="#E3D6FF" stroke=${I} stroke-width="2.5"/>
+  <rect x="12" y="26" width="31" height="17" rx="8.5" fill="#FFF1B8" stroke=${I} stroke-width="2.5"/>
+  <path d="M18 34 H37" stroke=${I} stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.4"/>
+</svg>`, Ti = h`<svg viewBox="0 0 120 64" aria-hidden="true">
   <g class="blanket">
-    <path d="M18 38 Q24 33 30 38 Q36 33 42 38 Q48 33 54 38 Q60 33 66 38 Q72 33 78 38 Q84 33 90 38 Q96 33 102 38 L104 52 Q60 62 16 52 Z" fill="#FF9EC0" stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M18 38 Q24 33 30 38 Q36 33 42 38 Q48 33 54 38 Q60 33 66 38 Q72 33 78 38 Q84 33 90 38 Q96 33 102 38 L104 52 Q60 62 16 52 Z" fill="#FF9EC0" stroke=${I} stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M22 44 Q60 52 98 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
     <path d="M28 49 Q60 57 92 49" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
   </g>
-  <path d="M8 44 Q60 60 112 44 Q118 56 104 60 Q60 68 16 60 Q2 56 8 44 Z" fill="#8B5CF6" stroke=${R} stroke-width="3" stroke-linejoin="round"/>
+  <path d="M8 44 Q60 60 112 44 Q118 56 104 60 Q60 68 16 60 Q2 56 8 44 Z" fill="#8B5CF6" stroke=${I} stroke-width="3" stroke-linejoin="round"/>
   <path d="M16 52 Q60 62 104 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
-</svg>`, z = (e, t, n) => h`<circle cx=${e} cy=${t} r="5.5" fill=${n} stroke=${R} stroke-width="2"/>`, wi = h`<svg viewBox="0 0 48 48" aria-hidden="true">
+</svg>`, L = (e, t, n) => h`<circle cx=${e} cy=${t} r="5.5" fill=${n} stroke=${I} stroke-width="2"/>`, Ei = h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="40" rx="18" ry="4" fill="#000" opacity="0.18"/>
-  ${z(18, 33, "#C98A5A")}${z(29, 34, "#B6784A")}${z(24, 26, "#C98A5A")}
-</svg>`, Ti = h`<svg viewBox="0 0 48 48" aria-hidden="true">
+  ${L(18, 33, "#C98A5A")}${L(29, 34, "#B6784A")}${L(24, 26, "#C98A5A")}
+</svg>`, Di = h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="41" rx="20" ry="4" fill="#000" opacity="0.18"/>
-  ${z(13, 35, "#B6784A")}${z(24, 36, "#C98A5A")}${z(35, 35, "#B6784A")}
-  ${z(18, 26, "#C98A5A")}${z(30, 26, "#B6784A")}${z(24, 17, "#C98A5A")}
-</svg>`, Ei = h`<svg viewBox="0 0 48 48" aria-hidden="true">
+  ${L(13, 35, "#B6784A")}${L(24, 36, "#C98A5A")}${L(35, 35, "#B6784A")}
+  ${L(18, 26, "#C98A5A")}${L(30, 26, "#B6784A")}${L(24, 17, "#C98A5A")}
+</svg>`, Oi = h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="43" rx="22" ry="4" fill="#000" opacity="0.18"/>
-  <path d="M8 22 Q24 10 40 22 L43 42 H5 Z" fill="#FFB86B" stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M8 22 Q24 10 40 22 L43 42 H5 Z" fill="#FFB86B" stroke=${I} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M10 28 Q24 20 38 28" fill="none" stroke="#fff" stroke-width="2" opacity="0.6"/>
   <g transform="translate(24 34) rotate(-12)">
-    <rect x="-9" y="-2.4" width="18" height="4.8" rx="2.4" fill="#F6E3B4" stroke=${R} stroke-width="1.6"/>
-    <circle cx="-9" cy="-2.8" r="2.8" fill="#F6E3B4" stroke=${R} stroke-width="1.6"/><circle cx="-9" cy="2.8" r="2.8" fill="#F6E3B4" stroke=${R} stroke-width="1.6"/>
-    <circle cx="9" cy="-2.8" r="2.8" fill="#F6E3B4" stroke=${R} stroke-width="1.6"/><circle cx="9" cy="2.8" r="2.8" fill="#F6E3B4" stroke=${R} stroke-width="1.6"/>
+    <rect x="-9" y="-2.4" width="18" height="4.8" rx="2.4" fill="#F6E3B4" stroke=${I} stroke-width="1.6"/>
+    <circle cx="-9" cy="-2.8" r="2.8" fill="#F6E3B4" stroke=${I} stroke-width="1.6"/><circle cx="-9" cy="2.8" r="2.8" fill="#F6E3B4" stroke=${I} stroke-width="1.6"/>
+    <circle cx="9" cy="-2.8" r="2.8" fill="#F6E3B4" stroke=${I} stroke-width="1.6"/><circle cx="9" cy="2.8" r="2.8" fill="#F6E3B4" stroke=${I} stroke-width="1.6"/>
   </g>
-</svg>`, Di = (e) => h`<svg viewBox="0 0 48 48" aria-hidden="true">
-  <ellipse cx="24" cy="26" rx="21" ry="15" fill="#F4F1FF" stroke=${R} stroke-width="2.5"/>
-  <ellipse cx="24" cy="26" rx="14" ry="9.5" fill="#E6E0FF" stroke=${R} stroke-width="1.5"/>
-  <text x="24" y="31" text-anchor="middle" font-size="14" font-weight="700" fill=${R} font-family="sans-serif">${e}</text>
-</svg>`, Oi = (e) => m`<span class="swatch" style="background:${e}"></span>`, ki = {
+</svg>`, ki = (e) => h`<svg viewBox="0 0 48 48" aria-hidden="true">
+  <ellipse cx="24" cy="26" rx="21" ry="15" fill="#F4F1FF" stroke=${I} stroke-width="2.5"/>
+  <ellipse cx="24" cy="26" rx="14" ry="9.5" fill="#E6E0FF" stroke=${I} stroke-width="1.5"/>
+  <text x="24" y="31" text-anchor="middle" font-size="14" font-weight="700" fill=${I} font-family="sans-serif">${e}</text>
+</svg>`, Ai = (e) => m`<span class="swatch" style="background:${e}"></span>`, ji = {
 	color_sky: "#9fd3f5",
 	pattern_dots: "radial-gradient(circle, rgba(255,255,255,0.85) 22%, transparent 24%) 0 0 / 18px 18px, #c7b3f0",
 	pattern_stripes: "repeating-linear-gradient(90deg, rgba(255,255,255,0.55) 0 8px, transparent 8px 16px), #f5a3b8",
@@ -10601,12 +10608,12 @@ var R = "#101010", _i = h`<svg viewBox="0 0 72 48" aria-hidden="true">
 	color_blue: "#6aa8f0",
 	color_purple: "#b07fe0",
 	color_gold: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)",
-	...wr
+	...Tr
 };
-function Ai(e) {
-	return e && ki[e] || "";
+function Mi(e) {
+	return e && ji[e] || "";
 }
-var ji = {
+var Ni = {
 	"floor-1": {
 		l: "7%",
 		b: "3cqh",
@@ -10659,28 +10666,28 @@ var ji = {
 		pr: "14%",
 		pw: "22cqh"
 	}
-}, Mi = [
+}, Pi = [
 	{
 		id: "water_bowl",
-		art: m`${_i}`,
+		art: m`${yi}`,
 		spot: "floor-1"
 	},
 	{
 		id: "food_bowl",
-		art: m`${vi}`,
+		art: m`${bi}`,
 		spot: "floor-2",
 		role: "food"
 	},
 	{
 		id: "bed",
-		art: m`${Si}`,
-		front: m`${Ci}`,
+		art: m`${wi}`,
+		front: m`${Ti}`,
 		spot: "floor-right",
 		role: "bed"
 	},
 	{
 		id: "bowl_gem",
-		art: m`${cr}`,
+		art: m`${lr}`,
 		attach: {
 			to: "food_bowl",
 			x: 37,
@@ -10690,52 +10697,52 @@ var ji = {
 	},
 	{
 		id: "dog_bone",
-		art: m`${lr}`,
+		art: m`${ur}`,
 		spot: "floor-gap",
 		species: "dog"
 	},
 	{
 		id: "toy_yarn",
-		art: m`${ur}`,
+		art: m`${dr}`,
 		spot: "floor-gap",
 		species: "cat"
 	},
 	{
 		id: "toy_cone",
-		art: m`${dr}`,
+		art: m`${fr}`,
 		spot: "floor-gap",
 		species: "fox"
 	},
 	{
 		id: "toy_honey",
-		art: m`${fr}`,
+		art: m`${pr}`,
 		spot: "floor-gap",
 		species: "bear"
 	},
 	{
 		id: "toy_glitter",
-		art: m`${pr}`,
+		art: m`${mr}`,
 		spot: "floor-gap",
 		species: "slime"
 	},
 	{
 		id: "wall_picture",
-		art: m`${mr}`,
+		art: m`${hr}`,
 		spot: "wall-left"
 	},
 	{
 		id: "wall_clock",
-		art: m`${hr}`,
+		art: m`${gr}`,
 		spot: "wall-right"
 	},
 	{
 		id: "plant",
-		art: m`${gr}`,
+		art: m`${_r}`,
 		spot: "floor-plant"
 	},
 	{
 		id: "bed_pillow",
-		art: m`${_r}`,
+		art: m`${vr}`,
 		attach: {
 			to: "bed",
 			x: 52,
@@ -10745,7 +10752,7 @@ var ji = {
 	},
 	{
 		id: "bowl_flower",
-		art: m`${vr}`,
+		art: m`${yr}`,
 		attach: {
 			to: "water_bowl",
 			x: 62,
@@ -10753,7 +10760,7 @@ var ji = {
 			w: 24
 		}
 	}
-], Ni = {
+], Fi = {
 	fur_snow: "#F4F1EA",
 	fur_ginger: "#E39A52",
 	fur_cocoa: "#8A5A3C",
@@ -10763,47 +10770,47 @@ var ji = {
 	fur_midnight: "#2F3C6B",
 	fur_gold: "#E8C45A"
 };
-function Pi(e) {
+function Ii(e) {
 	let t = (e, t) => t && e.includes(t) ? t : "";
 	return {
-		fur: Ni[e?.fur ?? ""] ?? "",
-		neck: t(di, e?.neck),
-		head: t(ai, e?.head)
+		fur: Fi[e?.fur ?? ""] ?? "",
+		neck: t(pi, e?.neck),
+		head: t(si, e?.head)
 	};
 }
-var Fi = (e) => {
-	let { color: t, stripe: n } = Kr(e);
+var Li = (e) => {
+	let { color: t, stripe: n } = Jr(e);
 	return h`<svg viewBox="0 0 48 48" aria-hidden="true">
-  <path d="M26 24 L28 44 L38 42 L35 22 Z" fill=${t} stroke=${R} stroke-width="2.5" stroke-linejoin="round" opacity="0.85"/>
-  <path d="M6 14 Q24 32 42 14 L40 26 Q24 42 8 26 Z" fill=${t} stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M26 24 L28 44 L38 42 L35 22 Z" fill=${t} stroke=${I} stroke-width="2.5" stroke-linejoin="round" opacity="0.85"/>
+  <path d="M6 14 Q24 32 42 14 L40 26 Q24 42 8 26 Z" fill=${t} stroke=${I} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M15 21 L16 31 M24 25 L24 35 M33 21 L32 31" fill="none" stroke=${n || "#fff"} stroke-width=${n ? 3.6 : 2.4} stroke-linecap="round" opacity=${n ? 1 : .6}/>
 </svg>`;
 };
-function Ii(e) {
-	let t = Mi.find((t) => t.id === e);
+function R(e) {
+	let t = Pi.find((t) => t.id === e);
 	if (t) return t.art;
-	if (Ni[e]) return Oi(Ni[e]);
-	if (hi(e)) return m`${Fi(hi(e))}`;
-	let n = gi(e);
+	if (Fi[e]) return Ai(Fi[e]);
+	if (_i(e)) return m`${Li(_i(e))}`;
+	let n = vi(e);
 	if (n) return m`${n}`;
-	if (ai.includes(e)) return m`${li(e)}`;
+	if (si.includes(e)) return m`${di(e)}`;
 	switch (e) {
-		case "food_small": return m`${wi}`;
-		case "food_medium": return m`${Ti}`;
-		case "food_big": return m`${Ei}`;
-		case "meal_4": return m`${Di(4)}`;
-		case "meal_5": return m`${Di(5)}`;
-		default: return Oi(ki[e] ?? "var(--divider-color, #888)");
+		case "food_small": return m`${Ei}`;
+		case "food_medium": return m`${Di}`;
+		case "food_big": return m`${Oi}`;
+		case "meal_4": return m`${ki(4)}`;
+		case "meal_5": return m`${ki(5)}`;
+		default: return Ai(ji[e] ?? "var(--divider-color, #888)");
 	}
 }
-function Li(e) {
-	return Ii(`food_${e}`);
+function Ri(e) {
+	return R(`food_${e}`);
 }
-function B(e) {
+function z(e) {
 	return x(`shop.item_${e}`);
 }
 // src/pet-bear.ts
-var Ri = "#3A1204", zi = "var(--fur, #8A2A0B)", Bi = "var(--fur-dark, #6E1F07)", Vi = {
+var zi = "#3A1204", B = "var(--fur, #8A2A0B)", Bi = "var(--fur-dark, #6E1F07)", Vi = {
 	x: 100,
 	y: 115,
 	w: 78
@@ -10817,11 +10824,11 @@ var Ri = "#3A1204", zi = "var(--fur, #8A2A0B)", Bi = "var(--fur-dark, #6E1F07)",
 	r: "M146 130 C160 138 162 158 154 170"
 };
 function Gi(e) {
-	return h`<path d=${e} fill="none" stroke=${Ri} stroke-width="19.5" stroke-linecap="round"/>
-    <path d=${e} fill="none" stroke=${zi} stroke-width="10.5" stroke-linecap="round"/>`;
+	return h`<path d=${e} fill="none" stroke=${zi} stroke-width="19.5" stroke-linecap="round"/>
+    <path d=${e} fill="none" stroke=${B} stroke-width="10.5" stroke-linecap="round"/>`;
 }
 var Ki = {
-	color: zi,
+	color: B,
 	thick: 1.5,
 	shoulders: {
 		l: [54, 130],
@@ -10880,21 +10887,21 @@ function $i(e, t = {}) {
       <clipPath id="bear-body-clip"><path d=${qi}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="62" ry="8" fill="#000" opacity="0.22"/>
-    ${Mr(n)} ${Nr(n, Ki)}
+    ${Nr(n)} ${Pr(n, Ki)}
     <g class="jelly">
-      <g class="ear earL"><circle cx="62" cy="48" r="17" fill=${zi} stroke=${Ri} stroke-width="4"/><circle cx="63" cy="49" r="9" fill=${Ui}/></g>
-      <g class="ear earR"><circle cx="138" cy="48" r="17" fill=${zi} stroke=${Ri} stroke-width="4"/><circle cx="137" cy="49" r="9" fill=${Ui}/></g>
+      <g class="ear earL"><circle cx="62" cy="48" r="17" fill=${B} stroke=${zi} stroke-width="4"/><circle cx="63" cy="49" r="9" fill=${Ui}/></g>
+      <g class="ear earR"><circle cx="138" cy="48" r="17" fill=${B} stroke=${zi} stroke-width="4"/><circle cx="137" cy="49" r="9" fill=${Ui}/></g>
       ${n ? h`` : h`${Gi(Wi.l)}${Gi(Wi.r)}`}
-      <path d=${qi} fill=${zi}/>
+      <path d=${qi} fill=${B}/>
       <g clip-path="url(#bear-body-clip)">
         <ellipse cx="100" cy="196" rx="86" ry="30" fill=${Bi} opacity="0.55"/>
         <ellipse cx="100" cy="152" rx="29" ry="32" fill=${Ui}/>
       </g>
-      <path d=${qi} fill="none" stroke=${Ri} stroke-width="4" stroke-linejoin="round"/>
-      <g class="foot"><ellipse cx="72" cy="178" rx="19" ry="10" fill=${zi} stroke=${Ri} stroke-width="4"/><ellipse cx="72" cy="180" rx="10" ry="5" fill=${Ui}/></g>
-      <g class="foot"><ellipse cx="128" cy="178" rx="19" ry="10" fill=${zi} stroke=${Ri} stroke-width="4"/><ellipse cx="128" cy="180" rx="10" ry="5" fill=${Ui}/></g>
-      ${pi(t.neck, Vi)}
-      <path d=${Ji} fill=${zi} stroke=${Ri} stroke-width="4" stroke-linejoin="round"/>
+      <path d=${qi} fill="none" stroke=${zi} stroke-width="4" stroke-linejoin="round"/>
+      <g class="foot"><ellipse cx="72" cy="178" rx="19" ry="10" fill=${B} stroke=${zi} stroke-width="4"/><ellipse cx="72" cy="180" rx="10" ry="5" fill=${Ui}/></g>
+      <g class="foot"><ellipse cx="128" cy="178" rx="19" ry="10" fill=${B} stroke=${zi} stroke-width="4"/><ellipse cx="128" cy="180" rx="10" ry="5" fill=${Ui}/></g>
+      ${hi(t.neck, Vi)}
+      <path d=${Ji} fill=${B} stroke=${zi} stroke-width="4" stroke-linejoin="round"/>
       <path d="M60 70 C60 58 70 50 82 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.16"/>
       <ellipse cx="100" cy="96" rx="25" ry="19" fill=${Ui}/>
       ${Xi(e)} ${Yi(e)}
@@ -10902,14 +10909,14 @@ function $i(e, t = {}) {
       <ellipse cx="94" cy="84" rx="4.5" ry="2" fill="#fff" opacity="0.8"/>
       ${r === "wake" ? h`<path d="M100 93 V98" stroke=${V} stroke-width="3.2" stroke-linecap="round"/>` : Zi(e)}
       ${Qi(e)}
-      ${mi(t.neck, Vi)} ${ci(t.head, Hi)}
+      ${gi(t.neck, Vi)} ${ui(t.head, Hi)}
     </g>
-    ${Pr(n, Ki)}
-    ${n ? h`` : Wr(e, {
+    ${Fr(n, Ki)}
+    ${n ? h`` : Gr(e, {
 		z: [10, -30],
 		tear: [-8, -68]
 	})}
-    ${Ir(r, t.text ?? "", {
+    ${Lr(r, t.text ?? "", {
 		mouth: [100, 106],
 		badgeDy: -16,
 		xpDy: -42,
@@ -11025,7 +11032,7 @@ function va(e, t = {}) {
       <clipPath id="cat-body-clip"><path d=${da}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.3"/>
-    ${Mr(n)} ${Nr(n, ua)}
+    ${Nr(n)} ${Pr(n, ua)}
     <g class="jelly">
       <g class="tail">
         <path d=${pa} fill="none" stroke=${ta} stroke-width="17" stroke-linecap="round"/>
@@ -11044,21 +11051,21 @@ function va(e, t = {}) {
       <path d=${da} fill="none" stroke=${ta} stroke-width="3.5" stroke-linejoin="round"/>
       <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${aa} stroke=${ta} stroke-width="3.5"/>
       <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${aa} stroke=${ta} stroke-width="3.5"/>
-      ${pi(t.neck, oa)}
+      ${hi(t.neck, oa)}
       <path d=${fa} fill="url(#cat-fill)" stroke=${ta} stroke-width="3.5" stroke-linejoin="round"/>
       <path d="M62 70 C62 60 70 54 82 52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.14"/>
       ${ga()} ${ma(e)}
       <path d="M94.5 89 L105.5 89 L100 96 Z" fill=${la} stroke=${la} stroke-width="2" stroke-linejoin="round"/>
       ${r === "wake" ? h`<path d="M100 95 V98" stroke=${H} stroke-width="2.8" stroke-linecap="round"/>` : ha(e)}
       ${_a(e)}
-      ${mi(t.neck, oa)} ${ci(t.head, sa)}
+      ${gi(t.neck, oa)} ${ui(t.head, sa)}
     </g>
-    ${Pr(n, ua)}
-    ${n ? h`` : Wr(e, {
+    ${Fr(n, ua)}
+    ${n ? h`` : Gr(e, {
 		z: [10, -30],
 		tear: [-10, -62]
 	})}
-    ${Ir(r, t.text ?? "", {
+    ${Lr(r, t.text ?? "", {
 		mouth: [100, 106],
 		badgeDy: -18,
 		xpDy: -46,
@@ -11215,7 +11222,7 @@ function Ra(e, t = {}) {
       <clipPath id="dog-head-clip"><path d=${Ma}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.22"/>
-    ${Mr(n)} ${Nr(n, ka)}
+    ${Nr(n)} ${Pr(n, ka)}
     <g class="jelly">
       <g class="tail">
         <path d=${Aa} fill=${ba}/>
@@ -11238,7 +11245,7 @@ function Ra(e, t = {}) {
       ${n ? h`` : h`<path d="M97 140 V178 M103 140 V178" stroke=${U} stroke-width="3" stroke-linecap="round"/>`}
       <ellipse cx="86" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${U} stroke-width="4"/>
       <ellipse cx="114" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${U} stroke-width="4"/>
-      ${pi(t.neck, Sa)}
+      ${hi(t.neck, Sa)}
       <path d=${Ma} fill=${ba}/>
       <g clip-path="url(#dog-head-clip)">
         <path d=${Na} fill=${wa}/>
@@ -11250,14 +11257,14 @@ function Ra(e, t = {}) {
       <ellipse cx="98" cy="91.6" rx="1.8" ry="1" fill="#fff" opacity="0.7"/>
       ${r === "wake" ? h`<path d="M100 97 V101" stroke=${U} stroke-width="3" stroke-linecap="round"/>` : Ia(e)}
       ${La(e)}
-      ${mi(t.neck, Sa)} ${ci(t.head, Ca)}
+      ${gi(t.neck, Sa)} ${ui(t.head, Ca)}
     </g>
-    ${Pr(n, ka)}
-    ${n ? h`` : Wr(e, {
+    ${Fr(n, ka)}
+    ${n ? h`` : Gr(e, {
 		z: [10, -30],
 		tear: [-8, -58]
 	})}
-    ${Ir(r, t.text ?? "", {
+    ${Lr(r, t.text ?? "", {
 		mouth: [100, 110],
 		badgeDy: -14,
 		xpDy: -42,
@@ -11416,7 +11423,7 @@ function no(e, t = {}) {
       <clipPath id="fox-tail-clip"><path d=${Za}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.22"/>
-    ${Mr(n)} ${Nr(n, qa)}
+    ${Nr(n)} ${Pr(n, qa)}
     <g class="jelly">
       <g class="tail">
         <path d=${Za} fill=${Ba}/>
@@ -11439,7 +11446,7 @@ function no(e, t = {}) {
       ${n ? h`` : h`<path d="M97 144 V166 M103 144 V166" stroke=${W} stroke-width="3" stroke-linecap="round"/>`}
       <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${Ga} stroke=${W} stroke-width="4"/>
       <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${Ga} stroke=${W} stroke-width="4"/>
-      ${pi(t.neck, Ha)}
+      ${hi(t.neck, Ha)}
       <path d=${Ya} fill=${Ba}/>
       <g clip-path="url(#fox-head-clip)">
         <path d=${Xa} fill=${Wa}/>
@@ -11450,14 +11457,14 @@ function no(e, t = {}) {
       <ellipse cx="98" cy="103.4" rx="1.9" ry="1" fill="#fff" opacity="0.7"/>
       ${r === "wake" ? h`<path d="M100 109 V112" stroke=${W} stroke-width="3" stroke-linecap="round"/>` : eo(e)}
       ${to(e)}
-      ${mi(t.neck, Ha)} ${ci(t.head, Ua)}
+      ${gi(t.neck, Ha)} ${ui(t.head, Ua)}
     </g>
-    ${Pr(n, qa)}
-    ${n ? h`` : Wr(e, {
+    ${Fr(n, qa)}
+    ${n ? h`` : Gr(e, {
 		z: [14, -30],
 		tear: [-8, -60]
 	})}
-    ${Ir(r, t.text ?? "", {
+    ${Lr(r, t.text ?? "", {
 		mouth: [100, 118],
 		badgeDy: -16,
 		xpDy: -46,
@@ -11594,7 +11601,7 @@ function po(e, t = {}) {
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="58" ry="8" fill="#000" opacity="0.22"/>
     <ellipse class="puddle" cx="100" cy="184" rx="66" ry="9" fill="var(--fur, #39FF14)" opacity="0.35"/>
-    ${Mr(n)} ${Nr(n, oo)}
+    ${Nr(n)} ${Pr(n, oo)}
     <g class="jelly">
       <path class="body" d=${so} fill="url(#slime-fill)"/>
       <g clip-path="url(#slime-clip)">
@@ -11610,12 +11617,12 @@ function po(e, t = {}) {
       <circle cx="49" cy="143" r="3.6" fill="#fff" opacity="0.65"/>
       ${lo(e)} ${co(e)}
       ${r === "wake" ? h`` : uo(e)} ${fo(e)}
-      ${pi(t.neck, io)}
-      ${mi(t.neck, io)} ${ci(t.head, ao)}
+      ${hi(t.neck, io)}
+      ${gi(t.neck, io)} ${ui(t.head, ao)}
     </g>
-    ${Pr(n, oo)}
-    ${n ? h`` : Wr(e)}
-    ${Ir(r, t.text ?? "")}
+    ${Fr(n, oo)}
+    ${n ? h`` : Gr(e)}
+    ${Lr(r, t.text ?? "")}
   </svg>`;
 }
 // src/pets.ts
@@ -11713,7 +11720,7 @@ var _o = {
 		e.has("momentSeq") && this.moment && this._play(this.moment, this.momentText);
 	}
 	async _play(e, t = "") {
-		window.clearTimeout(this._momentTimer), this._momentTimer = 0, this._playing = "", await this.updateComplete, this.offsetWidth, this._text = t, this._playing = e, this._momentLeft = Tr[e], document.hidden || this._startMomentTimer();
+		window.clearTimeout(this._momentTimer), this._momentTimer = 0, this._playing = "", await this.updateComplete, this.offsetWidth, this._text = t, this._playing = e, this._momentLeft = Er[e], document.hidden || this._startMomentTimer();
 	}
 	_art() {
 		let e = go(this.kind), t = {
@@ -11741,7 +11748,7 @@ var _o = {
 		let e = this._showHunger;
 		return m`<div
       class="pet ${this.mood} ${e ? "hungry" : ""}"
-      style=${this.fur ? Gr(this.fur) : ""}
+      style=${this.fur ? qr(this.fur) : ""}
       role="img"
       aria-label=${e ? x("pet.your_pet_is", { mood: x("pet.mood_hungry") }) : x("pet.your_pet_is", { mood: x(`pet.mood_${this.mood}`) })}
       @click=${() => this._tap()}
@@ -11754,12 +11761,12 @@ var _o = {
 	}
 	static {
 		this.styles = [
-			Jr,
+			Xr,
 			ea,
 			ya,
 			za,
 			ro,
-			Hr,
+			Ur,
 			o`
       :host {
         display: block;
@@ -11930,7 +11937,7 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
         title=${x("stage.open_the_shop")}
         @click=${() => this._open("open-shop")}
       >
-        ${xi()}<span class="n">${this.blubs}</span>
+        ${Ci()}<span class="n">${this.blubs}</span>
       </button>
       <button
         type="button"
@@ -11953,7 +11960,7 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
 			max: this.mealsMax
 		})}
       >
-        ${Array.from({ length: this.mealsMax }, (e, t) => yi(t >= this.mealsEaten))}
+        ${Array.from({ length: this.mealsMax }, (e, t) => xi(t >= this.mealsEaten))}
       </span>
     </div>` : _;
 	}
@@ -11982,7 +11989,7 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
 		this._clearFeed(), this._feed = "", document.removeEventListener("visibilitychange", this._onVisibility), super.disconnectedCallback();
 	}
 	_items() {
-		let e = Mi.filter((e) => this.owned.includes(e.id) && (!e.species || e.species === this.kind));
+		let e = Pi.filter((e) => this.owned.includes(e.id) && (!e.species || e.species === this.kind));
 		return e.filter((t) => !t.attach || e.some((e) => e.id === t.attach?.to));
 	}
 	_attachments(e, t) {
@@ -12001,12 +12008,12 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
 		].filter(([, e]) => e).map(([e, t]) => `--${e}:${t}`).join(";");
 	}
 	render() {
-		let e = this._items(), t = Pi(this.placed), n = e.find((e) => e.role === "bed"), r = e.find((e) => e.role === "food"), i = !!n, a = n?.spot ? ji[n.spot] : void 0, o = r?.spot ? ji[r.spot] : void 0, s = e.filter((e) => e.spot), c = [
+		let e = this._items(), t = Ii(this.placed), n = e.find((e) => e.role === "bed"), r = e.find((e) => e.role === "food"), i = !!n, a = n?.spot ? Ni[n.spot] : void 0, o = r?.spot ? Ni[r.spot] : void 0, s = e.filter((e) => e.spot), c = [
 			a?.sleep && `--sleep:${a.sleep}`,
 			a?.psleep && `--psleep:${a.psleep}`,
 			o?.stand && `--stand:${o.stand}`,
 			o?.pstand && `--pstand:${o.pstand}`
-		], l = Ai(this.placed.wall), u = Ai(this.placed.floor), d = this.away ? "hibernating" : this.mood, ee = this.away ? "" : this.activity, te = i && !ee && (d === "sleepy" || d === "hibernating"), ne = te && d === "hibernating", f = this._feed ? `feed-${this._feed}` : "";
+		], l = Mi(this.placed.wall), u = Mi(this.placed.floor), d = this.away ? "hibernating" : this.mood, ee = this.away ? "" : this.activity, te = i && !ee && (d === "sleepy" || d === "hibernating"), ne = te && d === "hibernating", f = this._feed ? `feed-${this._feed}` : "";
 		return m`<div
       class="scene ${te ? "sleeping" : ""} ${ne ? "deep" : ""} ${f} ${te || ee ? "stays" : ""}"
       style=${[l && `background:${l}`, ...c].filter(Boolean).join(";")}
@@ -12015,7 +12022,7 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
     >
       <div class="floor" style=${u ? `background:${u}` : ""}></div>
       ${this._renderControls()}
-      ${s.map((t) => m`<div class="prop item role-${t.role ?? "none"}" style=${this._spotStyle(ji[t.spot])}>${t.art}${this._attachments(e, t.id)}</div>`)}
+      ${s.map((t) => m`<div class="prop item role-${t.role ?? "none"}" style=${this._spotStyle(Ni[t.spot])}>${t.art}${this._attachments(e, t.id)}</div>`)}
       <div class="actor">
         <boopli-pet
           .kind=${this.kind}
@@ -12032,7 +12039,7 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
           .momentText=${this.momentText}
         ></boopli-pet>
       </div>
-      ${s.map((e) => e.front ? m`<div class="prop item front role-${e.role ?? "none"}" style=${this._spotStyle(ji[e.spot])}>${e.front}</div>` : _)}
+      ${s.map((e) => e.front ? m`<div class="prop item front role-${e.role ?? "none"}" style=${this._spotStyle(Ni[e.spot])}>${e.front}</div>` : _)}
       ${this.away ? m`<div class="prop suitcase">${bo}</div>` : _}
     </div>`;
 	}
@@ -12815,7 +12822,7 @@ var Lo = class extends v {
 		if (this.hass && !this._busy) {
 			this._busy = e.id, this._error = "", this._note = "";
 			try {
-				await Tn(this.hass, e.id), this._note = x("shop.is_yours", { item: B(e.id) }), !e.food && this._sel === e.id && (this._sel = "");
+				await Tn(this.hass, e.id), this._note = x("shop.is_yours", { item: z(e.id) }), !e.food && this._sel === e.id && (this._sel = "");
 			} catch (e) {
 				this._error = C(e);
 			} finally {
@@ -12832,12 +12839,12 @@ var Lo = class extends v {
       type="button"
       class="slot ${this._sel === e.id ? "sel" : ""} ${n ? "dim" : ""}"
       aria-pressed=${this._sel === e.id}
-      aria-label=${B(e.id)}
+      aria-label=${z(e.id)}
       @click=${() => this._sel = e.id}
     >
       ${e.locked === "" ? _ : m`<span class="lock">${D("lock-outline")}</span>`}
-      <span class="pic">${Ii(e.id)}</span>
-      <span class="tag">${xi()} ${e.price}</span>
+      <span class="pic">${R(e.id)}</span>
+      <span class="tag">${Ci()} ${e.price}</span>
     </button>`;
 	}
 	_detail(e) {
@@ -12845,9 +12852,9 @@ var Lo = class extends v {
 		if (!t) return m`<div class="detail"><span class="dtext muted">${x("shop.tap_something_to_see_more")}</span></div>`;
 		let n = this._why(t, e), r = t.locked !== "" || t.price > e.blubs || !!this._busy;
 		return m`<div class="detail">
-      <span class="dpic">${Ii(t.id)}</span>
+      <span class="dpic">${R(t.id)}</span>
       <span class="dtext">
-        <div class="dname">${B(t.id)}</div>
+        <div class="dname">${z(t.id)}</div>
         <div class="dnote">${t.food ? x("inventory.fed_xp", { xp: t.xp }) : _} ${n}</div>
       </span>
       <button
@@ -12855,12 +12862,12 @@ var Lo = class extends v {
         class="go"
         ?disabled=${r}
         aria-label=${x("shop.buy_item_for", {
-			item: B(t.id),
+			item: z(t.id),
 			price: t.price
 		})}
         @click=${() => this._buy(t)}
       >
-        ${x("shop.buy")} ${xi()} ${t.price}
+        ${x("shop.buy")} ${Ci()} ${t.price}
       </button>
     </div>`;
 	}
@@ -12879,7 +12886,7 @@ var Lo = class extends v {
       ${e ? m`<div class="win">
             <div class="head">
               <h3>${D("store-outline")} ${x("shop.shop")}</h3>
-              <span class="wallet" title=${x("shop.your_blubs")}>${xi()} ${x("shop.n_blubs", { count: e.blubs })}</span>
+              <span class="wallet" title=${x("shop.your_blubs")}>${Ci()} ${x("shop.n_blubs", { count: e.blubs })}</span>
               <button type="button" class="shopbtn" aria-label=${x("inventory.inventory")} @click=${() => this._toInventory()}>${D("bag-personal-outline")}<span class="lbl">${x("inventory.inventory")}</span></button>
               <button type="button" class="close" aria-label=${x("common.close")} @click=${() => this._close()}>✕</button>
             </div>
@@ -13030,7 +13037,7 @@ var Ro = [
       <div class="slots">
         ${Ro.map((t) => {
 			let n = e.food[t] ?? 0;
-			return this._slot(`food:${t}`, `${B(`food_${t}`)} · ${x("inventory.n_in_stock", { count: n })}`, Li(t), n, n <= 0);
+			return this._slot(`food:${t}`, `${z(`food_${t}`)} · ${x("inventory.n_in_stock", { count: n })}`, Ri(t), n, n <= 0);
 		})}
       </div>
       ${n ? _ : m`<p class="muted">${x("inventory.no_food_yet")}</p>`}
@@ -13042,7 +13049,7 @@ var Ro = [
       <h4>${n}</h4>
       <div class="slots" role="group" aria-label=${n}>
         ${this._slot(`${t}:`, this._inUse(zo[t].none(), i === ""), m`<span class="swatch plain"></span>`, i === "" ? "✓" : "")}
-        ${r.map((e) => this._slot(`${t}:${e.id}`, this._inUse(B(e.id), i === e.id), Ii(e.id), i === e.id ? "✓" : ""))}
+        ${r.map((e) => this._slot(`${t}:${e.id}`, this._inUse(z(e.id), i === e.id), R(e.id), i === e.id ? "✓" : ""))}
       </div>
     </div>`;
 	}
@@ -13064,7 +13071,7 @@ var Ro = [
       ${n ? m`${this._paint(e, "wall", x("inventory.wall"))}${this._paint(e, "floor", x("inventory.floor"))}` : _}
       ${t.length ? m`<div class="group">
             <h4>${x("inventory.unlocked")}</h4>
-            <div class="slots">${t.map((e) => this._slot(`thing:${e.id}`, B(e.id), Ii(e.id), "", !0))}</div>
+            <div class="slots">${t.map((e) => this._slot(`thing:${e.id}`, z(e.id), R(e.id), "", !0))}</div>
           </div>` : _}`;
 	}
 	_detail(e) {
@@ -13073,18 +13080,18 @@ var Ro = [
 		if (t === "food") {
 			let t = r, n = e.items.find((e) => e.food === t), i = e.food[t] ?? 0, a = e.meals_today >= e.meals_max;
 			return m`<div class="detail">
-        <span class="dpic">${Li(t)}</span>
+        <span class="dpic">${Ri(t)}</span>
         <span class="dtext">
-          <div class="dname">${B(`food_${t}`)}</div>
+          <div class="dname">${z(`food_${t}`)}</div>
           <div class="dnote">${x("inventory.fed_xp", { xp: n?.xp ?? 0 })} · ${x("inventory.n_in_stock", { count: i })}</div>
         </span>
         <button type="button" class="go" ?disabled=${a || i <= 0 || this._busy} @click=${() => this._feed(t, n)}>${x("inventory.feed")}</button>
       </div>`;
 		}
 		if (Bo(t)) {
-			let n = (e.placed[t] ?? "") === r, i = r ? B(r) : zo[t].none();
+			let n = (e.placed[t] ?? "") === r, i = r ? z(r) : zo[t].none();
 			return m`<div class="detail">
-        <span class="dpic">${r ? Ii(r) : m`<span class="swatch plain"></span>`}</span>
+        <span class="dpic">${r ? R(r) : m`<span class="swatch plain"></span>`}</span>
         <span class="dtext">
           <div class="dname">${i}</div>
           <div class="dnote">${zo[t].title()}</div>
@@ -13095,8 +13102,8 @@ var Ro = [
       </div>`;
 		}
 		return m`<div class="detail">
-      <span class="dpic">${Ii(r)}</span>
-      <span class="dtext"><div class="dname">${B(r)}</div></span>
+      <span class="dpic">${R(r)}</span>
+      <span class="dtext"><div class="dname">${z(r)}</div></span>
     </div>`;
 	}
 	render() {
@@ -13208,7 +13215,7 @@ var Ho = class extends v {
       ${r.length ? m`<div class="unlocked">
             <h4>${x("news.unlocked")}</h4>
             <ul>
-              ${r.map((e) => m`<li><span class="pic">${Ii(e.id)}</span><span>${B(e.id)}</span></li>`)}
+              ${r.map((e) => m`<li><span class="pic">${R(e.id)}</span><span>${z(e.id)}</span></li>`)}
             </ul>
           </div>` : _}
       <button type="button" class="primary" @click=${() => this._close()}>${x("news.ok")}</button>
@@ -13916,7 +13923,7 @@ var Ts = class extends v {
 		this._quest && e && !e.open && e.showModal();
 	}
 	_renderTrail(e) {
-		let t = e.done / e.total * 100, n = Math.min(94, Math.max(6, t)), r = e.total <= 6, i = Pi(this.snapshot?.pet?.placed);
+		let t = e.done / e.total * 100, n = Math.min(94, Math.max(6, t)), r = e.total <= 6, i = Ii(this.snapshot?.pet?.placed);
 		return m`<div class="trail">
       <div
         class="track"
@@ -14061,7 +14068,7 @@ var Ts = class extends v {
       <div class="away-icon" aria-hidden="true">${D("bag-suitcase")}</div>
       <div class="away-text">
         <div class="away-title">${x(n ? "today.away_mode_is_on" : "today.away_mode_is_planned")}</div>
-        <div class="away-when">${$n(t, this.nowMs, e, n)}</div>
+        <div class="away-when">${er(t, this.nowMs, e, n)}</div>
         <div class="away-note">
           ${x(n ? "common.nothing_starts_and_nothing_nudges_you" : "common.boopli_carries_on_as_usual_until")}
         </div>
@@ -14080,8 +14087,8 @@ var Ts = class extends v {
     </section>`;
 	}
 	_renderQuiet(e) {
-		let t = or(this.snapshot?.settings?.quiet_hours, this.nowMs || Date.now(), e);
-		return t ? m`<div class="quiet-line" role="status">${D("weather-night")}<span>${sr(t)}</span></div>` : _;
+		let t = sr(this.snapshot?.settings?.quiet_hours, this.nowMs || Date.now(), e);
+		return t ? m`<div class="quiet-line" role="status">${D("weather-night")}<span>${cr(t)}</span></div>` : _;
 	}
 	_renderQuestions() {
 		return (this.snapshot?.runs ?? []).filter((e) => e.questions_open && (e.questions ?? []).length > 0).map((e) => m`<section class="card now ask">
@@ -14210,7 +14217,7 @@ var Ts = class extends v {
       ${e.dueToday.map((e) => m`<div class="group">
           <div class="row">
             <span class="group-name">${e.chore.name}</span>
-            <span class="hint">${x("today.at", { time: k(e.at, t) })}</span>
+            <span class="hint">${x("today.at", { time: Vn(e.at, t) })}</span>
           </div>
         </div>`)}
     </section>`;
@@ -14224,7 +14231,7 @@ var Ts = class extends v {
       ${n.map((e) => m`<div class="group">
           <div class="row">
             <span class="group-name">${e.chore.name}</span>
-            <span class="hint">${Un(e.at, this.nowMs, t)}</span>
+            <span class="hint">${Wn(e.at, this.nowMs, t)}</span>
           </div>
         </div>`)}
       ${e.upcoming.length > n.length ? m`<div class="muted small more">${x("today.and_more_in_the_chores_tab", { count: e.upcoming.length - n.length })}</div>` : _}
@@ -14241,7 +14248,7 @@ var Ts = class extends v {
           <div class="part-name">${e.name}</div>
           <div class="muted small">
             ${x("common.steps_count", { count: e.steps.length })} ·
-            ${e.next_due ? x("today.comes_back", { when: Un(e.next_due, this.nowMs, t) }) : x("today.waiting_until_you_start_it")}
+            ${e.next_due ? x("today.comes_back", { when: Wn(e.next_due, this.nowMs, t) }) : x("today.waiting_until_you_start_it")}
           </div>
           ${this._park?.choreId === e.id ? this._renderParkAsk() : m`<div class="part-actions">
                 <button class="primary" ?disabled=${this._busy} @click=${() => this._partAction(() => sn(this.hass, e.id))}>
@@ -14265,9 +14272,9 @@ var Ts = class extends v {
 	_renderDone() {
 		let e = this.snapshot;
 		if (!e) return _;
-		let t = e.time_zone, n = e.history.filter((e) => Wn(e.ts, this.nowMs, t)), r = new Set(n.filter((e) => e.kind === "chore_done").map((e) => e.run_id)), i = n.filter((e) => e.kind === "step_done").reverse();
+		let t = e.time_zone, n = e.history.filter((e) => Gn(e.ts, this.nowMs, t)), r = new Set(n.filter((e) => e.kind === "chore_done").map((e) => e.run_id)), i = n.filter((e) => e.kind === "step_done").reverse();
 		if (i.length === 0) return _;
-		let a = i.slice(0, xs), o = i.length - a.length, s = e.history.length >= Ss && Wn(e.history[0].ts, this.nowMs, t), c = /* @__PURE__ */ new Set();
+		let a = i.slice(0, xs), o = i.length - a.length, s = e.history.length >= Ss && Gn(e.history[0].ts, this.nowMs, t), c = /* @__PURE__ */ new Set();
 		return m`
       <section class="sec sec-done soft">
         <span class="mark" aria-hidden="true">${D("check-all")}</span>
@@ -14279,7 +14286,7 @@ var Ts = class extends v {
               <span class="donei ${n ? "auto" : ""}" title=${x(n ? "today.done_by_itself" : "common.done")}>${D(n ? "home-automation" : "check")}</span>
               <span class=${i ? "fin" : ""}>${e.chore_name}: ${e.step_title}</span>
             </span>
-            <span class="hint">${n && e.reason ? `${e.reason}, ` : ""}${k(e.ts, t)}${i ? m` <span class="fin-flag" aria-hidden="true">${D("flag-checkered")}</span>` : _}</span>
+            <span class="hint">${n && e.reason ? `${e.reason}, ` : ""}${Vn(e.ts, t)}${i ? m` <span class="fin-flag" aria-hidden="true">${D("flag-checkered")}</span>` : _}</span>
           </div>`;
 		})}
         ${o > 0 ? m`<div class="muted small more">${x("today.and_n_more", { count: s ? `${o}+` : o })}</div>` : _}
@@ -14288,7 +14295,7 @@ var Ts = class extends v {
 	}
 	render() {
 		if (!this.snapshot) return m`<p class="muted">${x("common.loading")}</p>`;
-		let e = this.snapshot.time_zone, t = tr(this.snapshot, this.nowMs), n = this.snapshot.chores.length > 0, r = this.snapshot.setup?.status;
+		let e = this.snapshot.time_zone, t = nr(this.snapshot, this.nowMs), n = this.snapshot.chores.length > 0, r = this.snapshot.setup?.status;
 		return m`
       ${this._renderAway(e)}
       ${this._renderQuiet(e)}
@@ -14332,14 +14339,14 @@ var Ts = class extends v {
 			})}</div>` : _;
 		})()}
               ${t.now.step.active_at ? m`<div class="muted small">
-                    ${qn(t.now.step.active_at, e)}
+                    ${Jn(t.now.step.active_at, e)}
                   </div>` : _}
               ${t.now.step.snoozed_until && Date.parse(t.now.step.snoozed_until) > this.nowMs ? m`<div class="muted small">
-                    ${x("today.snoozed_until", { time: k(t.now.step.snoozed_until, e) })}
+                    ${x("today.snoozed_until", { time: Vn(t.now.step.snoozed_until, e) })}
                   </div>` : _}
               ${t.now.step.on_it_until ? m`<div class="in-progress">
-                    ${D("check-circle")} ${x("today.in_progress")}${t.now.step.on_it_since ? m` ${x("today.since", { time: k(t.now.step.on_it_since, e) })}` : _}
-                    <span class="muted small">${x("today.boopli_checks_in_at", { time: k(t.now.step.on_it_until, e) })}</span>
+                    ${D("check-circle")} ${x("today.in_progress")}${t.now.step.on_it_since ? m` ${x("today.since", { time: Vn(t.now.step.on_it_since, e) })}` : _}
+                    <span class="muted small">${x("today.boopli_checks_in_at", { time: Vn(t.now.step.on_it_until, e) })}</span>
                   </div>` : _}
               <div class="now-buttons">
                 <button
@@ -16335,7 +16342,7 @@ var Xs = {
       <p>
         ${e.type === "every_n_days" ? x("schedule_wizard.the_first_time_and_then_every") : x("schedule_wizard.this_is_when_it_comes_up")}
       </p>
-      ${t.length === 0 ? m`<p class="muted">${x("schedule_wizard.nothing_is_scheduled")}</p>` : m`<ul>${t.map((e) => m`<li>${Un(e, n, this.timeZone)}</li>`)}</ul>`}
+      ${t.length === 0 ? m`<p class="muted">${x("schedule_wizard.nothing_is_scheduled")}</p>` : m`<ul>${t.map((e) => m`<li>${Wn(e, n, this.timeZone)}</li>`)}</ul>`}
       ${e.type === "every_n_days" ? m`<p class="muted small">${x("schedule_wizard.after_that_days_after_you_finish", {
 			count: e.every_n_days,
 			every_n_days: e.every_n_days,
@@ -16344,7 +16351,7 @@ var Xs = {
     `;
 	}
 	_renderDone(e) {
-		let t = this._before ? Xn(this._before) : "", n = Xn(e), r = JSON.stringify(this._before) === JSON.stringify(e);
+		let t = this._before ? Zn(this._before) : "", n = Zn(e), r = JSON.stringify(this._before) === JSON.stringify(e);
 		return m`
       <p>${this.choreName ? S("schedule_wizard.what_changed_for_named", { chore: this.choreName }) : S("schedule_wizard.what_changed_for_this_chore")}</p>
       ${r ? m`<p class="muted">${x("schedule_wizard.nothing_changed", { after: n })}</p>` : m`<ul><li>${x("schedule_wizard.schedule_changed", {
@@ -16604,7 +16611,7 @@ var rc = class extends v {
 		return e < 20 ? x("wait.this_usually_takes_under_a_minute") : e < 60 ? x("wait.still_working_free_models_can_be") : e < this.max * .85 ? x("wait.still_working_this_one_is_slow") : x("wait.nearly_at_the_limit_if_there");
 	}
 	render() {
-		let e = Math.min(1, this._elapsed / Math.max(1, this.max)), t = Pi(this.placed);
+		let e = Math.min(1, this._elapsed / Math.max(1, this.max)), t = Ii(this.placed);
 		return m`<div class="wait" role="status" aria-live="polite">
       ${this._egg ? m`<boopli-egg @egg-done=${() => this._egg = !1}></boopli-egg>` : _}
       <div class="head">
@@ -17959,7 +17966,7 @@ var pc = () => [{
               .days=${e.days}
               @days-change=${(e) => this._updateRepeat({ days: e.detail })}
             ></boopli-schedule-days>
-            <div class="muted small summary">${Xn(e)}</div>
+            <div class="muted small summary">${Zn(e)}</div>
           </div>` : _}
       ${e.type === "every_n_days" ? m`<div class="field">
               <label for="n">${x("chore_editor.number_of_days")}</label>
@@ -18832,11 +18839,11 @@ var Sc = class extends v {
                 <div class="chore-main">
                   <div class="name">${n.name}</div>
                   <div class="muted small">
-                    ${Xn(n.repeat)} · ${n.where === "home" ? x("chore_editor.home_only") : x("chores.anywhere")}
+                    ${Zn(n.repeat)} · ${n.where === "home" ? x("chore_editor.home_only") : x("chores.anywhere")}
                     · ${x("common.steps_count", { count: n.steps.length })}
                   </div>
                   <div class=${t.has(n.id) ? "status live" : "muted small status"}>
-                    ${t.has(n.id) ? m`${D("progress-clock")} ${x("chores.in_progress")}` : n.enabled && n.next_due ? x("chores.next", { when: Un(n.next_due, this.nowMs, e) }) : n.repeat.type === "none" ? "" : x("chores.not_scheduled")}
+                    ${t.has(n.id) ? m`${D("progress-clock")} ${x("chores.in_progress")}` : n.enabled && n.next_due ? x("chores.next", { when: Wn(n.next_due, this.nowMs, e) }) : n.repeat.type === "none" ? "" : x("chores.not_scheduled")}
                   </div>
                 </div>
                 <div class="chore-actions">
@@ -19035,7 +19042,7 @@ var { I: Cc } = Ge, wc = (e) => e.strings === void 0, Tc = {}, Ec = (e, t = Tc) 
 })), kc = new Set(Oc.map((e) => e.id)), Ac = (e) => {
 	let t = e.id.replace(/^amzn_sfx_/, "");
 	return Ot(`common.alexa_snd_${t}`) ? x(`common.alexa_snd_${t}`) : e.name;
-}, jc = (e, t) => e.localeCompare(t, A(), { numeric: !0 });
+}, jc = (e, t) => e.localeCompare(t, k(), { numeric: !0 });
 function Mc(e, t, n) {
 	let r = kc.has(e), i = Oc.map((e) => ({
 		...e,
@@ -25114,6 +25121,7 @@ var zl = {
 	clock: "#8793a6",
 	note: "#8793a6",
 	camera: "#8793a6",
+	ha_card: "#8793a6",
 	weather: "#4f9cf0",
 	due_now: "#45a5d0",
 	coming_up: "#2bb5a5",
@@ -25333,12 +25341,12 @@ var Q = class extends v {
   }
 `, Yl = class extends Q {
 	render() {
-		let e = this.snapshot?.time_zone, t = new Date(this.nowMs || Date.now()), n = new Intl.DateTimeFormat(A(), {
+		let e = this.snapshot?.time_zone, t = new Date(this.nowMs || Date.now()), n = new Intl.DateTimeFormat(k(), {
 			timeZone: e,
 			hour: "2-digit",
 			minute: "2-digit",
 			hour12: this.text("format", "24h") === "12h"
-		}).format(t), r = new Intl.DateTimeFormat(A(), {
+		}).format(t), r = new Intl.DateTimeFormat(k(), {
 			timeZone: e,
 			weekday: "long",
 			day: "numeric",
@@ -25426,7 +25434,7 @@ var Zl = class extends Q {
 	}
 	render() {
 		if (!this.snapshot) return m`<div class="center muted normal">${x("common.loading")}</div>`;
-		let e = tr(this.snapshot, this.nowMs).now;
+		let e = nr(this.snapshot, this.nowMs).now;
 		if (!e) return m`<div class="center"><div><div class="big">${x("wall_tile_due.all_clear")}</div><div class="normal muted">${x("wall_tile_due.nothing_is_due_right_now")}</div></div></div>`;
 		let { run: t, step: n } = e, r = !!n.on_it_until;
 		return m`<div class="due">
@@ -25500,7 +25508,7 @@ customElements.define("wall-tile-due-now", Zl);
 var Ql = class extends Q {
 	render() {
 		if (!this.snapshot) return m`<div class="center muted normal">${x("common.loading")}</div>`;
-		let e = this.snapshot.time_zone, t = tr(this.snapshot, this.nowMs), n = [
+		let e = this.snapshot.time_zone, t = nr(this.snapshot, this.nowMs), n = [
 			...t.ready.flatMap((e) => e.steps.map((t) => ({
 				title: `${e.run.chore_name}: ${t.title}`,
 				when: x("common.ready_now_hint")
@@ -25511,11 +25519,11 @@ var Ql = class extends Q {
 			}))),
 			...t.dueToday.map((t) => ({
 				title: t.chore.name,
-				when: x("wall_tile_next.at_time", { time: k(t.at, e) })
+				when: x("wall_tile_next.at_time", { time: Vn(t.at, e) })
 			})),
 			...t.upcoming.map((t) => ({
 				title: t.chore.name,
-				when: Un(t.at, this.nowMs, e)
+				when: Wn(t.at, this.nowMs, e)
 			}))
 		].slice(0, this.num("count", 3));
 		return m`<div class="label">${x("wall_tile_next.coming_up")}</div>
@@ -25760,13 +25768,13 @@ var au = 6e5, ou = 7, su = class extends Q {
 		let t = this.snapshot?.time_zone, n = (e) => {
 			let t = /* @__PURE__ */ new Date(`${e}T12:00:00Z`);
 			return t.setUTCDate(t.getUTCDate() + 1), t.toISOString().slice(0, 10);
-		}, r = iu(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(A(), {
+		}, r = iu(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(k(), {
 			timeZone: "UTC",
 			weekday: "short",
 			day: "numeric",
 			month: "short"
 		}).format(/* @__PURE__ */ new Date(`${i}T12:00:00Z`));
-		return e.allDay ? a : `${a} ${new Intl.DateTimeFormat(A(), {
+		return e.allDay ? a : `${a} ${new Intl.DateTimeFormat(k(), {
 			timeZone: t,
 			hour: "2-digit",
 			minute: "2-digit",
@@ -25853,17 +25861,124 @@ var lu = class extends Q {
 	}
 };
 customElements.define("wall-tile-note", lu);
+// src/ha-cards.ts
+var uu = 8e3, du;
+function fu(e) {
+	return du ??= pu(e).catch((e) => {
+		throw du = void 0, e;
+	}), du;
+}
+async function pu(e) {
+	let t = window;
+	if (t.loadCardHelpers || await mu(), !t.loadCardHelpers) throw Error("no card helpers");
+	let [n] = await Promise.all([t.loadCardHelpers(), hu(e)]);
+	return n;
+}
+async function mu() {
+	await customElements.whenDefined("partial-panel-resolver");
+	let e = document.createElement("partial-panel-resolver");
+	e.hass = { panels: [{
+		url_path: "boopli-cards",
+		component_name: "lovelace"
+	}] }, e._updateRoutes?.(), await e.routerOptions?.routes["boopli-cards"]?.load?.();
+}
+async function hu(e) {
+	let t = await e.callWS({ type: "lovelace/resources" }).catch(() => []), n = Promise.allSettled(t.map(gu));
+	await Promise.race([n, new Promise((e) => window.setTimeout(e, uu))]);
+}
+function gu(e) {
+	let t = new URL(e.url, location.origin).href;
+	if (e.type === "module") return import(
+		/* @vite-ignore */
+		t
+);
+	let n = e.type === "css";
+	return !n && e.type !== "js" || [...document.querySelectorAll(n ? "link" : "script")].some((e) => ("src" in e ? e.src : e.href) === t) ? Promise.resolve() : new Promise((e, r) => {
+		let i = n ? Object.assign(document.createElement("link"), {
+			rel: "stylesheet",
+			href: t
+		}) : Object.assign(document.createElement("script"), { src: t });
+		i.onload = e, i.onerror = r, document.head.appendChild(i);
+	});
+}
+// src/wall-tile-ha-card.ts
+var _u = class extends Q {
+	static {
+		this.properties = {
+			...Q.properties,
+			_state: { state: !0 }
+		};
+	}
+	constructor() {
+		super(), this._state = "empty";
+	}
+	willUpdate(e) {
+		super.willUpdate(e);
+		let t = this.text("config").trim();
+		this.hass && t !== this._built && (this._built = t, this._build(t)), this._card && e.has("hass") && (this._card.hass = this.hass);
+	}
+	async _build(e) {
+		if (this._card = void 0, !e) this._state = "empty";
+		else {
+			this._state = "loading";
+			try {
+				let t = JSON.parse(e);
+				if (typeof t?.type != "string") throw Error("no card type");
+				let n = await fu(this.hass);
+				if (this._built !== e) return;
+				let r = n.createCardElement(t);
+				r.layout = "grid", r.hass = this.hass, r.addEventListener("ll-rebuild", (t) => {
+					t.stopPropagation(), this._card === r && this._build(e);
+				}), this._card = r, this._state = "ready";
+			} catch (t) {
+				if (this._built !== e) return;
+				console.warn(t), this._state = "failed";
+			}
+		}
+	}
+	render() {
+		if (this._card && this._state === "ready") return m`<div class="card" ?inert=${this.preview}>${this._card}</div>`;
+		let e = {
+			empty: "wall_tile_ha_card.pick_a_card",
+			loading: "common.loading",
+			failed: "wall_tile_ha_card.cannot_show",
+			ready: "common.loading"
+		}[this._state];
+		return m`<div class="center muted normal">${x(e)}</div>`;
+	}
+	static {
+		this.styles = [$, o`
+      /* the card brings its own box */
+      :host,
+      :host([old]) {
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+      }
+      .card {
+        height: 100%;
+        overflow: auto; /* a card that is taller than the tile scrolls */
+      }
+      .card > * {
+        display: block;
+        height: 100%;
+      }
+    `];
+	}
+};
+customElements.define("wall-tile-ha-card", _u);
 // src/wall-layout.ts
-function uu(e, t) {
+function vu(e, t) {
 	return e.x < t.x + t.w && t.x < e.x + e.w && e.y < t.y + t.h && t.y < e.y + e.h;
 }
-function du(e) {
+function yu(e) {
 	return e.reduce((e, t) => Math.max(e, t.y + t.h), 0);
 }
-function fu(e) {
+function bu(e) {
 	return e.reduce((e, t) => Math.max(e, t.x + t.w), 0);
 }
-function pu(e, t, n = "") {
+function xu(e, t, n = "") {
 	let r = e.map((e) => ({
 		...e,
 		options: e.options
@@ -25872,7 +25987,7 @@ function pu(e, t, n = "") {
 	let o = r.filter((e) => e !== a).sort((e, t) => e.y - t.y || e.x - t.x);
 	for (let e of o) {
 		for (;;) {
-			let t = i.filter((t) => uu(t, e));
+			let t = i.filter((t) => vu(t, e));
 			if (!t.length) break;
 			e.y = Math.max(...t.map((e) => e.y + e.h));
 		}
@@ -25881,9 +25996,9 @@ function pu(e, t, n = "") {
 	}
 	return r;
 }
-function mu(e, t, n, r, i) {
+function Su(e, t, n, r, i) {
 	r = Math.min(r, t);
-	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => uu({
+	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => vu({
 		x: n,
 		y: a,
 		w: r,
@@ -25894,7 +26009,7 @@ function mu(e, t, n, r, i) {
 	};
 	return null;
 }
-function hu(e, t) {
+function Cu(e, t) {
 	return t === 2 ? e.map((e) => ({
 		...e,
 		x: e.x * 2,
@@ -25910,7 +26025,7 @@ function hu(e, t) {
 	}));
 }
 // src/wall-tiles.ts
-var gu = () => [{
+var wu = () => [{
 	key: "style",
 	label: x("wall_tiles.style"),
 	kind: "choice",
@@ -25921,10 +26036,10 @@ var gu = () => [{
 	label: x("wall_tiles.color"),
 	kind: "color",
 	default: ""
-}], _u = () => vu().map((e) => ({
+}], Tu = () => Eu().map((e) => ({
 	...e,
-	options: [...e.options, ...gu()]
-})), vu = () => [
+	options: [...e.options, ...wu()]
+})), Eu = () => [
 	{
 		type: "clock",
 		label: x("wall_tiles.clock"),
@@ -26086,19 +26201,34 @@ var gu = () => [{
 			kind: "bool",
 			default: !1
 		}]
+	},
+	{
+		type: "ha_card",
+		label: x("wall_tiles.ha_card"),
+		icon: "view-dashboard-outline",
+		blurb: x("wall_tiles.any_card_from_your_dashboards"),
+		defaultW: 6,
+		defaultH: 4,
+		options: [{
+			key: "config",
+			label: x("wall_tiles.card_code"),
+			kind: "text",
+			default: "",
+			long: !0
+		}]
 	}
-], yu = { due_now: [3, 2] };
-function bu(e) {
-	return _u().find((t) => t.type === e);
+], Du = { due_now: [3, 2] };
+function Ou(e) {
+	return Tu().find((t) => t.type === e);
 }
-function xu(e, t = [], n = 16, r = 9) {
-	let i = bu(e), a = {};
+function ku(e, t = [], n = 16, r = 9) {
+	let i = Ou(e), a = {};
 	for (let e of i?.options ?? []) a[e.key] = e.default;
-	let [o, s] = yu[e] ?? [1, 1];
+	let [o, s] = Du[e] ?? [1, 1];
 	if (n < o || r < s) return null;
 	let c = Math.max(o, Math.min(Math.round((i?.defaultW ?? 2) * n / 16), n)), l = Math.max(s, Math.min(Math.round((i?.defaultH ?? 2) * r / 9), r));
 	for (;;) {
-		let i = mu(t, n, r, c, l);
+		let i = Su(t, n, r, c, l);
 		if (i) return {
 			id: hs(),
 			type: e,
@@ -26111,19 +26241,19 @@ function xu(e, t = [], n = 16, r = 9) {
 		(c >= l ? c > o : l <= s) ? --c : --l;
 	}
 }
-function Su(e = 16, t = 9) {
-	let n = xu("clock", [], e, t), r = xu("due_now", [n], e, t);
+function Au(e = 16, t = 9) {
+	let n = ku("clock", [], e, t), r = ku("due_now", [n], e, t);
 	return r ? [n, r] : [n];
 }
-function Cu(e, t) {
+function ju(e, t) {
 	let n = e ?? [], r = t.trim().toLowerCase();
 	return r && n.find((e) => e.name.toLowerCase() === r || e.id === t) || n[0];
 }
-function wu(e) {
+function Mu(e) {
 	return `${location.origin}${location.pathname}?wall=${encodeURIComponent(e.name)}`;
 }
 // src/boopli-wizard.ts
-var Tu = {
+var Nu = {
 	first: [
 		"welcome",
 		"phone",
@@ -26173,13 +26303,13 @@ var Tu = {
 	],
 	ladders: ["lad_start", "done"],
 	wall: ["wall_start", "done"]
-}, Eu = [
+}, Pu = [
 	"spk_pick",
 	"spk_ding",
 	"spk_speech",
 	"spk_alarm",
 	"alarm_devices"
-], Du = () => ({
+], Fu = () => ({
 	first: x("wizard.first_setup"),
 	phone: x("wizard.phone_setup"),
 	quiet: x("wizard.quiet_hours_setup"),
@@ -26193,7 +26323,7 @@ var Tu = {
 	ai: x("wizard.ai_help_setup"),
 	ladders: x("common.nudge_it_your_way"),
 	wall: x("common.wall_board")
-}), Ou = 10, ku = 30, Au = () => ({
+}), Iu = 10, Lu = 30, Ru = () => ({
 	welcome: x("wizard.welcome"),
 	phone: x("wizard.your_phone"),
 	phone_detail: x("wizard.phone_details"),
@@ -26226,16 +26356,16 @@ var Tu = {
 	lad_delete: x("wizard.delete_a_ladder"),
 	wall_start: x("wizard.which_board"),
 	done: x("common.all_set")
-}), ju = [
+}), zu = [
 	"phone_detail",
 	"lights_detail",
 	"spk_when",
 	"alarm_detail"
-], Mu = () => [{
+], Bu = () => [{
 	value: "quiet",
 	label: x("common.quiet"),
 	text: x("wizard.only_shown_in_boopli_never_nudges")
-}], Nu = () => [
+}], Vu = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -26252,7 +26382,7 @@ var Tu = {
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], Pu = () => [
+], Hu = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -26265,7 +26395,7 @@ var Tu = {
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], Fu = () => [
+], Uu = () => [
 	{
 		value: "alexa",
 		label: x("common.alexa_sound")
@@ -26278,7 +26408,7 @@ var Tu = {
 		value: "bundled",
 		label: x("speakers.built_in_sound")
 	}
-], Iu = [
+], Wu = [
 	0,
 	1,
 	2,
@@ -26286,7 +26416,7 @@ var Tu = {
 	4,
 	5,
 	6
-], Lu = class extends v {
+], Gu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -26322,11 +26452,11 @@ var Tu = {
 	}
 	willUpdate() {
 		if (this._started || !this.snapshot) return;
-		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = Tu[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
+		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = Nu[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
 		let e = this.startAt;
-		if (this._first && Eu.includes(e)) {
+		if (this._first && Pu.includes(e)) {
 			let e = this._steps.indexOf("speaker_gate");
-			this._steps.splice(e + 1, 0, ...Eu);
+			this._steps.splice(e + 1, 0, ...Pu);
 		}
 		let t = this._steps.indexOf(e);
 		this._index = t >= 0 ? t : 0;
@@ -26420,7 +26550,7 @@ var Tu = {
 					...this._steps.slice(this._index + 1)
 				]), this._rungAt(this._nudgesBefore(this._index + 1))), t === "gate" && (this._steps = [
 					...this._steps.slice(0, this._index + 1),
-					...Eu,
+					...Pu,
 					...this._steps.slice(this._index + 1)
 				]);
 				let n = Math.max(0, Math.min(this._index + e, this._steps.length - 1));
@@ -26511,7 +26641,7 @@ var Tu = {
 		}
 		let n = this._boardName.trim();
 		if (!n) throw Error(x("wizard.give_the_new_board_a_name"));
-		if (t.length >= Ou) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: Ou }));
+		if (t.length >= Iu) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: Iu }));
 		if (t.some((e) => e.name.toLowerCase() === n.toLowerCase())) throw Error(x("wizard.there_is_already_a_board_called", { name: n }));
 		let r = {
 			id: hs(),
@@ -26519,7 +26649,7 @@ var Tu = {
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: Su(16, 9)
+			tiles: Au(16, 9)
 		};
 		this._boardId = r.id, this._boardPick = r.id, this._set({ boards: [...t, r] });
 	}
@@ -26555,7 +26685,7 @@ var Tu = {
 				];
 				return;
 			}
-			if (e.length >= ku) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: ku }));
+			if (e.length >= Lu) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Lu }));
 			this._ladderId = "", this._ladderName = "", this._steps = [
 				"lad_start",
 				"lad_name",
@@ -26618,7 +26748,7 @@ var Tu = {
 			}));
 			return;
 		}
-		if ((e.ladders ?? []).length >= ku) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: ku }));
+		if ((e.ladders ?? []).length >= Lu) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Lu }));
 		let n = hs();
 		this._ladderId = n, this._createdId = n, this._set({ ladders: [...e.ladders ?? [], {
 			id: n,
@@ -26645,7 +26775,7 @@ var Tu = {
 		}));
 	}
 	_title(e, t) {
-		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : Au()[e];
+		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : Ru()[e];
 	}
 	_renderLadStart(e) {
 		let t = e.ladders ?? [], n = t.length === 0, r = t.filter((e) => !e.id.startsWith("standard_")), i = (e, t, n, r = !1) => m`<label class="inline option">
@@ -26659,7 +26789,7 @@ var Tu = {
       <span><b>${t}</b> <span class="muted small">${n}</span></span>
     </label>`;
 		return m`
-      ${i("create", x("wizard.create_a_ladder"), t.length >= ku ? x("wizard.you_have_ladders_the_most", { max_ladders: ku }) : x("wizard.a_new_list_of_nudges"), t.length >= ku)}
+      ${i("create", x("wizard.create_a_ladder"), t.length >= Lu ? x("wizard.you_have_ladders_the_most", { max_ladders: Lu }) : x("wizard.a_new_list_of_nudges"), t.length >= Lu)}
       ${i("edit", x("wizard.edit_a_ladder"), x(n ? "wizard.you_have_no_ladders_yet" : "wizard.change_its_name_its_nudges_or"), n)}
       ${i("delete", x("wizard.delete_a_ladder"), r.length === 0 ? x("wizard.only_your_own_ladders_can_be") : x("wizard.remove_one_of_your_own_that"), r.length === 0)}
       ${this._ladderAction !== "create" && !n ? m`<div class="field">
@@ -26774,7 +26904,7 @@ var Tu = {
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(Iu.map((e) => [String(e), { ...as }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries(Wu.map((e) => [String(e), { ...as }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -26800,7 +26930,7 @@ var Tu = {
 		let e = this._draft.quiet_hours, t = e.days[0] ?? null;
 		this._set({ quiet_hours: {
 			...e,
-			days: Object.fromEntries(Iu.map((e) => [String(e), t ? { ...t } : null]))
+			days: Object.fromEntries(Wu.map((e) => [String(e), t ? { ...t } : null]))
 		} });
 	}
 	async _try(e, t) {
@@ -26900,7 +27030,7 @@ var Tu = {
 			level: n.target.value
 		} : e) })}
               >
-                ${Nu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
+                ${Vu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
               </select>
             </label>
             <button type="button" @click=${() => this._try(`phone:${t.service}`, () => $t(this.hass, t))}>${x("wizard.send_a_test")}</button>
@@ -26925,7 +27055,7 @@ var Tu = {
       </label>
       ${t.enabled ? m`
             <div class="days">
-              ${Iu.map((e) => {
+              ${Wu.map((e) => {
 			let n = t.days[String(e)] ?? null;
 			return m`<div class="dayrow">
                   <span class="dayname">${O()[e]}</span>
@@ -26988,7 +27118,7 @@ var Tu = {
         </div>
       </div>
       <p>${x("wizard.how_should_new_chores_nudge_you")}</p>
-      ${[...Mu(), ...(e.ladders ?? []).map((e) => ({
+      ${[...Bu(), ...(e.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: Z(e),
 			text: m`
@@ -27135,7 +27265,7 @@ var Tu = {
 			kind: t.target.value,
 			sound: t.target.value === "bundled" ? e === "cue" ? "ding" : "alarm" : ""
 		})}>
-                ${Fu().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
+                ${Uu().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
               </select>
             </label>
             ${i.kind === "alexa" ? Mc(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
@@ -27183,7 +27313,7 @@ var Tu = {
 			}));
 		}}
               >
-                ${Pu().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
+                ${Hu().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
               </select>
             </label>
             <label class="num">
@@ -27452,7 +27582,7 @@ var Tu = {
       ${t.length === 0 ? m`<p class="muted">${x("wizard.nothing_changed")}</p>` : m`<ul>${t.map((e) => m`<li>${e}</li>`)}</ul>`}
       ${this.wizard === "wall" && this._board() ? m`<p>${x("wizard.next_put_the_tiles_where_you")}</p>
             <p><button type="button" class="primary" ?disabled=${this._busy} @click=${() => this._editOnWall()}>${x("wizard.edit_it_on_the_wall")}</button></p>
-            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: wu(this._board()) })}</p>` : _}
+            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: Mu(this._board()) })}</p>` : _}
       <p class="muted small">
         ${x("wizard.everything_can_be_changed_again_in")}
       </p>
@@ -27502,7 +27632,7 @@ var Tu = {
 		return m`
       <div class="shell">
         <nav class="rail" aria-label=${x("common.steps")}>
-          <div class="rail-title">${Du()[this.wizard]}</div>
+          <div class="rail-title">${Fu()[this.wizard]}</div>
           ${this._steps.map((e, t) => m`<button
               type="button"
               class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}"
@@ -27525,7 +27655,7 @@ var Tu = {
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / this._steps.length * 100}%"></div></div>
           <h2>${this._title(t, this._index)}</h2>
-          ${ju.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
+          ${zu.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -27859,25 +27989,25 @@ var Tu = {
     `];
 	}
 };
-customElements.define("boopli-wizard", Lu);
+customElements.define("boopli-wizard", Gu);
 // node_modules/lit-html/static.js
-var Ru = Symbol.for(""), zu = (e) => {
-	if (e?.r === Ru) return e?._$litStatic$;
-}, Bu = (e) => ({
+var Ku = Symbol.for(""), qu = (e) => {
+	if (e?.r === Ku) return e?._$litStatic$;
+}, Ju = (e) => ({
 	_$litStatic$: e,
-	r: Ru
-}), Vu = /* @__PURE__ */ new Map(), Hu = ((e) => (t, ...n) => {
+	r: Ku
+}), Yu = /* @__PURE__ */ new Map(), Xu = ((e) => (t, ...n) => {
 	let r = n.length, i, a, o = [], s = [], c, l = 0, u = !1;
 	for (; l < r;) {
-		for (c = t[l]; l < r && (a = n[l], (i = zu(a)) !== void 0);) c += i + t[++l], u = !0;
+		for (c = t[l]; l < r && (a = n[l], (i = qu(a)) !== void 0);) c += i + t[++l], u = !0;
 		l !== r && s.push(a), o.push(c), l++;
 	}
 	if (l === r && o.push(t[r]), u) {
 		let e = o.join("$$lit$$");
-		(t = Vu.get(e)) === void 0 && (o.raw = o, Vu.set(e, t = o)), n = s;
+		(t = Yu.get(e)) === void 0 && (o.raw = o, Yu.set(e, t = o)), n = s;
 	}
 	return e(t, ...n);
-})(m), Uu = 3e4, Wu = class extends v {
+})(m), Zu = 3e4, Qu = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -27900,7 +28030,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 		super(), this._onVisible = () => {
 			document.visibilityState === "visible" && this._keepAwake();
 		}, this._wake = () => {
-			this._awakeUntil = Date.now() + Uu, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
+			this._awakeUntil = Date.now() + Zu, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
 		}, this._down = (e) => {
 			if (!this.pickable || e.button > 0 || this._drag) return;
 			let t = e.target, n = t.dataset?.id, r = this._board();
@@ -27936,7 +28066,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 				...i,
 				w: Math.max(1, Math.min(r.cx - i.x + 1, r.cols - i.x)),
 				h: Math.max(1, Math.min(r.cy - i.y + 1, r.rows - i.y))
-			}, o = pu(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
+			}, o = xu(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
 			o && (this._live = o);
 		}, this._up = (e) => {
 			let t = this._drag;
@@ -27979,7 +28109,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 		} catch {}
 	}
 	_board() {
-		return this.board ?? Cu(this.snapshot?.settings?.boards, this.boardName);
+		return this.board ?? ju(this.snapshot?.settings?.boards, this.boardName);
 	}
 	render() {
 		let e = this._board();
@@ -27988,23 +28118,23 @@ var Ru = Symbol.for(""), zu = (e) => {
 			bubbles: !0,
 			composed: !0
 		}))}>✕</button></div>`}`;
-		let t = this.snapshot.time_zone, n = !this.preview && !!tr(this.snapshot, this.nowMs).now, r = !this.preview && e.night !== "off" && ir(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t) && !n && Date.now() >= this._awakeUntil, i = !this.preview && this.hass?.connected === !1, a = !this.preview && this.snapshot.away_now ? this.snapshot.away : null, o = this.preview ? null : or(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t), s = r && e.night === "black", c = o && !r && e.night !== "off" ? x(n ? "wall.awake_because_a_step_is_due" : "wall.awake_for_a_moment_after_a_tap") : "";
+		let t = this.snapshot.time_zone, n = !this.preview && !!nr(this.snapshot, this.nowMs).now, r = !this.preview && e.night !== "off" && ar(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t) && !n && Date.now() >= this._awakeUntil, i = !this.preview && this.hass?.connected === !1, a = !this.preview && this.snapshot.away_now ? this.snapshot.away : null, o = this.preview ? null : sr(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t), s = r && e.night === "black", c = o && !r && e.night !== "off" ? x(n ? "wall.awake_because_a_step_is_due" : "wall.awake_for_a_moment_after_a_tap") : "";
 		return m`<div class="wall ${r ? `night-${e.night}` : ""}" @pointerdown=${this._wake}>
-      ${a ? m`<div class="away" role="status">${D("bag-suitcase")} <b>${x("wall.away_mode_is_on")}</b> <span>${$n(a, this.nowMs, t, !0)}</span></div>` : _}
-      ${o && !s ? m`<div class="quiet" role="status">${D("weather-night")} <b>${sr(o)}</b>${c ? m` <span>${c}</span>` : _}</div>` : _}
+      ${a ? m`<div class="away" role="status">${D("bag-suitcase")} <b>${x("wall.away_mode_is_on")}</b> <span>${er(a, this.nowMs, t, !0)}</span></div>` : _}
+      ${o && !s ? m`<div class="quiet" role="status">${D("weather-night")} <b>${cr(o)}</b>${c ? m` <span>${c}</span>` : _}</div>` : _}
       <div class="stage">
       <div class="grid" style="--cols:${e.columns};--rows:${e.rows}" @pointerdown=${this._down} @pointermove=${this._move} @pointerup=${this._up} @pointercancel=${this._cancel}>
         ${this.pickable ? this._ghosts(e) : _}
-        ${(this._live ?? e.tiles).filter((e) => !!bu(e.type)).map((e) => m`<div
+        ${(this._live ?? e.tiles).filter((e) => !!Ou(e.type)).map((e) => m`<div
               class="cell ${this.selectedId === e.id ? "selected" : ""} ${this._drag?.id === e.id ? "dragging" : ""}"
               style="--x:${e.x};--y:${e.y};--w:${e.w};--h:${e.h}"
-            >${Hu`<${Bu(`wall-tile-${e.type.replace(/_/g, "-")}`)}
+            >${Xu`<${Ju(`wall-tile-${e.type.replace(/_/g, "-")}`)}
               .hass=${this.hass}
               .snapshot=${this.snapshot}
               .nowMs=${this.nowMs}
               .options=${e.options}
               .preview=${this.preview}
-            ></${Bu(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
+            ></${Ju(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
                   <span class="handle" data-id=${e.id} data-resize title=${x("wall.drag_to_resize")}></span>
                   <button type="button" class="del" aria-label=${x("wall.remove_this_tile")} title=${x("wall.remove_this_tile")} @click=${() => this.dispatchEvent(new CustomEvent("tile-remove", {
 			detail: e.id,
@@ -28013,7 +28143,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 		}))}>✕</button>` : _}</div>`)}
       </div>
       </div>
-      ${s ? m`<div class="black"><div>${this._time(t)}</div>${o ? m`<small>${sr(o)}</small>` : _}</div>` : _}
+      ${s ? m`<div class="black"><div>${this._time(t)}</div>${o ? m`<small>${cr(o)}</small>` : _}</div>` : _}
       ${i ? m`<div class="down" role="status">${x("wall.reconnecting_to_home_assistant")}</div>` : _}
       ${this.preview ? _ : m`<div class="controls">
             ${this.canEdit ? m`<button type="button" aria-label=${x("wall.edit_this_board")} title=${x("wall.edit_this_board")} @click=${() => this.dispatchEvent(new CustomEvent("wall-edit", {
@@ -28059,7 +28189,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 		};
 	}
 	_time(e) {
-		return new Intl.DateTimeFormat(A(), {
+		return new Intl.DateTimeFormat(k(), {
 			timeZone: e,
 			hour: "2-digit",
 			minute: "2-digit",
@@ -28278,9 +28408,9 @@ var Ru = Symbol.for(""), zu = (e) => {
   `;
 	}
 };
-customElements.define("boopli-wall", Wu);
+customElements.define("boopli-wall", Qu);
 // src/boopli-wall-edit.ts
-var Gu = 10, Ku = 30, qu = 40, Ju = [
+var $u = 10, ed = 30, td = 40, nd = [
 	"sensor",
 	"binary_sensor",
 	"light",
@@ -28297,11 +28427,11 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	"automation",
 	"person",
 	"media_player"
-], Yu = () => [
+], rd = () => [
 	["dim", x("wall_edit.dim_the_screen")],
 	["black", x("wall_edit.black_with_a_small_clock")],
 	["off", x("wall_edit.keep_as_it_is")]
-], Xu = () => [
+], id = () => [
 	[
 		"window",
 		x("wall_edit.this_window"),
@@ -28317,10 +28447,10 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		x("wall_edit.upright"),
 		x("wall_edit.a_tablet_hung_upright_9_16")
 	]
-], Zu = {
+], ad = {
 	wide: [1280, 720],
 	tall: [720, 1280]
-}, Qu = class extends v {
+}, od = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -28355,7 +28485,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		let e = this.snapshot.settings.boards ?? [];
 		if (this._boards && (this._dirty || JSON.stringify(e) === this._base)) return;
 		let t = structuredClone(e), n = this._boards ? this._id : "";
-		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || Cu(t, this.boardName)?.id || t[0]?.id || "";
+		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || ju(t, this.boardName)?.id || t[0]?.id || "";
 	}
 	_merged(e) {
 		let t = this._boards ?? [], n = new Map(JSON.parse(this._base).map((e) => [e.id, e])), r = new Map([...n].map(([e, t]) => [e, JSON.stringify(t)])), i = new Map(t.map((e) => [e.id, e])), a = [];
@@ -28401,7 +28531,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		return this._cur?.tiles.find((e) => e.id === this._sel);
 	}
 	_screen() {
-		return this._view === "window" ? this._win : Zu[this._view];
+		return this._view === "window" ? this._win : ad[this._view];
 	}
 	_edit(e) {
 		let t = this._cur;
@@ -28418,7 +28548,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	_pick(e) {
 		this._sel = e.detail;
 		let t = this._cur?.tiles.find((t) => t.id === e.detail)?.type ?? "";
-		this._modal = bu(t)?.options.length ? "tile" : "";
+		this._modal = Ou(t)?.options.length ? "tile" : "";
 	}
 	_uniqueName(e) {
 		let t = new Set((this._boards ?? []).map((e) => e.name.toLowerCase()));
@@ -28428,14 +28558,14 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		return `${e} ${n}`;
 	}
 	_newBoard() {
-		if (!this._boards || this._boards.length >= Gu) return;
+		if (!this._boards || this._boards.length >= $u) return;
 		let e = {
 			id: hs(),
 			name: this._uniqueName(x("wall_edit.my_board")),
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: Su(16, 9)
+			tiles: Au(16, 9)
 		};
 		this._boards = [...this._boards, e], this._id = e.id, this._sel = "";
 	}
@@ -28446,12 +28576,12 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	_addTile(e) {
 		let t = this._cur;
 		if (!t) return;
-		if (t.tiles.length >= Ku) {
-			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: Ku }), this._modal = "";
+		if (t.tiles.length >= ed) {
+			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: ed }), this._modal = "";
 			return;
 		}
-		let n = xu(e, t.tiles, t.columns, t.rows);
-		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = bu(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
+		let n = ku(e, t.tiles, t.columns, t.rows);
+		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = Ou(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
 	}
 	_remove(e = this._sel) {
 		this._edit((t) => t.tiles = t.tiles.filter((t) => t.id !== e)), e === this._sel && (this._sel = ""), this._modal = "";
@@ -28462,7 +28592,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	_resize(e, t) {
 		let n = this._cur, r = this._tile;
 		if (!n || !r) return;
-		let i = pu(n.tiles.map((i) => i.id === r.id ? {
+		let i = xu(n.tiles.map((i) => i.id === r.id ? {
 			...i,
 			w: Math.max(1, Math.min(e, n.columns - i.x)),
 			h: Math.max(1, Math.min(t, n.rows - i.y))
@@ -28475,7 +28605,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 			columns: e,
 			rows: t
 		};
-		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = fu(n.tiles), o = du(n.tiles);
+		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = bu(n.tiles), o = yu(n.tiles);
 		return r < a || i < o ? (this._error = x("wall_edit.some_tiles_reach_to_column_and", {
 			columns: a,
 			rows: o
@@ -28492,7 +28622,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	_scaleGrid(e) {
 		let t = this._cur;
 		if (!t) return;
-		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = hu(t.tiles, n);
+		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = Cu(t.tiles, n);
 		!Number.isInteger(r) || !Number.isInteger(i) || r < 2 || i < 2 || r > 32 || i > 18 ? this._error = e ? x("wall_edit.by_is_the_finest_grid", {
 			columns_max: 32,
 			rows_max: 18
@@ -28569,7 +28699,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
         </fieldset>`;
 			}
 			case "entity": {
-				let i = Y(this.hass, t.domains ?? Ju), a = `dl-${e.id}-${t.key}`;
+				let i = Y(this.hass, t.domains ?? nd), a = `dl-${e.id}-${t.key}`;
 				return m`<div class="field"><label for=${r}>${t.label}</label>
           <input id=${r} list=${a} placeholder=${x("wall_edit.start_typing_a_name")} .value=${String(n)}
             @change=${(e) => this._setOption(t.key, e.target.value.trim())} />
@@ -28577,13 +28707,13 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
           ${n && !this.hass?.states[String(n)] ? m`<div class="error small">${x("wall_edit.was_not_found", { value: String(n) })}</div>` : _}</div>`;
 			}
 			default: return m`<div class="field"><label for=${r}>${t.label}</label>
-          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${qu} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
+          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${td} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
 		}
 	}
 	_renderTileModal(e) {
 		let t = this._tile;
 		if (!t) return _;
-		let n = bu(t.type);
+		let n = Ou(t.type);
 		return m`
       <div class="mhead"><h2>${D(n?.icon ?? "shape-outline")} ${n?.label ?? t.type}</h2></div>
       ${n?.options.length ? m`<div class="opts">${n.options.map((e) => this._renderField(t, e))}</div>` : _}
@@ -28603,7 +28733,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
       <div class="mhead"><h2>${D("monitor-dashboard")} ${x("wall_edit.this_board")}</h2></div>
       <div class="field">
         <label for="bname">${x("common.name")}</label>
-        <input id="bname" maxlength=${qu} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
+        <input id="bname" maxlength=${td} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
       </div>
       <div class="srow">
         ${this._numField("bcols", x("wall_edit.columns"), e.columns, 2, 32, (t) => this._setGrid(t, e.rows).columns)}
@@ -28618,13 +28748,13 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
       <div class="field">
         <label for="bnight">${x("wall_edit.at_night")}</label>
         <select id="bnight" @change=${(e) => this._edit((t) => t.night = e.target.value)}>
-          ${Yu().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
+          ${rd().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
         </select>
       </div>
       <p class="muted small">${x("wall_edit.night_is_when_quiet_hours_are")}</p>
-      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: wu(e) })}</p>
+      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: Mu(e) })}</p>
       <div class="mfoot">
-        <button ?disabled=${(this._boards?.length ?? 0) >= Gu} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
+        <button ?disabled=${(this._boards?.length ?? 0) >= $u} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
         <button class="danger" ?disabled=${(this._boards?.length ?? 0) < 2} @click=${() => this._deleteBoard()}>${x("wall_edit.delete_this_board")}</button>
         <span class="spacer"></span>
         <button class="primary" @click=${() => this._modal = ""}>${x("common.done")}</button>
@@ -28635,7 +28765,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		return m`
       <div class="mhead"><h2>${x("wall_edit.add_a_tile")}</h2></div>
       <div class="adds" role="group" aria-label=${x("wall_edit.add_a_tile_2")}>
-        ${_u().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
+        ${Tu().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
       </div>
       <div class="mfoot"><span class="spacer"></span><button @click=${() => this._modal = ""}>${x("common.cancel")}</button></div>
     `;
@@ -28658,7 +28788,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
           <button @click=${() => this._modal = "board"}>${D("cog-outline")} ${x("wall_edit.board")}</button>
           <button @click=${() => this._modal = "add"}>${x("wall_edit.add_tile")}</button>
           <div class="views" role="group" aria-label=${x("wall_edit.show_it_as")}>
-            ${Xu().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
+            ${id().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
           </div>
           <span class="hint muted small">${x("wall_edit.drag_to_move_drag_the_corner")}</span>
           <span class="spacer"></span>
@@ -28956,15 +29086,15 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
   `;
 	}
 };
-customElements.define("boopli-wall-edit", Qu);
+customElements.define("boopli-wall-edit", od);
 // src/boopli-panel.ts
-var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
+var sd = new URL("./slime.png", "" + import.meta.url).href, cd = () => ({
 	today: x("wall_tile_calendar.today"),
 	chores: x("common.chores"),
 	badges: x("badges.title"),
 	home: x("panel.my_home"),
 	settings: x("common.settings")
-}), td = class extends v {
+}), ld = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -29059,7 +29189,7 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 	}
 	_tabs() {
 		let e = q(this._snapshot);
-		return Object.keys(ed()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
+		return Object.keys(cd()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
 	}
 	_dropRevoked() {
 		let e = q(this._snapshot), t = !1;
@@ -29156,7 +29286,7 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 		if (!e?.active || (this._tab === "today" || this._tab === "settings") && !this._wizard && !this._breakdown) return _;
 		let t = !!this._snapshot?.away_now, n = this._snapshot?.time_zone ?? "UTC";
 		return m`<div class="away-bar" role="status">
-      <span>${D("bag-suitcase")} <b>${x(t ? "wall.away_mode_is_on" : "panel.away_mode_is_planned")}</b> ${$n(e, this._nowMs, n, t)}</span>
+      <span>${D("bag-suitcase")} <b>${x(t ? "wall.away_mode_is_on" : "panel.away_mode_is_planned")}</b> ${er(e, this._nowMs, n, t)}</span>
       ${q(this._snapshot).all ? m`<button type="button" @click=${() => this._selectTab("settings")}>${x(t ? "panel.back_now" : "away.change")}</button>` : _}
     </div>`;
 	}
@@ -29198,7 +29328,7 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 		return m`
       <header>
         ${this.narrow ? m`<button class="menu" aria-label=${x("panel.open_sidebar")} @click=${this._toggleSidebar}>${D("menu")}</button>` : _}
-        <img class="logo" src=${$u} alt="" width="32" height="32" />
+        <img class="logo" src=${sd} alt="" width="32" height="32" />
         <h1>${x("wizard.boopli")}</h1>
         ${this._snapshot?.version ? m`<span class="ver">${x("panel.version", { version: this._snapshot.version })}</span>` : _}
         <nav>
@@ -29206,12 +29336,12 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
               class="tab ${t === e && !this._wizard ? "on" : ""}"
               @click=${() => this._selectTab(e)}
             >
-              ${ed()[e]}
+              ${cd()[e]}
               ${n[e] ? m`<span class="dot" title=${x("panel.unsaved_changes")} aria-label=${x("panel.unsaved_changes")}></span>` : _}
             </button>`)}
         </nav>
         <span class="grow"></span>
-        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(Cu(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
+        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(ju(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
       </header>
       ${this._renderAwayBar()}
       <main
@@ -29419,5 +29549,5 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
     `];
 	}
 };
-customElements.define("boopli-panel", td);
-export { td as BoopliPanel };
+customElements.define("boopli-panel", ld);
+export { ld as BoopliPanel };

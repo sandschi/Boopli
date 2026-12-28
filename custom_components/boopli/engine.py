@@ -3124,6 +3124,7 @@ NIGHT_VALUES = (NIGHT_DIM, NIGHT_BLACK, NIGHT_OFF)
 # Boards saved before tiles had a place had a named size; these become the size on the grid.
 LEGACY_TILE_SIZES = {"small": (1, 1), "wide": (2, 1), "tall": (1, 2), "big": (2, 2)}
 TILE_TEXT_MAX = 300
+TILE_CARD_MAX = 20000  # the config of a dashboard card, as JSON text
 RETIRED_TILE_TYPES = ("away",)  # tiles that no longer exist; boards that still have one lose it (away mode is a bar now)
 
 # type -> option -> (kind, default, extra). Kinds: choice (extra: the choices), int (extra: min, max),
@@ -3151,6 +3152,7 @@ _TILE_OWN_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     "calendar": {"entity_id": ("entity", "", ("calendar",)), "count": ("int", 4, (1, 10))},
     "camera": {"entity_id": ("entity", "", ("camera",)), "refresh_s": ("int", 10, (5, 300))},
     "note": {"text": ("text", "", TILE_TEXT_MAX), "big": ("bool", False, None)},
+    "ha_card": {"config": ("text", "", TILE_CARD_MAX)},
 }
 TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     tile_type: {**own, **TILE_COMMON_OPTIONS} for tile_type, own in _TILE_OWN_OPTIONS.items()

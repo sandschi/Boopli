@@ -1205,6 +1205,10 @@
     "nothing_planned": "Nothing planned.",
     "at_time": "at {time}"
   },
+  "wall_tile_ha_card": {
+    "pick_a_card": "Pick a card in the board settings.",
+    "cannot_show": "This card cannot be shown."
+  },
   "wall_tile_note": {
     "write_a_note_in_the_board": "Write a note in the board settings."
   },
@@ -1403,6 +1407,9 @@
     "new_picture_every_seconds": "Refresh interval (seconds)",
     "note": "Note",
     "some_words_you_write": "Some words you write.",
+    "ha_card": "Home Assistant card",
+    "any_card_from_your_dashboards": "Any card from your dashboards.",
+    "card_code": "Card code",
     "text": "Text",
     "big_letters": "Big letters",
     "a_tap": "Tap action",
