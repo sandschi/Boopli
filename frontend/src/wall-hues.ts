@@ -7,7 +7,6 @@ export const TILE_HUES: Record<string, string> = {
   clock: "#8793a6", // a quiet slate
   note: "#8793a6",
   camera: "#8793a6",
-  ha_card: "#8793a6",
   weather: "#4f9cf0", // sky blue
   due_now: "#45a5d0", // the Boopli accent
   coming_up: "#2bb5a5", // teal

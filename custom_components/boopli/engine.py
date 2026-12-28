@@ -20,6 +20,7 @@ from __future__ import annotations
 
 
 import colorsys
+import json
 import re
 import uuid
 import zlib
@@ -3125,13 +3126,15 @@ NIGHT_VALUES = (NIGHT_DIM, NIGHT_BLACK, NIGHT_OFF)
 LEGACY_TILE_SIZES = {"small": (1, 1), "wide": (2, 1), "tall": (1, 2), "big": (2, 2)}
 TILE_TEXT_MAX = 300
 TILE_CARD_MAX = 20000  # the config of a dashboard card, as JSON text
+TILE_HA_CARD = "ha_card"
 RETIRED_TILE_TYPES = ("away",)  # tiles that no longer exist; boards that still have one lose it (away mode is a bar now)
 
 # type -> option -> (kind, default, extra). Kinds: choice (extra: the choices), int (extra: min, max),
 # bool, text (extra: the longest), entity (extra: the allowed domains, or None for any), color ("" for
-# the tile's standard colour, or "#rrggbb"; anything else becomes "").
+# the tile's standard colour, or "#rrggbb"; anything else becomes ""), card (a dashboard card's config as
+# JSON text; extra: the longest).
 # Every type also has the options in TILE_COMMON_OPTIONS: the look (the new card or the old flat one) and,
-# for the new look, a colour of its own.
+# for the new look, a colour of its own. Only a Home Assistant card has neither: it brings its own box.
 TILE_STYLES = ("new", "old")
 TILE_COMMON_OPTIONS: dict[str, tuple[str, Any, Any]] = {
     "style": ("choice", "new", TILE_STYLES),
@@ -3152,11 +3155,21 @@ _TILE_OWN_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     "calendar": {"entity_id": ("entity", "", ("calendar",)), "count": ("int", 4, (1, 10))},
     "camera": {"entity_id": ("entity", "", ("camera",)), "refresh_s": ("int", 10, (5, 300))},
     "note": {"text": ("text", "", TILE_TEXT_MAX), "big": ("bool", False, None)},
-    "ha_card": {"config": ("text", "", TILE_CARD_MAX)},
+    TILE_HA_CARD: {"config": ("card", "", TILE_CARD_MAX)},
 }
 TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
-    tile_type: {**own, **TILE_COMMON_OPTIONS} for tile_type, own in _TILE_OWN_OPTIONS.items()
+    tile_type: dict(own) if tile_type == TILE_HA_CARD else {**own, **TILE_COMMON_OPTIONS}
+    for tile_type, own in _TILE_OWN_OPTIONS.items()
 }
+
+
+def is_card_config(text: str) -> bool:
+    """Whether a text is the config of a dashboard card: a JSON object that says its type."""
+    try:
+        config = json.loads(text)
+    except (ValueError, RecursionError):
+        return False
+    return isinstance(config, dict) and isinstance(config.get("type"), str) and bool(config["type"].strip())
 
 
 def _tile_option(kind: str, default: Any, value: Any) -> Any:
@@ -3169,7 +3182,7 @@ def _tile_option(kind: str, default: Any, value: Any) -> Any:
         return bool(value) if value is not None else default
     if value is None:
         return default
-    return str(value).strip() if kind in ("text", "entity") else str(value)
+    return str(value).strip() if kind in ("text", "entity", "card") else str(value)
 
 
 @dataclass
@@ -3328,8 +3341,12 @@ def validate_boards(boards: list[Board]) -> str | None:
                     return Msg("'{name}': a {type} tile has an unknown {key}.", name=board.name, type=tile.type, key=key)
                 if kind == "int" and not extra[0] <= value <= extra[1]:
                     return Msg("'{name}': a {type} tile's {key} must be {extra} to {extra2}.", name=board.name, type=tile.type, key=key, extra=extra[0], extra2=extra[1])
-                if kind == "text" and len(value) > extra:
+                if kind in ("text", "card") and len(value) > extra:
                     return Msg("On “{name},” the {key} field for this tile (type: {type}) can have up to {extra} characters.", name=board.name, type=tile.type, key=key, extra=extra)
+                if kind == "card" and not value:
+                    return Msg("On “{name},” choose a card for the Home Assistant card tile.", name=board.name)
+                if kind == "card" and not is_card_config(value):
+                    return Msg("On “{name},” the code of a Home Assistant card is not valid.", name=board.name)
                 if kind == "entity":
                     domain, _, rest = value.partition(".")
                     if tile.type != "entity" and not value:

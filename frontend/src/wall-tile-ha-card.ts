@@ -3,12 +3,13 @@ import { WallTile, wallTileStyles } from "./wall-tile";
 import { cardHelpers, type HaCard, type HaCardConfig } from "./ha-cards";
 import { t } from "./i18n";
 
-/** Any card of a Home Assistant dashboard, custom cards too. Options: config (the card's config as JSON text). */
+/** Any card of a Home Assistant dashboard, custom cards too. Options: config (the card's config as JSON text, see boopli-card-picker.ts). */
 export class WallTileHaCard extends WallTile {
   static properties = { ...WallTile.properties, _state: { state: true } };
   declare _state: "empty" | "loading" | "ready" | "failed";
   private _card?: HaCard;
   private _built?: string; // the config text the card was built from
+  private _down = false; // the connection to Home Assistant was lost
 
   constructor() {
     super();
@@ -18,7 +19,10 @@ export class WallTileHaCard extends WallTile {
   protected willUpdate(changed: PropertyValues): void {
     super.willUpdate(changed);
     const text = this.text("config").trim();
-    if (this.hass && text !== this._built) {
+    const down = this.hass?.connected === false;
+    const back = this._down && !down;
+    this._down = down;
+    if (this.hass && (text !== this._built || (back && this._state === "failed"))) {
       this._built = text;
       void this._build(text);
     }

@@ -44,7 +44,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 from homeassistant.util.file import write_utf8_file_atomic
 
-from . import breakdown, engine, routine
+from . import breakdown, cards, engine, routine
 from .const import ACCESS_ALL, ACCESS_DEFAULT, ACCESS_NOTES, ACCESS_USE, DOMAIN
 from .device_buttons import DeviceButtons, async_list_device_buttons, async_listen_to_device, device_name
 from .errors import BoopliError, Msg
@@ -1612,9 +1612,12 @@ class BoopliManager:
 
     # --- operations ------------------------------------------------------
 
-    def save_settings(self, data: dict[str, Any]) -> None:
-        """Replace the settings."""
+    def save_settings(self, data: dict[str, Any], *, admin: bool = True) -> None:
+        """Replace the settings. A dashboard card on a wall board can do whatever the account signed in on
+        that screen may do, so only an administrator (`admin`) can add or change one."""
         settings = engine.Settings.from_dict(data)
+        if not admin and cards.adds_or_changes_a_card(self.settings, settings):
+            raise BoopliError("Only an administrator can add or change a Home Assistant card on a wall board.")
         if (gone := engine.deleted_standard_ladder(self.settings, settings)) is not None:
             raise BoopliError("You can edit the built-in nudge sequence “{gone}.” Keep it in your list.", gone=gone)
         error = engine.validate_settings(settings)

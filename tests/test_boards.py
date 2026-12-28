@@ -54,6 +54,8 @@ def test_every_tile_gets_its_default_options():
 
 def test_every_tile_type_has_a_look_and_a_colour():
     for tile_type in engine.TILE_OPTIONS:
+        if tile_type == engine.TILE_HA_CARD:
+            continue  # the card brings its own box
         t = engine.Tile.from_dict({"type": tile_type})
         assert (t.options["style"], t.options["color"]) == ("new", ""), tile_type
 

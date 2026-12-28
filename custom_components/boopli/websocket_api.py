@@ -13,7 +13,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import Unauthorized
 from homeassistant.loader import async_get_integration
 
-from . import breakdown, engine
+from . import breakdown, cards, engine
 from .const import ACCESS_ADMIN, ACCESS_ALL, ACCESS_NOTES, ACCESS_USE, DOMAIN
 from .errors import message_key
 from .manager import BoopliError, BoopliManager
@@ -77,6 +77,7 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_step_on_it)
     websocket_api.async_register_command(hass, ws_step_not_on_it)
     websocket_api.async_register_command(hass, ws_settings_save)
+    websocket_api.async_register_command(hass, ws_card_code)
     websocket_api.async_register_command(hass, ws_button_devices)
     websocket_api.async_register_command(hass, ws_button_listen)
     websocket_api.async_register_command(hass, ws_setup_save)
@@ -565,12 +566,34 @@ def ws_settings_save(
         _not_loaded(connection, msg)
         return
     try:
-        manager.save_settings(msg["settings"])
+        manager.save_settings(msg["settings"], admin=bool(connection.user and connection.user.is_admin))
     except BoopliError as err:
         _send_error(connection, msg, "invalid", err)
         return
     # The ladders as saved (a new device may have been added to the standard ones), so a screen keeping its own copy can follow.
     connection.send_result(msg["id"], {"ladders": manager.snapshot()["settings"]["ladders"]})
+
+
+@_access(ACCESS_ADMIN)
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "boopli/card_code",
+        vol.Exclusive("code", "card"): str,
+        vol.Exclusive("config", "card"): str,
+    }
+)
+@callback
+def ws_card_code(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """A dashboard card for the wall board: the config to keep for typed `code`, or the code to show for a kept `config`."""
+    try:
+        config = cards.config_from_code(msg["code"]) if "code" in msg else msg.get("config", "")
+        result = {"config": config, "code": cards.code_from_config(config)}
+    except BoopliError as err:
+        _send_error(connection, msg, "invalid", err)
+        return
+    connection.send_result(msg["id"], result)
 
 
 @_access(ACCESS_ALL)
