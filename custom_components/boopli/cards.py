@@ -26,7 +26,7 @@ def config_from_code(code: str) -> str:
     except (yaml.YAMLError, ValueError, TypeError, RecursionError) as err:
         raise BoopliError("This is not valid card code. Check the spaces at the start of each line.") from err
     if not engine.is_card_config(text):
-        raise BoopliError("Card code needs a line that says which card it is, for example “type: tile.”")
+        raise BoopliError("Add a line like “type: tile” to set the card type.")
     if len(text) > engine.TILE_CARD_MAX:
         raise BoopliError("This card code is too long.")
     return text

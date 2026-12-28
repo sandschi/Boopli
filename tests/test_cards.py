@@ -51,7 +51,7 @@ def test_a_card_tile_keeps_its_config_and_has_no_look_of_its_own():
 
 
 def test_a_card_tile_needs_a_card():
-    assert "choose a card" in check("")
+    assert "Select a Home Assistant card" in check("")
 
 
 @pytest.mark.parametrize("bad", ["{broken", "[]", '"tile"', "{}", '{"type": 5}', '{"type": " "}', "[" * 5000])
@@ -80,7 +80,7 @@ def test_code_that_cannot_be_read_is_refused(bad):
 
 @pytest.mark.parametrize("bad", ["", "- type: tile", "entity: light.desk", "hello"])
 def test_code_without_a_type_is_refused(bad):
-    with pytest.raises(BoopliError, match="which card it is"):
+    with pytest.raises(BoopliError, match="set the card type"):
         cards.config_from_code(bad)
 
 

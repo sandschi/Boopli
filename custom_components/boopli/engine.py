@@ -3344,9 +3344,9 @@ def validate_boards(boards: list[Board]) -> str | None:
                 if kind in ("text", "card") and len(value) > extra:
                     return Msg("On “{name},” the {key} field for this tile (type: {type}) can have up to {extra} characters.", name=board.name, type=tile.type, key=key, extra=extra)
                 if kind == "card" and not value:
-                    return Msg("On “{name},” choose a card for the Home Assistant card tile.", name=board.name)
+                    return Msg("Select a Home Assistant card for the tile on “{name}” before saving.", name=board.name)
                 if kind == "card" and not is_card_config(value):
-                    return Msg("On “{name},” the code of a Home Assistant card is not valid.", name=board.name)
+                    return Msg("The code for a Home Assistant card on “{name}” is not valid.", name=board.name)
                 if kind == "entity":
                     domain, _, rest = value.partition(".")
                     if tile.type != "entity" and not value:
