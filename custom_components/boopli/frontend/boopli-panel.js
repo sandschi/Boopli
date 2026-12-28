@@ -28567,7 +28567,11 @@ var dd = class extends v {
 		super(), this._loading = !1, this._cards = /* @__PURE__ */ new Map(), this._typed = 0, this._picks = 0, this.config = "", this.admin = !1, this._dashboards = null, this._dash = 0, this._view = 0, this._code = "", this._error = "", this._busy = !1;
 	}
 	willUpdate(e) {
-		if (this.hass && this.admin && (this._loading || (this._loading = !0, this._load(this.hass)), this._coded !== this.config && (this._coded = this.config, this._showCode(this.config)), e.has("hass"))) for (let e of this._cards.values()) e.hass = this.hass;
+		if (this.hass && this.admin && (this._loading || (this._loading = !0, this._load(this.hass)), this._coded !== this.config && (this._coded = this.config, this._showCode(this.config)), e.has("hass"))) for (let [e, t] of this._cards) try {
+			t && (t.hass = this.hass);
+		} catch (t) {
+			console.warn(t), this._cards.set(e, null);
+		}
 	}
 	async _load(e) {
 		let t = [...(await e.callWS({ type: "lovelace/dashboards/list" }).catch(() => [])).map((e) => ({
@@ -28620,7 +28624,7 @@ var dd = class extends v {
 	}
 	_preview(e, t) {
 		let n = this._cards.get(t);
-		if (!n && this._make) try {
+		if (n === void 0 && this._make) try {
 			n = this._make(e), n.hass = this.hass, this._cards.set(t, n);
 		} catch {
 			return;

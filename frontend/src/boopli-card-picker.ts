@@ -63,7 +63,7 @@ export class BoopliCardPicker extends LitElement {
   declare _busy: boolean;
 
   private _loading = false;
-  private _cards = new Map<string, HaCard>(); // the cards shown, by config
+  private _cards = new Map<string, HaCard | null>(); // the cards shown, by config (null: it broke, only its name is shown)
   private _coded?: string; // the config the code in the box belongs to
   private _typed = 0; // counts what is typed in the box
   private _picks = 0; // counts the cards selected
@@ -90,7 +90,15 @@ export class BoopliCardPicker extends LitElement {
       this._coded = this.config;
       void this._showCode(this.config);
     }
-    if (changed.has("hass")) for (const card of this._cards.values()) card.hass = this.hass;
+    if (changed.has("hass"))
+      for (const [key, card] of this._cards) {
+        try {
+          if (card) card.hass = this.hass;
+        } catch (e) {
+          console.warn(e);
+          this._cards.set(key, null); // one broken card must not stop the others
+        }
+      }
   }
 
   private async _load(hass: Hass): Promise<void> {
@@ -147,9 +155,9 @@ export class BoopliCardPicker extends LitElement {
   }
 
   /** The card itself, small and not to be touched: it is only there to be recognised. */
-  private _preview(config: HaCardConfig, key: string): HaCard | undefined {
+  private _preview(config: HaCardConfig, key: string): HaCard | null | undefined {
     let card = this._cards.get(key);
-    if (!card && this._make) {
+    if (card === undefined && this._make) {
       try {
         card = this._make(config);
         card.hass = this.hass;
