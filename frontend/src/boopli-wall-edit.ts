@@ -281,6 +281,17 @@ export class BoopliWallEdit extends LitElement {
     this._modal = "";
   }
 
+  /** The card for a tile. Card code takes a moment to be read, so another tile or board can be open by now. */
+  private _setCard(boardId: string, tileId: string, key: string, config: string): void {
+    if (!this._boards) return;
+    const boards = structuredClone(this._boards);
+    const tile = boards.find((b) => b.id === boardId)?.tiles.find((x) => x.id === tileId);
+    if (!tile) return;
+    tile.options[key] = config;
+    this._boards = boards;
+    this._error = "";
+  }
+
   private _setOption(key: string, value: string | number | boolean): void {
     this._editTile((t) => (t.options[key] = value));
   }
@@ -438,13 +449,15 @@ export class BoopliWallEdit extends LitElement {
           ${off ? html`<div class="small muted">${t("wall_tiles.color_only_in_the_new_style")}</div>` : nothing}
         </fieldset>`;
       }
-      case "card":
+      case "card": {
+        const board = this._cur?.id ?? "";
         return html`<boopli-card-picker
           .hass=${this.hass}
           .config=${String(value)}
           .admin=${accessOf(this.snapshot).admin}
-          @card-pick=${(e: Event) => this._setOption(f.key, (e as CustomEvent<string>).detail)}
+          @card-pick=${(e: Event) => this._setCard(board, tile.id, f.key, (e as CustomEvent<string>).detail)}
         ></boopli-card-picker>`;
+      }
       case "entity": {
         const ids = entityIds(this.hass, f.domains ?? ANY_DOMAINS);
         const list = `dl-${tile.id}-${f.key}`;

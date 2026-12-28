@@ -3140,6 +3140,7 @@ TILE_COMMON_OPTIONS: dict[str, tuple[str, Any, Any]] = {
     "style": ("choice", "new", TILE_STYLES),
     "color": ("color", "", None),
 }
+_ENTITY_RE = re.compile(r"^[a-z0-9_]+\.[a-z0-9_]+$")
 HEX_COLOR = re.compile(r"^#[0-9a-f]{6}$")
 _TILE_OWN_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     "clock": {"format": ("choice", "24h", ("24h", "12h")), "date": ("bool", True, None)},
@@ -3175,6 +3176,26 @@ def is_card_config(text: str) -> bool:
     except (ValueError, RecursionError):
         return False
     return isinstance(config, dict) and isinstance(config.get("type"), str) and bool(config["type"].strip())
+
+
+def card_entities(text: str) -> set[str]:
+    """The entities a dashboard card shows, also those of the cards inside it. Cards name them under keys such
+    as `entity`, `entities` and `camera_entity`; an action (light.turn_on) looks the same but has other keys."""
+    if not is_card_config(text):
+        return set()
+    found: set[str] = set()
+    todo: list[Any] = [json.loads(text)]
+    while todo:
+        part = todo.pop()
+        if isinstance(part, dict):
+            for key, value in part.items():
+                if key == "camera_image" or "entity" in key or "entities" in key:
+                    names = value if isinstance(value, list) else [value]
+                    found.update(name for name in names if isinstance(name, str) and _ENTITY_RE.match(name))
+                todo.append(value)
+        elif isinstance(part, list):
+            todo.extend(part)
+    return found
 
 
 def _tile_option(kind: str, default: Any, value: Any) -> Any:
@@ -4566,6 +4587,8 @@ def backup_references(settings: Settings | None, chores: Iterable[Chore] | None)
                 value = tile.options.get("entity_id")
                 if isinstance(value, str):
                     entities.add(value)
+                if tile.type == TILE_HA_CARD:
+                    entities.update(card_entities(str(tile.options.get("config", ""))))
         services.update(phone.service for phone in settings.phones)
     for chore in chores or []:
         for step in chore.steps:

@@ -18,9 +18,10 @@ type HelperWindow = Window & { loadCardHelpers?: () => Promise<CardHelpers> };
 const RESOURCES_MS = 8000; // a resource that hangs must not keep the built-in cards away
 
 let helpers: Promise<CardHelpers> | undefined;
-let resources: Promise<void> | undefined; // the last try to load the custom cards
+let resources: Promise<unknown> | undefined; // the last try to load the custom cards
 let missing = false; // that try did not get all of them
-let trying = false; // it is still going on
+let listing = false; // the list of them is being asked for
+const pending = new Map<string, Promise<unknown>>(); // the resources on their way
 const loaded = new Set<string>(); // the resources that are there
 
 /**
@@ -32,8 +33,8 @@ export async function cardHelpers(hass: Hass): Promise<CardHelpers> {
     helpers = undefined; // the next tile tries again
     throw e;
   });
-  resources ??= loadResources(hass);
-  const [made] = await Promise.all([helpers, Promise.race([resources, new Promise((done) => window.setTimeout(done, RESOURCES_MS))])]);
+  resources ??= tryResources(hass);
+  const [made] = await Promise.all([helpers, resources]);
   return made;
 }
 
@@ -42,7 +43,12 @@ export async function cardHelpers(hass: Hass): Promise<CardHelpers> {
  * is told by Home Assistant (`ll-rebuild`) as soon as the card is there.
  */
 export function retryResources(hass: Hass): void {
-  if (missing && !trying) resources = loadResources(hass);
+  if (missing && !listing) resources = tryResources(hass);
+}
+
+/** One try for the custom cards. The wait for it ends for all tiles at the same time, also when one hangs. */
+function tryResources(hass: Hass): Promise<unknown> {
+  return Promise.race([loadResources(hass), new Promise((done) => window.setTimeout(done, RESOURCES_MS))]);
 }
 
 async function loadHelpers(): Promise<CardHelpers> {
@@ -67,25 +73,27 @@ async function loadDashboardCode(): Promise<void> {
 
 /** The custom cards (and styles) the person added to their dashboards. One that fails does not stop the others. */
 async function loadResources(hass: Hass): Promise<void> {
-  trying = true;
+  listing = true;
   missing = false;
   try {
     const list = await hass.callWS<Resource[]>({ type: "lovelace/resources" });
-    await Promise.all(
-      list
-        .filter((r) => !loaded.has(r.url))
-        .map((r) =>
-          loadResource(r).then(
-            () => loaded.add(r.url),
-            () => (missing = true)
-          )
-        )
-    );
+    listing = false; // one that hangs must not keep the others from being tried again
+    await Promise.all(list.filter((r) => !loaded.has(r.url)).map((r) => pending.get(r.url) ?? startResource(r)));
   } catch {
+    listing = false;
     missing = true; // not even the list came
-  } finally {
-    trying = false;
   }
+}
+
+function startResource(r: Resource): Promise<unknown> {
+  const load = loadResource(r)
+    .then(
+      () => loaded.add(r.url),
+      () => (missing = true)
+    )
+    .finally(() => pending.delete(r.url));
+  pending.set(r.url, load);
+  return load;
 }
 
 async function loadResource(r: Resource): Promise<unknown> {

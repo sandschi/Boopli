@@ -191,7 +191,7 @@ export class BoopliCardPicker extends LitElement {
       <details>
         <summary>${t("card_picker.advanced")}</summary>
         <label for="code">${t("card_picker.code")}</label>
-        <textarea id="code" rows="8" spellcheck="false" .value=${this._code} @input=${(e: Event) => {
+        <textarea id="code" rows="8" spellcheck="false" ?readonly=${this._busy} .value=${this._code} @input=${(e: Event) => {
           this._typed += 1;
           this._code = (e.target as HTMLTextAreaElement).value;
         }}></textarea>
