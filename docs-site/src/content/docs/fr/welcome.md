@@ -29,5 +29,5 @@ Le panneau est disponible en anglais (en), en allemand (de), en néerlandais (nl
 - **Ce qui est prévu :** [Feuille de route](/Boopli/roadmap/)
 
 :::note
-Boopli en est au début de son développement et n’est pas encore prêt pour un usage quotidien. Ces pages décrivent ce qui existe déjà.
+Boopli est en version bêta. Certaines choses peuvent encore changer. [Fais une sauvegarde](/Boopli/fr/data-and-backups/) de ta configuration avant de mettre Boopli à jour.
 :::

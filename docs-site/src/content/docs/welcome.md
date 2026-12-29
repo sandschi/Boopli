@@ -29,5 +29,5 @@ The panel is available in English (en), German (de), Dutch (nl), French (fr) and
 - **What comes next:** [Roadmap](/Boopli/roadmap/)
 
 :::note
-Boopli is in early development and is not ready for daily use yet. The pages describe what is built today.
+Boopli is in beta. Things may still change. [Save a copy](/Boopli/data-and-backups/) of your setup before you update.
 :::

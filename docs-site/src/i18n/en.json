@@ -14,7 +14,7 @@
     "install_button": "Install Boopli",
     "setup_button": "Set it up",
     "docs_button": "Open docs",
-    "early_note": "Early development: Boopli is not ready for daily use yet. Free and open source (MIT).",
+    "early_note": "Boopli is in beta. Things may still change. Free and open source (MIT).",
     "hero_image_alt": "Boopli the slime in its room, next to a water bowl, a food bowl and a bed",
     "steps_title": "Up and running in three steps",
     "step_1": "<b>Add it.</b> Add the repository to the Marketplace as a custom repository and download Boopli.",
