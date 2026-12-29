@@ -20,6 +20,7 @@ from __future__ import annotations
 
 
 import colorsys
+import json
 import re
 import uuid
 import zlib
@@ -3124,18 +3125,22 @@ NIGHT_VALUES = (NIGHT_DIM, NIGHT_BLACK, NIGHT_OFF)
 # Boards saved before tiles had a place had a named size; these become the size on the grid.
 LEGACY_TILE_SIZES = {"small": (1, 1), "wide": (2, 1), "tall": (1, 2), "big": (2, 2)}
 TILE_TEXT_MAX = 300
+TILE_CARD_MAX = 20000  # the config of a dashboard card, as JSON text
+TILE_HA_CARD = "ha_card"
 RETIRED_TILE_TYPES = ("away",)  # tiles that no longer exist; boards that still have one lose it (away mode is a bar now)
 
 # type -> option -> (kind, default, extra). Kinds: choice (extra: the choices), int (extra: min, max),
 # bool, text (extra: the longest), entity (extra: the allowed domains, or None for any), color ("" for
-# the tile's standard colour, or "#rrggbb"; anything else becomes "").
+# the tile's standard colour, or "#rrggbb"; anything else becomes ""), card (a dashboard card's config as
+# JSON text; extra: the longest).
 # Every type also has the options in TILE_COMMON_OPTIONS: the look (the new card or the old flat one) and,
-# for the new look, a colour of its own.
+# for the new look, a colour of its own. Only a Home Assistant card has neither: it brings its own box.
 TILE_STYLES = ("new", "old")
 TILE_COMMON_OPTIONS: dict[str, tuple[str, Any, Any]] = {
     "style": ("choice", "new", TILE_STYLES),
     "color": ("color", "", None),
 }
+_ENTITY_RE = re.compile(r"^[a-z0-9_]+\.[a-z0-9_]+$")
 HEX_COLOR = re.compile(r"^#[0-9a-f]{6}$")
 _TILE_OWN_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     "clock": {"format": ("choice", "24h", ("24h", "12h")), "date": ("bool", True, None)},
@@ -3151,10 +3156,46 @@ _TILE_OWN_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     "calendar": {"entity_id": ("entity", "", ("calendar",)), "count": ("int", 4, (1, 10))},
     "camera": {"entity_id": ("entity", "", ("camera",)), "refresh_s": ("int", 10, (5, 300))},
     "note": {"text": ("text", "", TILE_TEXT_MAX), "big": ("bool", False, None)},
+    TILE_HA_CARD: {"config": ("card", "", TILE_CARD_MAX)},
 }
 TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
-    tile_type: {**own, **TILE_COMMON_OPTIONS} for tile_type, own in _TILE_OWN_OPTIONS.items()
+    tile_type: dict(own) if tile_type == TILE_HA_CARD else {**own, **TILE_COMMON_OPTIONS}
+    for tile_type, own in _TILE_OWN_OPTIONS.items()
 }
+
+
+def _no_constant(name: str) -> None:
+    """NaN and Infinity: Python reads them, but they are no JSON and a browser refuses them."""
+    raise ValueError(name)
+
+
+def is_card_config(text: str) -> bool:
+    """Whether a text is the config of a dashboard card: a JSON object that says its type."""
+    try:
+        config = json.loads(text, parse_constant=_no_constant)
+    except (ValueError, RecursionError):
+        return False
+    return isinstance(config, dict) and isinstance(config.get("type"), str) and bool(config["type"].strip())
+
+
+def card_entities(text: str) -> set[str]:
+    """The entities a dashboard card shows, also those of the cards inside it. Cards name them under keys such
+    as `entity`, `entities` and `camera_entity`; an action (light.turn_on) looks the same but has other keys."""
+    if not is_card_config(text):
+        return set()
+    found: set[str] = set()
+    todo: list[Any] = [json.loads(text)]
+    while todo:
+        part = todo.pop()
+        if isinstance(part, dict):
+            for key, value in part.items():
+                if key == "camera_image" or "entity" in key or "entities" in key:
+                    names = value if isinstance(value, list) else [value]
+                    found.update(name for name in names if isinstance(name, str) and _ENTITY_RE.match(name))
+                todo.append(value)
+        elif isinstance(part, list):
+            todo.extend(part)
+    return found
 
 
 def _tile_option(kind: str, default: Any, value: Any) -> Any:
@@ -3167,7 +3208,7 @@ def _tile_option(kind: str, default: Any, value: Any) -> Any:
         return bool(value) if value is not None else default
     if value is None:
         return default
-    return str(value).strip() if kind in ("text", "entity") else str(value)
+    return str(value).strip() if kind in ("text", "entity", "card") else str(value)
 
 
 @dataclass
@@ -3326,8 +3367,12 @@ def validate_boards(boards: list[Board]) -> str | None:
                     return Msg("'{name}': a {type} tile has an unknown {key}.", name=board.name, type=tile.type, key=key)
                 if kind == "int" and not extra[0] <= value <= extra[1]:
                     return Msg("'{name}': a {type} tile's {key} must be {extra} to {extra2}.", name=board.name, type=tile.type, key=key, extra=extra[0], extra2=extra[1])
-                if kind == "text" and len(value) > extra:
+                if kind in ("text", "card") and len(value) > extra:
                     return Msg("On “{name},” the {key} field for this tile (type: {type}) can have up to {extra} characters.", name=board.name, type=tile.type, key=key, extra=extra)
+                if kind == "card" and not value:
+                    return Msg("Select a Home Assistant card for the tile on “{name}” before saving.", name=board.name)
+                if kind == "card" and not is_card_config(value):
+                    return Msg("The code for a Home Assistant card on “{name}” is not valid.", name=board.name)
                 if kind == "entity":
                     domain, _, rest = value.partition(".")
                     if tile.type != "entity" and not value:
@@ -4542,6 +4587,8 @@ def backup_references(settings: Settings | None, chores: Iterable[Chore] | None)
                 value = tile.options.get("entity_id")
                 if isinstance(value, str):
                     entities.add(value)
+                if tile.type == TILE_HA_CARD:
+                    entities.update(card_entities(str(tile.options.get("config", ""))))
         services.update(phone.service for phone in settings.phones)
     for chore in chores or []:
         for step in chore.steps:

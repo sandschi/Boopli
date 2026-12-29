@@ -29,7 +29,7 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 	let t = "";
 	for (let n of e.cssRules) t += n.cssText;
 	return a(t);
-})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: ee, getOwnPropertySymbols: te, getPrototypeOf: ne } = Object, f = globalThis, re = f.trustedTypes, ie = re ? re.emptyScript : "", ae = f.reactiveElementPolyfillSupport, oe = (e, t) => e, se = {
+})(e) : e, { is: l, defineProperty: u, getOwnPropertyDescriptor: d, getOwnPropertyNames: f, getOwnPropertySymbols: ee, getPrototypeOf: te } = Object, ne = globalThis, re = ne.trustedTypes, ie = re ? re.emptyScript : "", ae = ne.reactiveElementPolyfillSupport, oe = (e, t) => e, se = {
 	toAttribute(e, t) {
 		switch (t) {
 			case Boolean:
@@ -66,7 +66,7 @@ var e = globalThis, t = e.ShadowRoot && (e.ShadyCSS === void 0 || e.ShadyCSS.nat
 	useDefault: !1,
 	hasChanged: ce
 };
-Symbol.metadata ??= Symbol("metadata"), f.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+Symbol.metadata ??= Symbol("metadata"), ne.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 var ue = class extends HTMLElement {
 	static addInitializer(e) {
 		this._$Ei(), (this.l ??= []).push(e);
@@ -104,13 +104,13 @@ var ue = class extends HTMLElement {
 	}
 	static _$Ei() {
 		if (this.hasOwnProperty(oe("elementProperties"))) return;
-		let e = ne(this);
+		let e = te(this);
 		e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
 	}
 	static finalize() {
 		if (this.hasOwnProperty(oe("finalized"))) return;
 		if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(oe("properties"))) {
-			let e = this.properties, t = [...ee(e), ...te(e)];
+			let e = this.properties, t = [...f(e), ...ee(e)];
 			for (let n of t) this.createProperty(n, e[n]);
 		}
 		let e = this[Symbol.metadata];
@@ -251,7 +251,7 @@ var ue = class extends HTMLElement {
 	updated(e) {}
 	firstUpdated(e) {}
 };
-ue.elementStyles = [], ue.shadowRootOptions = { mode: "open" }, ue[oe("elementProperties")] = /* @__PURE__ */ new Map(), ue[oe("finalized")] = /* @__PURE__ */ new Map(), ae?.({ ReactiveElement: ue }), (f.reactiveElementVersions ??= []).push("2.1.2");
+ue.elementStyles = [], ue.shadowRootOptions = { mode: "open" }, ue[oe("elementProperties")] = /* @__PURE__ */ new Map(), ue[oe("finalized")] = /* @__PURE__ */ new Map(), ae?.({ ReactiveElement: ue }), (ne.reactiveElementVersions ??= []).push("2.1.2");
 // node_modules/lit-html/lit-html.js
 var de = globalThis, fe = (e) => e, pe = de.trustedTypes, me = pe ? pe.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, he = "$lit$", p = `lit$${Math.random().toFixed(9).slice(2)}$`, ge = "?" + p, _e = `<${ge}>`, ve = document, ye = () => ve.createComment(""), be = (e) => e === null || typeof e != "object" && typeof e != "function", xe = Array.isArray, Se = (e) => xe(e) || typeof e?.[Symbol.iterator] == "function", Ce = "[ 	\n\f\r]", we = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, Te = /-->/g, Ee = />/g, De = RegExp(`>|${Ce}(?:([^\\s"'>=/]+)(${Ce}*=${Ce}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`, "g"), Oe = /'/g, ke = /"/g, Ae = /^(?:script|style|textarea|title)$/i, je = (e) => (t, ...n) => ({
 	_$litType$: e,
@@ -1551,6 +1551,26 @@ var Xe = {
 		nothing_planned: "Gerade ist nichts geplant.",
 		at_time: "um {time}"
 	},
+	wall_tile_ha_card: {
+		pick_a_card: "Wähle in den Wallboard-Einstellungen eine Karte aus.",
+		cannot_show: "Boopli kann diese Karte nicht anzeigen."
+	},
+	card_picker: {
+		only_admin: "Nur Administratoren können diese Karte auswählen oder ändern. Du kannst die Kachel weiterhin verschieben, ihre Größe ändern oder sie entfernen.",
+		dashboard: "Dashboard",
+		view: "Ansicht",
+		view_number: "Ansicht {number}",
+		main_dashboard: "Hauptdashboard",
+		select_a_card: "Wähle eine Karte zum Kopieren aus. Änderungen am Dashboard wirken sich nicht auf die Kopie aus. Auf dem Wallboard ist die Karte immer zu sehen, auch wenn sie auf dem Dashboard ausgeblendet ist.",
+		use_card: "„{card}“ auswählen",
+		chosen: "Ausgewählte Karte: {card}",
+		no_cards: "Boopli hat keine Karten zum Kopieren gefunden. Füge einem Dashboard eine Karte hinzu oder füge den Kartencode unter „Erweitert“ ein.",
+		advanced: "Erweitert",
+		code: "Kartencode (YAML)",
+		code_help: "Bearbeite die Karte in Home Assistant und wähle „Code-Editor anzeigen“. Kopiere den YAML-Code und füge ihn hier ein.",
+		use_code: "Diesen Code verwenden",
+		unlock_warning: "Mit dieser Karte lässt sich möglicherweise ein Schloss oder eine Alarmanlage steuern. Wer Zugriff auf den Bildschirm hat, kann die Karte mit den Rechten des angemeldeten Kontos nutzen."
+	},
 	wall_tile_note: { write_a_note_in_the_board: "Schreib eine Notiz in den Wallboard-Einstellungen." },
 	wall_tile_weather: {
 		pick_a_weather_entity_in_the: "Wähle in den Wallboard-Einstellungen eine Wetter-Entität.",
@@ -1747,6 +1767,8 @@ var Xe = {
 		new_picture_every_seconds: "Zeit zwischen Standbildern (Sekunden)",
 		note: "Notiz",
 		some_words_you_write: "Ein paar Worte von dir.",
+		ha_card: "Home-Assistant-Karte",
+		any_card_from_your_dashboards: "Kopiere eine Karte vom Dashboard. Wer Zugriff auf den Bildschirm hat, kann sie nutzen.",
 		text: "Text",
 		big_letters: "Große Schrift",
 		a_tap: "Aktion beim Antippen",
@@ -1763,7 +1785,7 @@ var Xe = {
 		pick_a_color: "Farbe wählen",
 		color_only_in_the_new_style: "Die gewählte Farbe siehst du nur beim neuen Aussehen."
 	},
-	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"Ein Backup kann höchstens {max_chores} Aufgaben enthalten.\",\"a_chore_can_ask_at_most_questions_61df\":\"Eine Aufgabe kann höchstens {max_questions} Fragen stellen.\",\"a_chore_can_have_at_most_steps_8780\":\"Eine Aufgabe kann höchstens {max_steps} Schritte haben.\",\"a_chore_needs_a_name_4f84\":\"Eine Aufgabe braucht einen Namen.\",\"a_chore_needs_at_least_one_step_2a00\":\"Eine Aufgabe braucht mindestens einen Schritt.\",\"a_day_can_have_1_to_times_e106\":\"Pro Tag sind 1 bis {max_times_per_day} Uhrzeiten möglich.\",\"a_light_can_blink_to_times_1a51\":\"Ein Licht kann {repeats_min} bis {repeats_max} Mal blinken.\",\"a_light_color_needs_three_values_from_e686\":\"Gib für die Lichtfarbe drei Werte von 0 bis 255 ein.\",\"a_light_must_be_a_light_entity_23fe\":\"Wähle eine light-Entität für das Licht.\",\"a_nudge_sequence_name_can_have_up_9261\":\"Der Name einer Stups-Kette darf höchstens {ladder_name_max} Zeichen lang sein.\",\"a_phone_must_be_a_notify_service_4918\":\"Gib für das Handy den Namen eines notify-Dienstes an.\",\"a_prompt_can_have_up_to_characters_5004\":\"Die KI-Anweisung darf höchstens {ai_prompt_max} Zeichen lang sein.\",\"a_question_can_have_up_to_characters_fb9e\":\"Eine Frage darf höchstens {question_max} Zeichen lang sein.\",\"a_sound_name_can_have_up_to_3055\":\"Der Name eines Tons darf höchstens {extra_sound_name_max} Zeichen lang sein.\",\"a_speaker_must_be_a_media_player_9b44\":\"Wähle eine media_player-Entität als Lautsprecher.\",\"a_step_can_have_up_to_conditions_676d\":\"Ein Schritt kann höchstens {max_triggers} Bedingungen haben, unter denen er sich von selbst erledigt.\",\"a_step_can_have_up_to_wait_30ad\":\"Ein Schritt kann auf höchstens {max_triggers} Bedingungen warten.\",\"a_step_is_small_medium_or_big_84cd\":\"Wähle für den Schritt „Klein“, „Mittel“ oder „Groß“.\",\"a_step_title_can_have_up_to_13b4\":\"Der Titel eines Schritts darf höchstens {step_title_max} Zeichen lang sein.\",\"a_tile_has_a_size_that_does_545b\":\"Eine Kachel vom Typ „{type}“ ist für „{name}“ zu groß oder zu klein.\",\"a_tile_has_an_unknown_56c1\":\"Eine Kachel vom Typ „{type}“ auf „{name}“ hat einen unbekannten Wert für „{key}“.\",\"a_tile_is_outside_the_board_dc7a\":\"Auf „{name}“ liegt eine Kachel vom Typ „{type}“ außerhalb des Wallboards.\",\"a_tile_needs_a_3f0b\":\"Auf „{name}“ braucht eine Kachel vom Typ „{type}“ eine passende Entität ({extra}).\",\"a_tile_s_must_be_to_f1ac\":\"Auf „{name}“ muss „{key}“ bei einer Kachel vom Typ „{type}“ zwischen {extra} und {extra2} liegen.\",\"a_wait_must_be_between_0_minutes_e904\":\"Die Wartezeit muss zwischen 0 Minuten und 7 Tagen liegen.\",\"a_wall_board_name_can_have_up_65cb\":\"Der Name eines Wallboards darf höchstens {board_name_max} Zeichen lang sein.\",\"ai_help_is_switched_off_turn_it_675e\":\"Die KI-Hilfe ist aus. Schalte sie zuerst in den Einstellungen ein.\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"Für die Alarmwiederholung sind 0 bis {alarm_repeat_max} Sekunden möglich.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices kann keine Amazon-Töne abspielen. Nimm einen Lautsprecher von Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"Wähle für den Alarm eine Entität vom Typ siren, switch, input_boolean oder script.\",\"an_alarm_must_last_to_seconds_98c4\":\"Stell für den Alarm eine Dauer von {seconds_min} bis {seconds_max} Sekunden ein.\",\"an_image_file_path_can_have_up_b43f\":\"Der Dateipfad für ein Bild darf höchstens {picture_max} Zeichen lang sein.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"Ein Statuslicht leuchtet in einer Farbe, bis du fertig bist. Beim Test leuchtet es {seconds} Sekunden lang.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"Ein Statuslicht leuchtet in einer Farbe, bis du fertig bist. Die Lampe ist schon an. Schalte sie aus und teste noch mal.\",\"another_media_player_can_only_play_files_6876\":\"Auf anderen Mediaplayern kannst du nur Dateien abspielen. Amazons Töne sind dort nicht verfügbar.\",\"ask_claude_is_not_set_up_yet_eefc\":\"„Claude fragen“ ist noch nicht eingerichtet. Trag die Auslöse-URL und den Token der Routine in den Einstellungen ein.\",\"ask_claude_is_switched_off_turn_it_899c\":\"„Claude fragen“ ist aus. Schalte die Funktion zuerst in den Einstellungen ein.\",\"at_most_rooms_9431\":\"Es sind höchstens {max_rooms} Räume möglich.\",\"blink_length_must_be_to_milliseconds_4188\":\"Stell für jedes Blinken {blink_ms_min} bis {blink_ms_max} Millisekunden ein.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"Die Lampe blinkt {repeats}-mal, insgesamt etwa {seconds} Sekunden lang. Danach ist sie wieder wie vorher.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Boopli kann gerade nicht erkennen, wenn du diese Taste drückst.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli hat Claude nicht erreicht. Prüfe die Internetverbindung.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli konnte die gespeicherten Einstellungen für „Claude fragen“ nicht lesen. Sie bleiben erhalten. Schau im Protokoll von Home Assistant nach.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli konnte das nicht speichern. Versuch’s noch mal.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli konnte den Token nicht speichern. Der bisherige Token gilt weiter.\",\"boopli_could_not_send_that_66c0\":\"Boopli konnte das nicht senden.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli konnte die Fotos nicht vorbereiten: {error}\",\"boopli_is_not_set_up_d962\":\"Boopli ist noch nicht eingerichtet.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli hat das Limit von {limit} Claude-Anfragen pro Stunde erreicht. Versuch’s in etwa {wait} Minuten noch mal.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli hat aufgehört, auf Claudes Antwort zu warten. Die maximale Wartezeit beträgt {minutes} Minuten. Versuch’s noch mal.\",\"buy_what_it_needs_first_c866\":\"Dafür brauchst du erst einen anderen Gegenstand aus dem Shop.\",\"can_have_at_most_tiles_36be\":\"Auf „{name}“ passen höchstens {board_tiles_max} Kacheln.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Wähle eine Kamera oder eine Datei im Format JPEG (.jpg oder .jpeg), PNG oder GIF aus dem Medienordner.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Wähle zuerst ein Handy und die Priorität der Benachrichtigung.\",\"choose_a_supported_condition_type_acee\":\"Wähle eine Art von Bedingung, die Boopli unterstützt.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Wähle zum Vorlesen eine Vorlesestimme (tts.…).\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Wähle für die Fotos einen Agenten, der KI-Aufgaben unterstützt, oder wähle „Derselbe Agent wie oben“.\",\"choose_an_ai_task_agent_or_keep_0968\":\"Wähle einen Agenten, der KI-Aufgaben unterstützt, oder nutze weiter den Standardagenten von Home Assistant.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Wähle zum Vorlesen den notify-Dienst von Alexa Media Player.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Wähle zum Vorlesen die Alexa-Entität (notify.…).\",\"choose_the_sound_for_3f45\":\"Wähle den Ton für „{name}“.\",\"choose_the_sound_for_first_985f\":\"Wähle zuerst den Ton für „{level}“ auf {entity_id}.\",\"choose_which_speaker_sound_to_test_d51c\":\"Wähle aus, welchen Lautsprecherton du testen möchtest.\",\"choose_your_ai_agent_or_claude_de67\":\"Wähle deinen KI-Agenten oder Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"Claude hat eine leere Antwort geschickt.\",\"claude_answered_with_an_error_267f\":\"Claude hat einen Fehler gemeldet ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude konnte die Routine nicht finden. Prüfe die Auslöse-URL der Routine.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude hat die Anfrage abgelehnt. Schau nach, ob die Routine eingeschaltet ist.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude hat auf die Anfrage zum Starten nicht geantwortet. Versuch’s noch mal.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude hat die Zahl der Anfragen vorübergehend begrenzt. Versuch’s in einer Weile noch mal.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Bei Claude hakt es gerade. Versuch’s in ein paar Minuten noch mal.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude hat den Token abgelehnt. Erstelle einen neuen Token für die Routine, füge ihn in Boopli ein und versuch’s noch mal.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Kopier die Auslöse-URL der Routine noch mal aus Claude.\",\"days_must_be_0_monday_to_6_0b64\":\"Gib für den Wochentag eine Zahl von 0 (Montag) bis 6 (Sonntag) an.\",\"ended_d64f\":\"beendet\",\"enter_1_to_365_days_after_the_2eb6\":\"Gib ein, wie viele Tage nach dem Erledigen die Aufgabe wieder dran sein soll (1 bis 365).\",\"enter_a_color_code_like_1a2b3c_42db\":\"Gib einen Farbcode ein, zum Beispiel #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Gib die Auslöse-URL der Routine in diesem Format ein: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Gib für diese Bedingung einen Zustand oder einen Grenzwert ein.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Gib eine Dauer von 0 Minuten bis 24 Stunden ein. So lange muss die Bedingung erfüllt bleiben.\",\"every_question_needs_some_text_5008\":\"Jede Frage braucht einen Text.\",\"every_room_needs_a_name_f6fe\":\"Jeder Raum braucht einen Namen.\",\"every_sound_needs_a_name_ffb2\":\"Jeder Ton braucht einen Namen.\",\"every_step_needs_a_title_5d77\":\"Jeder Schritt braucht einen Titel.\",\"every_time_must_look_like_09_30_0302\":\"Gib alle Uhrzeiten im Format 09:30 ein.\",\"for_a_range_set_above_to_the_0df7\":\"Gib für einen Bereich bei „Über“ die kleinere Zahl ein und bei „Unter“ die größere.\",\"give_each_nudge_sequence_a_name_b157\":\"Gib jeder Stups-Kette einen Namen.\",\"give_each_wall_board_a_name_4968\":\"Gib jedem Wallboard einen Namen.\",\"give_the_room_a_name_first_e276\":\"Gib dem Raum zuerst einen Namen.\",\"has_no_round_to_skip_e62b\":\"„{name}“ hat keine Runde zum Überspringen.\",\"has_no_step_waiting_for_you_right_379f\":\"Bei „{name}“ wartet gerade kein Schritt auf dich.\",\"has_nothing_in_progress_5779\":\"Bei „{name}“ ist gerade nichts in Arbeit.\",\"has_two_tiles_with_the_same_id_7762\":\"„{name}“ hat zwei Kacheln mit derselben ID.\",\"home_assistant_has_no_ai_task_yet_6931\":\"In Home Assistant gibt es noch keine KI-Aufgabe. Richte zuerst einen KI-Agenten ein.\",\"home_assistant_has_no_web_address_that_c239\":\"Claude kann Home Assistant unter keiner Webadresse erreichen. Trag unter „Claude fragen“ die Adresse von Home Assistant ein oder leg die externe URL in Home Assistant fest.\",\"it_is_already_on_62a3\":\"Das Alarmgerät ist schon an.\",\"it_is_still_blinking_13d1\":\"Die Lampe blinkt noch.\",\"keep_between_1_and_wall_boards_f423\":\"Erlaubt sind 1 bis {board_max} Wallboards.\",\"more_than_one_chore_is_called_use_d4d6\":\"Mehrere Aufgaben heißen „{ref}“. Verwende die ID der gewünschten Aufgabe.\",\"needs_1_to_nudges_673d\":\"„{name}“ braucht 1 bis {ladder_max_nudges} Stupse.\",\"no_chore_called_b51e\":\"Es gibt keine Aufgabe namens „{ref}“.\",\"nudge_a_light_color_needs_three_values_cb55\":\"„{name}“, Stups {number}: Gib für die Lichtfarbe drei Werte von 0 bis 255 ein.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"„{name}“, Stups {number}: Die Wartezeit muss zwischen {ladder_gap_min} und {ladder_gap_max} Minuten liegen.\",\"nudge_unknown_light_mode_44c9\":\"„{name}“, Stups {number}: Unbekannter Lichtmodus.\",\"nudge_unknown_phone_notification_level_f7a6\":\"„{name}“, Stups {number}: Unbekannte Stufe für die Handy-Benachrichtigung.\",\"nudge_unknown_speaker_choice_a39c\":\"„{name}“, Stups {number}: Unbekannte Lautsprecherauswahl.\",\"nudges_must_start_before_they_stop_on_6b14\":\"An jedem Tag muss die Startzeit für Stupse vor der Endzeit liegen.\",\"on_for_seconds_then_off_5fb1\":\"{seconds} Sekunden an, dann wieder aus.\",\"on_the_field_for_this_tile_type_b19a\":\"Auf „{name}“ darf das Feld „{key}“ bei einer Kachel vom Typ „{type}“ höchstens {extra} Zeichen lang sein.\",\"one_of_the_photos_could_not_be_6c36\":\"Eins der Fotos lässt sich nicht öffnen.\",\"one_of_the_photos_is_too_big_1568\":\"Eins der Fotos ist zu groß. Versuch’s mit einem kleineren.\",\"only_jpeg_or_png_photos_work_045e\":\"Wähle ein Foto im JPEG- oder PNG-Format.\",\"pick_a_light_first_9a5b\":\"Wähle zuerst ein Licht.\",\"pick_a_pet_from_the_list_a356\":\"Wähle ein Haustier aus der Liste.\",\"pick_a_siren_switch_or_script_first_5318\":\"Wähle zuerst eine Sirene, einen Schalter oder ein Skript.\",\"pick_an_entity_cdc1\":\"Wähle eine Entität.\",\"pick_an_entity_for_the_entity_tile_e356\":\"Wähle auf „{name}“ eine Entität für die Entitätskachel.\",\"pick_an_nfc_tag_9bfb\":\"Wähle einen NFC-Tag.\",\"pick_at_least_one_day_and_a_74e6\":\"Wähle mindestens einen Tag und eine Uhrzeit.\",\"pick_at_least_one_part_to_back_9368\":\"Wähle mindestens einen Bereich fürs Backup aus.\",\"pick_at_least_one_part_to_import_705d\":\"Wähle mindestens einen Bereich zum Importieren aus.\",\"pick_at_least_one_photo_2704\":\"Wähle mindestens ein Foto.\",\"pick_the_for_the_tile_60f7\":\"Wähle auf „{name}“ für die Kachel vom Typ „{type}“ eine passende Entität ({extra}).\",\"playing_the_alarm_sound_once_c4b5\":\"Der Alarmton wird einmal abgespielt.\",\"playing_the_sound_ba6e\":\"Der Ton wird abgespielt.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"Gib für die Wochentage der Ruhezeiten Zahlen von 0 (Montag) bis 6 (Sonntag) an.\",\"quiet_hours_times_must_look_like_07_e804\":\"Gib die Uhrzeiten für die Ruhezeiten im Format 07:30 ein.\",\"select_which_type_of_press_counts_for_daa8\":\"Wähl aus, wie du diese Taste drücken möchtest.\",\"sent_1220\":\"Gesendet.\",\"set_up_a_home_assistant_media_folder_6798\":\"Richte in Home Assistant einen Medienordner ein, damit Boopli die Fotos vorbereiten kann.\",\"skip_557d\":\"überspringen\",\"snooze_must_be_between_1_minute_and_1914\":\"Beim Verschieben sind 1 Minute bis 12 Stunden möglich.\",\"speaking_af60\":\"Der Lautsprecher liest vor.\",\"start_558f\":\"starten\",\"started_96da\":\"gestartet\",\"starts_at_nudge_must_be_to_6549\":\"Bei „Ab Stups“ sind Werte von {start_at_min} bis {start_at_max} möglich.\",\"step_can_only_start_the_chore_by_7825\":\"Schritt „{title}“ kann die Aufgabe nur dann von selbst starten, wenn er sich von selbst erledigt oder auf etwas wartet.\",\"step_dd83\":\"Schritt „{title}“: {error}\",\"step_points_to_a_question_that_does_860a\":\"Schritt „{title}“ verweist auf eine Frage, die es nicht gibt.\",\"step_wait_until_c420\":\"Schritt „{title}“ (Warten bis): {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"Diese Aufgabe ist nicht mehr in Arbeit.\",\"that_device_is_not_available_right_now_f919\":\"Das Alarmgerät ist gerade nicht verfügbar.\",\"that_does_not_look_like_a_routine_32ae\":\"Das sieht nicht wie der Token einer Routine aus. Kopier ihn noch mal.\",\"that_is_not_a_place_in_the_e519\":\"Diese Stelle gibt es im Raum nicht.\",\"that_is_not_food_e3ce\":\"Das ist kein Futter.\",\"that_item_is_for_another_pet_040b\":\"Das ist für ein anderes Haustier.\",\"that_item_is_not_in_the_shop_d964\":\"Das gibt es nicht im Shop.\",\"that_item_is_not_unlocked_yet_5f50\":\"Das ist noch nicht freigeschaltet.\",\"that_item_needs_level_7f94\":\"Das gibt es ab Level {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"Die Lampe ist gerade nicht verfügbar.\",\"that_part_is_not_waiting_any_more_3180\":\"Dieser Teil steht nicht mehr unter „Für später“.\",\"that_phone_service_was_not_found_0d85\":\"Boopli hat den notify-Dienst fürs Handy nicht gefunden.\",\"that_speaker_is_not_available_right_now_0bc5\":\"Der Lautsprecher ist gerade nicht verfügbar.\",\"the_ai_agent_answered_with_an_error_9042\":\"Der KI-Agent hat einen Fehler gemeldet: {error}\",\"the_ai_agent_did_not_answer_d5af\":\"Der KI-Agent hat nicht geantwortet.\",\"the_ai_agent_took_too_long_over_bc02\":\"Der KI-Agent hat länger als {timeout} Sekunden gebraucht. Versuch’s noch mal.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"Die Kette „{name}“ fehlt im Backup. Diese Aufgaben nutzen sie: {users}. Importiere die Aufgaben mit oder wähle für sie zuerst einen anderen Stups-Stil.\",\"the_check_in_after_on_it_must_2b59\":\"Die Wartezeit für die Nachfrage nach „Bin dran“ muss zwischen 5 Minuten und 12 Stunden liegen.\",\"the_chore_does_not_fit_this_setup_692d\":\"Die Aufgabe „{name}“ passt nicht zu dieser Einrichtung: {error}\",\"the_chore_is_not_valid_6dd0\":\"Die Aufgabe „{name}“ ist ungültig: {error}\",\"the_columns_must_be_to_2cd0\":\"Wähle für „{name}“ {board_columns_min} bis {board_columns_max} Spalten.\",\"the_file_has_no_to_import_e300\":\"Der Bereich „{part}“ fehlt in der Datei und lässt sich nicht importieren.\",\"the_home_assistant_address_must_start_with_5b05\":\"Die Adresse von Home Assistant muss mit https:// oder http:// anfangen.\",\"the_kind_must_be_now_or_recurring_100d\":\"Für die Aufgabenart sind „now“ und „recurring“ möglich.\",\"the_next_due_time_cannot_be_read_f831\":\"Boopli kann den nächsten fälligen Zeitpunkt nicht lesen.\",\"the_next_due_time_needs_a_time_f91c\":\"Gib für den nächsten fälligen Zeitpunkt eine Zeitzone an.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"Stell die Pause beim Blinken auf {gap_ms_min} bis {gap_ms_max} Millisekunden.\",\"the_pet_is_full_for_today_f888\":\"Dein Haustier ist für heute satt.\",\"the_presence_source_must_be_an_entity_ff79\":\"Gib unter „Wo du bist“ eine Entitäts-ID an.\",\"the_rooms_in_this_file_are_not_8661\":\"Die Räume in dieser Datei sind ungültig: {error}\",\"the_rows_must_be_to_1733\":\"Wähle für „{name}“ {board_rows_min} bis {board_rows_max} Zeilen.\",\"the_settings_in_this_file_are_not_5e54\":\"Die Einstellungen in dieser Datei sind ungültig: {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"Der vorgelesene Satz muss {chore} oder {step} enthalten.\",\"the_time_must_look_like_09_30_87c6\":\"Gib die Uhrzeit im Format 09:30 ein.\",\"the_wait_for_the_questions_must_be_b79c\":\"Vor dem ersten Stups muss Boopli 5 Minuten bis 12 Stunden auf deine Antworten warten.\",\"there_are_more_than_chores_which_is_35dc\":\"Für ein Backup sind es zu viele Aufgaben. Es passen höchstens {max_chores} hinein.\",\"there_are_two_sounds_called_340c\":\"Zwei Töne heißen „{name}“.\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"Diese Aufgaben nutzen die Kette „{name}“: {users}. Wähle für sie zuerst einen anderen Stups-Stil.\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"Dieser KI-Agent kann keine Fotos auswerten. Wähle unter „Einstellungen“ → „KI-Hilfe“ → „Erweitert“ einen Agenten, der das kann. Du kannst auch ohne Fotos weitermachen.\",\"this_button_is_listed_twice_with_the_1e66\":\"Diese Taste steht mit demselben Tastendruck zweimal in der Liste.\",\"this_request_is_too_big_for_claude_01b9\":\"Die Anfrage ist zu groß für Claude. Versuch es mit weniger Fotos.\",\"this_task_can_no_longer_be_taken_7731\":\"Du kannst den Start dieser Aufgabe nicht mehr rückgängig machen.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Zwei Stups-Ketten heißen „{name}“. Gib ihnen unterschiedliche Namen.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Zwei Stups-Ketten haben dieselbe ID.\",\"two_questions_have_the_same_id_2b7f\":\"Zwei Fragen haben dieselbe ID.\",\"two_rooms_share_the_same_id_5997\":\"Zwei Räume haben dieselbe ID.\",\"two_steps_have_the_same_id_8a53\":\"Zwei Schritte haben dieselbe ID.\",\"two_tiles_are_on_the_same_spot_2681\":\"Auf „{name}“ überlappen sich zwei Kacheln.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Zwei Wallboards heißen „{name}“. Gib ihnen unterschiedliche Namen.\",\"two_wall_boards_have_the_same_id_9875\":\"Zwei Wallboards haben dieselbe ID.\",\"unknown_default_nudge_style_b675\":\"Unbekannter Standard-Stups-Stil.\",\"unknown_light_mode_cbab\":\"Unbekannter Lichtmodus.\",\"unknown_mode_1943\":\"Unbekannter Modus.\",\"unknown_night_setting_a299\":\"Für „{name}“ ist ein unbekannter Nachtmodus eingestellt.\",\"unknown_nudge_style_9e66\":\"Unbekannter Stups-Stil.\",\"unknown_phone_notification_level_6ae9\":\"Unbekannte Stufe für die Handy-Benachrichtigung.\",\"unknown_repeat_type_10d7\":\"Unbekannte Wiederholungsart.\",\"unknown_setup_status_d393\":\"Unbekannter Stand der Einrichtung.\",\"unknown_setup_step_102b\":\"Unbekannter Schritt bei der Einrichtung.\",\"unknown_sound_type_91b7\":\"Unbekannte Tonart für „{name}“.\",\"unknown_test_9a31\":\"Unbekannter Test.\",\"unknown_tile_type_0a67\":\"Auf „{name}“ gibt es den unbekannten Kacheltyp „{type}“.\",\"unknown_type_for_the_sound_4d14\":\"Unbekannte Tonart für den Ton „{name}“.\",\"unknown_way_of_speaking_cbb3\":\"Unbekannte Vorleseoption.\",\"use_at_most_photos_4d47\":\"Wähle höchstens {max_photos} Fotos.\",\"use_either_a_state_or_a_number_6245\":\"Wähle einen Zustand oder einen Zahlenwert. Nur eins von beiden ist möglich.\",\"where_must_be_home_or_anywhere_fb12\":\"Für den Ort der Aufgabe sind „home“ und „anywhere“ möglich.\",\"write_what_you_want_to_get_done_70fd\":\"Schreib zuerst, was du erledigen möchtest.\",\"you_already_have_that_e082\":\"Das hast du schon.\",\"you_can_edit_the_built_in_nudge_e705\":\"Du kannst die voreingestellte Stups-Kette „{gone}“ bearbeiten. Lass sie in deiner Liste.\",\"you_can_have_at_most_sounds_of_0a92\":\"Du kannst höchstens {extra_sounds_max} eigene Töne haben.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"Du kannst höchstens {ladder_max} Ketten haben.\",\"you_cannot_put_that_in_the_room_bfca\":\"Das passt nicht in den Raum.\",\"you_have_no_food_of_that_size_a44a\":\"Du hast keine Portion in dieser Größe.\",\"you_need_blubs_for_that_e4e1\":\"Dafür brauchst du {blubs} Blubs.\",\"your_pet_s_name_can_have_up_2b26\":\"Der Name deines Haustiers darf höchstens {pet_name_max} Zeichen lang sein.\"}"),
+	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"Ein Backup kann höchstens {max_chores} Aufgaben enthalten.\",\"a_chore_can_ask_at_most_questions_61df\":\"Eine Aufgabe kann höchstens {max_questions} Fragen stellen.\",\"a_chore_can_have_at_most_steps_8780\":\"Eine Aufgabe kann höchstens {max_steps} Schritte haben.\",\"a_chore_needs_a_name_4f84\":\"Eine Aufgabe braucht einen Namen.\",\"a_chore_needs_at_least_one_step_2a00\":\"Eine Aufgabe braucht mindestens einen Schritt.\",\"a_day_can_have_1_to_times_e106\":\"Pro Tag sind 1 bis {max_times_per_day} Uhrzeiten möglich.\",\"a_light_can_blink_to_times_1a51\":\"Ein Licht kann {repeats_min} bis {repeats_max} Mal blinken.\",\"a_light_color_needs_three_values_from_e686\":\"Gib für die Lichtfarbe drei Werte von 0 bis 255 ein.\",\"a_light_must_be_a_light_entity_23fe\":\"Wähle eine light-Entität für das Licht.\",\"a_nudge_sequence_name_can_have_up_9261\":\"Der Name einer Stups-Kette darf höchstens {ladder_name_max} Zeichen lang sein.\",\"a_phone_must_be_a_notify_service_4918\":\"Gib für das Handy den Namen eines notify-Dienstes an.\",\"a_prompt_can_have_up_to_characters_5004\":\"Die KI-Anweisung darf höchstens {ai_prompt_max} Zeichen lang sein.\",\"a_question_can_have_up_to_characters_fb9e\":\"Eine Frage darf höchstens {question_max} Zeichen lang sein.\",\"a_sound_name_can_have_up_to_3055\":\"Der Name eines Tons darf höchstens {extra_sound_name_max} Zeichen lang sein.\",\"a_speaker_must_be_a_media_player_9b44\":\"Wähle eine media_player-Entität als Lautsprecher.\",\"a_step_can_have_up_to_conditions_676d\":\"Ein Schritt kann höchstens {max_triggers} Bedingungen haben, unter denen er sich von selbst erledigt.\",\"a_step_can_have_up_to_wait_30ad\":\"Ein Schritt kann auf höchstens {max_triggers} Bedingungen warten.\",\"a_step_is_small_medium_or_big_84cd\":\"Wähle für den Schritt „Klein“, „Mittel“ oder „Groß“.\",\"a_step_title_can_have_up_to_13b4\":\"Der Titel eines Schritts darf höchstens {step_title_max} Zeichen lang sein.\",\"a_tile_has_a_size_that_does_545b\":\"Eine Kachel vom Typ „{type}“ ist für „{name}“ zu groß oder zu klein.\",\"a_tile_has_an_unknown_56c1\":\"Eine Kachel vom Typ „{type}“ auf „{name}“ hat einen unbekannten Wert für „{key}“.\",\"a_tile_is_outside_the_board_dc7a\":\"Auf „{name}“ liegt eine Kachel vom Typ „{type}“ außerhalb des Wallboards.\",\"a_tile_needs_a_3f0b\":\"Auf „{name}“ braucht eine Kachel vom Typ „{type}“ eine passende Entität ({extra}).\",\"a_tile_s_must_be_to_f1ac\":\"Auf „{name}“ muss „{key}“ bei einer Kachel vom Typ „{type}“ zwischen {extra} und {extra2} liegen.\",\"a_wait_must_be_between_0_minutes_e904\":\"Die Wartezeit muss zwischen 0 Minuten und 7 Tagen liegen.\",\"a_wall_board_name_can_have_up_65cb\":\"Der Name eines Wallboards darf höchstens {board_name_max} Zeichen lang sein.\",\"add_a_line_like_type_tile_to_457b\":\"Gib den Kartentyp in einer eigenen Zeile an, zum Beispiel „type: tile“.\",\"ai_help_is_switched_off_turn_it_675e\":\"Die KI-Hilfe ist aus. Schalte sie zuerst in den Einstellungen ein.\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"Für die Alarmwiederholung sind 0 bis {alarm_repeat_max} Sekunden möglich.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices kann keine Amazon-Töne abspielen. Nimm einen Lautsprecher von Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"Wähle für den Alarm eine Entität vom Typ siren, switch, input_boolean oder script.\",\"an_alarm_must_last_to_seconds_98c4\":\"Stell für den Alarm eine Dauer von {seconds_min} bis {seconds_max} Sekunden ein.\",\"an_image_file_path_can_have_up_b43f\":\"Der Dateipfad für ein Bild darf höchstens {picture_max} Zeichen lang sein.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"Ein Statuslicht leuchtet in einer Farbe, bis du fertig bist. Beim Test leuchtet es {seconds} Sekunden lang.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"Ein Statuslicht leuchtet in einer Farbe, bis du fertig bist. Die Lampe ist schon an. Schalte sie aus und teste noch mal.\",\"another_media_player_can_only_play_files_6876\":\"Auf anderen Mediaplayern kannst du nur Dateien abspielen. Amazons Töne sind dort nicht verfügbar.\",\"ask_claude_is_not_set_up_yet_eefc\":\"„Claude fragen“ ist noch nicht eingerichtet. Trag die Auslöse-URL und den Token der Routine in den Einstellungen ein.\",\"ask_claude_is_switched_off_turn_it_899c\":\"„Claude fragen“ ist aus. Schalte die Funktion zuerst in den Einstellungen ein.\",\"at_most_rooms_9431\":\"Es sind höchstens {max_rooms} Räume möglich.\",\"blink_length_must_be_to_milliseconds_4188\":\"Stell für jedes Blinken {blink_ms_min} bis {blink_ms_max} Millisekunden ein.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"Die Lampe blinkt {repeats}-mal, insgesamt etwa {seconds} Sekunden lang. Danach ist sie wieder wie vorher.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Boopli kann gerade nicht erkennen, wenn du diese Taste drückst.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli hat Claude nicht erreicht. Prüfe die Internetverbindung.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli konnte die gespeicherten Einstellungen für „Claude fragen“ nicht lesen. Sie bleiben erhalten. Schau im Protokoll von Home Assistant nach.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli konnte das nicht speichern. Versuch’s noch mal.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli konnte den Token nicht speichern. Der bisherige Token gilt weiter.\",\"boopli_could_not_send_that_66c0\":\"Boopli konnte das nicht senden.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli konnte die Fotos nicht vorbereiten: {error}\",\"boopli_is_not_set_up_d962\":\"Boopli ist noch nicht eingerichtet.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli hat das Limit von {limit} Claude-Anfragen pro Stunde erreicht. Versuch’s in etwa {wait} Minuten noch mal.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli hat aufgehört, auf Claudes Antwort zu warten. Die maximale Wartezeit beträgt {minutes} Minuten. Versuch’s noch mal.\",\"buy_what_it_needs_first_c866\":\"Dafür brauchst du erst einen anderen Gegenstand aus dem Shop.\",\"can_have_at_most_tiles_36be\":\"Auf „{name}“ passen höchstens {board_tiles_max} Kacheln.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Wähle eine Kamera oder eine Datei im Format JPEG (.jpg oder .jpeg), PNG oder GIF aus dem Medienordner.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Wähle zuerst ein Handy und die Priorität der Benachrichtigung.\",\"choose_a_supported_condition_type_acee\":\"Wähle eine Art von Bedingung, die Boopli unterstützt.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Wähle zum Vorlesen eine Vorlesestimme (tts.…).\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Wähle für die Fotos einen Agenten, der KI-Aufgaben unterstützt, oder wähle „Derselbe Agent wie oben“.\",\"choose_an_ai_task_agent_or_keep_0968\":\"Wähle einen Agenten, der KI-Aufgaben unterstützt, oder nutze weiter den Standardagenten von Home Assistant.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Wähle zum Vorlesen den notify-Dienst von Alexa Media Player.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Wähle zum Vorlesen die Alexa-Entität (notify.…).\",\"choose_the_sound_for_3f45\":\"Wähle den Ton für „{name}“.\",\"choose_the_sound_for_first_985f\":\"Wähle zuerst den Ton für „{level}“ auf {entity_id}.\",\"choose_which_speaker_sound_to_test_d51c\":\"Wähle aus, welchen Lautsprecherton du testen möchtest.\",\"choose_your_ai_agent_or_claude_de67\":\"Wähle deinen KI-Agenten oder Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"Claude hat eine leere Antwort geschickt.\",\"claude_answered_with_an_error_267f\":\"Claude hat einen Fehler gemeldet ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude konnte die Routine nicht finden. Prüfe die Auslöse-URL der Routine.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude hat die Anfrage abgelehnt. Schau nach, ob die Routine eingeschaltet ist.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude hat auf die Anfrage zum Starten nicht geantwortet. Versuch’s noch mal.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude hat die Zahl der Anfragen vorübergehend begrenzt. Versuch’s in einer Weile noch mal.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Bei Claude hakt es gerade. Versuch’s in ein paar Minuten noch mal.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude hat den Token abgelehnt. Erstelle einen neuen Token für die Routine, füge ihn in Boopli ein und versuch’s noch mal.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Kopier die Auslöse-URL der Routine noch mal aus Claude.\",\"days_must_be_0_monday_to_6_0b64\":\"Gib für den Wochentag eine Zahl von 0 (Montag) bis 6 (Sonntag) an.\",\"ended_d64f\":\"beendet\",\"enter_1_to_365_days_after_the_2eb6\":\"Gib ein, wie viele Tage nach dem Erledigen die Aufgabe wieder dran sein soll (1 bis 365).\",\"enter_a_color_code_like_1a2b3c_42db\":\"Gib einen Farbcode ein, zum Beispiel #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Gib die Auslöse-URL der Routine in diesem Format ein: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Gib für diese Bedingung einen Zustand oder einen Grenzwert ein.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Gib eine Dauer von 0 Minuten bis 24 Stunden ein. So lange muss die Bedingung erfüllt bleiben.\",\"every_question_needs_some_text_5008\":\"Jede Frage braucht einen Text.\",\"every_room_needs_a_name_f6fe\":\"Jeder Raum braucht einen Namen.\",\"every_sound_needs_a_name_ffb2\":\"Jeder Ton braucht einen Namen.\",\"every_step_needs_a_title_5d77\":\"Jeder Schritt braucht einen Titel.\",\"every_time_must_look_like_09_30_0302\":\"Gib alle Uhrzeiten im Format 09:30 ein.\",\"for_a_range_set_above_to_the_0df7\":\"Gib für einen Bereich bei „Über“ die kleinere Zahl ein und bei „Unter“ die größere.\",\"give_each_nudge_sequence_a_name_b157\":\"Gib jeder Stups-Kette einen Namen.\",\"give_each_wall_board_a_name_4968\":\"Gib jedem Wallboard einen Namen.\",\"give_the_room_a_name_first_e276\":\"Gib dem Raum zuerst einen Namen.\",\"has_no_round_to_skip_e62b\":\"„{name}“ hat keine Runde zum Überspringen.\",\"has_no_step_waiting_for_you_right_379f\":\"Bei „{name}“ wartet gerade kein Schritt auf dich.\",\"has_nothing_in_progress_5779\":\"Bei „{name}“ ist gerade nichts in Arbeit.\",\"has_two_tiles_with_the_same_id_7762\":\"„{name}“ hat zwei Kacheln mit derselben ID.\",\"home_assistant_has_no_ai_task_yet_6931\":\"In Home Assistant gibt es noch keine KI-Aufgabe. Richte zuerst einen KI-Agenten ein.\",\"home_assistant_has_no_web_address_that_c239\":\"Claude kann Home Assistant unter keiner Webadresse erreichen. Trag unter „Claude fragen“ die Adresse von Home Assistant ein oder leg die externe URL in Home Assistant fest.\",\"it_is_already_on_62a3\":\"Das Alarmgerät ist schon an.\",\"it_is_still_blinking_13d1\":\"Die Lampe blinkt noch.\",\"keep_between_1_and_wall_boards_f423\":\"Erlaubt sind 1 bis {board_max} Wallboards.\",\"more_than_one_chore_is_called_use_d4d6\":\"Mehrere Aufgaben heißen „{ref}“. Verwende die ID der gewünschten Aufgabe.\",\"needs_1_to_nudges_673d\":\"„{name}“ braucht 1 bis {ladder_max_nudges} Stupse.\",\"no_chore_called_b51e\":\"Es gibt keine Aufgabe namens „{ref}“.\",\"nudge_a_light_color_needs_three_values_cb55\":\"„{name}“, Stups {number}: Gib für die Lichtfarbe drei Werte von 0 bis 255 ein.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"„{name}“, Stups {number}: Die Wartezeit muss zwischen {ladder_gap_min} und {ladder_gap_max} Minuten liegen.\",\"nudge_unknown_light_mode_44c9\":\"„{name}“, Stups {number}: Unbekannter Lichtmodus.\",\"nudge_unknown_phone_notification_level_f7a6\":\"„{name}“, Stups {number}: Unbekannte Stufe für die Handy-Benachrichtigung.\",\"nudge_unknown_speaker_choice_a39c\":\"„{name}“, Stups {number}: Unbekannte Lautsprecherauswahl.\",\"nudges_must_start_before_they_stop_on_6b14\":\"An jedem Tag muss die Startzeit für Stupse vor der Endzeit liegen.\",\"on_for_seconds_then_off_5fb1\":\"{seconds} Sekunden an, dann wieder aus.\",\"on_the_field_for_this_tile_type_b19a\":\"Auf „{name}“ darf das Feld „{key}“ bei einer Kachel vom Typ „{type}“ höchstens {extra} Zeichen lang sein.\",\"one_of_the_photos_could_not_be_6c36\":\"Eins der Fotos lässt sich nicht öffnen.\",\"one_of_the_photos_is_too_big_1568\":\"Eins der Fotos ist zu groß. Versuch’s mit einem kleineren.\",\"only_an_administrator_can_add_or_change_5c69\":\"Nur Administratoren können auf einem Wallboard eine Home-Assistant-Karte hinzufügen oder ändern.\",\"only_jpeg_or_png_photos_work_045e\":\"Wähle ein Foto im JPEG- oder PNG-Format.\",\"pick_a_light_first_9a5b\":\"Wähle zuerst ein Licht.\",\"pick_a_pet_from_the_list_a356\":\"Wähle ein Haustier aus der Liste.\",\"pick_a_siren_switch_or_script_first_5318\":\"Wähle zuerst eine Sirene, einen Schalter oder ein Skript.\",\"pick_an_entity_cdc1\":\"Wähle eine Entität.\",\"pick_an_entity_for_the_entity_tile_e356\":\"Wähle auf „{name}“ eine Entität für die Entitätskachel.\",\"pick_an_nfc_tag_9bfb\":\"Wähle einen NFC-Tag.\",\"pick_at_least_one_day_and_a_74e6\":\"Wähle mindestens einen Tag und eine Uhrzeit.\",\"pick_at_least_one_part_to_back_9368\":\"Wähle mindestens einen Bereich fürs Backup aus.\",\"pick_at_least_one_part_to_import_705d\":\"Wähle mindestens einen Bereich zum Importieren aus.\",\"pick_at_least_one_photo_2704\":\"Wähle mindestens ein Foto.\",\"pick_the_for_the_tile_60f7\":\"Wähle auf „{name}“ für die Kachel vom Typ „{type}“ eine passende Entität ({extra}).\",\"playing_the_alarm_sound_once_c4b5\":\"Der Alarmton wird einmal abgespielt.\",\"playing_the_sound_ba6e\":\"Der Ton wird abgespielt.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"Gib für die Wochentage der Ruhezeiten Zahlen von 0 (Montag) bis 6 (Sonntag) an.\",\"quiet_hours_times_must_look_like_07_e804\":\"Gib die Uhrzeiten für die Ruhezeiten im Format 07:30 ein.\",\"select_a_home_assistant_card_for_the_d3fd\":\"Wähle vor dem Speichern eine Home-Assistant-Karte für die Kachel auf „{name}“ aus.\",\"select_which_type_of_press_counts_for_daa8\":\"Wähl aus, wie du diese Taste drücken möchtest.\",\"sent_1220\":\"Gesendet.\",\"set_up_a_home_assistant_media_folder_6798\":\"Richte in Home Assistant einen Medienordner ein, damit Boopli die Fotos vorbereiten kann.\",\"skip_557d\":\"überspringen\",\"snooze_must_be_between_1_minute_and_1914\":\"Beim Verschieben sind 1 Minute bis 12 Stunden möglich.\",\"speaking_af60\":\"Der Lautsprecher liest vor.\",\"start_558f\":\"starten\",\"started_96da\":\"gestartet\",\"starts_at_nudge_must_be_to_6549\":\"Bei „Ab Stups“ sind Werte von {start_at_min} bis {start_at_max} möglich.\",\"step_can_only_start_the_chore_by_7825\":\"Schritt „{title}“ kann die Aufgabe nur dann von selbst starten, wenn er sich von selbst erledigt oder auf etwas wartet.\",\"step_dd83\":\"Schritt „{title}“: {error}\",\"step_points_to_a_question_that_does_860a\":\"Schritt „{title}“ verweist auf eine Frage, die es nicht gibt.\",\"step_wait_until_c420\":\"Schritt „{title}“ (Warten bis): {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"Diese Aufgabe ist nicht mehr in Arbeit.\",\"that_device_is_not_available_right_now_f919\":\"Das Alarmgerät ist gerade nicht verfügbar.\",\"that_does_not_look_like_a_routine_32ae\":\"Das sieht nicht wie der Token einer Routine aus. Kopier ihn noch mal.\",\"that_is_not_a_place_in_the_e519\":\"Diese Stelle gibt es im Raum nicht.\",\"that_is_not_food_e3ce\":\"Das ist kein Futter.\",\"that_item_is_for_another_pet_040b\":\"Das ist für ein anderes Haustier.\",\"that_item_is_not_in_the_shop_d964\":\"Das gibt es nicht im Shop.\",\"that_item_is_not_unlocked_yet_5f50\":\"Das ist noch nicht freigeschaltet.\",\"that_item_needs_level_7f94\":\"Das gibt es ab Level {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"Die Lampe ist gerade nicht verfügbar.\",\"that_part_is_not_waiting_any_more_3180\":\"Dieser Teil steht nicht mehr unter „Für später“.\",\"that_phone_service_was_not_found_0d85\":\"Boopli hat den notify-Dienst fürs Handy nicht gefunden.\",\"that_speaker_is_not_available_right_now_0bc5\":\"Der Lautsprecher ist gerade nicht verfügbar.\",\"the_ai_agent_answered_with_an_error_9042\":\"Der KI-Agent hat einen Fehler gemeldet: {error}\",\"the_ai_agent_did_not_answer_d5af\":\"Der KI-Agent hat nicht geantwortet.\",\"the_ai_agent_took_too_long_over_bc02\":\"Der KI-Agent hat länger als {timeout} Sekunden gebraucht. Versuch’s noch mal.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"Die Kette „{name}“ fehlt im Backup. Diese Aufgaben nutzen sie: {users}. Importiere die Aufgaben mit oder wähle für sie zuerst einen anderen Stups-Stil.\",\"the_check_in_after_on_it_must_2b59\":\"Die Wartezeit für die Nachfrage nach „Bin dran“ muss zwischen 5 Minuten und 12 Stunden liegen.\",\"the_chore_does_not_fit_this_setup_692d\":\"Die Aufgabe „{name}“ passt nicht zu dieser Einrichtung: {error}\",\"the_chore_is_not_valid_6dd0\":\"Die Aufgabe „{name}“ ist ungültig: {error}\",\"the_code_for_a_home_assistant_card_777e\":\"Auf „{name}“ ist der Code einer Home-Assistant-Karte ungültig.\",\"the_columns_must_be_to_2cd0\":\"Wähle für „{name}“ {board_columns_min} bis {board_columns_max} Spalten.\",\"the_file_has_no_to_import_e300\":\"Der Bereich „{part}“ fehlt in der Datei und lässt sich nicht importieren.\",\"the_home_assistant_address_must_start_with_5b05\":\"Die Adresse von Home Assistant muss mit https:// oder http:// anfangen.\",\"the_kind_must_be_now_or_recurring_100d\":\"Für die Aufgabenart sind „now“ und „recurring“ möglich.\",\"the_next_due_time_cannot_be_read_f831\":\"Boopli kann den nächsten fälligen Zeitpunkt nicht lesen.\",\"the_next_due_time_needs_a_time_f91c\":\"Gib für den nächsten fälligen Zeitpunkt eine Zeitzone an.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"Stell die Pause beim Blinken auf {gap_ms_min} bis {gap_ms_max} Millisekunden.\",\"the_pet_is_full_for_today_f888\":\"Dein Haustier ist für heute satt.\",\"the_presence_source_must_be_an_entity_ff79\":\"Gib unter „Wo du bist“ eine Entitäts-ID an.\",\"the_rooms_in_this_file_are_not_8661\":\"Die Räume in dieser Datei sind ungültig: {error}\",\"the_rows_must_be_to_1733\":\"Wähle für „{name}“ {board_rows_min} bis {board_rows_max} Zeilen.\",\"the_settings_in_this_file_are_not_5e54\":\"Die Einstellungen in dieser Datei sind ungültig: {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"Der vorgelesene Satz muss {chore} oder {step} enthalten.\",\"the_time_must_look_like_09_30_87c6\":\"Gib die Uhrzeit im Format 09:30 ein.\",\"the_wait_for_the_questions_must_be_b79c\":\"Vor dem ersten Stups muss Boopli 5 Minuten bis 12 Stunden auf deine Antworten warten.\",\"there_are_more_than_chores_which_is_35dc\":\"Für ein Backup sind es zu viele Aufgaben. Es passen höchstens {max_chores} hinein.\",\"there_are_two_sounds_called_340c\":\"Zwei Töne heißen „{name}“.\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"Diese Aufgaben nutzen die Kette „{name}“: {users}. Wähle für sie zuerst einen anderen Stups-Stil.\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"Dieser KI-Agent kann keine Fotos auswerten. Wähle unter „Einstellungen“ → „KI-Hilfe“ → „Erweitert“ einen Agenten, der das kann. Du kannst auch ohne Fotos weitermachen.\",\"this_button_is_listed_twice_with_the_1e66\":\"Diese Taste steht mit demselben Tastendruck zweimal in der Liste.\",\"this_card_code_is_too_long_413a\":\"Der Kartencode ist zu lang.\",\"this_is_not_valid_card_code_check_1b2d\":\"Der Kartencode ist ungültig. Prüfe die Leerzeichen am Anfang jeder Zeile.\",\"this_request_is_too_big_for_claude_01b9\":\"Die Anfrage ist zu groß für Claude. Versuch es mit weniger Fotos.\",\"this_task_can_no_longer_be_taken_7731\":\"Du kannst den Start dieser Aufgabe nicht mehr rückgängig machen.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Zwei Stups-Ketten heißen „{name}“. Gib ihnen unterschiedliche Namen.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Zwei Stups-Ketten haben dieselbe ID.\",\"two_questions_have_the_same_id_2b7f\":\"Zwei Fragen haben dieselbe ID.\",\"two_rooms_share_the_same_id_5997\":\"Zwei Räume haben dieselbe ID.\",\"two_steps_have_the_same_id_8a53\":\"Zwei Schritte haben dieselbe ID.\",\"two_tiles_are_on_the_same_spot_2681\":\"Auf „{name}“ überlappen sich zwei Kacheln.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Zwei Wallboards heißen „{name}“. Gib ihnen unterschiedliche Namen.\",\"two_wall_boards_have_the_same_id_9875\":\"Zwei Wallboards haben dieselbe ID.\",\"unknown_default_nudge_style_b675\":\"Unbekannter Standard-Stups-Stil.\",\"unknown_light_mode_cbab\":\"Unbekannter Lichtmodus.\",\"unknown_mode_1943\":\"Unbekannter Modus.\",\"unknown_night_setting_a299\":\"Für „{name}“ ist ein unbekannter Nachtmodus eingestellt.\",\"unknown_nudge_style_9e66\":\"Unbekannter Stups-Stil.\",\"unknown_phone_notification_level_6ae9\":\"Unbekannte Stufe für die Handy-Benachrichtigung.\",\"unknown_repeat_type_10d7\":\"Unbekannte Wiederholungsart.\",\"unknown_setup_status_d393\":\"Unbekannter Stand der Einrichtung.\",\"unknown_setup_step_102b\":\"Unbekannter Schritt bei der Einrichtung.\",\"unknown_sound_type_91b7\":\"Unbekannte Tonart für „{name}“.\",\"unknown_test_9a31\":\"Unbekannter Test.\",\"unknown_tile_type_0a67\":\"Auf „{name}“ gibt es den unbekannten Kacheltyp „{type}“.\",\"unknown_type_for_the_sound_4d14\":\"Unbekannte Tonart für den Ton „{name}“.\",\"unknown_way_of_speaking_cbb3\":\"Unbekannte Vorleseoption.\",\"use_at_most_photos_4d47\":\"Wähle höchstens {max_photos} Fotos.\",\"use_either_a_state_or_a_number_6245\":\"Wähle einen Zustand oder einen Zahlenwert. Nur eins von beiden ist möglich.\",\"where_must_be_home_or_anywhere_fb12\":\"Für den Ort der Aufgabe sind „home“ und „anywhere“ möglich.\",\"write_what_you_want_to_get_done_70fd\":\"Schreib zuerst, was du erledigen möchtest.\",\"you_already_have_that_e082\":\"Das hast du schon.\",\"you_can_edit_the_built_in_nudge_e705\":\"Du kannst die voreingestellte Stups-Kette „{gone}“ bearbeiten. Lass sie in deiner Liste.\",\"you_can_have_at_most_sounds_of_0a92\":\"Du kannst höchstens {extra_sounds_max} eigene Töne haben.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"Du kannst höchstens {ladder_max} Ketten haben.\",\"you_cannot_put_that_in_the_room_bfca\":\"Das passt nicht in den Raum.\",\"you_have_no_food_of_that_size_a44a\":\"Du hast keine Portion in dieser Größe.\",\"you_need_blubs_for_that_e4e1\":\"Dafür brauchst du {blubs} Blubs.\",\"your_pet_s_name_can_have_up_2b26\":\"Der Name deines Haustiers darf höchstens {pet_name_max} Zeichen lang sein.\"}"),
 	shop: {
 		shop: "Shop",
 		your_blubs: "Deine Blubs",
@@ -3003,6 +3025,26 @@ var Xe = {
 		nothing_planned: "Nothing planned.",
 		at_time: "at {time}"
 	},
+	wall_tile_ha_card: {
+		pick_a_card: "Select a card in the wall board settings.",
+		cannot_show: "Boopli can’t show this card."
+	},
+	card_picker: {
+		only_admin: "Only an administrator can select or change this card. You can still move, resize or remove the tile.",
+		dashboard: "Dashboard",
+		view: "View",
+		view_number: "View {number}",
+		main_dashboard: "Main dashboard",
+		select_a_card: "Select a card to copy. Changes on the dashboard won’t affect the copy. The card always shows on the wall board, even when it’s hidden on the dashboard.",
+		use_card: "Select {card}",
+		chosen: "Selected card: {card}",
+		no_cards: "Boopli couldn’t find any cards to copy. Add a card to a dashboard or open “Advanced” to paste the card code.",
+		advanced: "Advanced",
+		code: "Card code (YAML)",
+		code_help: "In Home Assistant, edit the card. Select “Show code editor” and copy the YAML. Paste it here.",
+		use_code: "Use this code",
+		unlock_warning: "This card may control a lock or an alarm system. Anyone at the screen can use it with the signed-in account’s permissions."
+	},
 	wall_tile_note: { write_a_note_in_the_board: "Write a note in the board settings." },
 	wall_tile_weather: {
 		pick_a_weather_entity_in_the: "Pick a weather entity in the board settings.",
@@ -3199,6 +3241,8 @@ var Xe = {
 		new_picture_every_seconds: "Refresh interval (seconds)",
 		note: "Note",
 		some_words_you_write: "Some words you write.",
+		ha_card: "Home Assistant card",
+		any_card_from_your_dashboards: "Copy a dashboard card. Anyone at the screen can use it.",
 		text: "Text",
 		big_letters: "Big letters",
 		a_tap: "Tap action",
@@ -3215,7 +3259,7 @@ var Xe = {
 		pick_a_color: "Pick a color",
 		color_only_in_the_new_style: "The color only shows in the new look."
 	},
-	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"A backup can have at most {max_chores} chores.\",\"a_button_either_marks_the_step_done_529a\":\"A button either marks the step done or snoozes it.\",\"a_chore_can_ask_at_most_questions_61df\":\"A chore can ask at most {max_questions} questions.\",\"a_chore_can_have_at_most_steps_8780\":\"A chore can have at most {max_steps} steps.\",\"a_chore_needs_a_name_4f84\":\"A chore needs a name.\",\"a_chore_needs_at_least_one_step_2a00\":\"A chore needs at least one step.\",\"a_day_can_have_1_to_times_e106\":\"A day can have 1 to {max_times_per_day} times.\",\"a_light_can_blink_to_times_1a51\":\"A light can blink {repeats_min} to {repeats_max} times.\",\"a_light_color_needs_three_values_from_e686\":\"A light color needs three values from 0 to 255.\",\"a_light_must_be_a_light_entity_23fe\":\"A light must be a light entity.\",\"a_nudge_sequence_name_can_have_up_9261\":\"A nudge sequence name can have up to {ladder_name_max} characters.\",\"a_phone_must_be_a_notify_service_4918\":\"A phone must be a notify service name.\",\"a_prompt_can_have_up_to_characters_5004\":\"A prompt can have up to {ai_prompt_max} characters.\",\"a_question_can_have_up_to_characters_fb9e\":\"A question can have up to {question_max} characters.\",\"a_sound_name_can_have_up_to_3055\":\"A sound name can have up to {extra_sound_name_max} characters.\",\"a_speaker_must_be_a_media_player_9b44\":\"A speaker must be a media player.\",\"a_step_can_have_up_to_conditions_676d\":\"A step can have up to {max_triggers} conditions for finishing automatically.\",\"a_step_can_have_up_to_wait_30ad\":\"A step can have up to {max_triggers} wait conditions.\",\"a_step_is_small_medium_or_big_84cd\":\"A step is small, medium or big.\",\"a_step_title_can_have_up_to_13b4\":\"A step title can have up to {step_title_max} characters.\",\"a_tile_has_a_size_that_does_545b\":\"'{name}': a {type} tile has a size that does not fit the board.\",\"a_tile_has_an_unknown_56c1\":\"'{name}': a {type} tile has an unknown {key}.\",\"a_tile_is_outside_the_board_dc7a\":\"'{name}': a {type} tile is outside the board.\",\"a_tile_needs_a_3f0b\":\"'{name}': a {type} tile needs a {extra}.\",\"a_tile_s_must_be_to_f1ac\":\"'{name}': a {type} tile's {key} must be {extra} to {extra2}.\",\"a_wait_must_be_between_0_minutes_e904\":\"A wait must be between 0 minutes and 7 days.\",\"a_wall_board_name_can_have_up_65cb\":\"A wall board name can have up to {board_name_max} characters.\",\"ai_help_is_switched_off_turn_it_675e\":\"AI help is switched off. Turn it on in Settings first.\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"Alarm repeat must be 0 to {alarm_repeat_max} seconds.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices cannot play Amazon sounds. Use a speaker from Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"An alarm device must be a siren, switch, input_boolean or script.\",\"an_alarm_must_last_to_seconds_98c4\":\"An alarm must last {seconds_min} to {seconds_max} seconds.\",\"an_image_file_path_can_have_up_b43f\":\"An image file path can have up to {picture_max} characters.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"An indicator lamp stays on in a color until you are done. For this test it switches on for {seconds} seconds.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"An indicator lamp switches on in a color until you are done. This light is on already, so turn it off and test again to see it.\",\"another_media_player_can_only_play_files_6876\":\"Another media player can only play files, not Amazon's sounds.\",\"ask_claude_is_not_set_up_yet_eefc\":\"Ask Claude is not set up yet. Add the routine trigger URL and token in Settings.\",\"ask_claude_is_switched_off_turn_it_899c\":\"Ask Claude is switched off. Turn it on in Settings first.\",\"at_most_rooms_9431\":\"At most {max_rooms} rooms.\",\"blink_length_must_be_to_milliseconds_4188\":\"Blink length must be {blink_ms_min} to {blink_ms_max} milliseconds.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"Blinking {repeats}x, about {seconds} seconds. The light goes back to how it was afterwards.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Boopli can’t detect presses on this button right now.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli could not reach Claude. Check the internet connection.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli could not read its saved Ask Claude settings, so it will not overwrite them. Check the Home Assistant log.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli could not save that. Try again.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli could not save the token. The old one is still in use.\",\"boopli_could_not_send_that_66c0\":\"Boopli could not send that.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli couldn’t prepare the photos: {error}\",\"boopli_is_not_set_up_d962\":\"Boopli is not set up.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli reached its Claude limit of {limit} requests per hour. Time until you can retry (minutes): about {wait}.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli stopped waiting for Claude’s reply. Wait limit (minutes): {minutes}. Try again.\",\"buy_what_it_needs_first_c866\":\"Buy what it needs first.\",\"can_have_at_most_tiles_36be\":\"'{name}' can have at most {board_tiles_max} tiles.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Choose a camera or a JPEG (.jpg or .jpeg), PNG or GIF file in the media folder.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Choose a phone and a notification level first.\",\"choose_a_supported_condition_type_acee\":\"Choose a supported condition type.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Choose a TTS voice (tts.…) for speech.\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Choose an AI Task agent for photos, or select “The same agent as above.”\",\"choose_an_ai_task_agent_or_keep_0968\":\"Choose an AI Task agent, or keep the Home Assistant default.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Choose the Alexa Media Player notify service for speech.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Choose the Alexa notify entity (notify.…) for speech.\",\"choose_the_sound_for_3f45\":\"Choose the sound for '{name}'.\",\"choose_the_sound_for_first_985f\":\"Choose the {level} sound for {entity_id} first.\",\"choose_which_speaker_sound_to_test_d51c\":\"Choose which speaker sound to test.\",\"choose_your_ai_agent_or_claude_de67\":\"Choose your AI agent or Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"Claude answered, but the answer was empty.\",\"claude_answered_with_an_error_267f\":\"Claude answered with an error ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude couldn’t find the routine. Check the routine trigger URL.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude did not accept the request. Check that the routine is switched on.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude did not answer the start request. Try again.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude has limited requests for now. Try again in a little while.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Claude is having trouble right now. Try again in a few minutes.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude refused the token. Make a new token for the routine, paste it in Boopli and try again.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Copy the routine trigger URL again from Claude.\",\"days_must_be_0_monday_to_6_0b64\":\"Days must be 0 (Monday) to 6 (Sunday).\",\"ended_d64f\":\"ended\",\"enter_1_to_365_days_after_the_2eb6\":\"Enter 1 to 365 days after the chore is finished.\",\"enter_a_color_code_like_1a2b3c_42db\":\"Enter a color code like #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Enter a routine trigger URL in this format: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Enter a state or a number limit for this condition.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Enter how long the condition must stay true, from 0 minutes to 24 hours.\",\"every_question_needs_some_text_5008\":\"Every question needs some text.\",\"every_room_needs_a_name_f6fe\":\"Every room needs a name.\",\"every_sound_needs_a_name_ffb2\":\"Every sound needs a name.\",\"every_step_needs_a_title_5d77\":\"Every step needs a title.\",\"every_time_must_look_like_09_30_0302\":\"Every time must look like 09:30.\",\"for_a_range_set_above_to_the_0df7\":\"For a range, set “Above” to the lower number and “Below” to the higher number.\",\"give_each_nudge_sequence_a_name_b157\":\"Give each nudge sequence a name.\",\"give_each_wall_board_a_name_4968\":\"Give each wall board a name.\",\"give_the_room_a_name_first_e276\":\"Give the room a name first.\",\"has_no_round_to_skip_e62b\":\"'{name}' has no round to skip.\",\"has_no_step_waiting_for_you_right_379f\":\"'{name}' has no step waiting for you right now.\",\"has_nothing_in_progress_5779\":\"'{name}' has nothing in progress.\",\"has_two_tiles_with_the_same_id_7762\":\"'{name}' has two tiles with the same id.\",\"home_assistant_has_no_ai_task_yet_6931\":\"Home Assistant has no AI Task yet. Set up an AI agent first.\",\"home_assistant_has_no_web_address_that_c239\":\"Home Assistant has no web address that Claude can reach. Fill in the Home Assistant address under Ask Claude, or set the external URL in Home Assistant.\",\"is_in_the_list_twice_for_the_8c98\":\"'{entity_id}' is in the list twice for the same press.\",\"it_is_already_on_62a3\":\"It is already on.\",\"it_is_still_blinking_13d1\":\"It is still blinking.\",\"keep_between_1_and_wall_boards_f423\":\"Keep between 1 and {board_max} wall boards.\",\"more_than_one_chore_is_called_use_d4d6\":\"More than one chore is called '{ref}'. Use its id.\",\"needs_1_to_nudges_673d\":\"'{name}' needs 1 to {ladder_max_nudges} nudges.\",\"no_chore_called_b51e\":\"No chore called '{ref}'.\",\"nudge_a_light_color_needs_three_values_cb55\":\"'{name}', nudge {number}: a light color needs three values from 0 to 255.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"'{name}', nudge {number}: the wait must be {ladder_gap_min} to {ladder_gap_max} minutes.\",\"nudge_unknown_light_mode_44c9\":\"'{name}', nudge {number}: unknown light mode.\",\"nudge_unknown_phone_notification_level_f7a6\":\"'{name}', nudge {number}: unknown phone notification level.\",\"nudge_unknown_speaker_choice_a39c\":\"'{name}', nudge {number}: unknown speaker choice.\",\"nudges_must_start_before_they_stop_on_6b14\":\"Nudges must start before they stop on the same day.\",\"on_for_seconds_then_off_5fb1\":\"On for {seconds} seconds, then off.\",\"on_the_field_for_this_tile_type_b19a\":\"On “{name},” the {key} field for this tile (type: {type}) can have up to {extra} characters.\",\"one_of_the_photos_could_not_be_6c36\":\"One of the photos could not be read.\",\"one_of_the_photos_is_too_big_1568\":\"One of the photos is too big. Try a smaller one.\",\"only_a_button_can_snooze_a_step_bda7\":\"Only a button can snooze a step.\",\"only_jpeg_or_png_photos_work_045e\":\"Only JPEG or PNG photos work.\",\"pick_a_button_an_event_input_button_dc51\":\"Pick a button (an event, input_button or button entity).\",\"pick_a_light_first_9a5b\":\"Pick a light first.\",\"pick_a_pet_from_the_list_a356\":\"Pick a pet from the list.\",\"pick_a_siren_switch_or_script_first_5318\":\"Pick a siren, switch or script first.\",\"pick_an_entity_cdc1\":\"Pick an entity.\",\"pick_an_entity_for_the_entity_tile_e356\":\"'{name}': pick an entity for the entity tile.\",\"pick_an_nfc_tag_9bfb\":\"Pick an NFC tag.\",\"pick_at_least_one_day_and_a_74e6\":\"Pick at least one day and a time.\",\"pick_at_least_one_part_to_back_9368\":\"Pick at least one part to back up.\",\"pick_at_least_one_part_to_import_705d\":\"Pick at least one part to import.\",\"pick_at_least_one_photo_2704\":\"Pick at least one photo.\",\"pick_the_for_the_tile_60f7\":\"'{name}': pick the {extra} for the {type} tile.\",\"playing_the_alarm_sound_once_c4b5\":\"Playing the alarm sound once.\",\"playing_the_sound_ba6e\":\"Playing the sound.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"Quiet hours days must be 0 (Monday) to 6 (Sunday).\",\"quiet_hours_times_must_look_like_07_e804\":\"Quiet hours times must look like 07:30.\",\"select_which_type_of_press_counts_for_daa8\":\"Select which type of press counts for this button.\",\"sent_1220\":\"Sent.\",\"set_up_a_home_assistant_media_folder_6798\":\"Set up a Home Assistant media folder so Boopli can prepare the photos.\",\"skip_557d\":\"skip\",\"snooze_must_be_between_1_minute_and_1914\":\"Snooze must be between 1 minute and 12 hours.\",\"speaking_af60\":\"Speaking.\",\"start_558f\":\"start\",\"started_96da\":\"started\",\"starts_at_nudge_must_be_to_6549\":\"'Starts at nudge' must be {start_at_min} to {start_at_max}.\",\"step_a_button_that_snoozes_cannot_be_073d\":\"Step '{title}': a button that snoozes cannot be a wait condition.\",\"step_can_only_start_the_chore_by_7825\":\"Step '{title}' can only start the chore by itself when it finishes by itself or waits for something.\",\"step_dd83\":\"Step '{title}': {error}\",\"step_points_to_a_question_that_does_860a\":\"Step '{title}' points to a question that does not exist.\",\"step_wait_until_c420\":\"Step '{title}' (wait until): {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"That chore is no longer in progress.\",\"that_device_is_not_available_right_now_f919\":\"That device is not available right now.\",\"that_does_not_look_like_a_routine_32ae\":\"That does not look like a routine token. Copy it again.\",\"that_is_not_a_place_in_the_e519\":\"That is not a place in the room.\",\"that_is_not_food_e3ce\":\"That is not food.\",\"that_item_is_for_another_pet_040b\":\"That item is for another pet.\",\"that_item_is_not_in_the_shop_d964\":\"That item is not in the shop.\",\"that_item_is_not_unlocked_yet_5f50\":\"That item is not unlocked yet.\",\"that_item_needs_level_7f94\":\"That item needs level {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"That light is not available right now.\",\"that_part_is_not_waiting_any_more_3180\":\"That part is not waiting any more.\",\"that_phone_service_was_not_found_0d85\":\"That phone service was not found.\",\"that_speaker_is_not_available_right_now_0bc5\":\"That speaker is not available right now.\",\"the_ai_agent_answered_with_an_error_9042\":\"The AI agent answered with an error: {error}\",\"the_ai_agent_did_not_answer_d5af\":\"The AI agent did not answer.\",\"the_ai_agent_took_too_long_over_bc02\":\"The AI agent took too long (over {timeout} seconds). Try again.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"The backup is missing the nudge sequence “{name},” which {users} use. Import the chores too, or choose another nudge style for them first.\",\"the_check_in_after_on_it_must_2b59\":\"The check-in after \\\"On it\\\" must be between 5 minutes and 12 hours.\",\"the_chore_does_not_fit_this_setup_692d\":\"The chore '{name}' does not fit this setup: {error}\",\"the_chore_is_not_valid_6dd0\":\"The chore '{name}' is not valid: {error}\",\"the_columns_must_be_to_2cd0\":\"'{name}': the columns must be {board_columns_min} to {board_columns_max}.\",\"the_file_has_no_to_import_e300\":\"The file has no {part} to import.\",\"the_home_assistant_address_must_start_with_5b05\":\"The Home Assistant address must start with https:// (or http://).\",\"the_kind_must_be_now_or_recurring_100d\":\"The kind must be 'now' or 'recurring'.\",\"the_next_due_time_cannot_be_read_f831\":\"The next due time cannot be read.\",\"the_next_due_time_needs_a_time_f91c\":\"The next due time needs a time zone.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"The pause between blinks must be {gap_ms_min} to {gap_ms_max} milliseconds.\",\"the_pet_is_full_for_today_f888\":\"The pet is full for today.\",\"the_presence_source_must_be_an_entity_ff79\":\"The presence source must be an entity id.\",\"the_rooms_in_this_file_are_not_8661\":\"The rooms in this file are not valid: {error}\",\"the_rows_must_be_to_1733\":\"'{name}': the rows must be {board_rows_min} to {board_rows_max}.\",\"the_settings_in_this_file_are_not_5e54\":\"The settings in this file are not valid: {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"The spoken sentence must contain {chore} or {step}.\",\"the_time_must_look_like_09_30_87c6\":\"The time must look like 09:30.\",\"the_wait_for_the_questions_must_be_b79c\":\"The wait for the questions must be between 5 minutes and 12 hours.\",\"there_are_more_than_chores_which_is_35dc\":\"There are more than {max_chores} chores, which is more than a backup can hold.\",\"there_are_two_sounds_called_340c\":\"There are two sounds called '{name}'.\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"These chores use the nudge sequence “{name}”: {users}. Choose another nudge style for them first.\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"This AI agent can’t analyze photos. Choose one that can in Settings → AI help → Advanced, or continue without photos.\",\"this_button_is_listed_twice_with_the_1e66\":\"This button is listed twice with the same type of press.\",\"this_request_is_too_big_for_claude_01b9\":\"This request is too big for Claude. Try again with fewer photos.\",\"this_task_can_no_longer_be_taken_7731\":\"This task can no longer be taken back.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Two nudge sequences are named “{name}.” Give them different names.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Two nudge sequences have the same ID.\",\"two_questions_have_the_same_id_2b7f\":\"Two questions have the same id.\",\"two_rooms_share_the_same_id_5997\":\"Two rooms share the same id.\",\"two_steps_have_the_same_id_8a53\":\"Two steps have the same id.\",\"two_tiles_are_on_the_same_spot_2681\":\"'{name}': two tiles are on the same spot.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Two wall boards are named “{name}.” Give them different names.\",\"two_wall_boards_have_the_same_id_9875\":\"Two wall boards have the same ID.\",\"unknown_default_nudge_style_b675\":\"Unknown default nudge style.\",\"unknown_light_mode_cbab\":\"Unknown light mode.\",\"unknown_mode_1943\":\"Unknown mode.\",\"unknown_night_setting_a299\":\"'{name}': unknown night setting.\",\"unknown_nudge_style_9e66\":\"Unknown nudge style.\",\"unknown_phone_notification_level_6ae9\":\"Unknown phone notification level.\",\"unknown_repeat_type_10d7\":\"Unknown repeat type.\",\"unknown_setup_status_d393\":\"Unknown setup status.\",\"unknown_setup_step_102b\":\"Unknown setup step.\",\"unknown_sound_type_91b7\":\"Unknown {name} sound type.\",\"unknown_test_9a31\":\"Unknown test.\",\"unknown_tile_type_0a67\":\"'{name}': unknown tile type '{type}'.\",\"unknown_type_for_the_sound_4d14\":\"Unknown type for the sound '{name}'.\",\"unknown_way_of_speaking_cbb3\":\"Unknown way of speaking.\",\"use_at_most_photos_4d47\":\"Use at most {max_photos} photos.\",\"use_either_a_state_or_a_number_6245\":\"Use either a state or a number, not both.\",\"where_must_be_home_or_anywhere_fb12\":\"Where must be 'home' or 'anywhere'.\",\"write_what_you_want_to_get_done_70fd\":\"Write what you want to get done first.\",\"you_already_have_that_e082\":\"You already have that.\",\"you_can_edit_the_built_in_nudge_e705\":\"You can edit the built-in nudge sequence “{gone}.” Keep it in your list.\",\"you_can_have_at_most_sounds_of_0a92\":\"You can have at most {extra_sounds_max} sounds of your own.\",\"you_can_have_up_to_buttons_63eb\":\"You can have up to {buttons_max} buttons.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"You can have up to {ladder_max} nudge sequences.\",\"you_cannot_put_that_in_the_room_bfca\":\"You cannot put that in the room.\",\"you_have_no_food_of_that_size_a44a\":\"You have no food of that size.\",\"you_need_blubs_for_that_e4e1\":\"You need {blubs} Blubs for that.\",\"your_pet_s_name_can_have_up_2b26\":\"Your pet’s name can have up to {pet_name_max} characters.\"}"),
+	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"A backup can have at most {max_chores} chores.\",\"a_button_either_marks_the_step_done_529a\":\"A button either marks the step done or snoozes it.\",\"a_chore_can_ask_at_most_questions_61df\":\"A chore can ask at most {max_questions} questions.\",\"a_chore_can_have_at_most_steps_8780\":\"A chore can have at most {max_steps} steps.\",\"a_chore_needs_a_name_4f84\":\"A chore needs a name.\",\"a_chore_needs_at_least_one_step_2a00\":\"A chore needs at least one step.\",\"a_day_can_have_1_to_times_e106\":\"A day can have 1 to {max_times_per_day} times.\",\"a_light_can_blink_to_times_1a51\":\"A light can blink {repeats_min} to {repeats_max} times.\",\"a_light_color_needs_three_values_from_e686\":\"A light color needs three values from 0 to 255.\",\"a_light_must_be_a_light_entity_23fe\":\"A light must be a light entity.\",\"a_nudge_sequence_name_can_have_up_9261\":\"A nudge sequence name can have up to {ladder_name_max} characters.\",\"a_phone_must_be_a_notify_service_4918\":\"A phone must be a notify service name.\",\"a_prompt_can_have_up_to_characters_5004\":\"A prompt can have up to {ai_prompt_max} characters.\",\"a_question_can_have_up_to_characters_fb9e\":\"A question can have up to {question_max} characters.\",\"a_sound_name_can_have_up_to_3055\":\"A sound name can have up to {extra_sound_name_max} characters.\",\"a_speaker_must_be_a_media_player_9b44\":\"A speaker must be a media player.\",\"a_step_can_have_up_to_conditions_676d\":\"A step can have up to {max_triggers} conditions for finishing automatically.\",\"a_step_can_have_up_to_wait_30ad\":\"A step can have up to {max_triggers} wait conditions.\",\"a_step_is_small_medium_or_big_84cd\":\"A step is small, medium or big.\",\"a_step_title_can_have_up_to_13b4\":\"A step title can have up to {step_title_max} characters.\",\"a_tile_has_a_size_that_does_545b\":\"'{name}': a {type} tile has a size that does not fit the board.\",\"a_tile_has_an_unknown_56c1\":\"'{name}': a {type} tile has an unknown {key}.\",\"a_tile_is_outside_the_board_dc7a\":\"'{name}': a {type} tile is outside the board.\",\"a_tile_needs_a_3f0b\":\"'{name}': a {type} tile needs a {extra}.\",\"a_tile_s_must_be_to_f1ac\":\"'{name}': a {type} tile's {key} must be {extra} to {extra2}.\",\"a_wait_must_be_between_0_minutes_e904\":\"A wait must be between 0 minutes and 7 days.\",\"a_wall_board_name_can_have_up_65cb\":\"A wall board name can have up to {board_name_max} characters.\",\"add_a_line_like_type_tile_to_457b\":\"Add a line like “type: tile” to set the card type.\",\"ai_help_is_switched_off_turn_it_675e\":\"AI help is switched off. Turn it on in Settings first.\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"Alarm repeat must be 0 to {alarm_repeat_max} seconds.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices cannot play Amazon sounds. Use a speaker from Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"An alarm device must be a siren, switch, input_boolean or script.\",\"an_alarm_must_last_to_seconds_98c4\":\"An alarm must last {seconds_min} to {seconds_max} seconds.\",\"an_image_file_path_can_have_up_b43f\":\"An image file path can have up to {picture_max} characters.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"An indicator lamp stays on in a color until you are done. For this test it switches on for {seconds} seconds.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"An indicator lamp switches on in a color until you are done. This light is on already, so turn it off and test again to see it.\",\"another_media_player_can_only_play_files_6876\":\"Another media player can only play files, not Amazon's sounds.\",\"ask_claude_is_not_set_up_yet_eefc\":\"Ask Claude is not set up yet. Add the routine trigger URL and token in Settings.\",\"ask_claude_is_switched_off_turn_it_899c\":\"Ask Claude is switched off. Turn it on in Settings first.\",\"at_most_rooms_9431\":\"At most {max_rooms} rooms.\",\"blink_length_must_be_to_milliseconds_4188\":\"Blink length must be {blink_ms_min} to {blink_ms_max} milliseconds.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"Blinking {repeats}x, about {seconds} seconds. The light goes back to how it was afterwards.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Boopli can’t detect presses on this button right now.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli could not reach Claude. Check the internet connection.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli could not read its saved Ask Claude settings, so it will not overwrite them. Check the Home Assistant log.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli could not save that. Try again.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli could not save the token. The old one is still in use.\",\"boopli_could_not_send_that_66c0\":\"Boopli could not send that.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli couldn’t prepare the photos: {error}\",\"boopli_is_not_set_up_d962\":\"Boopli is not set up.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli reached its Claude limit of {limit} requests per hour. Time until you can retry (minutes): about {wait}.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli stopped waiting for Claude’s reply. Wait limit (minutes): {minutes}. Try again.\",\"buy_what_it_needs_first_c866\":\"Buy what it needs first.\",\"can_have_at_most_tiles_36be\":\"'{name}' can have at most {board_tiles_max} tiles.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Choose a camera or a JPEG (.jpg or .jpeg), PNG or GIF file in the media folder.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Choose a phone and a notification level first.\",\"choose_a_supported_condition_type_acee\":\"Choose a supported condition type.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Choose a TTS voice (tts.…) for speech.\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Choose an AI Task agent for photos, or select “The same agent as above.”\",\"choose_an_ai_task_agent_or_keep_0968\":\"Choose an AI Task agent, or keep the Home Assistant default.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Choose the Alexa Media Player notify service for speech.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Choose the Alexa notify entity (notify.…) for speech.\",\"choose_the_sound_for_3f45\":\"Choose the sound for '{name}'.\",\"choose_the_sound_for_first_985f\":\"Choose the {level} sound for {entity_id} first.\",\"choose_which_speaker_sound_to_test_d51c\":\"Choose which speaker sound to test.\",\"choose_your_ai_agent_or_claude_de67\":\"Choose your AI agent or Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"Claude answered, but the answer was empty.\",\"claude_answered_with_an_error_267f\":\"Claude answered with an error ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude couldn’t find the routine. Check the routine trigger URL.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude did not accept the request. Check that the routine is switched on.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude did not answer the start request. Try again.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude has limited requests for now. Try again in a little while.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Claude is having trouble right now. Try again in a few minutes.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude refused the token. Make a new token for the routine, paste it in Boopli and try again.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Copy the routine trigger URL again from Claude.\",\"days_must_be_0_monday_to_6_0b64\":\"Days must be 0 (Monday) to 6 (Sunday).\",\"ended_d64f\":\"ended\",\"enter_1_to_365_days_after_the_2eb6\":\"Enter 1 to 365 days after the chore is finished.\",\"enter_a_color_code_like_1a2b3c_42db\":\"Enter a color code like #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Enter a routine trigger URL in this format: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Enter a state or a number limit for this condition.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Enter how long the condition must stay true, from 0 minutes to 24 hours.\",\"every_question_needs_some_text_5008\":\"Every question needs some text.\",\"every_room_needs_a_name_f6fe\":\"Every room needs a name.\",\"every_sound_needs_a_name_ffb2\":\"Every sound needs a name.\",\"every_step_needs_a_title_5d77\":\"Every step needs a title.\",\"every_time_must_look_like_09_30_0302\":\"Every time must look like 09:30.\",\"for_a_range_set_above_to_the_0df7\":\"For a range, set “Above” to the lower number and “Below” to the higher number.\",\"give_each_nudge_sequence_a_name_b157\":\"Give each nudge sequence a name.\",\"give_each_wall_board_a_name_4968\":\"Give each wall board a name.\",\"give_the_room_a_name_first_e276\":\"Give the room a name first.\",\"has_no_round_to_skip_e62b\":\"'{name}' has no round to skip.\",\"has_no_step_waiting_for_you_right_379f\":\"'{name}' has no step waiting for you right now.\",\"has_nothing_in_progress_5779\":\"'{name}' has nothing in progress.\",\"has_two_tiles_with_the_same_id_7762\":\"'{name}' has two tiles with the same id.\",\"home_assistant_has_no_ai_task_yet_6931\":\"Home Assistant has no AI Task yet. Set up an AI agent first.\",\"home_assistant_has_no_web_address_that_c239\":\"Home Assistant has no web address that Claude can reach. Fill in the Home Assistant address under Ask Claude, or set the external URL in Home Assistant.\",\"is_in_the_list_twice_for_the_8c98\":\"'{entity_id}' is in the list twice for the same press.\",\"it_is_already_on_62a3\":\"It is already on.\",\"it_is_still_blinking_13d1\":\"It is still blinking.\",\"keep_between_1_and_wall_boards_f423\":\"Keep between 1 and {board_max} wall boards.\",\"more_than_one_chore_is_called_use_d4d6\":\"More than one chore is called '{ref}'. Use its id.\",\"needs_1_to_nudges_673d\":\"'{name}' needs 1 to {ladder_max_nudges} nudges.\",\"no_chore_called_b51e\":\"No chore called '{ref}'.\",\"nudge_a_light_color_needs_three_values_cb55\":\"'{name}', nudge {number}: a light color needs three values from 0 to 255.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"'{name}', nudge {number}: the wait must be {ladder_gap_min} to {ladder_gap_max} minutes.\",\"nudge_unknown_light_mode_44c9\":\"'{name}', nudge {number}: unknown light mode.\",\"nudge_unknown_phone_notification_level_f7a6\":\"'{name}', nudge {number}: unknown phone notification level.\",\"nudge_unknown_speaker_choice_a39c\":\"'{name}', nudge {number}: unknown speaker choice.\",\"nudges_must_start_before_they_stop_on_6b14\":\"Nudges must start before they stop on the same day.\",\"on_for_seconds_then_off_5fb1\":\"On for {seconds} seconds, then off.\",\"on_the_field_for_this_tile_type_b19a\":\"On “{name},” the {key} field for this tile (type: {type}) can have up to {extra} characters.\",\"one_of_the_photos_could_not_be_6c36\":\"One of the photos could not be read.\",\"one_of_the_photos_is_too_big_1568\":\"One of the photos is too big. Try a smaller one.\",\"only_a_button_can_snooze_a_step_bda7\":\"Only a button can snooze a step.\",\"only_an_administrator_can_add_or_change_5c69\":\"Only an administrator can add or change a Home Assistant card on a wall board.\",\"only_jpeg_or_png_photos_work_045e\":\"Only JPEG or PNG photos work.\",\"pick_a_button_an_event_input_button_dc51\":\"Pick a button (an event, input_button or button entity).\",\"pick_a_light_first_9a5b\":\"Pick a light first.\",\"pick_a_pet_from_the_list_a356\":\"Pick a pet from the list.\",\"pick_a_siren_switch_or_script_first_5318\":\"Pick a siren, switch or script first.\",\"pick_an_entity_cdc1\":\"Pick an entity.\",\"pick_an_entity_for_the_entity_tile_e356\":\"'{name}': pick an entity for the entity tile.\",\"pick_an_nfc_tag_9bfb\":\"Pick an NFC tag.\",\"pick_at_least_one_day_and_a_74e6\":\"Pick at least one day and a time.\",\"pick_at_least_one_part_to_back_9368\":\"Pick at least one part to back up.\",\"pick_at_least_one_part_to_import_705d\":\"Pick at least one part to import.\",\"pick_at_least_one_photo_2704\":\"Pick at least one photo.\",\"pick_the_for_the_tile_60f7\":\"'{name}': pick the {extra} for the {type} tile.\",\"playing_the_alarm_sound_once_c4b5\":\"Playing the alarm sound once.\",\"playing_the_sound_ba6e\":\"Playing the sound.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"Quiet hours days must be 0 (Monday) to 6 (Sunday).\",\"quiet_hours_times_must_look_like_07_e804\":\"Quiet hours times must look like 07:30.\",\"select_a_home_assistant_card_for_the_d3fd\":\"Select a Home Assistant card for the tile on “{name}” before saving.\",\"select_which_type_of_press_counts_for_daa8\":\"Select which type of press counts for this button.\",\"sent_1220\":\"Sent.\",\"set_up_a_home_assistant_media_folder_6798\":\"Set up a Home Assistant media folder so Boopli can prepare the photos.\",\"skip_557d\":\"skip\",\"snooze_must_be_between_1_minute_and_1914\":\"Snooze must be between 1 minute and 12 hours.\",\"speaking_af60\":\"Speaking.\",\"start_558f\":\"start\",\"started_96da\":\"started\",\"starts_at_nudge_must_be_to_6549\":\"'Starts at nudge' must be {start_at_min} to {start_at_max}.\",\"step_a_button_that_snoozes_cannot_be_073d\":\"Step '{title}': a button that snoozes cannot be a wait condition.\",\"step_can_only_start_the_chore_by_7825\":\"Step '{title}' can only start the chore by itself when it finishes by itself or waits for something.\",\"step_dd83\":\"Step '{title}': {error}\",\"step_points_to_a_question_that_does_860a\":\"Step '{title}' points to a question that does not exist.\",\"step_wait_until_c420\":\"Step '{title}' (wait until): {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"That chore is no longer in progress.\",\"that_device_is_not_available_right_now_f919\":\"That device is not available right now.\",\"that_does_not_look_like_a_routine_32ae\":\"That does not look like a routine token. Copy it again.\",\"that_is_not_a_place_in_the_e519\":\"That is not a place in the room.\",\"that_is_not_food_e3ce\":\"That is not food.\",\"that_item_is_for_another_pet_040b\":\"That item is for another pet.\",\"that_item_is_not_in_the_shop_d964\":\"That item is not in the shop.\",\"that_item_is_not_unlocked_yet_5f50\":\"That item is not unlocked yet.\",\"that_item_needs_level_7f94\":\"That item needs level {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"That light is not available right now.\",\"that_part_is_not_waiting_any_more_3180\":\"That part is not waiting any more.\",\"that_phone_service_was_not_found_0d85\":\"That phone service was not found.\",\"that_speaker_is_not_available_right_now_0bc5\":\"That speaker is not available right now.\",\"the_ai_agent_answered_with_an_error_9042\":\"The AI agent answered with an error: {error}\",\"the_ai_agent_did_not_answer_d5af\":\"The AI agent did not answer.\",\"the_ai_agent_took_too_long_over_bc02\":\"The AI agent took too long (over {timeout} seconds). Try again.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"The backup is missing the nudge sequence “{name},” which {users} use. Import the chores too, or choose another nudge style for them first.\",\"the_check_in_after_on_it_must_2b59\":\"The check-in after \\\"On it\\\" must be between 5 minutes and 12 hours.\",\"the_chore_does_not_fit_this_setup_692d\":\"The chore '{name}' does not fit this setup: {error}\",\"the_chore_is_not_valid_6dd0\":\"The chore '{name}' is not valid: {error}\",\"the_code_for_a_home_assistant_card_777e\":\"The code for a Home Assistant card on “{name}” is not valid.\",\"the_columns_must_be_to_2cd0\":\"'{name}': the columns must be {board_columns_min} to {board_columns_max}.\",\"the_file_has_no_to_import_e300\":\"The file has no {part} to import.\",\"the_home_assistant_address_must_start_with_5b05\":\"The Home Assistant address must start with https:// (or http://).\",\"the_kind_must_be_now_or_recurring_100d\":\"The kind must be 'now' or 'recurring'.\",\"the_next_due_time_cannot_be_read_f831\":\"The next due time cannot be read.\",\"the_next_due_time_needs_a_time_f91c\":\"The next due time needs a time zone.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"The pause between blinks must be {gap_ms_min} to {gap_ms_max} milliseconds.\",\"the_pet_is_full_for_today_f888\":\"The pet is full for today.\",\"the_presence_source_must_be_an_entity_ff79\":\"The presence source must be an entity id.\",\"the_rooms_in_this_file_are_not_8661\":\"The rooms in this file are not valid: {error}\",\"the_rows_must_be_to_1733\":\"'{name}': the rows must be {board_rows_min} to {board_rows_max}.\",\"the_settings_in_this_file_are_not_5e54\":\"The settings in this file are not valid: {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"The spoken sentence must contain {chore} or {step}.\",\"the_time_must_look_like_09_30_87c6\":\"The time must look like 09:30.\",\"the_wait_for_the_questions_must_be_b79c\":\"The wait for the questions must be between 5 minutes and 12 hours.\",\"there_are_more_than_chores_which_is_35dc\":\"There are more than {max_chores} chores, which is more than a backup can hold.\",\"there_are_two_sounds_called_340c\":\"There are two sounds called '{name}'.\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"These chores use the nudge sequence “{name}”: {users}. Choose another nudge style for them first.\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"This AI agent can’t analyze photos. Choose one that can in Settings → AI help → Advanced, or continue without photos.\",\"this_button_is_listed_twice_with_the_1e66\":\"This button is listed twice with the same type of press.\",\"this_card_code_is_too_long_413a\":\"This card code is too long.\",\"this_is_not_valid_card_code_check_1b2d\":\"This is not valid card code. Check the spaces at the start of each line.\",\"this_request_is_too_big_for_claude_01b9\":\"This request is too big for Claude. Try again with fewer photos.\",\"this_task_can_no_longer_be_taken_7731\":\"This task can no longer be taken back.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Two nudge sequences are named “{name}.” Give them different names.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Two nudge sequences have the same ID.\",\"two_questions_have_the_same_id_2b7f\":\"Two questions have the same id.\",\"two_rooms_share_the_same_id_5997\":\"Two rooms share the same id.\",\"two_steps_have_the_same_id_8a53\":\"Two steps have the same id.\",\"two_tiles_are_on_the_same_spot_2681\":\"'{name}': two tiles are on the same spot.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Two wall boards are named “{name}.” Give them different names.\",\"two_wall_boards_have_the_same_id_9875\":\"Two wall boards have the same ID.\",\"unknown_default_nudge_style_b675\":\"Unknown default nudge style.\",\"unknown_light_mode_cbab\":\"Unknown light mode.\",\"unknown_mode_1943\":\"Unknown mode.\",\"unknown_night_setting_a299\":\"'{name}': unknown night setting.\",\"unknown_nudge_style_9e66\":\"Unknown nudge style.\",\"unknown_phone_notification_level_6ae9\":\"Unknown phone notification level.\",\"unknown_repeat_type_10d7\":\"Unknown repeat type.\",\"unknown_setup_status_d393\":\"Unknown setup status.\",\"unknown_setup_step_102b\":\"Unknown setup step.\",\"unknown_sound_type_91b7\":\"Unknown {name} sound type.\",\"unknown_test_9a31\":\"Unknown test.\",\"unknown_tile_type_0a67\":\"'{name}': unknown tile type '{type}'.\",\"unknown_type_for_the_sound_4d14\":\"Unknown type for the sound '{name}'.\",\"unknown_way_of_speaking_cbb3\":\"Unknown way of speaking.\",\"use_at_most_photos_4d47\":\"Use at most {max_photos} photos.\",\"use_either_a_state_or_a_number_6245\":\"Use either a state or a number, not both.\",\"where_must_be_home_or_anywhere_fb12\":\"Where must be 'home' or 'anywhere'.\",\"write_what_you_want_to_get_done_70fd\":\"Write what you want to get done first.\",\"you_already_have_that_e082\":\"You already have that.\",\"you_can_edit_the_built_in_nudge_e705\":\"You can edit the built-in nudge sequence “{gone}.” Keep it in your list.\",\"you_can_have_at_most_sounds_of_0a92\":\"You can have at most {extra_sounds_max} sounds of your own.\",\"you_can_have_up_to_buttons_63eb\":\"You can have up to {buttons_max} buttons.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"You can have up to {ladder_max} nudge sequences.\",\"you_cannot_put_that_in_the_room_bfca\":\"You cannot put that in the room.\",\"you_have_no_food_of_that_size_a44a\":\"You have no food of that size.\",\"you_need_blubs_for_that_e4e1\":\"You need {blubs} Blubs for that.\",\"your_pet_s_name_can_have_up_2b26\":\"Your pet’s name can have up to {pet_name_max} characters.\"}"),
 	shop: {
 		shop: "Shop",
 		your_blubs: "Your Blubs",
@@ -4455,6 +4499,26 @@ var Xe = {
 		nothing_planned: "No hay nada previsto.",
 		at_time: "a las {time}"
 	},
+	wall_tile_ha_card: {
+		pick_a_card: "Selecciona una tarjeta en la configuración del Wallboard.",
+		cannot_show: "Boopli no puede mostrar esta tarjeta."
+	},
+	card_picker: {
+		only_admin: "Solo un administrador puede seleccionar o cambiar esta tarjeta. Puedes moverla, cambiar su tamaño o quitarla del Wallboard.",
+		dashboard: "Panel de control",
+		view: "Vista",
+		view_number: "Vista {number}",
+		main_dashboard: "Panel de control principal",
+		select_a_card: "Selecciona una tarjeta para copiarla. Los cambios en el panel de control no afectan a la copia. La tarjeta siempre se ve en el Wallboard, incluso cuando está oculta en el panel de control.",
+		use_card: "Seleccionar «{card}»",
+		chosen: "Tarjeta seleccionada: {card}",
+		no_cards: "Boopli no encontró tarjetas para copiar. Añade una tarjeta a un panel de control o pega su código en «Opciones avanzadas».",
+		advanced: "Opciones avanzadas",
+		code: "Código de la tarjeta (YAML)",
+		code_help: "En Home Assistant, edita la tarjeta y selecciona «Mostrar editor de código». Copia el código YAML y pégalo aquí.",
+		use_code: "Usar este código",
+		unlock_warning: "Esta tarjeta puede servir para controlar una cerradura o un sistema de alarma. Cualquier persona con acceso a la pantalla puede usarla con los permisos de la cuenta que tiene la sesión abierta."
+	},
 	wall_tile_note: { write_a_note_in_the_board: "Escribe una nota en la configuración del Wallboard." },
 	wall_tile_weather: {
 		pick_a_weather_entity_in_the: "Elige una entidad meteorológica en la configuración del Wallboard.",
@@ -4651,6 +4715,8 @@ var Xe = {
 		new_picture_every_seconds: "Intervalo de actualización (segundos)",
 		note: "Nota",
 		some_words_you_write: "Unas palabras que tú escribes.",
+		ha_card: "Tarjeta de Home Assistant",
+		any_card_from_your_dashboards: "Copia una tarjeta de tu panel de control. Cualquiera con acceso a la pantalla puede usarla.",
 		text: "Texto",
 		big_letters: "Letras grandes",
 		a_tap: "Acción al tocar",
@@ -4667,7 +4733,7 @@ var Xe = {
 		pick_a_color: "Elegir un color",
 		color_only_in_the_new_style: "El color solo se ve con el aspecto nuevo."
 	},
-	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"Una copia de seguridad admite hasta {max_chores} tareas.\",\"a_chore_can_ask_at_most_questions_61df\":\"Una tarea puede hacer hasta {max_questions} preguntas.\",\"a_chore_can_have_at_most_steps_8780\":\"Una tarea puede tener hasta {max_steps} pasos.\",\"a_chore_needs_a_name_4f84\":\"Ponle un nombre a la tarea.\",\"a_chore_needs_at_least_one_step_2a00\":\"Añade al menos un paso a la tarea.\",\"a_day_can_have_1_to_times_e106\":\"Cada día puede tener entre 1 y {max_times_per_day} horas.\",\"a_light_can_blink_to_times_1a51\":\"Una luz puede parpadear entre {repeats_min} y {repeats_max} veces.\",\"a_light_color_needs_three_values_from_e686\":\"Para el color de la luz, escribe tres valores entre 0 y 255.\",\"a_light_must_be_a_light_entity_23fe\":\"Elige una entidad light para la luz.\",\"a_nudge_sequence_name_can_have_up_9261\":\"El nombre de una cadena de recordatorios puede tener hasta {ladder_name_max} caracteres.\",\"a_phone_must_be_a_notify_service_4918\":\"Para el teléfono, escribe el nombre de un servicio notify.\",\"a_prompt_can_have_up_to_characters_5004\":\"Una instrucción para la IA puede tener hasta {ai_prompt_max} caracteres.\",\"a_question_can_have_up_to_characters_fb9e\":\"Una pregunta puede tener hasta {question_max} caracteres.\",\"a_sound_name_can_have_up_to_3055\":\"El nombre de un sonido puede tener hasta {extra_sound_name_max} caracteres.\",\"a_speaker_must_be_a_media_player_9b44\":\"Elige una entidad media_player para el altavoz.\",\"a_step_can_have_up_to_conditions_676d\":\"Puedes añadir hasta {max_triggers} condiciones para que un paso se complete automáticamente.\",\"a_step_can_have_up_to_wait_30ad\":\"Un paso puede tener hasta {max_triggers} condiciones de espera.\",\"a_step_is_small_medium_or_big_84cd\":\"Elige «Pequeño», «Mediano» o «Grande» para el paso.\",\"a_step_title_can_have_up_to_13b4\":\"El título de un paso puede tener hasta {step_title_max} caracteres.\",\"a_tile_has_a_size_that_does_545b\":\"«{name}»: hay una tarjeta de tipo «{type}» cuyo tamaño no encaja en el Wallboard.\",\"a_tile_has_an_unknown_56c1\":\"«{name}»: hay una tarjeta de tipo «{type}» con un valor desconocido para «{key}».\",\"a_tile_is_outside_the_board_dc7a\":\"«{name}»: hay una tarjeta de tipo «{type}» fuera del Wallboard.\",\"a_tile_needs_a_3f0b\":\"«{name}»: una tarjeta de tipo «{type}» necesita una entidad compatible ({extra}).\",\"a_tile_s_must_be_to_f1ac\":\"«{name}»: el valor de «{key}» en una tarjeta de tipo «{type}» debe estar entre {extra} y {extra2}.\",\"a_wait_must_be_between_0_minutes_e904\":\"La espera debe durar entre 0 minutos y 7 días.\",\"a_wall_board_name_can_have_up_65cb\":\"El nombre de un Wallboard puede tener hasta {board_name_max} caracteres.\",\"ai_help_is_switched_off_turn_it_675e\":\"La ayuda con IA está desactivada. Actívala primero en «Configuración».\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"El intervalo para repetir la alarma debe estar entre 0 y {alarm_repeat_max} segundos.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices no puede reproducir los sonidos de Amazon. Usa un altavoz de Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"Para la alarma, elige una entidad siren, switch, input_boolean o script.\",\"an_alarm_must_last_to_seconds_98c4\":\"La alarma debe durar entre {seconds_min} y {seconds_max} segundos.\",\"an_image_file_path_can_have_up_b43f\":\"La ruta de un archivo de imagen puede tener hasta {picture_max} caracteres.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"La luz de estado se queda encendida de un color hasta que termines. En esta prueba se enciende durante {seconds} segundos.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"La luz de estado se enciende de un color hasta que termines. La luz ya está encendida. Apágala y vuelve a probar para ver el color.\",\"another_media_player_can_only_play_files_6876\":\"Los otros reproductores multimedia solo pueden reproducir archivos. Los sonidos de Amazon no están disponibles en ellos.\",\"ask_claude_is_not_set_up_yet_eefc\":\"Aún falta configurar «Preguntar a Claude». Añade la dirección para iniciar la rutina y su token en «Configuración».\",\"ask_claude_is_switched_off_turn_it_899c\":\"«Preguntar a Claude» está desactivado. Activa la opción primero en «Configuración».\",\"at_most_rooms_9431\":\"Puedes tener hasta {max_rooms} espacios.\",\"blink_length_must_be_to_milliseconds_4188\":\"Cada parpadeo debe durar entre {blink_ms_min} y {blink_ms_max} milisegundos.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"La luz parpadea {repeats} veces en unos {seconds} segundos. Después vuelve a su estado anterior.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Por ahora, Boopli no puede detectar las pulsaciones de este botón.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli no pudo conectarse con Claude. Revisa la conexión a internet.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli no pudo leer la configuración guardada de «Preguntar a Claude», así que la dejará tal como está. Revisa el registro de Home Assistant.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli no pudo guardarlo. Inténtalo de nuevo.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli no pudo guardar el token. El anterior sigue en uso.\",\"boopli_could_not_send_that_66c0\":\"Boopli no pudo enviarlo.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli no pudo preparar las fotos: {error}\",\"boopli_is_not_set_up_d962\":\"Aún falta configurar Boopli.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli alcanzó el límite de {limit} consultas a Claude por hora. Puedes intentarlo de nuevo en unos {wait} minutos.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli dejó de esperar la respuesta de Claude. El tiempo máximo de espera es de {minutes} minutos. Inténtalo de nuevo.\",\"buy_what_it_needs_first_c866\":\"Primero necesitas otro objeto de la tienda.\",\"can_have_at_most_tiles_36be\":\"En «{name}» caben hasta {board_tiles_max} tarjetas.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Elige una cámara o un archivo JPEG (.jpg o .jpeg), PNG o GIF de la carpeta de medios.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Elige primero un teléfono y la «Prioridad de la notificación».\",\"choose_a_supported_condition_type_acee\":\"Elige un tipo de condición compatible.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Elige una voz de lectura (tts.…).\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Elige un agente de AI Task para las fotos o selecciona «El mismo agente de arriba».\",\"choose_an_ai_task_agent_or_keep_0968\":\"Elige un agente de AI Task o conserva el agente predeterminado de Home Assistant.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Elige el servicio notify de Alexa Media Player para leer en voz alta.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Elige la entidad de Alexa (notify.…) para leer en voz alta.\",\"choose_the_sound_for_3f45\":\"Elige el sonido para «{name}».\",\"choose_the_sound_for_first_985f\":\"Elige primero el sonido «{level}» para {entity_id}.\",\"choose_which_speaker_sound_to_test_d51c\":\"Elige qué sonido del altavoz quieres probar.\",\"choose_your_ai_agent_or_claude_de67\":\"Elige tu agente de IA o Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"La respuesta de Claude llegó vacía.\",\"claude_answered_with_an_error_267f\":\"Claude devolvió un error ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude no encontró la rutina. Revisa la dirección para iniciarla.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude no aceptó la solicitud. Revisa que la rutina esté activada.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude no respondió a la solicitud de inicio. Inténtalo de nuevo.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude ha limitado las consultas por ahora. Inténtalo de nuevo en un rato.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Claude tiene problemas en este momento. Inténtalo de nuevo en unos minutos.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude rechazó el token. Crea uno nuevo para la rutina, pégalo en Boopli e inténtalo de nuevo.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Copia de nuevo desde Claude la dirección para iniciar la rutina.\",\"days_must_be_0_monday_to_6_0b64\":\"Usa un número del 0 (lunes) al 6 (domingo) para cada día.\",\"ended_d64f\":\"terminó\",\"enter_1_to_365_days_after_the_2eb6\":\"Indica cuántos días deben pasar después de terminar la tarea (entre 1 y 365).\",\"enter_a_color_code_like_1a2b3c_42db\":\"Escribe un código de color como #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Escribe la dirección para iniciar la rutina con este formato: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Indica un estado o un límite numérico para esta condición.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Indica cuánto tiempo debe mantenerse cumplida la condición, entre 0 minutos y 24 horas.\",\"every_question_needs_some_text_5008\":\"Escribe el texto de cada pregunta.\",\"every_room_needs_a_name_f6fe\":\"Ponle un nombre a cada espacio.\",\"every_sound_needs_a_name_ffb2\":\"Ponle un nombre a cada sonido.\",\"every_step_needs_a_title_5d77\":\"Ponle un título a cada paso.\",\"every_time_must_look_like_09_30_0302\":\"Escribe todas las horas en el formato 09:30.\",\"for_a_range_set_above_to_the_0df7\":\"Para indicar un intervalo, pon el número menor en «Por encima de» y el mayor en «Por debajo de».\",\"give_each_nudge_sequence_a_name_b157\":\"Ponle un nombre a cada cadena de recordatorios.\",\"give_each_wall_board_a_name_4968\":\"Ponle un nombre a cada Wallboard.\",\"give_the_room_a_name_first_e276\":\"Ponle primero un nombre al espacio.\",\"has_no_round_to_skip_e62b\":\"«{name}» no tiene ninguna ronda que saltar.\",\"has_no_step_waiting_for_you_right_379f\":\"Ahora mismo no hay ningún paso pendiente en «{name}».\",\"has_nothing_in_progress_5779\":\"No hay nada en curso en «{name}».\",\"has_two_tiles_with_the_same_id_7762\":\"«{name}» tiene dos tarjetas con el mismo ID.\",\"home_assistant_has_no_ai_task_yet_6931\":\"Home Assistant aún no tiene una entidad de AI Task. Configura primero un agente de IA.\",\"home_assistant_has_no_web_address_that_c239\":\"Home Assistant no tiene una dirección web a la que Claude pueda conectarse. Añade la dirección en «Preguntar a Claude» o configura la URL externa en Home Assistant.\",\"it_is_already_on_62a3\":\"Ya está encendido.\",\"it_is_still_blinking_13d1\":\"Sigue parpadeando.\",\"keep_between_1_and_wall_boards_f423\":\"Conserva entre 1 y {board_max} Wallboards.\",\"more_than_one_chore_is_called_use_d4d6\":\"Hay varias tareas que se llaman «{ref}». Usa el ID de la que buscas.\",\"needs_1_to_nudges_673d\":\"«{name}» necesita entre 1 y {ladder_max_nudges} recordatorios.\",\"no_chore_called_b51e\":\"No hay ninguna tarea que se llame «{ref}».\",\"nudge_a_light_color_needs_three_values_cb55\":\"«{name}», recordatorio {number}: para el color de la luz, escribe tres valores entre 0 y 255.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"«{name}», recordatorio {number}: la espera debe durar entre {ladder_gap_min} y {ladder_gap_max} minutos.\",\"nudge_unknown_light_mode_44c9\":\"«{name}», recordatorio {number}: no se reconoce el modo de luz.\",\"nudge_unknown_phone_notification_level_f7a6\":\"«{name}», recordatorio {number}: no se reconoce el valor de «Prioridad de la notificación» del teléfono.\",\"nudge_unknown_speaker_choice_a39c\":\"«{name}», recordatorio {number}: no se reconoce la opción elegida para el altavoz.\",\"nudges_must_start_before_they_stop_on_6b14\":\"La hora de inicio de los recordatorios debe ser anterior a la hora de fin del mismo día.\",\"on_for_seconds_then_off_5fb1\":\"Se enciende durante {seconds} segundos y luego se apaga.\",\"on_the_field_for_this_tile_type_b19a\":\"En «{name}», el campo «{key}» de esta tarjeta (tipo: {type}) puede tener hasta {extra} caracteres.\",\"one_of_the_photos_could_not_be_6c36\":\"No se pudo abrir una de las fotos.\",\"one_of_the_photos_is_too_big_1568\":\"Una de las fotos es demasiado grande. Prueba con una más pequeña.\",\"only_jpeg_or_png_photos_work_045e\":\"Solo puedes usar fotos en formato JPEG o PNG.\",\"pick_a_light_first_9a5b\":\"Elige primero una luz.\",\"pick_a_pet_from_the_list_a356\":\"Elige una mascota de la lista.\",\"pick_a_siren_switch_or_script_first_5318\":\"Elige primero una sirena, un interruptor o un script.\",\"pick_an_entity_cdc1\":\"Elige una entidad.\",\"pick_an_entity_for_the_entity_tile_e356\":\"«{name}»: elige una entidad para la tarjeta de entidad.\",\"pick_an_nfc_tag_9bfb\":\"Elige una etiqueta NFC.\",\"pick_at_least_one_day_and_a_74e6\":\"Elige al menos un día y una hora.\",\"pick_at_least_one_part_to_back_9368\":\"Elige al menos una sección para guardar en la copia de seguridad.\",\"pick_at_least_one_part_to_import_705d\":\"Elige al menos una sección para importar.\",\"pick_at_least_one_photo_2704\":\"Elige al menos una foto.\",\"pick_the_for_the_tile_60f7\":\"«{name}»: elige una entidad compatible ({extra}) para la tarjeta de tipo «{type}».\",\"playing_the_alarm_sound_once_c4b5\":\"El sonido de alarma se reproduce una vez.\",\"playing_the_sound_ba6e\":\"Se está reproduciendo el sonido.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"En «Horas de silencio», usa un número del 0 (lunes) al 6 (domingo) para cada día.\",\"quiet_hours_times_must_look_like_07_e804\":\"Escribe las horas de «Horas de silencio» en el formato 07:30.\",\"select_which_type_of_press_counts_for_daa8\":\"Elige qué tipo de pulsación cuenta para este botón.\",\"sent_1220\":\"Notificación enviada.\",\"set_up_a_home_assistant_media_folder_6798\":\"Configura una carpeta de medios en Home Assistant para que Boopli pueda preparar las fotos.\",\"skip_557d\":\"saltar\",\"snooze_must_be_between_1_minute_and_1914\":\"Puedes posponerlo entre 1 minuto y 12 horas.\",\"speaking_af60\":\"El altavoz está leyendo en voz alta.\",\"start_558f\":\"empezar\",\"started_96da\":\"empezó\",\"starts_at_nudge_must_be_to_6549\":\"El valor de «Desde el recordatorio» debe estar entre {start_at_min} y {start_at_max}.\",\"step_can_only_start_the_chore_by_7825\":\"El paso «{title}» solo puede iniciar la tarea automáticamente si se completa por sí solo o espera a que pase algo.\",\"step_dd83\":\"Paso «{title}»: {error}\",\"step_points_to_a_question_that_does_860a\":\"El paso «{title}» hace referencia a una pregunta que no existe.\",\"step_wait_until_c420\":\"Paso «{title}» («Esperar a que pase esto…»): {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"La tarea ya no está en curso.\",\"that_device_is_not_available_right_now_f919\":\"El dispositivo de alarma no está disponible ahora mismo.\",\"that_does_not_look_like_a_routine_32ae\":\"No parece un token de rutina. Cópialo de nuevo.\",\"that_is_not_a_place_in_the_e519\":\"Ese lugar no existe en la habitación.\",\"that_is_not_food_e3ce\":\"Eso no es comida.\",\"that_item_is_for_another_pet_040b\":\"Ese objeto es para otra mascota.\",\"that_item_is_not_in_the_shop_d964\":\"Ese objeto no está en la tienda.\",\"that_item_is_not_unlocked_yet_5f50\":\"Ese objeto aún está bloqueado.\",\"that_item_needs_level_7f94\":\"Ese objeto está disponible a partir del nivel {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"La luz no está disponible ahora mismo.\",\"that_part_is_not_waiting_any_more_3180\":\"Esa parte ya no está en «Para más tarde».\",\"that_phone_service_was_not_found_0d85\":\"No se encontró el servicio de notificaciones del teléfono.\",\"that_speaker_is_not_available_right_now_0bc5\":\"El altavoz no está disponible ahora mismo.\",\"the_ai_agent_answered_with_an_error_9042\":\"El agente de IA devolvió un error: {error}\",\"the_ai_agent_did_not_answer_d5af\":\"El agente de IA no respondió.\",\"the_ai_agent_took_too_long_over_bc02\":\"El agente de IA tardó más de {timeout} segundos. Inténtalo de nuevo.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"La cadena de recordatorios «{name}» no está en la copia de seguridad. La usan estas tareas: {users}. Importa también esas tareas o elige primero otro estilo de recordatorios para ellas.\",\"the_check_in_after_on_it_must_2b59\":\"Después de marcar «Estoy en ello», Boopli debe esperar entre 5 minutos y 12 horas para preguntarte cómo vas.\",\"the_chore_does_not_fit_this_setup_692d\":\"La tarea «{name}» no encaja con esta configuración: {error}\",\"the_chore_is_not_valid_6dd0\":\"La tarea «{name}» no es válida: {error}\",\"the_columns_must_be_to_2cd0\":\"«{name}»: elige entre {board_columns_min} y {board_columns_max} columnas.\",\"the_file_has_no_to_import_e300\":\"El archivo no contiene la sección «{part}» para importar.\",\"the_home_assistant_address_must_start_with_5b05\":\"La dirección de Home Assistant debe empezar por https:// o http://.\",\"the_kind_must_be_now_or_recurring_100d\":\"El tipo de tarea debe ser «now» o «recurring».\",\"the_next_due_time_cannot_be_read_f831\":\"No se pudo leer la próxima fecha y hora programadas.\",\"the_next_due_time_needs_a_time_f91c\":\"Indica la zona horaria de la próxima fecha y hora programadas.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"La pausa entre parpadeos debe durar entre {gap_ms_min} y {gap_ms_max} milisegundos.\",\"the_pet_is_full_for_today_f888\":\"Tu mascota ya ha comido suficiente por hoy.\",\"the_presence_source_must_be_an_entity_ff79\":\"En «Dónde estás», escribe el ID de una entidad.\",\"the_rooms_in_this_file_are_not_8661\":\"Los espacios de este archivo no son válidos: {error}\",\"the_rows_must_be_to_1733\":\"«{name}»: elige entre {board_rows_min} y {board_rows_max} filas.\",\"the_settings_in_this_file_are_not_5e54\":\"La configuración de este archivo no es válida: {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"La frase que se lee en voz alta debe incluir {chore} o {step}.\",\"the_time_must_look_like_09_30_87c6\":\"Escribe la hora en el formato 09:30.\",\"the_wait_for_the_questions_must_be_b79c\":\"Boopli debe esperar entre 5 minutos y 12 horas a que respondas las preguntas.\",\"there_are_more_than_chores_which_is_35dc\":\"Hay demasiadas tareas para una copia de seguridad. El límite es de {max_chores}.\",\"there_are_two_sounds_called_340c\":\"Hay dos sonidos que se llaman «{name}».\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"Estas tareas usan la cadena de recordatorios «{name}»: {users}. Elige primero otro estilo de recordatorios para ellas.\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"Este agente de IA no puede analizar fotos. Elige uno que pueda en «Configuración» → «Ayuda con IA» → «Opciones avanzadas» o continúa sin fotos.\",\"this_button_is_listed_twice_with_the_1e66\":\"Este botón aparece dos veces en la lista con el mismo tipo de pulsación.\",\"this_request_is_too_big_for_claude_01b9\":\"La consulta es demasiado grande para Claude. Prueba con menos fotos.\",\"this_task_can_no_longer_be_taken_7731\":\"Ya no puedes deshacer el inicio de esta tarea.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Hay dos cadenas de recordatorios que se llaman «{name}». Ponles nombres distintos.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Hay dos cadenas de recordatorios con el mismo ID.\",\"two_questions_have_the_same_id_2b7f\":\"Hay dos preguntas con el mismo ID.\",\"two_rooms_share_the_same_id_5997\":\"Hay dos espacios con el mismo ID.\",\"two_steps_have_the_same_id_8a53\":\"Hay dos pasos con el mismo ID.\",\"two_tiles_are_on_the_same_spot_2681\":\"«{name}»: hay dos tarjetas que se superponen.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Hay dos Wallboards que se llaman «{name}». Ponles nombres distintos.\",\"two_wall_boards_have_the_same_id_9875\":\"Hay dos Wallboards con el mismo ID.\",\"unknown_default_nudge_style_b675\":\"No se reconoce el estilo de recordatorios predeterminado.\",\"unknown_light_mode_cbab\":\"No se reconoce el modo de luz.\",\"unknown_mode_1943\":\"No se reconoce el modo.\",\"unknown_night_setting_a299\":\"«{name}»: no se reconoce el modo nocturno.\",\"unknown_nudge_style_9e66\":\"No se reconoce el estilo de recordatorios.\",\"unknown_phone_notification_level_6ae9\":\"No se reconoce el valor de «Prioridad de la notificación» del teléfono.\",\"unknown_repeat_type_10d7\":\"No se reconoce el tipo de repetición.\",\"unknown_setup_status_d393\":\"No se reconoce el estado de la configuración.\",\"unknown_setup_step_102b\":\"No se reconoce el paso de la configuración.\",\"unknown_sound_type_91b7\":\"No se reconoce el tipo de sonido de «{name}».\",\"unknown_test_9a31\":\"No se reconoce la prueba.\",\"unknown_tile_type_0a67\":\"«{name}»: no se reconoce el tipo de tarjeta «{type}».\",\"unknown_type_for_the_sound_4d14\":\"No se reconoce el tipo del sonido «{name}».\",\"unknown_way_of_speaking_cbb3\":\"No se reconoce la opción de lectura en voz alta.\",\"use_at_most_photos_4d47\":\"Usa como máximo {max_photos} fotos.\",\"use_either_a_state_or_a_number_6245\":\"Elige solo uno: un estado o un valor numérico.\",\"where_must_be_home_or_anywhere_fb12\":\"El lugar de la tarea debe ser «home» o «anywhere».\",\"write_what_you_want_to_get_done_70fd\":\"Escribe primero qué quieres hacer.\",\"you_already_have_that_e082\":\"Ya tienes ese objeto.\",\"you_can_edit_the_built_in_nudge_e705\":\"Puedes editar la cadena de recordatorios «{gone}» que viene con Boopli. Consérvala en tu lista.\",\"you_can_have_at_most_sounds_of_0a92\":\"Puedes tener hasta {extra_sounds_max} sonidos propios.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"Puedes tener hasta {ladder_max} cadenas de recordatorios.\",\"you_cannot_put_that_in_the_room_bfca\":\"No puedes poner ese objeto en la habitación.\",\"you_have_no_food_of_that_size_a44a\":\"No tienes porciones de ese tamaño.\",\"you_need_blubs_for_that_e4e1\":\"Necesitas {blubs} Blubs para eso.\",\"your_pet_s_name_can_have_up_2b26\":\"El nombre de tu mascota puede tener hasta {pet_name_max} caracteres.\"}"),
+	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"Una copia de seguridad admite hasta {max_chores} tareas.\",\"a_chore_can_ask_at_most_questions_61df\":\"Una tarea puede hacer hasta {max_questions} preguntas.\",\"a_chore_can_have_at_most_steps_8780\":\"Una tarea puede tener hasta {max_steps} pasos.\",\"a_chore_needs_a_name_4f84\":\"Ponle un nombre a la tarea.\",\"a_chore_needs_at_least_one_step_2a00\":\"Añade al menos un paso a la tarea.\",\"a_day_can_have_1_to_times_e106\":\"Cada día puede tener entre 1 y {max_times_per_day} horas.\",\"a_light_can_blink_to_times_1a51\":\"Una luz puede parpadear entre {repeats_min} y {repeats_max} veces.\",\"a_light_color_needs_three_values_from_e686\":\"Para el color de la luz, escribe tres valores entre 0 y 255.\",\"a_light_must_be_a_light_entity_23fe\":\"Elige una entidad light para la luz.\",\"a_nudge_sequence_name_can_have_up_9261\":\"El nombre de una cadena de recordatorios puede tener hasta {ladder_name_max} caracteres.\",\"a_phone_must_be_a_notify_service_4918\":\"Para el teléfono, escribe el nombre de un servicio notify.\",\"a_prompt_can_have_up_to_characters_5004\":\"Una instrucción para la IA puede tener hasta {ai_prompt_max} caracteres.\",\"a_question_can_have_up_to_characters_fb9e\":\"Una pregunta puede tener hasta {question_max} caracteres.\",\"a_sound_name_can_have_up_to_3055\":\"El nombre de un sonido puede tener hasta {extra_sound_name_max} caracteres.\",\"a_speaker_must_be_a_media_player_9b44\":\"Elige una entidad media_player para el altavoz.\",\"a_step_can_have_up_to_conditions_676d\":\"Puedes añadir hasta {max_triggers} condiciones para que un paso se complete automáticamente.\",\"a_step_can_have_up_to_wait_30ad\":\"Un paso puede tener hasta {max_triggers} condiciones de espera.\",\"a_step_is_small_medium_or_big_84cd\":\"Elige «Pequeño», «Mediano» o «Grande» para el paso.\",\"a_step_title_can_have_up_to_13b4\":\"El título de un paso puede tener hasta {step_title_max} caracteres.\",\"a_tile_has_a_size_that_does_545b\":\"«{name}»: hay una tarjeta de tipo «{type}» cuyo tamaño no encaja en el Wallboard.\",\"a_tile_has_an_unknown_56c1\":\"«{name}»: hay una tarjeta de tipo «{type}» con un valor desconocido para «{key}».\",\"a_tile_is_outside_the_board_dc7a\":\"«{name}»: hay una tarjeta de tipo «{type}» fuera del Wallboard.\",\"a_tile_needs_a_3f0b\":\"«{name}»: una tarjeta de tipo «{type}» necesita una entidad compatible ({extra}).\",\"a_tile_s_must_be_to_f1ac\":\"«{name}»: el valor de «{key}» en una tarjeta de tipo «{type}» debe estar entre {extra} y {extra2}.\",\"a_wait_must_be_between_0_minutes_e904\":\"La espera debe durar entre 0 minutos y 7 días.\",\"a_wall_board_name_can_have_up_65cb\":\"El nombre de un Wallboard puede tener hasta {board_name_max} caracteres.\",\"add_a_line_like_type_tile_to_457b\":\"Indica el tipo de tarjeta en una línea aparte, por ejemplo, «type: tile».\",\"ai_help_is_switched_off_turn_it_675e\":\"La ayuda con IA está desactivada. Actívala primero en «Configuración».\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"El intervalo para repetir la alarma debe estar entre 0 y {alarm_repeat_max} segundos.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices no puede reproducir los sonidos de Amazon. Usa un altavoz de Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"Para la alarma, elige una entidad siren, switch, input_boolean o script.\",\"an_alarm_must_last_to_seconds_98c4\":\"La alarma debe durar entre {seconds_min} y {seconds_max} segundos.\",\"an_image_file_path_can_have_up_b43f\":\"La ruta de un archivo de imagen puede tener hasta {picture_max} caracteres.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"La luz de estado se queda encendida de un color hasta que termines. En esta prueba se enciende durante {seconds} segundos.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"La luz de estado se enciende de un color hasta que termines. La luz ya está encendida. Apágala y vuelve a probar para ver el color.\",\"another_media_player_can_only_play_files_6876\":\"Los otros reproductores multimedia solo pueden reproducir archivos. Los sonidos de Amazon no están disponibles en ellos.\",\"ask_claude_is_not_set_up_yet_eefc\":\"Aún falta configurar «Preguntar a Claude». Añade la dirección para iniciar la rutina y su token en «Configuración».\",\"ask_claude_is_switched_off_turn_it_899c\":\"«Preguntar a Claude» está desactivado. Activa la opción primero en «Configuración».\",\"at_most_rooms_9431\":\"Puedes tener hasta {max_rooms} espacios.\",\"blink_length_must_be_to_milliseconds_4188\":\"Cada parpadeo debe durar entre {blink_ms_min} y {blink_ms_max} milisegundos.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"La luz parpadea {repeats} veces en unos {seconds} segundos. Después vuelve a su estado anterior.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Por ahora, Boopli no puede detectar las pulsaciones de este botón.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli no pudo conectarse con Claude. Revisa la conexión a internet.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli no pudo leer la configuración guardada de «Preguntar a Claude», así que la dejará tal como está. Revisa el registro de Home Assistant.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli no pudo guardarlo. Inténtalo de nuevo.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli no pudo guardar el token. El anterior sigue en uso.\",\"boopli_could_not_send_that_66c0\":\"Boopli no pudo enviarlo.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli no pudo preparar las fotos: {error}\",\"boopli_is_not_set_up_d962\":\"Aún falta configurar Boopli.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli alcanzó el límite de {limit} consultas a Claude por hora. Puedes intentarlo de nuevo en unos {wait} minutos.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli dejó de esperar la respuesta de Claude. El tiempo máximo de espera es de {minutes} minutos. Inténtalo de nuevo.\",\"buy_what_it_needs_first_c866\":\"Primero necesitas otro objeto de la tienda.\",\"can_have_at_most_tiles_36be\":\"En «{name}» caben hasta {board_tiles_max} tarjetas.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Elige una cámara o un archivo JPEG (.jpg o .jpeg), PNG o GIF de la carpeta de medios.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Elige primero un teléfono y la «Prioridad de la notificación».\",\"choose_a_supported_condition_type_acee\":\"Elige un tipo de condición compatible.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Elige una voz de lectura (tts.…).\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Elige un agente de AI Task para las fotos o selecciona «El mismo agente de arriba».\",\"choose_an_ai_task_agent_or_keep_0968\":\"Elige un agente de AI Task o conserva el agente predeterminado de Home Assistant.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Elige el servicio notify de Alexa Media Player para leer en voz alta.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Elige la entidad de Alexa (notify.…) para leer en voz alta.\",\"choose_the_sound_for_3f45\":\"Elige el sonido para «{name}».\",\"choose_the_sound_for_first_985f\":\"Elige primero el sonido «{level}» para {entity_id}.\",\"choose_which_speaker_sound_to_test_d51c\":\"Elige qué sonido del altavoz quieres probar.\",\"choose_your_ai_agent_or_claude_de67\":\"Elige tu agente de IA o Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"La respuesta de Claude llegó vacía.\",\"claude_answered_with_an_error_267f\":\"Claude devolvió un error ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude no encontró la rutina. Revisa la dirección para iniciarla.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude no aceptó la solicitud. Revisa que la rutina esté activada.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude no respondió a la solicitud de inicio. Inténtalo de nuevo.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude ha limitado las consultas por ahora. Inténtalo de nuevo en un rato.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Claude tiene problemas en este momento. Inténtalo de nuevo en unos minutos.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude rechazó el token. Crea uno nuevo para la rutina, pégalo en Boopli e inténtalo de nuevo.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Copia de nuevo desde Claude la dirección para iniciar la rutina.\",\"days_must_be_0_monday_to_6_0b64\":\"Usa un número del 0 (lunes) al 6 (domingo) para cada día.\",\"ended_d64f\":\"terminó\",\"enter_1_to_365_days_after_the_2eb6\":\"Indica cuántos días deben pasar después de terminar la tarea (entre 1 y 365).\",\"enter_a_color_code_like_1a2b3c_42db\":\"Escribe un código de color como #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Escribe la dirección para iniciar la rutina con este formato: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Indica un estado o un límite numérico para esta condición.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Indica cuánto tiempo debe mantenerse cumplida la condición, entre 0 minutos y 24 horas.\",\"every_question_needs_some_text_5008\":\"Escribe el texto de cada pregunta.\",\"every_room_needs_a_name_f6fe\":\"Ponle un nombre a cada espacio.\",\"every_sound_needs_a_name_ffb2\":\"Ponle un nombre a cada sonido.\",\"every_step_needs_a_title_5d77\":\"Ponle un título a cada paso.\",\"every_time_must_look_like_09_30_0302\":\"Escribe todas las horas en el formato 09:30.\",\"for_a_range_set_above_to_the_0df7\":\"Para indicar un intervalo, pon el número menor en «Por encima de» y el mayor en «Por debajo de».\",\"give_each_nudge_sequence_a_name_b157\":\"Ponle un nombre a cada cadena de recordatorios.\",\"give_each_wall_board_a_name_4968\":\"Ponle un nombre a cada Wallboard.\",\"give_the_room_a_name_first_e276\":\"Ponle primero un nombre al espacio.\",\"has_no_round_to_skip_e62b\":\"«{name}» no tiene ninguna ronda que saltar.\",\"has_no_step_waiting_for_you_right_379f\":\"Ahora mismo no hay ningún paso pendiente en «{name}».\",\"has_nothing_in_progress_5779\":\"No hay nada en curso en «{name}».\",\"has_two_tiles_with_the_same_id_7762\":\"«{name}» tiene dos tarjetas con el mismo ID.\",\"home_assistant_has_no_ai_task_yet_6931\":\"Home Assistant aún no tiene una entidad de AI Task. Configura primero un agente de IA.\",\"home_assistant_has_no_web_address_that_c239\":\"Home Assistant no tiene una dirección web a la que Claude pueda conectarse. Añade la dirección en «Preguntar a Claude» o configura la URL externa en Home Assistant.\",\"it_is_already_on_62a3\":\"Ya está encendido.\",\"it_is_still_blinking_13d1\":\"Sigue parpadeando.\",\"keep_between_1_and_wall_boards_f423\":\"Conserva entre 1 y {board_max} Wallboards.\",\"more_than_one_chore_is_called_use_d4d6\":\"Hay varias tareas que se llaman «{ref}». Usa el ID de la que buscas.\",\"needs_1_to_nudges_673d\":\"«{name}» necesita entre 1 y {ladder_max_nudges} recordatorios.\",\"no_chore_called_b51e\":\"No hay ninguna tarea que se llame «{ref}».\",\"nudge_a_light_color_needs_three_values_cb55\":\"«{name}», recordatorio {number}: para el color de la luz, escribe tres valores entre 0 y 255.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"«{name}», recordatorio {number}: la espera debe durar entre {ladder_gap_min} y {ladder_gap_max} minutos.\",\"nudge_unknown_light_mode_44c9\":\"«{name}», recordatorio {number}: no se reconoce el modo de luz.\",\"nudge_unknown_phone_notification_level_f7a6\":\"«{name}», recordatorio {number}: no se reconoce el valor de «Prioridad de la notificación» del teléfono.\",\"nudge_unknown_speaker_choice_a39c\":\"«{name}», recordatorio {number}: no se reconoce la opción elegida para el altavoz.\",\"nudges_must_start_before_they_stop_on_6b14\":\"La hora de inicio de los recordatorios debe ser anterior a la hora de fin del mismo día.\",\"on_for_seconds_then_off_5fb1\":\"Se enciende durante {seconds} segundos y luego se apaga.\",\"on_the_field_for_this_tile_type_b19a\":\"En «{name}», el campo «{key}» de esta tarjeta (tipo: {type}) puede tener hasta {extra} caracteres.\",\"one_of_the_photos_could_not_be_6c36\":\"No se pudo abrir una de las fotos.\",\"one_of_the_photos_is_too_big_1568\":\"Una de las fotos es demasiado grande. Prueba con una más pequeña.\",\"only_an_administrator_can_add_or_change_5c69\":\"Solo un administrador puede añadir o modificar una tarjeta de Home Assistant en un Wallboard.\",\"only_jpeg_or_png_photos_work_045e\":\"Solo puedes usar fotos en formato JPEG o PNG.\",\"pick_a_light_first_9a5b\":\"Elige primero una luz.\",\"pick_a_pet_from_the_list_a356\":\"Elige una mascota de la lista.\",\"pick_a_siren_switch_or_script_first_5318\":\"Elige primero una sirena, un interruptor o un script.\",\"pick_an_entity_cdc1\":\"Elige una entidad.\",\"pick_an_entity_for_the_entity_tile_e356\":\"«{name}»: elige una entidad para la tarjeta de entidad.\",\"pick_an_nfc_tag_9bfb\":\"Elige una etiqueta NFC.\",\"pick_at_least_one_day_and_a_74e6\":\"Elige al menos un día y una hora.\",\"pick_at_least_one_part_to_back_9368\":\"Elige al menos una sección para guardar en la copia de seguridad.\",\"pick_at_least_one_part_to_import_705d\":\"Elige al menos una sección para importar.\",\"pick_at_least_one_photo_2704\":\"Elige al menos una foto.\",\"pick_the_for_the_tile_60f7\":\"«{name}»: elige una entidad compatible ({extra}) para la tarjeta de tipo «{type}».\",\"playing_the_alarm_sound_once_c4b5\":\"El sonido de alarma se reproduce una vez.\",\"playing_the_sound_ba6e\":\"Se está reproduciendo el sonido.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"En «Horas de silencio», usa un número del 0 (lunes) al 6 (domingo) para cada día.\",\"quiet_hours_times_must_look_like_07_e804\":\"Escribe las horas de «Horas de silencio» en el formato 07:30.\",\"select_a_home_assistant_card_for_the_d3fd\":\"Antes de guardar, selecciona una tarjeta de Home Assistant para el Wallboard «{name}».\",\"select_which_type_of_press_counts_for_daa8\":\"Elige qué tipo de pulsación cuenta para este botón.\",\"sent_1220\":\"Notificación enviada.\",\"set_up_a_home_assistant_media_folder_6798\":\"Configura una carpeta de medios en Home Assistant para que Boopli pueda preparar las fotos.\",\"skip_557d\":\"saltar\",\"snooze_must_be_between_1_minute_and_1914\":\"Puedes posponerlo entre 1 minuto y 12 horas.\",\"speaking_af60\":\"El altavoz está leyendo en voz alta.\",\"start_558f\":\"empezar\",\"started_96da\":\"empezó\",\"starts_at_nudge_must_be_to_6549\":\"El valor de «Desde el recordatorio» debe estar entre {start_at_min} y {start_at_max}.\",\"step_can_only_start_the_chore_by_7825\":\"El paso «{title}» solo puede iniciar la tarea automáticamente si se completa por sí solo o espera a que pase algo.\",\"step_dd83\":\"Paso «{title}»: {error}\",\"step_points_to_a_question_that_does_860a\":\"El paso «{title}» hace referencia a una pregunta que no existe.\",\"step_wait_until_c420\":\"Paso «{title}» («Esperar a que pase esto…»): {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"La tarea ya no está en curso.\",\"that_device_is_not_available_right_now_f919\":\"El dispositivo de alarma no está disponible ahora mismo.\",\"that_does_not_look_like_a_routine_32ae\":\"No parece un token de rutina. Cópialo de nuevo.\",\"that_is_not_a_place_in_the_e519\":\"Ese lugar no existe en la habitación.\",\"that_is_not_food_e3ce\":\"Eso no es comida.\",\"that_item_is_for_another_pet_040b\":\"Ese objeto es para otra mascota.\",\"that_item_is_not_in_the_shop_d964\":\"Ese objeto no está en la tienda.\",\"that_item_is_not_unlocked_yet_5f50\":\"Ese objeto aún está bloqueado.\",\"that_item_needs_level_7f94\":\"Ese objeto está disponible a partir del nivel {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"La luz no está disponible ahora mismo.\",\"that_part_is_not_waiting_any_more_3180\":\"Esa parte ya no está en «Para más tarde».\",\"that_phone_service_was_not_found_0d85\":\"No se encontró el servicio de notificaciones del teléfono.\",\"that_speaker_is_not_available_right_now_0bc5\":\"El altavoz no está disponible ahora mismo.\",\"the_ai_agent_answered_with_an_error_9042\":\"El agente de IA devolvió un error: {error}\",\"the_ai_agent_did_not_answer_d5af\":\"El agente de IA no respondió.\",\"the_ai_agent_took_too_long_over_bc02\":\"El agente de IA tardó más de {timeout} segundos. Inténtalo de nuevo.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"La cadena de recordatorios «{name}» no está en la copia de seguridad. La usan estas tareas: {users}. Importa también esas tareas o elige primero otro estilo de recordatorios para ellas.\",\"the_check_in_after_on_it_must_2b59\":\"Después de marcar «Estoy en ello», Boopli debe esperar entre 5 minutos y 12 horas para preguntarte cómo vas.\",\"the_chore_does_not_fit_this_setup_692d\":\"La tarea «{name}» no encaja con esta configuración: {error}\",\"the_chore_is_not_valid_6dd0\":\"La tarea «{name}» no es válida: {error}\",\"the_code_for_a_home_assistant_card_777e\":\"El código de una tarjeta de Home Assistant en «{name}» no es válido.\",\"the_columns_must_be_to_2cd0\":\"«{name}»: elige entre {board_columns_min} y {board_columns_max} columnas.\",\"the_file_has_no_to_import_e300\":\"El archivo no contiene la sección «{part}» para importar.\",\"the_home_assistant_address_must_start_with_5b05\":\"La dirección de Home Assistant debe empezar por https:// o http://.\",\"the_kind_must_be_now_or_recurring_100d\":\"El tipo de tarea debe ser «now» o «recurring».\",\"the_next_due_time_cannot_be_read_f831\":\"No se pudo leer la próxima fecha y hora programadas.\",\"the_next_due_time_needs_a_time_f91c\":\"Indica la zona horaria de la próxima fecha y hora programadas.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"La pausa entre parpadeos debe durar entre {gap_ms_min} y {gap_ms_max} milisegundos.\",\"the_pet_is_full_for_today_f888\":\"Tu mascota ya ha comido suficiente por hoy.\",\"the_presence_source_must_be_an_entity_ff79\":\"En «Dónde estás», escribe el ID de una entidad.\",\"the_rooms_in_this_file_are_not_8661\":\"Los espacios de este archivo no son válidos: {error}\",\"the_rows_must_be_to_1733\":\"«{name}»: elige entre {board_rows_min} y {board_rows_max} filas.\",\"the_settings_in_this_file_are_not_5e54\":\"La configuración de este archivo no es válida: {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"La frase que se lee en voz alta debe incluir {chore} o {step}.\",\"the_time_must_look_like_09_30_87c6\":\"Escribe la hora en el formato 09:30.\",\"the_wait_for_the_questions_must_be_b79c\":\"Boopli debe esperar entre 5 minutos y 12 horas a que respondas las preguntas.\",\"there_are_more_than_chores_which_is_35dc\":\"Hay demasiadas tareas para una copia de seguridad. El límite es de {max_chores}.\",\"there_are_two_sounds_called_340c\":\"Hay dos sonidos que se llaman «{name}».\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"Estas tareas usan la cadena de recordatorios «{name}»: {users}. Elige primero otro estilo de recordatorios para ellas.\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"Este agente de IA no puede analizar fotos. Elige uno que pueda en «Configuración» → «Ayuda con IA» → «Opciones avanzadas» o continúa sin fotos.\",\"this_button_is_listed_twice_with_the_1e66\":\"Este botón aparece dos veces en la lista con el mismo tipo de pulsación.\",\"this_card_code_is_too_long_413a\":\"El código de esta tarjeta es demasiado largo.\",\"this_is_not_valid_card_code_check_1b2d\":\"El código de la tarjeta no es válido. Revisa los espacios al principio de cada línea.\",\"this_request_is_too_big_for_claude_01b9\":\"La consulta es demasiado grande para Claude. Prueba con menos fotos.\",\"this_task_can_no_longer_be_taken_7731\":\"Ya no puedes deshacer el inicio de esta tarea.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Hay dos cadenas de recordatorios que se llaman «{name}». Ponles nombres distintos.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Hay dos cadenas de recordatorios con el mismo ID.\",\"two_questions_have_the_same_id_2b7f\":\"Hay dos preguntas con el mismo ID.\",\"two_rooms_share_the_same_id_5997\":\"Hay dos espacios con el mismo ID.\",\"two_steps_have_the_same_id_8a53\":\"Hay dos pasos con el mismo ID.\",\"two_tiles_are_on_the_same_spot_2681\":\"«{name}»: hay dos tarjetas que se superponen.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Hay dos Wallboards que se llaman «{name}». Ponles nombres distintos.\",\"two_wall_boards_have_the_same_id_9875\":\"Hay dos Wallboards con el mismo ID.\",\"unknown_default_nudge_style_b675\":\"No se reconoce el estilo de recordatorios predeterminado.\",\"unknown_light_mode_cbab\":\"No se reconoce el modo de luz.\",\"unknown_mode_1943\":\"No se reconoce el modo.\",\"unknown_night_setting_a299\":\"«{name}»: no se reconoce el modo nocturno.\",\"unknown_nudge_style_9e66\":\"No se reconoce el estilo de recordatorios.\",\"unknown_phone_notification_level_6ae9\":\"No se reconoce el valor de «Prioridad de la notificación» del teléfono.\",\"unknown_repeat_type_10d7\":\"No se reconoce el tipo de repetición.\",\"unknown_setup_status_d393\":\"No se reconoce el estado de la configuración.\",\"unknown_setup_step_102b\":\"No se reconoce el paso de la configuración.\",\"unknown_sound_type_91b7\":\"No se reconoce el tipo de sonido de «{name}».\",\"unknown_test_9a31\":\"No se reconoce la prueba.\",\"unknown_tile_type_0a67\":\"«{name}»: no se reconoce el tipo de tarjeta «{type}».\",\"unknown_type_for_the_sound_4d14\":\"No se reconoce el tipo del sonido «{name}».\",\"unknown_way_of_speaking_cbb3\":\"No se reconoce la opción de lectura en voz alta.\",\"use_at_most_photos_4d47\":\"Usa como máximo {max_photos} fotos.\",\"use_either_a_state_or_a_number_6245\":\"Elige solo uno: un estado o un valor numérico.\",\"where_must_be_home_or_anywhere_fb12\":\"El lugar de la tarea debe ser «home» o «anywhere».\",\"write_what_you_want_to_get_done_70fd\":\"Escribe primero qué quieres hacer.\",\"you_already_have_that_e082\":\"Ya tienes ese objeto.\",\"you_can_edit_the_built_in_nudge_e705\":\"Puedes editar la cadena de recordatorios «{gone}» que viene con Boopli. Consérvala en tu lista.\",\"you_can_have_at_most_sounds_of_0a92\":\"Puedes tener hasta {extra_sounds_max} sonidos propios.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"Puedes tener hasta {ladder_max} cadenas de recordatorios.\",\"you_cannot_put_that_in_the_room_bfca\":\"No puedes poner ese objeto en la habitación.\",\"you_have_no_food_of_that_size_a44a\":\"No tienes porciones de ese tamaño.\",\"you_need_blubs_for_that_e4e1\":\"Necesitas {blubs} Blubs para eso.\",\"your_pet_s_name_can_have_up_2b26\":\"El nombre de tu mascota puede tener hasta {pet_name_max} caracteres.\"}"),
 	shop: {
 		shop: "Tienda",
 		your_blubs: "Tus Blubs",
@@ -5907,6 +5973,26 @@ var Xe = {
 		nothing_planned: "Rien de prévu.",
 		at_time: "à {time}"
 	},
+	wall_tile_ha_card: {
+		pick_a_card: "Sélectionne une carte dans les paramètres du Wallboard.",
+		cannot_show: "Boopli ne peut pas afficher cette carte."
+	},
+	card_picker: {
+		only_admin: "Seul un administrateur peut choisir ou modifier cette carte. Tu peux toujours déplacer, redimensionner ou retirer la tuile.",
+		dashboard: "Tableau de bord",
+		view: "Vue",
+		view_number: "Vue {number}",
+		main_dashboard: "Tableau de bord principal",
+		select_a_card: "Sélectionne une carte à copier. Les modifications du tableau de bord n’affectent pas la copie. La carte reste visible sur le Wallboard, même quand elle est masquée sur le tableau de bord.",
+		use_card: "Sélectionner «\xA0{card}\xA0»",
+		chosen: "Carte sélectionnée\xA0: {card}",
+		no_cards: "Boopli n’a trouvé aucune carte à copier. Ajoute une carte à un tableau de bord ou colle son code sous «\xA0Avancé\xA0».",
+		advanced: "Avancé",
+		code: "Code de la carte (YAML)",
+		code_help: "Dans Home Assistant, modifie la carte et sélectionne «\xA0Afficher l’éditeur de code\xA0». Copie le code YAML et colle-le ici.",
+		use_code: "Utiliser ce code",
+		unlock_warning: "Cette carte peut servir à contrôler une serrure ou un système d’alarme. Toute personne qui a accès à l’écran peut l’utiliser avec les droits du compte connecté."
+	},
 	wall_tile_note: { write_a_note_in_the_board: "Écris une note dans les paramètres du Wallboard." },
 	wall_tile_weather: {
 		pick_a_weather_entity_in_the: "Choisis une entité météo dans les paramètres du Wallboard.",
@@ -6103,6 +6189,8 @@ var Xe = {
 		new_picture_every_seconds: "Intervalle entre les images (en secondes)",
 		note: "Note",
 		some_words_you_write: "Quelques mots que tu écris.",
+		ha_card: "Carte Home Assistant",
+		any_card_from_your_dashboards: "Copie une carte de ton tableau de bord. Toute personne qui a accès à l’écran peut l’utiliser.",
 		text: "Texte",
 		big_letters: "Texte en grand",
 		a_tap: "Action quand tu appuies",
@@ -6119,7 +6207,7 @@ var Xe = {
 		pick_a_color: "Choisir une couleur",
 		color_only_in_the_new_style: "La couleur ne s’affiche qu’avec la nouvelle apparence."
 	},
-	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"Une sauvegarde peut contenir au maximum {max_chores} tâches.\",\"a_chore_can_ask_at_most_questions_61df\":\"Une tâche peut poser au maximum {max_questions} questions.\",\"a_chore_can_have_at_most_steps_8780\":\"Une tâche peut avoir au maximum {max_steps} étapes.\",\"a_chore_needs_a_name_4f84\":\"Donne un nom à la tâche.\",\"a_chore_needs_at_least_one_step_2a00\":\"Une tâche doit avoir au moins une étape.\",\"a_day_can_have_1_to_times_e106\":\"Tu peux choisir de 1 à {max_times_per_day} horaires par jour.\",\"a_light_can_blink_to_times_1a51\":\"Une lampe peut clignoter de {repeats_min} à {repeats_max} fois.\",\"a_light_color_needs_three_values_from_e686\":\"Pour la couleur de la lampe, saisis trois valeurs entre 0 et 255.\",\"a_light_must_be_a_light_entity_23fe\":\"Choisis une entité de type light pour la lampe.\",\"a_nudge_sequence_name_can_have_up_9261\":\"Le nom d’une série de rappels est limité à {ladder_name_max} caractères.\",\"a_phone_must_be_a_notify_service_4918\":\"Pour le téléphone, saisis le nom d’un service notify.\",\"a_prompt_can_have_up_to_characters_5004\":\"Une consigne pour l’IA est limitée à {ai_prompt_max} caractères.\",\"a_question_can_have_up_to_characters_fb9e\":\"Une question est limitée à {question_max} caractères.\",\"a_sound_name_can_have_up_to_3055\":\"Le nom d’un son est limité à {extra_sound_name_max} caractères.\",\"a_speaker_must_be_a_media_player_9b44\":\"Choisis une entité de type media_player comme enceinte.\",\"a_step_can_have_up_to_conditions_676d\":\"Tu peux définir jusqu’à {max_triggers} conditions pour terminer automatiquement une étape.\",\"a_step_can_have_up_to_wait_30ad\":\"Tu peux ajouter jusqu’à {max_triggers} conditions d’attente à une étape.\",\"a_step_is_small_medium_or_big_84cd\":\"Choisis une taille pour l’étape\xA0: «\xA0Petite\xA0», «\xA0Moyenne\xA0» ou «\xA0Grande\xA0».\",\"a_step_title_can_have_up_to_13b4\":\"Le titre d’une étape est limité à {step_title_max} caractères.\",\"a_tile_has_a_size_that_does_545b\":\"«\xA0{name}\xA0»\xA0: une tuile de type «\xA0{type}\xA0» a une taille qui ne convient pas à ce Wallboard.\",\"a_tile_has_an_unknown_56c1\":\"«\xA0{name}\xA0»\xA0: une tuile de type «\xA0{type}\xA0» a une valeur inconnue pour «\xA0{key}\xA0».\",\"a_tile_is_outside_the_board_dc7a\":\"«\xA0{name}\xA0»\xA0: une tuile de type «\xA0{type}\xA0» est en dehors du Wallboard.\",\"a_tile_needs_a_3f0b\":\"«\xA0{name}\xA0»\xA0: la tuile de type «\xA0{type}\xA0» a besoin d’une entité compatible ({extra}).\",\"a_tile_s_must_be_to_f1ac\":\"«\xA0{name}\xA0»\xA0: pour une tuile de type «\xA0{type}\xA0», «\xA0{key}\xA0» doit être compris entre {extra} et {extra2}.\",\"a_wait_must_be_between_0_minutes_e904\":\"Le temps d’attente doit être compris entre 0 minute et 7 jours.\",\"a_wall_board_name_can_have_up_65cb\":\"Le nom d’un Wallboard est limité à {board_name_max} caractères.\",\"ai_help_is_switched_off_turn_it_675e\":\"L’aide de l’IA est désactivée. Active-la d’abord dans «\xA0Paramètres\xA0».\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"Pour répéter l’alarme, saisis un intervalle de 0 à {alarm_repeat_max} secondes.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices ne peut pas jouer les sons d’Amazon. Utilise une enceinte d’Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"Pour l’alarme, choisis une entité de type siren, switch, input_boolean ou script.\",\"an_alarm_must_last_to_seconds_98c4\":\"Règle la durée de l’alarme entre {seconds_min} et {seconds_max} secondes.\",\"an_image_file_path_can_have_up_b43f\":\"Le chemin d’un fichier image est limité à {picture_max} caractères.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"Un voyant reste allumé dans une couleur jusqu’à ce que tu aies terminé. Pour ce test, il s’allume pendant {seconds} secondes.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"Un voyant s’allume dans une couleur et reste allumé jusqu’à ce que tu aies terminé. Cette lampe est déjà allumée. Éteins-la et relance le test pour voir le résultat.\",\"another_media_player_can_only_play_files_6876\":\"Les autres lecteurs multimédias peuvent seulement lire des fichiers. Les sons d’Amazon n’y sont pas disponibles.\",\"ask_claude_is_not_set_up_yet_eefc\":\"«\xA0Demander à Claude\xA0» n’est pas encore configuré. Dans «\xA0Paramètres\xA0», ajoute l’URL de lancement de la routine et son jeton.\",\"ask_claude_is_switched_off_turn_it_899c\":\"«\xA0Demander à Claude\xA0» est désactivé. Active d’abord cette option dans «\xA0Paramètres\xA0».\",\"at_most_rooms_9431\":\"Tu peux ajouter au maximum {max_rooms} pièces.\",\"blink_length_must_be_to_milliseconds_4188\":\"Règle la durée de chaque clignotement entre {blink_ms_min} et {blink_ms_max} millisecondes.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"La lampe clignote {repeats} fois, pendant environ {seconds} secondes, puis revient à son état précédent.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Boopli ne peut pas détecter les appuis sur ce bouton pour l’instant.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli n’a pas pu joindre Claude. Vérifie la connexion Internet.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli n’a pas pu lire les paramètres enregistrés de «\xA0Demander à Claude\xA0» et les laissera tels quels. Consulte le journal de Home Assistant.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli n’a pas pu l’enregistrer. Réessaie.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli n’a pas pu enregistrer le jeton. Le précédent est toujours utilisé.\",\"boopli_could_not_send_that_66c0\":\"Boopli n’a pas pu envoyer le test.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli n’a pas pu préparer les photos\xA0: {error}\",\"boopli_is_not_set_up_d962\":\"Boopli n’est pas encore configuré.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli a atteint sa limite de {limit} demandes à Claude par heure. Tu peux réessayer dans environ {wait} minutes.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli a arrêté d’attendre la réponse de Claude. Temps d’attente maximal (en minutes)\xA0: {minutes}. Réessaie.\",\"buy_what_it_needs_first_c866\":\"Il te faut d’abord un autre objet de la boutique.\",\"can_have_at_most_tiles_36be\":\"«\xA0{name}\xA0» peut contenir au maximum {board_tiles_max} tuiles.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Choisis une caméra ou un fichier JPEG (.jpg ou .jpeg), PNG ou GIF dans le dossier médias.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Choisis d’abord un téléphone et la priorité de la notification.\",\"choose_a_supported_condition_type_acee\":\"Choisis un type de condition pris en charge.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Choisis une voix de synthèse (tts.…) pour la lecture à voix haute.\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Pour les photos, choisis un agent AI Task ou sélectionne «\xA0Le même agent que ci-dessus\xA0».\",\"choose_an_ai_task_agent_or_keep_0968\":\"Choisis un agent AI Task ou garde l’agent par défaut de Home Assistant.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Choisis le service notify d’Alexa Media Player pour la lecture à voix haute.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Choisis l’entité Alexa (notify.…) pour la lecture à voix haute.\",\"choose_the_sound_for_3f45\":\"Choisis le son pour «\xA0{name}\xA0».\",\"choose_the_sound_for_first_985f\":\"Choisis d’abord le son «\xA0{level}\xA0» pour {entity_id}.\",\"choose_which_speaker_sound_to_test_d51c\":\"Choisis le son à tester sur l’enceinte.\",\"choose_your_ai_agent_or_claude_de67\":\"Choisis ton agent IA ou Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"Claude a envoyé une réponse vide.\",\"claude_answered_with_an_error_267f\":\"Claude a répondu avec une erreur ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude n’a pas trouvé la routine. Vérifie l’URL de lancement de la routine.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude a refusé la demande. Vérifie que la routine est activée.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude n’a pas répondu à la demande de démarrage. Réessaie.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude limite les demandes pour le moment. Réessaie dans un instant.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Claude a un souci en ce moment. Réessaie dans quelques minutes.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude a refusé le jeton. Crée un nouveau jeton pour la routine, colle-le dans Boopli et réessaie.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Copie à nouveau l’URL de lancement de la routine depuis Claude.\",\"days_must_be_0_monday_to_6_0b64\":\"Indique le jour de la semaine par un nombre de 0 (lundi) à 6 (dimanche).\",\"ended_d64f\":\"terminé\",\"enter_1_to_365_days_after_the_2eb6\":\"Saisis un délai de 1 à 365 jours après la fin de la tâche.\",\"enter_a_color_code_like_1a2b3c_42db\":\"Saisis un code couleur comme #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Saisis une URL de lancement de la routine dans ce format\xA0: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Saisis un état ou un seuil numérique pour cette condition.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Indique combien de temps la condition doit rester remplie, de 0 minute à 24 heures.\",\"every_question_needs_some_text_5008\":\"Écris le texte de chaque question.\",\"every_room_needs_a_name_f6fe\":\"Chaque pièce a besoin d’un nom.\",\"every_sound_needs_a_name_ffb2\":\"Chaque son a besoin d’un nom.\",\"every_step_needs_a_title_5d77\":\"Chaque étape a besoin d’un titre.\",\"every_time_must_look_like_09_30_0302\":\"Saisis toutes les heures au format 09:30.\",\"for_a_range_set_above_to_the_0df7\":\"Pour définir une plage, mets le plus petit nombre dans «\xA0Au-dessus de\xA0» et le plus grand dans «\xA0En dessous de\xA0».\",\"give_each_nudge_sequence_a_name_b157\":\"Donne un nom à chaque série de rappels.\",\"give_each_wall_board_a_name_4968\":\"Donne un nom à chaque Wallboard.\",\"give_the_room_a_name_first_e276\":\"Donne d’abord un nom à la pièce.\",\"has_no_round_to_skip_e62b\":\"« {name} » n’a pas de tour à passer.\",\"has_no_step_waiting_for_you_right_379f\":\"Aucune étape de «\xA0{name}\xA0» ne t’attend pour l’instant.\",\"has_nothing_in_progress_5779\":\"Rien n’est en cours dans «\xA0{name}\xA0».\",\"has_two_tiles_with_the_same_id_7762\":\"Deux tuiles de «\xA0{name}\xA0» ont le même ID.\",\"home_assistant_has_no_ai_task_yet_6931\":\"Home Assistant n’a pas encore de tâche IA. Configure d’abord un agent IA.\",\"home_assistant_has_no_web_address_that_c239\":\"Claude n’a pas d’adresse web pour accéder à Home Assistant. Renseigne l’adresse de Home Assistant dans «\xA0Demander à Claude\xA0» ou définis l’URL externe dans Home Assistant.\",\"it_is_already_on_62a3\":\"L’appareil d’alarme est déjà activé.\",\"it_is_still_blinking_13d1\":\"La lampe clignote encore.\",\"keep_between_1_and_wall_boards_f423\":\"Garde entre 1 et {board_max} Wallboards.\",\"more_than_one_chore_is_called_use_d4d6\":\"Plusieurs tâches s’appellent «\xA0{ref}\xA0». Utilise l’ID de celle que tu veux.\",\"needs_1_to_nudges_673d\":\"«\xA0{name}\xA0» doit contenir de 1 à {ladder_max_nudges} rappels.\",\"no_chore_called_b51e\":\"Aucune tâche ne s’appelle «\xA0{ref}\xA0».\",\"nudge_a_light_color_needs_three_values_cb55\":\"«\xA0{name}\xA0», rappel {number}\xA0: pour la couleur de la lampe, saisis trois valeurs entre 0 et 255.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"«\xA0{name}\xA0», rappel {number}\xA0: le temps d’attente doit être compris entre {ladder_gap_min} et {ladder_gap_max} minutes.\",\"nudge_unknown_light_mode_44c9\":\"«\xA0{name}\xA0», rappel {number}\xA0: valeur inconnue pour «\xA0Mode de la lampe\xA0».\",\"nudge_unknown_phone_notification_level_f7a6\":\"«\xA0{name}\xA0», rappel {number}\xA0: valeur inconnue pour «\xA0Priorité de la notification\xA0».\",\"nudge_unknown_speaker_choice_a39c\":\"«\xA0{name}\xA0», rappel {number}\xA0: choix d’enceinte inconnu.\",\"nudges_must_start_before_they_stop_on_6b14\":\"Pour une même journée, les rappels doivent commencer avant l’heure de fin.\",\"on_for_seconds_then_off_5fb1\":\"L’appareil d’alarme s’active pendant {seconds} secondes, puis se désactive.\",\"on_the_field_for_this_tile_type_b19a\":\"Dans «\xA0{name}\xA0», le champ {key} de cette tuile (type\xA0: {type}) est limité à {extra} caractères.\",\"one_of_the_photos_could_not_be_6c36\":\"Impossible d’ouvrir l’une des photos.\",\"one_of_the_photos_is_too_big_1568\":\"L’une des photos est trop volumineuse. Essaie avec une photo plus légère.\",\"only_jpeg_or_png_photos_work_045e\":\"Choisis une photo au format JPEG ou PNG.\",\"pick_a_light_first_9a5b\":\"Choisis d’abord une lampe.\",\"pick_a_pet_from_the_list_a356\":\"Choisis un animal dans la liste.\",\"pick_a_siren_switch_or_script_first_5318\":\"Choisis d’abord une sirène, un interrupteur ou un script.\",\"pick_an_entity_cdc1\":\"Choisis une entité.\",\"pick_an_entity_for_the_entity_tile_e356\":\"«\xA0{name}\xA0»\xA0: choisis une entité pour la tuile «\xA0Entité\xA0».\",\"pick_an_nfc_tag_9bfb\":\"Choisis une étiquette NFC.\",\"pick_at_least_one_day_and_a_74e6\":\"Choisis au moins un jour et une heure.\",\"pick_at_least_one_part_to_back_9368\":\"Choisis au moins une section à sauvegarder.\",\"pick_at_least_one_part_to_import_705d\":\"Choisis au moins une section à importer.\",\"pick_at_least_one_photo_2704\":\"Choisis au moins une photo.\",\"pick_the_for_the_tile_60f7\":\"«\xA0{name}\xA0»\xA0: pour la tuile de type «\xA0{type}\xA0», choisis une entité compatible ({extra}).\",\"playing_the_alarm_sound_once_c4b5\":\"L’enceinte joue le son de l’alarme une seule fois.\",\"playing_the_sound_ba6e\":\"L’enceinte joue le son.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"Pour les jours des heures calmes, saisis des nombres entre 0 (lundi) et 6 (dimanche).\",\"quiet_hours_times_must_look_like_07_e804\":\"Saisis les heures calmes au format 07:30.\",\"select_which_type_of_press_counts_for_daa8\":\"Choisis le type d’appui qui compte pour ce bouton.\",\"sent_1220\":\"Test envoyé.\",\"set_up_a_home_assistant_media_folder_6798\":\"Configure un dossier médias dans Home Assistant pour que Boopli puisse préparer les photos.\",\"skip_557d\":\"passer\",\"snooze_must_be_between_1_minute_and_1914\":\"Tu peux reporter de 1 minute à 12 heures.\",\"speaking_af60\":\"L’enceinte lit le message.\",\"start_558f\":\"démarrer\",\"started_96da\":\"démarré\",\"starts_at_nudge_must_be_to_6549\":\"La valeur «\xA0À partir du rappel\xA0» doit être comprise entre {start_at_min} et {start_at_max}.\",\"step_can_only_start_the_chore_by_7825\":\"Pour démarrer la tâche automatiquement, l’étape «\xA0{title}\xA0» doit se terminer toute seule ou attendre que quelque chose se passe.\",\"step_dd83\":\"Étape «\xA0{title}\xA0»\xA0: {error}\",\"step_points_to_a_question_that_does_860a\":\"L’étape «\xA0{title}\xA0» est liée à une question qui n’existe pas.\",\"step_wait_until_c420\":\"Étape «\xA0{title}\xA0» («\xA0Attendre que ça arrive…\xA0»)\xA0: {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"Cette tâche n’est plus en cours.\",\"that_device_is_not_available_right_now_f919\":\"Cet appareil d’alarme est indisponible pour l’instant.\",\"that_does_not_look_like_a_routine_32ae\":\"Ce jeton ne ressemble pas à celui d’une routine. Copie-le à nouveau.\",\"that_is_not_a_place_in_the_e519\":\"Cet emplacement n’existe pas dans la pièce.\",\"that_is_not_food_e3ce\":\"Ce n’est pas de la nourriture.\",\"that_item_is_for_another_pet_040b\":\"Cet objet est pour un autre animal.\",\"that_item_is_not_in_the_shop_d964\":\"Cet objet n’est pas dans la boutique.\",\"that_item_is_not_unlocked_yet_5f50\":\"Cet objet est encore verrouillé.\",\"that_item_needs_level_7f94\":\"Cet objet est disponible à partir du niveau {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"Cette lampe est indisponible pour l’instant.\",\"that_part_is_not_waiting_any_more_3180\":\"Cette partie n’est plus dans «\xA0Pour plus tard\xA0».\",\"that_phone_service_was_not_found_0d85\":\"Boopli n’a pas trouvé le service de notification de ce téléphone.\",\"that_speaker_is_not_available_right_now_0bc5\":\"Cette enceinte est indisponible pour l’instant.\",\"the_ai_agent_answered_with_an_error_9042\":\"L’agent IA a répondu avec une erreur\xA0: {error}\",\"the_ai_agent_did_not_answer_d5af\":\"L’agent IA n’a pas répondu.\",\"the_ai_agent_took_too_long_over_bc02\":\"L’agent IA a mis trop de temps à répondre (plus de {timeout} secondes). Réessaie.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"La série de rappels «\xA0{name}\xA0» ne figure pas dans la sauvegarde. Ces tâches l’utilisent\xA0: {users}. Importe aussi les tâches ou choisis d’abord une autre option dans «\xA0Comment veux-tu que Boopli te rappelle cette tâche\xA0?\xA0» pour chacune.\",\"the_check_in_after_on_it_must_2b59\":\"Après «\xA0Je m’y mets\xA0», Boopli doit attendre entre 5 minutes et 12 heures avant de revenir te voir.\",\"the_chore_does_not_fit_this_setup_692d\":\"La tâche «\xA0{name}\xA0» ne convient pas à cette configuration\xA0: {error}\",\"the_chore_is_not_valid_6dd0\":\"La tâche «\xA0{name}\xA0» n’est pas valide\xA0: {error}\",\"the_columns_must_be_to_2cd0\":\"«\xA0{name}\xA0»\xA0: choisis entre {board_columns_min} et {board_columns_max} colonnes.\",\"the_file_has_no_to_import_e300\":\"Le fichier ne contient aucune section «\xA0{part}\xA0» à importer.\",\"the_home_assistant_address_must_start_with_5b05\":\"L’adresse de Home Assistant doit commencer par https:// (ou http://).\",\"the_kind_must_be_now_or_recurring_100d\":\"Le type de tâche doit être «\xA0now\xA0» ou «\xA0recurring\xA0».\",\"the_next_due_time_cannot_be_read_f831\":\"Impossible de lire la date et l’heure prévues pour la prochaine fois.\",\"the_next_due_time_needs_a_time_f91c\":\"Indique un fuseau horaire pour la date et l’heure prévues pour la prochaine fois.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"Prévois une pause de {gap_ms_min} à {gap_ms_max} millisecondes entre deux clignotements.\",\"the_pet_is_full_for_today_f888\":\"Ton animal a assez mangé pour aujourd’hui.\",\"the_presence_source_must_be_an_entity_ff79\":\"Saisis un ID d’entité dans «\xA0Où tu es\xA0».\",\"the_rooms_in_this_file_are_not_8661\":\"Les pièces de ce fichier ne sont pas valides\xA0: {error}\",\"the_rows_must_be_to_1733\":\"«\xA0{name}\xA0»\xA0: choisis entre {board_rows_min} et {board_rows_max} lignes.\",\"the_settings_in_this_file_are_not_5e54\":\"Les paramètres de ce fichier ne sont pas valides\xA0: {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"La phrase lue à voix haute doit contenir {chore} ou {step}.\",\"the_time_must_look_like_09_30_87c6\":\"Saisis l’heure au format 09:30.\",\"the_wait_for_the_questions_must_be_b79c\":\"Boopli doit attendre tes réponses entre 5 minutes et 12 heures avant le premier rappel.\",\"there_are_more_than_chores_which_is_35dc\":\"Il y a plus de {max_chores} tâches. C’est trop pour une seule sauvegarde.\",\"there_are_two_sounds_called_340c\":\"Deux sons s’appellent «\xA0{name}\xA0».\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"Ces tâches utilisent la série de rappels «\xA0{name}\xA0»\xA0: {users}. Pour chacune, choisis d’abord une autre option dans «\xA0Comment veux-tu que Boopli te rappelle cette tâche\xA0?\xA0».\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"Cet agent IA ne peut pas analyser les photos. Dans «\xA0Paramètres\xA0» → «\xA0Aide de l’IA\xA0» → «\xA0Avancé\xA0», choisis un agent qui sait le faire. Tu peux aussi continuer sans photos.\",\"this_button_is_listed_twice_with_the_1e66\":\"Ce bouton figure deux fois dans la liste avec le même type d’appui.\",\"this_request_is_too_big_for_claude_01b9\":\"La demande est trop volumineuse pour Claude. Essaie avec moins de photos.\",\"this_task_can_no_longer_be_taken_7731\":\"Tu ne peux plus annuler le démarrage de cette tâche.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Deux séries de rappels s’appellent «\xA0{name}\xA0». Donne-leur des noms différents.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Deux séries de rappels ont le même ID.\",\"two_questions_have_the_same_id_2b7f\":\"Deux questions ont le même ID.\",\"two_rooms_share_the_same_id_5997\":\"Deux pièces ont le même ID.\",\"two_steps_have_the_same_id_8a53\":\"Deux étapes ont le même ID.\",\"two_tiles_are_on_the_same_spot_2681\":\"«\xA0{name}\xA0»\xA0: deux tuiles se chevauchent.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Deux Wallboards s’appellent «\xA0{name}\xA0». Donne-leur des noms différents.\",\"two_wall_boards_have_the_same_id_9875\":\"Deux Wallboards ont le même ID.\",\"unknown_default_nudge_style_b675\":\"Type de rappel par défaut inconnu.\",\"unknown_light_mode_cbab\":\"Valeur inconnue pour «\xA0Mode de la lampe\xA0».\",\"unknown_mode_1943\":\"Mode inconnu.\",\"unknown_night_setting_a299\":\"«\xA0{name}\xA0»\xA0: valeur inconnue pour «\xA0La nuit\xA0».\",\"unknown_nudge_style_9e66\":\"Type de rappel inconnu dans «\xA0Comment veux-tu que Boopli te rappelle cette tâche\xA0?\xA0».\",\"unknown_phone_notification_level_6ae9\":\"Valeur inconnue pour «\xA0Priorité de la notification\xA0».\",\"unknown_repeat_type_10d7\":\"Type de répétition inconnu.\",\"unknown_setup_status_d393\":\"État de la configuration inconnu.\",\"unknown_setup_step_102b\":\"Étape de configuration inconnue.\",\"unknown_sound_type_91b7\":\"Type de son inconnu pour «\xA0{name}\xA0».\",\"unknown_test_9a31\":\"Test inconnu.\",\"unknown_tile_type_0a67\":\"«\xA0{name}\xA0»\xA0: type de tuile inconnu «\xA0{type}\xA0».\",\"unknown_type_for_the_sound_4d14\":\"Type inconnu pour le son «\xA0{name}\xA0».\",\"unknown_way_of_speaking_cbb3\":\"Option de lecture à voix haute inconnue.\",\"use_at_most_photos_4d47\":\"Choisis au maximum {max_photos} photos.\",\"use_either_a_state_or_a_number_6245\":\"Choisis une seule option\xA0: un état ou une valeur numérique.\",\"where_must_be_home_or_anywhere_fb12\":\"Le lieu de la tâche doit être «\xA0home\xA0» ou «\xA0anywhere\xA0».\",\"write_what_you_want_to_get_done_70fd\":\"Écris d’abord ce que tu veux faire.\",\"you_already_have_that_e082\":\"Tu as déjà cet objet.\",\"you_can_edit_the_built_in_nudge_e705\":\"Tu peux modifier la série de rappels prédéfinie «\xA0{gone}\xA0». Garde-la dans ta liste.\",\"you_can_have_at_most_sounds_of_0a92\":\"Tu peux avoir au maximum {extra_sounds_max} sons personnalisés.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"Tu peux avoir au maximum {ladder_max} séries de rappels.\",\"you_cannot_put_that_in_the_room_bfca\":\"Tu ne peux pas mettre cet objet dans la pièce.\",\"you_have_no_food_of_that_size_a44a\":\"Tu n’as pas de portion de cette taille.\",\"you_need_blubs_for_that_e4e1\":\"Il te faut {blubs} Blubs pour ça.\",\"your_pet_s_name_can_have_up_2b26\":\"Le nom de ton animal est limité à {pet_name_max} caractères.\"}"),
+	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"Une sauvegarde peut contenir au maximum {max_chores} tâches.\",\"a_chore_can_ask_at_most_questions_61df\":\"Une tâche peut poser au maximum {max_questions} questions.\",\"a_chore_can_have_at_most_steps_8780\":\"Une tâche peut avoir au maximum {max_steps} étapes.\",\"a_chore_needs_a_name_4f84\":\"Donne un nom à la tâche.\",\"a_chore_needs_at_least_one_step_2a00\":\"Une tâche doit avoir au moins une étape.\",\"a_day_can_have_1_to_times_e106\":\"Tu peux choisir de 1 à {max_times_per_day} horaires par jour.\",\"a_light_can_blink_to_times_1a51\":\"Une lampe peut clignoter de {repeats_min} à {repeats_max} fois.\",\"a_light_color_needs_three_values_from_e686\":\"Pour la couleur de la lampe, saisis trois valeurs entre 0 et 255.\",\"a_light_must_be_a_light_entity_23fe\":\"Choisis une entité de type light pour la lampe.\",\"a_nudge_sequence_name_can_have_up_9261\":\"Le nom d’une série de rappels est limité à {ladder_name_max} caractères.\",\"a_phone_must_be_a_notify_service_4918\":\"Pour le téléphone, saisis le nom d’un service notify.\",\"a_prompt_can_have_up_to_characters_5004\":\"Une consigne pour l’IA est limitée à {ai_prompt_max} caractères.\",\"a_question_can_have_up_to_characters_fb9e\":\"Une question est limitée à {question_max} caractères.\",\"a_sound_name_can_have_up_to_3055\":\"Le nom d’un son est limité à {extra_sound_name_max} caractères.\",\"a_speaker_must_be_a_media_player_9b44\":\"Choisis une entité de type media_player comme enceinte.\",\"a_step_can_have_up_to_conditions_676d\":\"Tu peux définir jusqu’à {max_triggers} conditions pour terminer automatiquement une étape.\",\"a_step_can_have_up_to_wait_30ad\":\"Tu peux ajouter jusqu’à {max_triggers} conditions d’attente à une étape.\",\"a_step_is_small_medium_or_big_84cd\":\"Choisis une taille pour l’étape\xA0: «\xA0Petite\xA0», «\xA0Moyenne\xA0» ou «\xA0Grande\xA0».\",\"a_step_title_can_have_up_to_13b4\":\"Le titre d’une étape est limité à {step_title_max} caractères.\",\"a_tile_has_a_size_that_does_545b\":\"«\xA0{name}\xA0»\xA0: une tuile de type «\xA0{type}\xA0» a une taille qui ne convient pas à ce Wallboard.\",\"a_tile_has_an_unknown_56c1\":\"«\xA0{name}\xA0»\xA0: une tuile de type «\xA0{type}\xA0» a une valeur inconnue pour «\xA0{key}\xA0».\",\"a_tile_is_outside_the_board_dc7a\":\"«\xA0{name}\xA0»\xA0: une tuile de type «\xA0{type}\xA0» est en dehors du Wallboard.\",\"a_tile_needs_a_3f0b\":\"«\xA0{name}\xA0»\xA0: la tuile de type «\xA0{type}\xA0» a besoin d’une entité compatible ({extra}).\",\"a_tile_s_must_be_to_f1ac\":\"«\xA0{name}\xA0»\xA0: pour une tuile de type «\xA0{type}\xA0», «\xA0{key}\xA0» doit être compris entre {extra} et {extra2}.\",\"a_wait_must_be_between_0_minutes_e904\":\"Le temps d’attente doit être compris entre 0 minute et 7 jours.\",\"a_wall_board_name_can_have_up_65cb\":\"Le nom d’un Wallboard est limité à {board_name_max} caractères.\",\"add_a_line_like_type_tile_to_457b\":\"Indique le type de carte sur une ligne à part, par exemple «\xA0type: tile\xA0».\",\"ai_help_is_switched_off_turn_it_675e\":\"L’aide de l’IA est désactivée. Active-la d’abord dans «\xA0Paramètres\xA0».\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"Pour répéter l’alarme, saisis un intervalle de 0 à {alarm_repeat_max} secondes.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices ne peut pas jouer les sons d’Amazon. Utilise une enceinte d’Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"Pour l’alarme, choisis une entité de type siren, switch, input_boolean ou script.\",\"an_alarm_must_last_to_seconds_98c4\":\"Règle la durée de l’alarme entre {seconds_min} et {seconds_max} secondes.\",\"an_image_file_path_can_have_up_b43f\":\"Le chemin d’un fichier image est limité à {picture_max} caractères.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"Un voyant reste allumé dans une couleur jusqu’à ce que tu aies terminé. Pour ce test, il s’allume pendant {seconds} secondes.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"Un voyant s’allume dans une couleur et reste allumé jusqu’à ce que tu aies terminé. Cette lampe est déjà allumée. Éteins-la et relance le test pour voir le résultat.\",\"another_media_player_can_only_play_files_6876\":\"Les autres lecteurs multimédias peuvent seulement lire des fichiers. Les sons d’Amazon n’y sont pas disponibles.\",\"ask_claude_is_not_set_up_yet_eefc\":\"«\xA0Demander à Claude\xA0» n’est pas encore configuré. Dans «\xA0Paramètres\xA0», ajoute l’URL de lancement de la routine et son jeton.\",\"ask_claude_is_switched_off_turn_it_899c\":\"«\xA0Demander à Claude\xA0» est désactivé. Active d’abord cette option dans «\xA0Paramètres\xA0».\",\"at_most_rooms_9431\":\"Tu peux ajouter au maximum {max_rooms} pièces.\",\"blink_length_must_be_to_milliseconds_4188\":\"Règle la durée de chaque clignotement entre {blink_ms_min} et {blink_ms_max} millisecondes.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"La lampe clignote {repeats} fois, pendant environ {seconds} secondes, puis revient à son état précédent.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Boopli ne peut pas détecter les appuis sur ce bouton pour l’instant.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli n’a pas pu joindre Claude. Vérifie la connexion Internet.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli n’a pas pu lire les paramètres enregistrés de «\xA0Demander à Claude\xA0» et les laissera tels quels. Consulte le journal de Home Assistant.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli n’a pas pu l’enregistrer. Réessaie.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli n’a pas pu enregistrer le jeton. Le précédent est toujours utilisé.\",\"boopli_could_not_send_that_66c0\":\"Boopli n’a pas pu envoyer le test.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli n’a pas pu préparer les photos\xA0: {error}\",\"boopli_is_not_set_up_d962\":\"Boopli n’est pas encore configuré.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli a atteint sa limite de {limit} demandes à Claude par heure. Tu peux réessayer dans environ {wait} minutes.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli a arrêté d’attendre la réponse de Claude. Temps d’attente maximal (en minutes)\xA0: {minutes}. Réessaie.\",\"buy_what_it_needs_first_c866\":\"Il te faut d’abord un autre objet de la boutique.\",\"can_have_at_most_tiles_36be\":\"«\xA0{name}\xA0» peut contenir au maximum {board_tiles_max} tuiles.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Choisis une caméra ou un fichier JPEG (.jpg ou .jpeg), PNG ou GIF dans le dossier médias.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Choisis d’abord un téléphone et la priorité de la notification.\",\"choose_a_supported_condition_type_acee\":\"Choisis un type de condition pris en charge.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Choisis une voix de synthèse (tts.…) pour la lecture à voix haute.\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Pour les photos, choisis un agent AI Task ou sélectionne «\xA0Le même agent que ci-dessus\xA0».\",\"choose_an_ai_task_agent_or_keep_0968\":\"Choisis un agent AI Task ou garde l’agent par défaut de Home Assistant.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Choisis le service notify d’Alexa Media Player pour la lecture à voix haute.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Choisis l’entité Alexa (notify.…) pour la lecture à voix haute.\",\"choose_the_sound_for_3f45\":\"Choisis le son pour «\xA0{name}\xA0».\",\"choose_the_sound_for_first_985f\":\"Choisis d’abord le son «\xA0{level}\xA0» pour {entity_id}.\",\"choose_which_speaker_sound_to_test_d51c\":\"Choisis le son à tester sur l’enceinte.\",\"choose_your_ai_agent_or_claude_de67\":\"Choisis ton agent IA ou Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"Claude a envoyé une réponse vide.\",\"claude_answered_with_an_error_267f\":\"Claude a répondu avec une erreur ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude n’a pas trouvé la routine. Vérifie l’URL de lancement de la routine.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude a refusé la demande. Vérifie que la routine est activée.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude n’a pas répondu à la demande de démarrage. Réessaie.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude limite les demandes pour le moment. Réessaie dans un instant.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Claude a un souci en ce moment. Réessaie dans quelques minutes.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude a refusé le jeton. Crée un nouveau jeton pour la routine, colle-le dans Boopli et réessaie.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Copie à nouveau l’URL de lancement de la routine depuis Claude.\",\"days_must_be_0_monday_to_6_0b64\":\"Indique le jour de la semaine par un nombre de 0 (lundi) à 6 (dimanche).\",\"ended_d64f\":\"terminé\",\"enter_1_to_365_days_after_the_2eb6\":\"Saisis un délai de 1 à 365 jours après la fin de la tâche.\",\"enter_a_color_code_like_1a2b3c_42db\":\"Saisis un code couleur comme #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Saisis une URL de lancement de la routine dans ce format\xA0: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Saisis un état ou un seuil numérique pour cette condition.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Indique combien de temps la condition doit rester remplie, de 0 minute à 24 heures.\",\"every_question_needs_some_text_5008\":\"Écris le texte de chaque question.\",\"every_room_needs_a_name_f6fe\":\"Chaque pièce a besoin d’un nom.\",\"every_sound_needs_a_name_ffb2\":\"Chaque son a besoin d’un nom.\",\"every_step_needs_a_title_5d77\":\"Chaque étape a besoin d’un titre.\",\"every_time_must_look_like_09_30_0302\":\"Saisis toutes les heures au format 09:30.\",\"for_a_range_set_above_to_the_0df7\":\"Pour définir une plage, mets le plus petit nombre dans «\xA0Au-dessus de\xA0» et le plus grand dans «\xA0En dessous de\xA0».\",\"give_each_nudge_sequence_a_name_b157\":\"Donne un nom à chaque série de rappels.\",\"give_each_wall_board_a_name_4968\":\"Donne un nom à chaque Wallboard.\",\"give_the_room_a_name_first_e276\":\"Donne d’abord un nom à la pièce.\",\"has_no_round_to_skip_e62b\":\"« {name} » n’a pas de tour à passer.\",\"has_no_step_waiting_for_you_right_379f\":\"Aucune étape de «\xA0{name}\xA0» ne t’attend pour l’instant.\",\"has_nothing_in_progress_5779\":\"Rien n’est en cours dans «\xA0{name}\xA0».\",\"has_two_tiles_with_the_same_id_7762\":\"Deux tuiles de «\xA0{name}\xA0» ont le même ID.\",\"home_assistant_has_no_ai_task_yet_6931\":\"Home Assistant n’a pas encore de tâche IA. Configure d’abord un agent IA.\",\"home_assistant_has_no_web_address_that_c239\":\"Claude n’a pas d’adresse web pour accéder à Home Assistant. Renseigne l’adresse de Home Assistant dans «\xA0Demander à Claude\xA0» ou définis l’URL externe dans Home Assistant.\",\"it_is_already_on_62a3\":\"L’appareil d’alarme est déjà activé.\",\"it_is_still_blinking_13d1\":\"La lampe clignote encore.\",\"keep_between_1_and_wall_boards_f423\":\"Garde entre 1 et {board_max} Wallboards.\",\"more_than_one_chore_is_called_use_d4d6\":\"Plusieurs tâches s’appellent «\xA0{ref}\xA0». Utilise l’ID de celle que tu veux.\",\"needs_1_to_nudges_673d\":\"«\xA0{name}\xA0» doit contenir de 1 à {ladder_max_nudges} rappels.\",\"no_chore_called_b51e\":\"Aucune tâche ne s’appelle «\xA0{ref}\xA0».\",\"nudge_a_light_color_needs_three_values_cb55\":\"«\xA0{name}\xA0», rappel {number}\xA0: pour la couleur de la lampe, saisis trois valeurs entre 0 et 255.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"«\xA0{name}\xA0», rappel {number}\xA0: le temps d’attente doit être compris entre {ladder_gap_min} et {ladder_gap_max} minutes.\",\"nudge_unknown_light_mode_44c9\":\"«\xA0{name}\xA0», rappel {number}\xA0: valeur inconnue pour «\xA0Mode de la lampe\xA0».\",\"nudge_unknown_phone_notification_level_f7a6\":\"«\xA0{name}\xA0», rappel {number}\xA0: valeur inconnue pour «\xA0Priorité de la notification\xA0».\",\"nudge_unknown_speaker_choice_a39c\":\"«\xA0{name}\xA0», rappel {number}\xA0: choix d’enceinte inconnu.\",\"nudges_must_start_before_they_stop_on_6b14\":\"Pour une même journée, les rappels doivent commencer avant l’heure de fin.\",\"on_for_seconds_then_off_5fb1\":\"L’appareil d’alarme s’active pendant {seconds} secondes, puis se désactive.\",\"on_the_field_for_this_tile_type_b19a\":\"Dans «\xA0{name}\xA0», le champ {key} de cette tuile (type\xA0: {type}) est limité à {extra} caractères.\",\"one_of_the_photos_could_not_be_6c36\":\"Impossible d’ouvrir l’une des photos.\",\"one_of_the_photos_is_too_big_1568\":\"L’une des photos est trop volumineuse. Essaie avec une photo plus légère.\",\"only_an_administrator_can_add_or_change_5c69\":\"Seul un administrateur peut ajouter ou modifier une carte Home Assistant sur un Wallboard.\",\"only_jpeg_or_png_photos_work_045e\":\"Choisis une photo au format JPEG ou PNG.\",\"pick_a_light_first_9a5b\":\"Choisis d’abord une lampe.\",\"pick_a_pet_from_the_list_a356\":\"Choisis un animal dans la liste.\",\"pick_a_siren_switch_or_script_first_5318\":\"Choisis d’abord une sirène, un interrupteur ou un script.\",\"pick_an_entity_cdc1\":\"Choisis une entité.\",\"pick_an_entity_for_the_entity_tile_e356\":\"«\xA0{name}\xA0»\xA0: choisis une entité pour la tuile «\xA0Entité\xA0».\",\"pick_an_nfc_tag_9bfb\":\"Choisis une étiquette NFC.\",\"pick_at_least_one_day_and_a_74e6\":\"Choisis au moins un jour et une heure.\",\"pick_at_least_one_part_to_back_9368\":\"Choisis au moins une section à sauvegarder.\",\"pick_at_least_one_part_to_import_705d\":\"Choisis au moins une section à importer.\",\"pick_at_least_one_photo_2704\":\"Choisis au moins une photo.\",\"pick_the_for_the_tile_60f7\":\"«\xA0{name}\xA0»\xA0: pour la tuile de type «\xA0{type}\xA0», choisis une entité compatible ({extra}).\",\"playing_the_alarm_sound_once_c4b5\":\"L’enceinte joue le son de l’alarme une seule fois.\",\"playing_the_sound_ba6e\":\"L’enceinte joue le son.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"Pour les jours des heures calmes, saisis des nombres entre 0 (lundi) et 6 (dimanche).\",\"quiet_hours_times_must_look_like_07_e804\":\"Saisis les heures calmes au format 07:30.\",\"select_a_home_assistant_card_for_the_d3fd\":\"Avant d’enregistrer, sélectionne une carte Home Assistant pour la tuile sur «\xA0{name}\xA0».\",\"select_which_type_of_press_counts_for_daa8\":\"Choisis le type d’appui qui compte pour ce bouton.\",\"sent_1220\":\"Test envoyé.\",\"set_up_a_home_assistant_media_folder_6798\":\"Configure un dossier médias dans Home Assistant pour que Boopli puisse préparer les photos.\",\"skip_557d\":\"passer\",\"snooze_must_be_between_1_minute_and_1914\":\"Tu peux reporter de 1 minute à 12 heures.\",\"speaking_af60\":\"L’enceinte lit le message.\",\"start_558f\":\"démarrer\",\"started_96da\":\"démarré\",\"starts_at_nudge_must_be_to_6549\":\"La valeur «\xA0À partir du rappel\xA0» doit être comprise entre {start_at_min} et {start_at_max}.\",\"step_can_only_start_the_chore_by_7825\":\"Pour démarrer la tâche automatiquement, l’étape «\xA0{title}\xA0» doit se terminer toute seule ou attendre que quelque chose se passe.\",\"step_dd83\":\"Étape «\xA0{title}\xA0»\xA0: {error}\",\"step_points_to_a_question_that_does_860a\":\"L’étape «\xA0{title}\xA0» est liée à une question qui n’existe pas.\",\"step_wait_until_c420\":\"Étape «\xA0{title}\xA0» («\xA0Attendre que ça arrive…\xA0»)\xA0: {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"Cette tâche n’est plus en cours.\",\"that_device_is_not_available_right_now_f919\":\"Cet appareil d’alarme est indisponible pour l’instant.\",\"that_does_not_look_like_a_routine_32ae\":\"Ce jeton ne ressemble pas à celui d’une routine. Copie-le à nouveau.\",\"that_is_not_a_place_in_the_e519\":\"Cet emplacement n’existe pas dans la pièce.\",\"that_is_not_food_e3ce\":\"Ce n’est pas de la nourriture.\",\"that_item_is_for_another_pet_040b\":\"Cet objet est pour un autre animal.\",\"that_item_is_not_in_the_shop_d964\":\"Cet objet n’est pas dans la boutique.\",\"that_item_is_not_unlocked_yet_5f50\":\"Cet objet est encore verrouillé.\",\"that_item_needs_level_7f94\":\"Cet objet est disponible à partir du niveau {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"Cette lampe est indisponible pour l’instant.\",\"that_part_is_not_waiting_any_more_3180\":\"Cette partie n’est plus dans «\xA0Pour plus tard\xA0».\",\"that_phone_service_was_not_found_0d85\":\"Boopli n’a pas trouvé le service de notification de ce téléphone.\",\"that_speaker_is_not_available_right_now_0bc5\":\"Cette enceinte est indisponible pour l’instant.\",\"the_ai_agent_answered_with_an_error_9042\":\"L’agent IA a répondu avec une erreur\xA0: {error}\",\"the_ai_agent_did_not_answer_d5af\":\"L’agent IA n’a pas répondu.\",\"the_ai_agent_took_too_long_over_bc02\":\"L’agent IA a mis trop de temps à répondre (plus de {timeout} secondes). Réessaie.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"La série de rappels «\xA0{name}\xA0» ne figure pas dans la sauvegarde. Ces tâches l’utilisent\xA0: {users}. Importe aussi les tâches ou choisis d’abord une autre option dans «\xA0Comment veux-tu que Boopli te rappelle cette tâche\xA0?\xA0» pour chacune.\",\"the_check_in_after_on_it_must_2b59\":\"Après «\xA0Je m’y mets\xA0», Boopli doit attendre entre 5 minutes et 12 heures avant de revenir te voir.\",\"the_chore_does_not_fit_this_setup_692d\":\"La tâche «\xA0{name}\xA0» ne convient pas à cette configuration\xA0: {error}\",\"the_chore_is_not_valid_6dd0\":\"La tâche «\xA0{name}\xA0» n’est pas valide\xA0: {error}\",\"the_code_for_a_home_assistant_card_777e\":\"Le code d’une carte Home Assistant sur «\xA0{name}\xA0» n’est pas valide.\",\"the_columns_must_be_to_2cd0\":\"«\xA0{name}\xA0»\xA0: choisis entre {board_columns_min} et {board_columns_max} colonnes.\",\"the_file_has_no_to_import_e300\":\"Le fichier ne contient aucune section «\xA0{part}\xA0» à importer.\",\"the_home_assistant_address_must_start_with_5b05\":\"L’adresse de Home Assistant doit commencer par https:// (ou http://).\",\"the_kind_must_be_now_or_recurring_100d\":\"Le type de tâche doit être «\xA0now\xA0» ou «\xA0recurring\xA0».\",\"the_next_due_time_cannot_be_read_f831\":\"Impossible de lire la date et l’heure prévues pour la prochaine fois.\",\"the_next_due_time_needs_a_time_f91c\":\"Indique un fuseau horaire pour la date et l’heure prévues pour la prochaine fois.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"Prévois une pause de {gap_ms_min} à {gap_ms_max} millisecondes entre deux clignotements.\",\"the_pet_is_full_for_today_f888\":\"Ton animal a assez mangé pour aujourd’hui.\",\"the_presence_source_must_be_an_entity_ff79\":\"Saisis un ID d’entité dans «\xA0Où tu es\xA0».\",\"the_rooms_in_this_file_are_not_8661\":\"Les pièces de ce fichier ne sont pas valides\xA0: {error}\",\"the_rows_must_be_to_1733\":\"«\xA0{name}\xA0»\xA0: choisis entre {board_rows_min} et {board_rows_max} lignes.\",\"the_settings_in_this_file_are_not_5e54\":\"Les paramètres de ce fichier ne sont pas valides\xA0: {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"La phrase lue à voix haute doit contenir {chore} ou {step}.\",\"the_time_must_look_like_09_30_87c6\":\"Saisis l’heure au format 09:30.\",\"the_wait_for_the_questions_must_be_b79c\":\"Boopli doit attendre tes réponses entre 5 minutes et 12 heures avant le premier rappel.\",\"there_are_more_than_chores_which_is_35dc\":\"Il y a plus de {max_chores} tâches. C’est trop pour une seule sauvegarde.\",\"there_are_two_sounds_called_340c\":\"Deux sons s’appellent «\xA0{name}\xA0».\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"Ces tâches utilisent la série de rappels «\xA0{name}\xA0»\xA0: {users}. Pour chacune, choisis d’abord une autre option dans «\xA0Comment veux-tu que Boopli te rappelle cette tâche\xA0?\xA0».\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"Cet agent IA ne peut pas analyser les photos. Dans «\xA0Paramètres\xA0» → «\xA0Aide de l’IA\xA0» → «\xA0Avancé\xA0», choisis un agent qui sait le faire. Tu peux aussi continuer sans photos.\",\"this_button_is_listed_twice_with_the_1e66\":\"Ce bouton figure deux fois dans la liste avec le même type d’appui.\",\"this_card_code_is_too_long_413a\":\"Le code de cette carte est trop long.\",\"this_is_not_valid_card_code_check_1b2d\":\"Le code de la carte n’est pas valide. Vérifie les espaces au début de chaque ligne.\",\"this_request_is_too_big_for_claude_01b9\":\"La demande est trop volumineuse pour Claude. Essaie avec moins de photos.\",\"this_task_can_no_longer_be_taken_7731\":\"Tu ne peux plus annuler le démarrage de cette tâche.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Deux séries de rappels s’appellent «\xA0{name}\xA0». Donne-leur des noms différents.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Deux séries de rappels ont le même ID.\",\"two_questions_have_the_same_id_2b7f\":\"Deux questions ont le même ID.\",\"two_rooms_share_the_same_id_5997\":\"Deux pièces ont le même ID.\",\"two_steps_have_the_same_id_8a53\":\"Deux étapes ont le même ID.\",\"two_tiles_are_on_the_same_spot_2681\":\"«\xA0{name}\xA0»\xA0: deux tuiles se chevauchent.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Deux Wallboards s’appellent «\xA0{name}\xA0». Donne-leur des noms différents.\",\"two_wall_boards_have_the_same_id_9875\":\"Deux Wallboards ont le même ID.\",\"unknown_default_nudge_style_b675\":\"Type de rappel par défaut inconnu.\",\"unknown_light_mode_cbab\":\"Valeur inconnue pour «\xA0Mode de la lampe\xA0».\",\"unknown_mode_1943\":\"Mode inconnu.\",\"unknown_night_setting_a299\":\"«\xA0{name}\xA0»\xA0: valeur inconnue pour «\xA0La nuit\xA0».\",\"unknown_nudge_style_9e66\":\"Type de rappel inconnu dans «\xA0Comment veux-tu que Boopli te rappelle cette tâche\xA0?\xA0».\",\"unknown_phone_notification_level_6ae9\":\"Valeur inconnue pour «\xA0Priorité de la notification\xA0».\",\"unknown_repeat_type_10d7\":\"Type de répétition inconnu.\",\"unknown_setup_status_d393\":\"État de la configuration inconnu.\",\"unknown_setup_step_102b\":\"Étape de configuration inconnue.\",\"unknown_sound_type_91b7\":\"Type de son inconnu pour «\xA0{name}\xA0».\",\"unknown_test_9a31\":\"Test inconnu.\",\"unknown_tile_type_0a67\":\"«\xA0{name}\xA0»\xA0: type de tuile inconnu «\xA0{type}\xA0».\",\"unknown_type_for_the_sound_4d14\":\"Type inconnu pour le son «\xA0{name}\xA0».\",\"unknown_way_of_speaking_cbb3\":\"Option de lecture à voix haute inconnue.\",\"use_at_most_photos_4d47\":\"Choisis au maximum {max_photos} photos.\",\"use_either_a_state_or_a_number_6245\":\"Choisis une seule option\xA0: un état ou une valeur numérique.\",\"where_must_be_home_or_anywhere_fb12\":\"Le lieu de la tâche doit être «\xA0home\xA0» ou «\xA0anywhere\xA0».\",\"write_what_you_want_to_get_done_70fd\":\"Écris d’abord ce que tu veux faire.\",\"you_already_have_that_e082\":\"Tu as déjà cet objet.\",\"you_can_edit_the_built_in_nudge_e705\":\"Tu peux modifier la série de rappels prédéfinie «\xA0{gone}\xA0». Garde-la dans ta liste.\",\"you_can_have_at_most_sounds_of_0a92\":\"Tu peux avoir au maximum {extra_sounds_max} sons personnalisés.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"Tu peux avoir au maximum {ladder_max} séries de rappels.\",\"you_cannot_put_that_in_the_room_bfca\":\"Tu ne peux pas mettre cet objet dans la pièce.\",\"you_have_no_food_of_that_size_a44a\":\"Tu n’as pas de portion de cette taille.\",\"you_need_blubs_for_that_e4e1\":\"Il te faut {blubs} Blubs pour ça.\",\"your_pet_s_name_can_have_up_2b26\":\"Le nom de ton animal est limité à {pet_name_max} caractères.\"}"),
 	shop: {
 		shop: "Boutique",
 		your_blubs: "Tes Blubs",
@@ -7359,6 +7447,26 @@ var Xe = {
 		nothing_planned: "Er staat niets gepland.",
 		at_time: "om {time}"
 	},
+	wall_tile_ha_card: {
+		pick_a_card: "Kies een kaart in de instellingen van het Wallboard.",
+		cannot_show: "Boopli kan deze kaart niet weergeven."
+	},
+	card_picker: {
+		only_admin: "Alleen een beheerder kan deze kaart kiezen of wijzigen. Je kunt de tegel wel verplaatsen, groter of kleiner maken of verwijderen.",
+		dashboard: "Dashboard",
+		view: "Weergave",
+		view_number: "Weergave {number}",
+		main_dashboard: "Hoofddashboard",
+		select_a_card: "Kies een kaart om te kopiëren. Wijzigingen op het dashboard hebben geen invloed op de kopie. Op het Wallboard is de kaart altijd zichtbaar, ook als die op het dashboard verborgen is.",
+		use_card: "“{card}” kiezen",
+		chosen: "Gekozen kaart: {card}",
+		no_cards: "Boopli kon geen kaarten vinden om te kopiëren. Voeg een kaart toe aan een dashboard of plak de code van de kaart onder “Geavanceerd”.",
+		advanced: "Geavanceerd",
+		code: "Code van de kaart (YAML)",
+		code_help: "Bewerk de kaart in Home Assistant en kies “Toon code-editor”. Kopieer de YAML-code en plak die hier.",
+		use_code: "Deze code gebruiken",
+		unlock_warning: "Met deze kaart kun je mogelijk een slot of alarmsysteem bedienen. Iedereen met toegang tot het scherm kan de kaart gebruiken met de rechten van het aangemelde account."
+	},
 	wall_tile_note: { write_a_note_in_the_board: "Schrijf een notitie in de instellingen van het Wallboard." },
 	wall_tile_weather: {
 		pick_a_weather_entity_in_the: "Kies een weerentiteit in de instellingen van het Wallboard.",
@@ -7555,6 +7663,8 @@ var Xe = {
 		new_picture_every_seconds: "Verversinterval (seconden)",
 		note: "Notitie",
 		some_words_you_write: "Een korte tekst die je zelf schrijft.",
+		ha_card: "Home Assistant-kaart",
+		any_card_from_your_dashboards: "Kopieer een kaart van je dashboard. Iedereen bij het scherm kan de kaart gebruiken.",
 		text: "Tekst",
 		big_letters: "Grote tekst",
 		a_tap: "Actie bij aantikken",
@@ -7571,7 +7681,7 @@ var Xe = {
 		pick_a_color: "Kies een kleur",
 		color_only_in_the_new_style: "De kleur is alleen te zien bij het nieuwe uiterlijk."
 	},
-	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"In een back-up passen maximaal {max_chores} taken.\",\"a_chore_can_ask_at_most_questions_61df\":\"Je kunt per taak maximaal {max_questions} vragen stellen.\",\"a_chore_can_have_at_most_steps_8780\":\"Een taak kan maximaal {max_steps} stappen hebben.\",\"a_chore_needs_a_name_4f84\":\"Geef de taak een naam.\",\"a_chore_needs_at_least_one_step_2a00\":\"Voeg minstens één stap toe aan de taak.\",\"a_day_can_have_1_to_times_e106\":\"Kies 1 tot {max_times_per_day} tijden per dag.\",\"a_light_can_blink_to_times_1a51\":\"Een lamp kan {repeats_min} tot {repeats_max} keer knipperen.\",\"a_light_color_needs_three_values_from_e686\":\"Vul voor de kleur van de lamp drie waarden van 0 tot 255 in.\",\"a_light_must_be_a_light_entity_23fe\":\"Kies een light-entiteit voor de lamp.\",\"a_nudge_sequence_name_can_have_up_9261\":\"De naam van een reeks seintjes mag maximaal {ladder_name_max} tekens lang zijn.\",\"a_phone_must_be_a_notify_service_4918\":\"Vul voor de telefoon de naam van een notify-dienst in.\",\"a_prompt_can_have_up_to_characters_5004\":\"Een prompt mag maximaal {ai_prompt_max} tekens lang zijn.\",\"a_question_can_have_up_to_characters_fb9e\":\"Een vraag mag maximaal {question_max} tekens lang zijn.\",\"a_sound_name_can_have_up_to_3055\":\"De naam van een geluid mag maximaal {extra_sound_name_max} tekens lang zijn.\",\"a_speaker_must_be_a_media_player_9b44\":\"Kies een media_player-entiteit als luidspreker.\",\"a_step_can_have_up_to_conditions_676d\":\"Een stap mag maximaal {max_triggers} voorwaarden hebben om vanzelf af te ronden.\",\"a_step_can_have_up_to_wait_30ad\":\"Een stap kan op maximaal {max_triggers} voorwaarden wachten.\",\"a_step_is_small_medium_or_big_84cd\":\"Kies “Klein”, “Middelgroot” of “Groot” voor de stap.\",\"a_step_title_can_have_up_to_13b4\":\"De titel van een stap mag maximaal {step_title_max} tekens lang zijn.\",\"a_tile_has_a_size_that_does_545b\":\"Op “{name}” past het formaat van een tegel van het type “{type}” niet.\",\"a_tile_has_an_unknown_56c1\":\"Op “{name}” heeft een tegel van het type “{type}” een onbekende waarde bij “{key}”.\",\"a_tile_is_outside_the_board_dc7a\":\"Op “{name}” valt een tegel van het type “{type}” buiten het Wallboard.\",\"a_tile_needs_a_3f0b\":\"Kies op “{name}” een passende entiteit ({extra}) voor de tegel van het type “{type}”.\",\"a_tile_s_must_be_to_f1ac\":\"Op “{name}” moet “{key}” bij een tegel van het type “{type}” tussen {extra} en {extra2} liggen.\",\"a_wait_must_be_between_0_minutes_e904\":\"Kies een wachttijd tussen 0 minuten en 7 dagen.\",\"a_wall_board_name_can_have_up_65cb\":\"De naam van een Wallboard mag maximaal {board_name_max} tekens lang zijn.\",\"ai_help_is_switched_off_turn_it_675e\":\"AI-hulp staat uit. Zet die eerst aan in Instellingen.\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"Vul voor de tijd tussen alarmen 0 tot {alarm_repeat_max} seconden in.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices kan geen Amazon-geluiden afspelen. Gebruik een speaker van Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"Kies voor het alarm een entiteit van het type siren, switch, input_boolean of script.\",\"an_alarm_must_last_to_seconds_98c4\":\"Stel het alarm in op {seconds_min} tot {seconds_max} seconden.\",\"an_image_file_path_can_have_up_b43f\":\"Het bestandspad van een afbeelding mag maximaal {picture_max} tekens lang zijn.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"Een statuslampje blijft in een kleur branden tot je klaar bent. Bij deze test brandt het {seconds} seconden.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"Een statuslampje gaat in een kleur aan en blijft branden tot je klaar bent. Deze lamp staat al aan. Zet de lamp uit en test opnieuw.\",\"another_media_player_can_only_play_files_6876\":\"Deze mediaspeler kan alleen bestanden afspelen. Amazon-geluiden werken hier niet.\",\"ask_claude_is_not_set_up_yet_eefc\":\"“Vraag Claude” is nog niet ingesteld. Vul de start-URL van de routine en het bijbehorende token in bij Instellingen.\",\"ask_claude_is_switched_off_turn_it_899c\":\"“Vraag Claude” staat uit. Zet het eerst aan in Instellingen.\",\"at_most_rooms_9431\":\"Je kunt maximaal {max_rooms} kamers toevoegen.\",\"blink_length_must_be_to_milliseconds_4188\":\"Stel de knipperduur in op {blink_ms_min} tot {blink_ms_max} milliseconden.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"De lamp knippert {repeats} keer, in ongeveer {seconds} seconden. Daarna gaat de lamp terug naar de vorige stand.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Boopli kan nu niet zien wanneer je op deze knop drukt.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli kon Claude niet bereiken. Controleer je internetverbinding.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli kon de opgeslagen instellingen voor “Vraag Claude” niet lezen. Ze blijven bewaard. Kijk in het logboek van Home Assistant.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli kon dit niet opslaan. Probeer het opnieuw.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli kon het token niet opslaan. Het vorige token blijft in gebruik.\",\"boopli_could_not_send_that_66c0\":\"Boopli kon dit niet versturen.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli kon de foto’s niet voorbereiden: {error}\",\"boopli_is_not_set_up_d962\":\"Boopli is nog niet ingesteld.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli heeft de limiet van {limit} verzoeken aan Claude per uur bereikt. Je kunt het over ongeveer {wait} minuten opnieuw proberen.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli wacht niet langer op antwoord van Claude. Maximale wachttijd: {minutes} minuten. Probeer het opnieuw.\",\"buy_what_it_needs_first_c866\":\"Hiervoor heb je eerst iets anders uit de winkel nodig.\",\"can_have_at_most_tiles_36be\":\"Op “{name}” passen maximaal {board_tiles_max} tegels.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Kies een camera of een JPEG-bestand (.jpg of .jpeg), PNG-bestand of GIF-bestand uit de mediamap.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Kies eerst een telefoon en de prioriteit van de melding.\",\"choose_a_supported_condition_type_acee\":\"Kies een type voorwaarde dat Boopli ondersteunt.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Kies een voorleesstem (tts.…).\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Kies voor foto’s een agent die AI Task ondersteunt of kies “Dezelfde agent als hierboven”.\",\"choose_an_ai_task_agent_or_keep_0968\":\"Kies een agent die AI Task ondersteunt of behoud de standaardagent van Home Assistant.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Kies voor het voorlezen de notify-dienst van Alexa Media Player.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Kies voor het voorlezen de notify-entiteit van Alexa (notify.…).\",\"choose_the_sound_for_3f45\":\"Kies het geluid voor “{name}”.\",\"choose_the_sound_for_first_985f\":\"Kies eerst bij “{level}” een geluid voor {entity_id}.\",\"choose_which_speaker_sound_to_test_d51c\":\"Kies welk geluid je op de luidspreker wilt testen.\",\"choose_your_ai_agent_or_claude_de67\":\"Kies je AI-agent of Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"Claude stuurde een leeg antwoord.\",\"claude_answered_with_an_error_267f\":\"Claude meldde een fout ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude kon de routine niet vinden. Controleer de start-URL van de routine.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude heeft het verzoek geweigerd. Kijk of de routine aanstaat.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude reageerde niet op het verzoek om te starten. Probeer het opnieuw.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude beperkt tijdelijk het aantal verzoeken. Probeer het over een tijdje opnieuw.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Bij Claude gaat er iets mis. Probeer het over een paar minuten opnieuw.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude heeft het token geweigerd. Maak een nieuw token voor de routine, plak het in Boopli en probeer het opnieuw.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Kopieer de start-URL van de routine opnieuw uit Claude.\",\"days_must_be_0_monday_to_6_0b64\":\"Gebruik voor de dag een getal van 0 (maandag) tot 6 (zondag).\",\"ended_d64f\":\"afgelopen\",\"enter_1_to_365_days_after_the_2eb6\":\"Vul in hoeveel dagen na het afronden van de taak je wilt wachten. Kies een getal van 1 tot 365.\",\"enter_a_color_code_like_1a2b3c_42db\":\"Vul een kleurcode in, bijvoorbeeld #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Vul de start-URL van de routine in dit formaat in: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Vul voor deze voorwaarde een status of een grenswaarde in.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Vul in hoe lang de voorwaarde moet blijven kloppen. Kies een tijd van 0 minuten tot 24 uur.\",\"every_question_needs_some_text_5008\":\"Vul bij elke vraag tekst in.\",\"every_room_needs_a_name_f6fe\":\"Geef elke kamer een naam.\",\"every_sound_needs_a_name_ffb2\":\"Geef elk geluid een naam.\",\"every_step_needs_a_title_5d77\":\"Geef elke stap een titel.\",\"every_time_must_look_like_09_30_0302\":\"Vul alle tijden in zoals 09:30.\",\"for_a_range_set_above_to_the_0df7\":\"Wil je een bereik instellen? Vul bij “Boven” het laagste getal in en bij “Onder” het hoogste.\",\"give_each_nudge_sequence_a_name_b157\":\"Geef elke reeks seintjes een naam.\",\"give_each_wall_board_a_name_4968\":\"Geef elk Wallboard een naam.\",\"give_the_room_a_name_first_e276\":\"Geef de kamer eerst een naam.\",\"has_no_round_to_skip_e62b\":\"Bij “{name}” is er geen ronde om over te slaan.\",\"has_no_step_waiting_for_you_right_379f\":\"Bij “{name}” wacht er nu geen stap op je.\",\"has_nothing_in_progress_5779\":\"Je bent nu niet bezig met een stap van “{name}”.\",\"has_two_tiles_with_the_same_id_7762\":\"Op “{name}” hebben twee tegels dezelfde ID.\",\"home_assistant_has_no_ai_task_yet_6931\":\"Home Assistant heeft nog geen agent voor AI Task. Stel er eerst een in.\",\"home_assistant_has_no_web_address_that_c239\":\"Er is nog geen adres ingesteld waarop Claude Home Assistant kan bereiken. Vul het adres in bij “Vraag Claude” of stel de externe URL in Home Assistant in.\",\"it_is_already_on_62a3\":\"Staat al aan.\",\"it_is_still_blinking_13d1\":\"Knippert nog.\",\"keep_between_1_and_wall_boards_f423\":\"Houd minimaal 1 en maximaal {board_max} Wallboards.\",\"more_than_one_chore_is_called_use_d4d6\":\"Er zijn meerdere taken met de naam “{ref}”. Gebruik de ID van de taak die je bedoelt.\",\"needs_1_to_nudges_673d\":\"Voeg 1 tot {ladder_max_nudges} seintjes toe aan “{name}”.\",\"no_chore_called_b51e\":\"Er is geen taak met de naam “{ref}”.\",\"nudge_a_light_color_needs_three_values_cb55\":\"“{name}”, seintje {number}: Vul voor de kleur van de lamp drie waarden van 0 tot 255 in.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"“{name}”, seintje {number}: kies een wachttijd van {ladder_gap_min} tot {ladder_gap_max} minuten.\",\"nudge_unknown_light_mode_44c9\":\"“{name}”, seintje {number}: Onbekende stand van de lamp.\",\"nudge_unknown_phone_notification_level_f7a6\":\"“{name}”, seintje {number}: onbekende prioriteit van de melding voor de telefoon.\",\"nudge_unknown_speaker_choice_a39c\":\"“{name}”, seintje {number}: Boopli herkent de keuze voor de luidspreker niet.\",\"nudges_must_start_before_they_stop_on_6b14\":\"Kies per dag een begintijd voor seintjes die vóór de eindtijd ligt.\",\"on_for_seconds_then_off_5fb1\":\"{seconds} seconden aan, daarna uit.\",\"on_the_field_for_this_tile_type_b19a\":\"Op “{name}” mag het veld {key} bij deze tegel (type: {type}) maximaal {extra} tekens lang zijn.\",\"one_of_the_photos_could_not_be_6c36\":\"Een van de foto’s kan niet worden geopend.\",\"one_of_the_photos_is_too_big_1568\":\"Een van de foto’s is te groot. Probeer een kleinere foto.\",\"only_jpeg_or_png_photos_work_045e\":\"Kies een JPEG- of PNG-foto.\",\"pick_a_light_first_9a5b\":\"Kies eerst een lamp.\",\"pick_a_pet_from_the_list_a356\":\"Kies een huisdier uit de lijst.\",\"pick_a_siren_switch_or_script_first_5318\":\"Kies eerst een sirene, schakelaar of script.\",\"pick_an_entity_cdc1\":\"Kies een entiteit.\",\"pick_an_entity_for_the_entity_tile_e356\":\"Kies op “{name}” een entiteit voor de entiteitstegel.\",\"pick_an_nfc_tag_9bfb\":\"Kies een NFC-tag.\",\"pick_at_least_one_day_and_a_74e6\":\"Kies minstens één dag en een tijd.\",\"pick_at_least_one_part_to_back_9368\":\"Kies minstens één onderdeel voor je back-up.\",\"pick_at_least_one_part_to_import_705d\":\"Kies minstens één onderdeel om te importeren.\",\"pick_at_least_one_photo_2704\":\"Kies minstens één foto.\",\"pick_the_for_the_tile_60f7\":\"Kies op “{name}” een passende entiteit ({extra}) voor de tegel van het type “{type}”.\",\"playing_the_alarm_sound_once_c4b5\":\"Het alarmgeluid speelt één keer af.\",\"playing_the_sound_ba6e\":\"Het geluid speelt af.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"Gebruik bij “Stille uren” voor elke dag een getal van 0 (maandag) tot 6 (zondag).\",\"quiet_hours_times_must_look_like_07_e804\":\"Vul bij “Stille uren” de tijden in zoals 07:30.\",\"select_which_type_of_press_counts_for_daa8\":\"Kies hoe je op deze knop moet drukken.\",\"sent_1220\":\"Verstuurd.\",\"set_up_a_home_assistant_media_folder_6798\":\"Stel een mediamap in voor Home Assistant, zodat Boopli de foto’s kan voorbereiden.\",\"skip_557d\":\"overslaan\",\"snooze_must_be_between_1_minute_and_1914\":\"Je kunt een seintje tussen 1 minuut en 12 uur uitstellen.\",\"speaking_af60\":\"Bezig met voorlezen.\",\"start_558f\":\"starten\",\"started_96da\":\"gestart\",\"starts_at_nudge_must_be_to_6549\":\"Vul bij “Vanaf seintje” een getal van {start_at_min} tot {start_at_max} in.\",\"step_can_only_start_the_chore_by_7825\":\"Stap “{title}” kan de taak alleen vanzelf starten als de stap vanzelf klaar is of op iets wacht.\",\"step_dd83\":\"Stap “{title}” – {error}\",\"step_points_to_a_question_that_does_860a\":\"Stap “{title}” verwijst naar een vraag die niet bestaat.\",\"step_wait_until_c420\":\"Stap “{title}” (Wacht tot dit gebeurt) – {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"Die taak loopt niet meer.\",\"that_device_is_not_available_right_now_f919\":\"Dit alarmapparaat is nu niet beschikbaar.\",\"that_does_not_look_like_a_routine_32ae\":\"Dit lijkt geen token voor een routine. Kopieer het opnieuw.\",\"that_is_not_a_place_in_the_e519\":\"Die plek is er niet in de kamer.\",\"that_is_not_food_e3ce\":\"Dat is geen eten.\",\"that_item_is_for_another_pet_040b\":\"Dat is voor een ander huisdier.\",\"that_item_is_not_in_the_shop_d964\":\"Dat is niet te koop in de winkel.\",\"that_item_is_not_unlocked_yet_5f50\":\"Dat is nog niet vrijgespeeld.\",\"that_item_needs_level_7f94\":\"Dit is beschikbaar vanaf level {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"Deze lamp is nu niet beschikbaar.\",\"that_part_is_not_waiting_any_more_3180\":\"Dit deel staat niet meer onder “Voor later”.\",\"that_phone_service_was_not_found_0d85\":\"Boopli kan de notify-dienst voor deze telefoon niet vinden.\",\"that_speaker_is_not_available_right_now_0bc5\":\"Deze luidspreker is nu niet beschikbaar.\",\"the_ai_agent_answered_with_an_error_9042\":\"De AI-agent meldde een fout. {error}\",\"the_ai_agent_did_not_answer_d5af\":\"De AI-agent heeft niet geantwoord.\",\"the_ai_agent_took_too_long_over_bc02\":\"De AI-agent had meer dan {timeout} seconden nodig. Probeer het opnieuw.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"De reeks “{name}” ontbreekt in de back-up. De reeks wordt gebruikt door {users}. Importeer die taken ook of pas bij die taken eerst “Hoe wil je dat Boopli je een seintje geeft?” aan.\",\"the_check_in_after_on_it_must_2b59\":\"Stel in dat Boopli 5 minuten tot 12 uur na “Ik ben bezig” vraagt of je nog bezig bent.\",\"the_chore_does_not_fit_this_setup_692d\":\"De taak “{name}” past niet bij deze instellingen. {error}\",\"the_chore_is_not_valid_6dd0\":\"Er klopt iets niet aan de taak “{name}”. {error}\",\"the_columns_must_be_to_2cd0\":\"Kies voor “{name}” {board_columns_min} tot {board_columns_max} kolommen.\",\"the_file_has_no_to_import_e300\":\"Het onderdeel “{part}” ontbreekt in het bestand.\",\"the_home_assistant_address_must_start_with_5b05\":\"Het adres van Home Assistant moet met https:// of http:// beginnen.\",\"the_kind_must_be_now_or_recurring_100d\":\"Kies voor het taaktype “now” of “recurring”.\",\"the_next_due_time_cannot_be_read_f831\":\"Boopli kan het volgende geplande tijdstip niet lezen.\",\"the_next_due_time_needs_a_time_f91c\":\"Geef een tijdzone op voor het volgende geplande tijdstip.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"Stel de pauze tussen knippersignalen in op {gap_ms_min} tot {gap_ms_max} milliseconden.\",\"the_pet_is_full_for_today_f888\":\"Je huisdier heeft genoeg gegeten voor vandaag.\",\"the_presence_source_must_be_an_entity_ff79\":\"Vul bij “Waar je bent” een entiteits-ID in.\",\"the_rooms_in_this_file_are_not_8661\":\"Er klopt iets niet aan de kamers in dit bestand. {error}\",\"the_rows_must_be_to_1733\":\"Kies voor “{name}” {board_rows_min} tot {board_rows_max} rijen.\",\"the_settings_in_this_file_are_not_5e54\":\"Er klopt iets niet aan de instellingen in dit bestand. {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"Zet {chore} of {step} in de zin die Boopli voorleest.\",\"the_time_must_look_like_09_30_87c6\":\"Vul de tijd in zoals 09:30.\",\"the_wait_for_the_questions_must_be_b79c\":\"Stel in dat Boopli vóór het eerste seintje 5 minuten tot 12 uur op je antwoorden wacht.\",\"there_are_more_than_chores_which_is_35dc\":\"Er zijn te veel taken voor een back-up. Er passen maximaal {max_chores} taken in.\",\"there_are_two_sounds_called_340c\":\"Twee geluiden heten “{name}”.\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"Deze taken gebruiken de reeks “{name}”: {users}. Pas bij die taken eerst “Hoe wil je dat Boopli je een seintje geeft?” aan.\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"Deze AI-agent kan geen foto’s bekijken. Kies een agent die dat wel kan via “Instellingen” → “AI-hulp” → “Geavanceerd: AI-agent voor foto’s en prompts”, of ga verder zonder foto’s.\",\"this_button_is_listed_twice_with_the_1e66\":\"Dezelfde manier van drukken staat voor deze knop twee keer in de lijst.\",\"this_request_is_too_big_for_claude_01b9\":\"Het verzoek is te groot voor Claude. Probeer het met minder foto’s.\",\"this_task_can_no_longer_be_taken_7731\":\"Je kunt de start van deze taak niet meer ongedaan maken.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Twee reeksen heten “{name}”. Geef ze verschillende namen.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Twee reeksen seintjes hebben dezelfde ID.\",\"two_questions_have_the_same_id_2b7f\":\"Twee vragen hebben dezelfde ID.\",\"two_rooms_share_the_same_id_5997\":\"Twee kamers hebben dezelfde ID.\",\"two_steps_have_the_same_id_8a53\":\"Twee stappen hebben dezelfde ID.\",\"two_tiles_are_on_the_same_spot_2681\":\"Op “{name}” overlappen twee tegels.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Twee Wallboards heten “{name}”. Geef ze verschillende namen.\",\"two_wall_boards_have_the_same_id_9875\":\"Twee Wallboards hebben dezelfde ID.\",\"unknown_default_nudge_style_b675\":\"Boopli herkent de standaard voor seintjes niet.\",\"unknown_light_mode_cbab\":\"Onbekende stand van de lamp.\",\"unknown_mode_1943\":\"Onbekende modus.\",\"unknown_night_setting_a299\":\"Onbekende nachtstand voor “{name}”.\",\"unknown_nudge_style_9e66\":\"Boopli herkent de keuze bij “Hoe wil je dat Boopli je een seintje geeft?” niet.\",\"unknown_phone_notification_level_6ae9\":\"Onbekende prioriteit voor de melding op je telefoon.\",\"unknown_repeat_type_10d7\":\"Boopli herkent de gekozen manier van herhalen niet.\",\"unknown_setup_status_d393\":\"Onbekende status bij het instellen.\",\"unknown_setup_step_102b\":\"Boopli herkent deze stap bij het instellen niet.\",\"unknown_sound_type_91b7\":\"Onbekend soort geluid voor “{name}”.\",\"unknown_test_9a31\":\"Boopli herkent deze test niet.\",\"unknown_tile_type_0a67\":\"Op “{name}” staat een tegel van het onbekende type “{type}”.\",\"unknown_type_for_the_sound_4d14\":\"Onbekend soort geluid voor “{name}”.\",\"unknown_way_of_speaking_cbb3\":\"Boopli herkent de gekozen voorleesoptie niet.\",\"use_at_most_photos_4d47\":\"Kies maximaal {max_photos} foto’s.\",\"use_either_a_state_or_a_number_6245\":\"Vul een status of een getal in, niet allebei.\",\"where_must_be_home_or_anywhere_fb12\":\"Kies als locatie voor de taak “home” of “anywhere”.\",\"write_what_you_want_to_get_done_70fd\":\"Schrijf eerst wat je voor elkaar wilt krijgen.\",\"you_already_have_that_e082\":\"Dat heb je al.\",\"you_can_edit_the_built_in_nudge_e705\":\"Je kunt de standaardreeks “{gone}” bewerken. Laat die in je lijst staan.\",\"you_can_have_at_most_sounds_of_0a92\":\"Je kunt maximaal {extra_sounds_max} eigen geluiden hebben.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"Je kunt maximaal {ladder_max} reeksen hebben.\",\"you_cannot_put_that_in_the_room_bfca\":\"Je kunt dit niet in de kamer zetten.\",\"you_have_no_food_of_that_size_a44a\":\"Je hebt geen porties van dit formaat.\",\"you_need_blubs_for_that_e4e1\":\"Daar heb je {blubs} Blubs voor nodig.\",\"your_pet_s_name_can_have_up_2b26\":\"De naam van je huisdier mag maximaal {pet_name_max} tekens lang zijn.\"}"),
+	errors: /* @__PURE__ */ JSON.parse("{\"a_backup_can_have_at_most_chores_efae\":\"In een back-up passen maximaal {max_chores} taken.\",\"a_chore_can_ask_at_most_questions_61df\":\"Je kunt per taak maximaal {max_questions} vragen stellen.\",\"a_chore_can_have_at_most_steps_8780\":\"Een taak kan maximaal {max_steps} stappen hebben.\",\"a_chore_needs_a_name_4f84\":\"Geef de taak een naam.\",\"a_chore_needs_at_least_one_step_2a00\":\"Voeg minstens één stap toe aan de taak.\",\"a_day_can_have_1_to_times_e106\":\"Kies 1 tot {max_times_per_day} tijden per dag.\",\"a_light_can_blink_to_times_1a51\":\"Een lamp kan {repeats_min} tot {repeats_max} keer knipperen.\",\"a_light_color_needs_three_values_from_e686\":\"Vul voor de kleur van de lamp drie waarden van 0 tot 255 in.\",\"a_light_must_be_a_light_entity_23fe\":\"Kies een light-entiteit voor de lamp.\",\"a_nudge_sequence_name_can_have_up_9261\":\"De naam van een reeks seintjes mag maximaal {ladder_name_max} tekens lang zijn.\",\"a_phone_must_be_a_notify_service_4918\":\"Vul voor de telefoon de naam van een notify-dienst in.\",\"a_prompt_can_have_up_to_characters_5004\":\"Een prompt mag maximaal {ai_prompt_max} tekens lang zijn.\",\"a_question_can_have_up_to_characters_fb9e\":\"Een vraag mag maximaal {question_max} tekens lang zijn.\",\"a_sound_name_can_have_up_to_3055\":\"De naam van een geluid mag maximaal {extra_sound_name_max} tekens lang zijn.\",\"a_speaker_must_be_a_media_player_9b44\":\"Kies een media_player-entiteit als luidspreker.\",\"a_step_can_have_up_to_conditions_676d\":\"Een stap mag maximaal {max_triggers} voorwaarden hebben om vanzelf af te ronden.\",\"a_step_can_have_up_to_wait_30ad\":\"Een stap kan op maximaal {max_triggers} voorwaarden wachten.\",\"a_step_is_small_medium_or_big_84cd\":\"Kies “Klein”, “Middelgroot” of “Groot” voor de stap.\",\"a_step_title_can_have_up_to_13b4\":\"De titel van een stap mag maximaal {step_title_max} tekens lang zijn.\",\"a_tile_has_a_size_that_does_545b\":\"Op “{name}” past het formaat van een tegel van het type “{type}” niet.\",\"a_tile_has_an_unknown_56c1\":\"Op “{name}” heeft een tegel van het type “{type}” een onbekende waarde bij “{key}”.\",\"a_tile_is_outside_the_board_dc7a\":\"Op “{name}” valt een tegel van het type “{type}” buiten het Wallboard.\",\"a_tile_needs_a_3f0b\":\"Kies op “{name}” een passende entiteit ({extra}) voor de tegel van het type “{type}”.\",\"a_tile_s_must_be_to_f1ac\":\"Op “{name}” moet “{key}” bij een tegel van het type “{type}” tussen {extra} en {extra2} liggen.\",\"a_wait_must_be_between_0_minutes_e904\":\"Kies een wachttijd tussen 0 minuten en 7 dagen.\",\"a_wall_board_name_can_have_up_65cb\":\"De naam van een Wallboard mag maximaal {board_name_max} tekens lang zijn.\",\"add_a_line_like_type_tile_to_457b\":\"Zet het kaarttype op een aparte regel, bijvoorbeeld “type: tile”.\",\"ai_help_is_switched_off_turn_it_675e\":\"AI-hulp staat uit. Zet die eerst aan in Instellingen.\",\"alarm_repeat_must_be_0_to_seconds_3ded\":\"Vul voor de tijd tussen alarmen 0 tot {alarm_repeat_max} seconden in.\",\"alexa_devices_cannot_play_amazon_sounds_use_a1ee\":\"Alexa Devices kan geen Amazon-geluiden afspelen. Gebruik een speaker van Alexa Media Player.\",\"an_alarm_device_must_be_a_siren_81ed\":\"Kies voor het alarm een entiteit van het type siren, switch, input_boolean of script.\",\"an_alarm_must_last_to_seconds_98c4\":\"Stel het alarm in op {seconds_min} tot {seconds_max} seconden.\",\"an_image_file_path_can_have_up_b43f\":\"Het bestandspad van een afbeelding mag maximaal {picture_max} tekens lang zijn.\",\"an_indicator_lamp_stays_on_in_a_aea9\":\"Een statuslampje blijft in een kleur branden tot je klaar bent. Bij deze test brandt het {seconds} seconden.\",\"an_indicator_lamp_switches_on_in_a_95a2\":\"Een statuslampje gaat in een kleur aan en blijft branden tot je klaar bent. Deze lamp staat al aan. Zet de lamp uit en test opnieuw.\",\"another_media_player_can_only_play_files_6876\":\"Deze mediaspeler kan alleen bestanden afspelen. Amazon-geluiden werken hier niet.\",\"ask_claude_is_not_set_up_yet_eefc\":\"“Vraag Claude” is nog niet ingesteld. Vul de start-URL van de routine en het bijbehorende token in bij Instellingen.\",\"ask_claude_is_switched_off_turn_it_899c\":\"“Vraag Claude” staat uit. Zet het eerst aan in Instellingen.\",\"at_most_rooms_9431\":\"Je kunt maximaal {max_rooms} kamers toevoegen.\",\"blink_length_must_be_to_milliseconds_4188\":\"Stel de knipperduur in op {blink_ms_min} tot {blink_ms_max} milliseconden.\",\"blinking_x_about_seconds_the_light_goes_a4c4\":\"De lamp knippert {repeats} keer, in ongeveer {seconds} seconden. Daarna gaat de lamp terug naar de vorige stand.\",\"boopli_can_t_detect_presses_on_this_98a6\":\"Boopli kan nu niet zien wanneer je op deze knop drukt.\",\"boopli_could_not_reach_claude_check_the_f5eb\":\"Boopli kon Claude niet bereiken. Controleer je internetverbinding.\",\"boopli_could_not_read_its_saved_ask_6852\":\"Boopli kon de opgeslagen instellingen voor “Vraag Claude” niet lezen. Ze blijven bewaard. Kijk in het logboek van Home Assistant.\",\"boopli_could_not_save_that_try_again_3586\":\"Boopli kon dit niet opslaan. Probeer het opnieuw.\",\"boopli_could_not_save_the_token_the_feb2\":\"Boopli kon het token niet opslaan. Het vorige token blijft in gebruik.\",\"boopli_could_not_send_that_66c0\":\"Boopli kon dit niet versturen.\",\"boopli_couldn_t_prepare_the_photos_0700\":\"Boopli kon de foto’s niet voorbereiden: {error}\",\"boopli_is_not_set_up_d962\":\"Boopli is nog niet ingesteld.\",\"boopli_reached_its_claude_limit_of_requests_80af\":\"Boopli heeft de limiet van {limit} verzoeken aan Claude per uur bereikt. Je kunt het over ongeveer {wait} minuten opnieuw proberen.\",\"boopli_stopped_waiting_for_claude_s_reply_4954\":\"Boopli wacht niet langer op antwoord van Claude. Maximale wachttijd: {minutes} minuten. Probeer het opnieuw.\",\"buy_what_it_needs_first_c866\":\"Hiervoor heb je eerst iets anders uit de winkel nodig.\",\"can_have_at_most_tiles_36be\":\"Op “{name}” passen maximaal {board_tiles_max} tegels.\",\"choose_a_camera_or_a_jpeg_jpg_dadf\":\"Kies een camera of een JPEG-bestand (.jpg of .jpeg), PNG-bestand of GIF-bestand uit de mediamap.\",\"choose_a_phone_and_a_notification_level_3b21\":\"Kies eerst een telefoon en de prioriteit van de melding.\",\"choose_a_supported_condition_type_acee\":\"Kies een type voorwaarde dat Boopli ondersteunt.\",\"choose_a_tts_voice_tts_for_speech_975b\":\"Kies een voorleesstem (tts.…).\",\"choose_an_ai_task_agent_for_photos_94cc\":\"Kies voor foto’s een agent die AI Task ondersteunt of kies “Dezelfde agent als hierboven”.\",\"choose_an_ai_task_agent_or_keep_0968\":\"Kies een agent die AI Task ondersteunt of behoud de standaardagent van Home Assistant.\",\"choose_the_alexa_media_player_notify_service_0d23\":\"Kies voor het voorlezen de notify-dienst van Alexa Media Player.\",\"choose_the_alexa_notify_entity_notify_for_f709\":\"Kies voor het voorlezen de notify-entiteit van Alexa (notify.…).\",\"choose_the_sound_for_3f45\":\"Kies het geluid voor “{name}”.\",\"choose_the_sound_for_first_985f\":\"Kies eerst bij “{level}” een geluid voor {entity_id}.\",\"choose_which_speaker_sound_to_test_d51c\":\"Kies welk geluid je op de luidspreker wilt testen.\",\"choose_your_ai_agent_or_claude_de67\":\"Kies je AI-agent of Claude.\",\"claude_answered_but_the_answer_was_empty_4bf7\":\"Claude stuurde een leeg antwoord.\",\"claude_answered_with_an_error_267f\":\"Claude meldde een fout ({status}).\",\"claude_couldn_t_find_the_routine_check_b7f1\":\"Claude kon de routine niet vinden. Controleer de start-URL van de routine.\",\"claude_did_not_accept_the_request_check_0a9a\":\"Claude heeft het verzoek geweigerd. Kijk of de routine aanstaat.\",\"claude_did_not_answer_the_start_request_9a46\":\"Claude reageerde niet op het verzoek om te starten. Probeer het opnieuw.\",\"claude_has_limited_requests_for_now_try_502f\":\"Claude beperkt tijdelijk het aantal verzoeken. Probeer het over een tijdje opnieuw.\",\"claude_is_having_trouble_right_now_try_b4e4\":\"Bij Claude gaat er iets mis. Probeer het over een paar minuten opnieuw.\",\"claude_refused_the_token_make_a_new_cdcb\":\"Claude heeft het token geweigerd. Maak een nieuw token voor de routine, plak het in Boopli en probeer het opnieuw.\",\"copy_the_routine_trigger_url_again_from_7817\":\"Kopieer de start-URL van de routine opnieuw uit Claude.\",\"days_must_be_0_monday_to_6_0b64\":\"Gebruik voor de dag een getal van 0 (maandag) tot 6 (zondag).\",\"ended_d64f\":\"afgelopen\",\"enter_1_to_365_days_after_the_2eb6\":\"Vul in hoeveel dagen na het afronden van de taak je wilt wachten. Kies een getal van 1 tot 365.\",\"enter_a_color_code_like_1a2b3c_42db\":\"Vul een kleurcode in, bijvoorbeeld #1A2B3C.\",\"enter_a_routine_trigger_url_in_this_b03b\":\"Vul de start-URL van de routine in dit formaat in: {prefix}trig_…{suffix}\",\"enter_a_state_or_a_number_limit_014a\":\"Vul voor deze voorwaarde een status of een grenswaarde in.\",\"enter_how_long_the_condition_must_stay_fa16\":\"Vul in hoe lang de voorwaarde moet blijven kloppen. Kies een tijd van 0 minuten tot 24 uur.\",\"every_question_needs_some_text_5008\":\"Vul bij elke vraag tekst in.\",\"every_room_needs_a_name_f6fe\":\"Geef elke kamer een naam.\",\"every_sound_needs_a_name_ffb2\":\"Geef elk geluid een naam.\",\"every_step_needs_a_title_5d77\":\"Geef elke stap een titel.\",\"every_time_must_look_like_09_30_0302\":\"Vul alle tijden in zoals 09:30.\",\"for_a_range_set_above_to_the_0df7\":\"Wil je een bereik instellen? Vul bij “Boven” het laagste getal in en bij “Onder” het hoogste.\",\"give_each_nudge_sequence_a_name_b157\":\"Geef elke reeks seintjes een naam.\",\"give_each_wall_board_a_name_4968\":\"Geef elk Wallboard een naam.\",\"give_the_room_a_name_first_e276\":\"Geef de kamer eerst een naam.\",\"has_no_round_to_skip_e62b\":\"Bij “{name}” is er geen ronde om over te slaan.\",\"has_no_step_waiting_for_you_right_379f\":\"Bij “{name}” wacht er nu geen stap op je.\",\"has_nothing_in_progress_5779\":\"Je bent nu niet bezig met een stap van “{name}”.\",\"has_two_tiles_with_the_same_id_7762\":\"Op “{name}” hebben twee tegels dezelfde ID.\",\"home_assistant_has_no_ai_task_yet_6931\":\"Home Assistant heeft nog geen agent voor AI Task. Stel er eerst een in.\",\"home_assistant_has_no_web_address_that_c239\":\"Er is nog geen adres ingesteld waarop Claude Home Assistant kan bereiken. Vul het adres in bij “Vraag Claude” of stel de externe URL in Home Assistant in.\",\"it_is_already_on_62a3\":\"Staat al aan.\",\"it_is_still_blinking_13d1\":\"Knippert nog.\",\"keep_between_1_and_wall_boards_f423\":\"Houd minimaal 1 en maximaal {board_max} Wallboards.\",\"more_than_one_chore_is_called_use_d4d6\":\"Er zijn meerdere taken met de naam “{ref}”. Gebruik de ID van de taak die je bedoelt.\",\"needs_1_to_nudges_673d\":\"Voeg 1 tot {ladder_max_nudges} seintjes toe aan “{name}”.\",\"no_chore_called_b51e\":\"Er is geen taak met de naam “{ref}”.\",\"nudge_a_light_color_needs_three_values_cb55\":\"“{name}”, seintje {number}: Vul voor de kleur van de lamp drie waarden van 0 tot 255 in.\",\"nudge_the_wait_must_be_to_minutes_4998\":\"“{name}”, seintje {number}: kies een wachttijd van {ladder_gap_min} tot {ladder_gap_max} minuten.\",\"nudge_unknown_light_mode_44c9\":\"“{name}”, seintje {number}: Onbekende stand van de lamp.\",\"nudge_unknown_phone_notification_level_f7a6\":\"“{name}”, seintje {number}: onbekende prioriteit van de melding voor de telefoon.\",\"nudge_unknown_speaker_choice_a39c\":\"“{name}”, seintje {number}: Boopli herkent de keuze voor de luidspreker niet.\",\"nudges_must_start_before_they_stop_on_6b14\":\"Kies per dag een begintijd voor seintjes die vóór de eindtijd ligt.\",\"on_for_seconds_then_off_5fb1\":\"{seconds} seconden aan, daarna uit.\",\"on_the_field_for_this_tile_type_b19a\":\"Op “{name}” mag het veld {key} bij deze tegel (type: {type}) maximaal {extra} tekens lang zijn.\",\"one_of_the_photos_could_not_be_6c36\":\"Een van de foto’s kan niet worden geopend.\",\"one_of_the_photos_is_too_big_1568\":\"Een van de foto’s is te groot. Probeer een kleinere foto.\",\"only_an_administrator_can_add_or_change_5c69\":\"Alleen een beheerder kan een Home Assistant-kaart op een Wallboard toevoegen of wijzigen.\",\"only_jpeg_or_png_photos_work_045e\":\"Kies een JPEG- of PNG-foto.\",\"pick_a_light_first_9a5b\":\"Kies eerst een lamp.\",\"pick_a_pet_from_the_list_a356\":\"Kies een huisdier uit de lijst.\",\"pick_a_siren_switch_or_script_first_5318\":\"Kies eerst een sirene, schakelaar of script.\",\"pick_an_entity_cdc1\":\"Kies een entiteit.\",\"pick_an_entity_for_the_entity_tile_e356\":\"Kies op “{name}” een entiteit voor de entiteitstegel.\",\"pick_an_nfc_tag_9bfb\":\"Kies een NFC-tag.\",\"pick_at_least_one_day_and_a_74e6\":\"Kies minstens één dag en een tijd.\",\"pick_at_least_one_part_to_back_9368\":\"Kies minstens één onderdeel voor je back-up.\",\"pick_at_least_one_part_to_import_705d\":\"Kies minstens één onderdeel om te importeren.\",\"pick_at_least_one_photo_2704\":\"Kies minstens één foto.\",\"pick_the_for_the_tile_60f7\":\"Kies op “{name}” een passende entiteit ({extra}) voor de tegel van het type “{type}”.\",\"playing_the_alarm_sound_once_c4b5\":\"Het alarmgeluid speelt één keer af.\",\"playing_the_sound_ba6e\":\"Het geluid speelt af.\",\"quiet_hours_days_must_be_0_monday_1c5b\":\"Gebruik bij “Stille uren” voor elke dag een getal van 0 (maandag) tot 6 (zondag).\",\"quiet_hours_times_must_look_like_07_e804\":\"Vul bij “Stille uren” de tijden in zoals 07:30.\",\"select_a_home_assistant_card_for_the_d3fd\":\"Kies voor het opslaan een Home Assistant-kaart voor de tegel op “{name}”.\",\"select_which_type_of_press_counts_for_daa8\":\"Kies hoe je op deze knop moet drukken.\",\"sent_1220\":\"Verstuurd.\",\"set_up_a_home_assistant_media_folder_6798\":\"Stel een mediamap in voor Home Assistant, zodat Boopli de foto’s kan voorbereiden.\",\"skip_557d\":\"overslaan\",\"snooze_must_be_between_1_minute_and_1914\":\"Je kunt een seintje tussen 1 minuut en 12 uur uitstellen.\",\"speaking_af60\":\"Bezig met voorlezen.\",\"start_558f\":\"starten\",\"started_96da\":\"gestart\",\"starts_at_nudge_must_be_to_6549\":\"Vul bij “Vanaf seintje” een getal van {start_at_min} tot {start_at_max} in.\",\"step_can_only_start_the_chore_by_7825\":\"Stap “{title}” kan de taak alleen vanzelf starten als de stap vanzelf klaar is of op iets wacht.\",\"step_dd83\":\"Stap “{title}” – {error}\",\"step_points_to_a_question_that_does_860a\":\"Stap “{title}” verwijst naar een vraag die niet bestaat.\",\"step_wait_until_c420\":\"Stap “{title}” (Wacht tot dit gebeurt) – {error}\",\"that_chore_is_no_longer_in_progress_4ad4\":\"Die taak loopt niet meer.\",\"that_device_is_not_available_right_now_f919\":\"Dit alarmapparaat is nu niet beschikbaar.\",\"that_does_not_look_like_a_routine_32ae\":\"Dit lijkt geen token voor een routine. Kopieer het opnieuw.\",\"that_is_not_a_place_in_the_e519\":\"Die plek is er niet in de kamer.\",\"that_is_not_food_e3ce\":\"Dat is geen eten.\",\"that_item_is_for_another_pet_040b\":\"Dat is voor een ander huisdier.\",\"that_item_is_not_in_the_shop_d964\":\"Dat is niet te koop in de winkel.\",\"that_item_is_not_unlocked_yet_5f50\":\"Dat is nog niet vrijgespeeld.\",\"that_item_needs_level_7f94\":\"Dit is beschikbaar vanaf level {level}.\",\"that_light_is_not_available_right_now_cdb1\":\"Deze lamp is nu niet beschikbaar.\",\"that_part_is_not_waiting_any_more_3180\":\"Dit deel staat niet meer onder “Voor later”.\",\"that_phone_service_was_not_found_0d85\":\"Boopli kan de notify-dienst voor deze telefoon niet vinden.\",\"that_speaker_is_not_available_right_now_0bc5\":\"Deze luidspreker is nu niet beschikbaar.\",\"the_ai_agent_answered_with_an_error_9042\":\"De AI-agent meldde een fout. {error}\",\"the_ai_agent_did_not_answer_d5af\":\"De AI-agent heeft niet geantwoord.\",\"the_ai_agent_took_too_long_over_bc02\":\"De AI-agent had meer dan {timeout} seconden nodig. Probeer het opnieuw.\",\"the_backup_is_missing_the_nudge_sequence_1ba6\":\"De reeks “{name}” ontbreekt in de back-up. De reeks wordt gebruikt door {users}. Importeer die taken ook of pas bij die taken eerst “Hoe wil je dat Boopli je een seintje geeft?” aan.\",\"the_check_in_after_on_it_must_2b59\":\"Stel in dat Boopli 5 minuten tot 12 uur na “Ik ben bezig” vraagt of je nog bezig bent.\",\"the_chore_does_not_fit_this_setup_692d\":\"De taak “{name}” past niet bij deze instellingen. {error}\",\"the_chore_is_not_valid_6dd0\":\"Er klopt iets niet aan de taak “{name}”. {error}\",\"the_code_for_a_home_assistant_card_777e\":\"De code van een Home Assistant-kaart op “{name}” is ongeldig.\",\"the_columns_must_be_to_2cd0\":\"Kies voor “{name}” {board_columns_min} tot {board_columns_max} kolommen.\",\"the_file_has_no_to_import_e300\":\"Het onderdeel “{part}” ontbreekt in het bestand.\",\"the_home_assistant_address_must_start_with_5b05\":\"Het adres van Home Assistant moet met https:// of http:// beginnen.\",\"the_kind_must_be_now_or_recurring_100d\":\"Kies voor het taaktype “now” of “recurring”.\",\"the_next_due_time_cannot_be_read_f831\":\"Boopli kan het volgende geplande tijdstip niet lezen.\",\"the_next_due_time_needs_a_time_f91c\":\"Geef een tijdzone op voor het volgende geplande tijdstip.\",\"the_pause_between_blinks_must_be_to_cc9b\":\"Stel de pauze tussen knippersignalen in op {gap_ms_min} tot {gap_ms_max} milliseconden.\",\"the_pet_is_full_for_today_f888\":\"Je huisdier heeft genoeg gegeten voor vandaag.\",\"the_presence_source_must_be_an_entity_ff79\":\"Vul bij “Waar je bent” een entiteits-ID in.\",\"the_rooms_in_this_file_are_not_8661\":\"Er klopt iets niet aan de kamers in dit bestand. {error}\",\"the_rows_must_be_to_1733\":\"Kies voor “{name}” {board_rows_min} tot {board_rows_max} rijen.\",\"the_settings_in_this_file_are_not_5e54\":\"Er klopt iets niet aan de instellingen in dit bestand. {error}\",\"the_spoken_sentence_must_contain_or_414c\":\"Zet {chore} of {step} in de zin die Boopli voorleest.\",\"the_time_must_look_like_09_30_87c6\":\"Vul de tijd in zoals 09:30.\",\"the_wait_for_the_questions_must_be_b79c\":\"Stel in dat Boopli vóór het eerste seintje 5 minuten tot 12 uur op je antwoorden wacht.\",\"there_are_more_than_chores_which_is_35dc\":\"Er zijn te veel taken voor een back-up. Er passen maximaal {max_chores} taken in.\",\"there_are_two_sounds_called_340c\":\"Twee geluiden heten “{name}”.\",\"these_chores_use_the_nudge_sequence_choose_6c4e\":\"Deze taken gebruiken de reeks “{name}”: {users}. Pas bij die taken eerst “Hoe wil je dat Boopli je een seintje geeft?” aan.\",\"this_ai_agent_can_t_analyze_photos_f0a5\":\"Deze AI-agent kan geen foto’s bekijken. Kies een agent die dat wel kan via “Instellingen” → “AI-hulp” → “Geavanceerd: AI-agent voor foto’s en prompts”, of ga verder zonder foto’s.\",\"this_button_is_listed_twice_with_the_1e66\":\"Dezelfde manier van drukken staat voor deze knop twee keer in de lijst.\",\"this_card_code_is_too_long_413a\":\"De code van deze kaart is te lang.\",\"this_is_not_valid_card_code_check_1b2d\":\"De code van de kaart is ongeldig. Controleer de spaties aan het begin van elke regel.\",\"this_request_is_too_big_for_claude_01b9\":\"Het verzoek is te groot voor Claude. Probeer het met minder foto’s.\",\"this_task_can_no_longer_be_taken_7731\":\"Je kunt de start van deze taak niet meer ongedaan maken.\",\"two_nudge_sequences_are_named_give_them_080c\":\"Twee reeksen heten “{name}”. Geef ze verschillende namen.\",\"two_nudge_sequences_have_the_same_id_392b\":\"Twee reeksen seintjes hebben dezelfde ID.\",\"two_questions_have_the_same_id_2b7f\":\"Twee vragen hebben dezelfde ID.\",\"two_rooms_share_the_same_id_5997\":\"Twee kamers hebben dezelfde ID.\",\"two_steps_have_the_same_id_8a53\":\"Twee stappen hebben dezelfde ID.\",\"two_tiles_are_on_the_same_spot_2681\":\"Op “{name}” overlappen twee tegels.\",\"two_wall_boards_are_named_give_them_1d6e\":\"Twee Wallboards heten “{name}”. Geef ze verschillende namen.\",\"two_wall_boards_have_the_same_id_9875\":\"Twee Wallboards hebben dezelfde ID.\",\"unknown_default_nudge_style_b675\":\"Boopli herkent de standaard voor seintjes niet.\",\"unknown_light_mode_cbab\":\"Onbekende stand van de lamp.\",\"unknown_mode_1943\":\"Onbekende modus.\",\"unknown_night_setting_a299\":\"Onbekende nachtstand voor “{name}”.\",\"unknown_nudge_style_9e66\":\"Boopli herkent de keuze bij “Hoe wil je dat Boopli je een seintje geeft?” niet.\",\"unknown_phone_notification_level_6ae9\":\"Onbekende prioriteit voor de melding op je telefoon.\",\"unknown_repeat_type_10d7\":\"Boopli herkent de gekozen manier van herhalen niet.\",\"unknown_setup_status_d393\":\"Onbekende status bij het instellen.\",\"unknown_setup_step_102b\":\"Boopli herkent deze stap bij het instellen niet.\",\"unknown_sound_type_91b7\":\"Onbekend soort geluid voor “{name}”.\",\"unknown_test_9a31\":\"Boopli herkent deze test niet.\",\"unknown_tile_type_0a67\":\"Op “{name}” staat een tegel van het onbekende type “{type}”.\",\"unknown_type_for_the_sound_4d14\":\"Onbekend soort geluid voor “{name}”.\",\"unknown_way_of_speaking_cbb3\":\"Boopli herkent de gekozen voorleesoptie niet.\",\"use_at_most_photos_4d47\":\"Kies maximaal {max_photos} foto’s.\",\"use_either_a_state_or_a_number_6245\":\"Vul een status of een getal in, niet allebei.\",\"where_must_be_home_or_anywhere_fb12\":\"Kies als locatie voor de taak “home” of “anywhere”.\",\"write_what_you_want_to_get_done_70fd\":\"Schrijf eerst wat je voor elkaar wilt krijgen.\",\"you_already_have_that_e082\":\"Dat heb je al.\",\"you_can_edit_the_built_in_nudge_e705\":\"Je kunt de standaardreeks “{gone}” bewerken. Laat die in je lijst staan.\",\"you_can_have_at_most_sounds_of_0a92\":\"Je kunt maximaal {extra_sounds_max} eigen geluiden hebben.\",\"you_can_have_up_to_nudge_sequences_bd4a\":\"Je kunt maximaal {ladder_max} reeksen hebben.\",\"you_cannot_put_that_in_the_room_bfca\":\"Je kunt dit niet in de kamer zetten.\",\"you_have_no_food_of_that_size_a44a\":\"Je hebt geen porties van dit formaat.\",\"you_need_blubs_for_that_e4e1\":\"Daar heb je {blubs} Blubs voor nodig.\",\"your_pet_s_name_can_have_up_2b26\":\"De naam van je huisdier mag maximaal {pet_name_max} tekens lang zijn.\"}"),
 	shop: {
 		shop: "Winkel",
 		your_blubs: "Je Blubs",
@@ -8224,33 +8334,39 @@ function pn(e, t, n) {
 		step_id: n
 	});
 }
-function mn(e, t, n) {
+function mn(e, t) {
+	return e.callWS({
+		type: "boopli/card_code",
+		...t
+	});
+}
+function hn(e, t, n) {
 	return e.callWS({
 		type: "boopli/step_complete",
 		run_id: t,
 		step_id: n
 	});
 }
-function hn(e) {
+function gn(e) {
 	let t = {};
 	for (let [n, r] of Object.entries(e)) {
 		let e = r;
-		t[n] = e && typeof e == "object" && typeof e.key == "string" ? Ot(`errors.${e.key}`) ? x(`errors.${e.key}`, hn(e.params ?? {})) : String(e.text ?? "") : r;
+		t[n] = e && typeof e == "object" && typeof e.key == "string" ? Ot(`errors.${e.key}`) ? x(`errors.${e.key}`, gn(e.params ?? {})) : String(e.text ?? "") : r;
 	}
 	return t;
 }
-function gn(e) {
-	return e.note_key && Ot(`errors.${e.note_key}`) ? x(`errors.${e.note_key}`, hn(e.note_params ?? {})) : e.note;
+function _n(e) {
+	return e.note_key && Ot(`errors.${e.note_key}`) ? x(`errors.${e.note_key}`, gn(e.note_params ?? {})) : e.note;
 }
 function C(e) {
 	if (e && typeof e == "object") {
 		let t = e;
-		if (typeof t.translation_key == "string" && Ot(`errors.${t.translation_key}`)) return x(`errors.${t.translation_key}`, hn(t.translation_placeholders ?? {}));
+		if (typeof t.translation_key == "string" && Ot(`errors.${t.translation_key}`)) return x(`errors.${t.translation_key}`, gn(t.translation_placeholders ?? {}));
 		if ("message" in t) return String(t.message);
 	}
 	return x("common.something_went_wrong");
 }
-function _n(e, t, n, r, i = "agent") {
+function vn(e, t, n, r, i = "agent") {
 	return e.callWS({
 		type: "boopli/room_photos",
 		room: t,
@@ -8259,7 +8375,7 @@ function _n(e, t, n, r, i = "agent") {
 		via: i
 	});
 }
-async function vn(e, t, n = "", r = "", i) {
+async function yn(e, t, n = "", r = "", i) {
 	return (await e.callWS({
 		type: "boopli/chat_prompt",
 		room: n,
@@ -8268,13 +8384,13 @@ async function vn(e, t, n = "", r = "", i) {
 		...i ? { rooms: i } : {}
 	})).prompt;
 }
-function yn(e, t) {
+function bn(e, t) {
 	return e.callWS({
 		type: "boopli/paste_notes",
 		text: t
 	});
 }
-async function bn(e, t, n) {
+async function xn(e, t, n) {
 	return (await e.callWS({
 		type: "boopli/paste_notes",
 		text: t,
@@ -8282,7 +8398,7 @@ async function bn(e, t, n) {
 		rooms: n
 	})).rooms;
 }
-function xn(e, t, n, r, i = "") {
+function Sn(e, t, n, r, i = "") {
 	return e.callWS({
 		type: "boopli/part_park",
 		run_id: t,
@@ -8291,7 +8407,7 @@ function xn(e, t, n, r, i = "") {
 		at: i
 	});
 }
-function Sn(e, t, n, r = "") {
+function Cn(e, t, n, r = "") {
 	return e.callWS({
 		type: "boopli/part_time",
 		chore_id: t,
@@ -8299,7 +8415,7 @@ function Sn(e, t, n, r = "") {
 		at: r
 	});
 }
-function Cn(e, t, n, r, i = "agent") {
+function wn(e, t, n, r, i = "agent") {
 	return e.callWS({
 		type: "boopli/scene_photos",
 		task: t,
@@ -8308,60 +8424,60 @@ function Cn(e, t, n, r, i = "agent") {
 		...r ? { rooms: r } : {}
 	});
 }
-function wn(e) {
+function Tn(e) {
 	return e.callWS({ type: "boopli/egg_found" });
 }
-function Tn(e, t) {
+function En(e, t) {
 	return e.callWS({
 		type: "boopli/shop_buy",
 		item: t
 	});
 }
-function En(e, t, n) {
+function Dn(e, t, n) {
 	return e.callWS({
 		type: "boopli/shop_place",
 		place: t,
 		item: n
 	});
 }
-function Dn(e, t) {
+function On(e, t) {
 	return e.callWS({
 		type: "boopli/feed",
 		size: t
 	});
 }
-function On(e) {
+function kn(e) {
 	return e.callWS({ type: "boopli/quest_seen" });
 }
-function kn(e, t, n) {
+function An(e, t, n) {
 	return e.callWS({
 		type: "boopli/news_seen",
 		level: t,
 		achievements: n
 	});
 }
-function An(e, t) {
+function jn(e, t) {
 	return e.callWS({
 		type: "boopli/claude_token",
 		token: t
 	});
 }
-function jn(e) {
+function Mn(e) {
 	return e.callWS({ type: "boopli/claude_test" });
 }
 // src/fonts.ts
-var Mn = [{
+var Nn = [{
 	file: "Itim-latin.woff2",
 	range: "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
 }, {
 	file: "Itim-latin-ext.woff2",
 	range: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
-}], Nn = "\"Itim\", var(--paper-font-body1_-_font-family, Roboto, sans-serif)", Pn = !1;
-function Fn() {
-	if (Pn || typeof FontFace > "u" || !document.fonts) return;
-	Pn = !0;
+}], Pn = "\"Itim\", var(--paper-font-body1_-_font-family, Roboto, sans-serif)", Fn = !1;
+function In() {
+	if (Fn || typeof FontFace > "u" || !document.fonts) return;
+	Fn = !0;
 	let e = import.meta.url.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
-	for (let { file: t, range: n } of Mn) new FontFace("Itim", `url(${e}fonts/${t}) format("woff2")`, {
+	for (let { file: t, range: n } of Nn) new FontFace("Itim", `url(${e}fonts/${t}) format("woff2")`, {
 		style: "normal",
 		weight: "400",
 		unicodeRange: n,
@@ -8373,7 +8489,7 @@ var w = o`
   :host {
     display: block;
     color: var(--primary-text-color);
-    font-family: ${a(Nn)};
+    font-family: ${a(Pn)};
     font-size: 16px; /* Itim reads small, and Home Assistant's own 14px is too little for it */
   }
   button,
@@ -8507,7 +8623,7 @@ var w = o`
     font-size: 17px;
     margin: 8px 0;
   }
-`, In = class extends v {
+`, Ln = class extends v {
 	static {
 		this.properties = {
 			questions: { attribute: !1 },
@@ -8660,7 +8776,7 @@ var w = o`
     `];
 	}
 };
-customElements.define("boopli-questions", In);
+customElements.define("boopli-questions", Ln);
 // src/claude.ts
 function T(e) {
 	return !!e?.settings.ai?.enabled;
@@ -8669,13 +8785,13 @@ function E(e) {
 	let t = e?.settings.ai;
 	return !!(t?.claude_enabled && t.claude_fire_url && e?.claude?.token_set && e.claude.callback_host);
 }
-function Ln(e) {
+function Rn(e) {
 	return T(e) || E(e);
 }
-function Rn(e, t) {
+function zn(e, t) {
 	return t === "claude" ? e?.claude?.wait_seconds ?? 120 : e?.ai_timeout ?? 180;
 }
-function zn(e, t) {
+function Bn(e, t) {
 	if (e?.trim()) try {
 		return new URL(e.trim()).hostname;
 	} catch {
@@ -8683,7 +8799,7 @@ function zn(e, t) {
 	}
 	return t?.claude?.callback_host || "";
 }
-var Bn = () => Ct(() => x("claude.you_are_the_answering_side_of"));
+var Vn = () => Ct(() => x("claude.you_are_the_answering_side_of"));
 // src/icon.ts
 function D(e) {
 	return m`<ha-icon class="ico" icon="mdi:${e}" aria-hidden="true"></ha-icon>`;
@@ -8712,7 +8828,7 @@ function k(e, t) {
 		hourCycle: "h23"
 	}).format(new Date(e));
 }
-function Vn(e, t) {
+function Hn(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
@@ -8721,7 +8837,7 @@ function Vn(e, t) {
 	}).formatToParts(e).reduce((e, t) => (e[t.type] = t.value, e), {});
 	return `${n.year}-${n.month}-${n.day}`;
 }
-function Hn(e) {
+function Un(e) {
 	let [t, n, r] = e.split("-").map(Number);
 	return Math.round(Date.UTC(t, n - 1, r) / 864e5);
 }
@@ -8729,8 +8845,8 @@ function A() {
 	let e = vt();
 	return e === "en" || e === "fancy" || e === "pseudo" ? "en-GB" : e;
 }
-function Un(e, t, n) {
-	let r = new Date(e), i = Hn(Vn(r, n)) - Hn(Vn(new Date(t), n)), a = k(e, n);
+function Wn(e, t, n) {
+	let r = new Date(e), i = Un(Hn(r, n)) - Un(Hn(new Date(t), n)), a = k(e, n);
 	return i === 0 ? x("time.today", { time: a }) : i === 1 ? x("time.tomorrow", { time: a }) : `${new Intl.DateTimeFormat(A(), {
 		timeZone: n,
 		weekday: "short",
@@ -8738,11 +8854,11 @@ function Un(e, t, n) {
 		month: "short"
 	}).format(r)}, ${a}`;
 }
-function Wn(e, t, n) {
+function Gn(e, t, n) {
 	let r = new Date(e);
-	return !Number.isNaN(r.getTime()) && Vn(r, n) === Vn(new Date(t), n);
+	return !Number.isNaN(r.getTime()) && Hn(r, n) === Hn(new Date(t), n);
 }
-function Gn(e) {
+function Kn(e) {
 	let t = Math.max(0, Math.round(e));
 	if (t < 1) return x("time.less_than_a_minute");
 	if (t < 60) return x("wizard.min", { m: t });
@@ -8752,14 +8868,14 @@ function Gn(e) {
 		m: r
 	});
 }
-function Kn(e, t) {
-	let n = (new Date(e).getTime() - t) / 6e4;
-	return n <= .5 ? x("time.any_moment_now") : x("time.in_duration", { duration: Gn(n) });
-}
 function qn(e, t) {
+	let n = (new Date(e).getTime() - t) / 6e4;
+	return n <= .5 ? x("time.any_moment_now") : x("time.in_duration", { duration: Kn(n) });
+}
+function Jn(e, t) {
 	return x("time.since", { time: k(e, t) });
 }
-function Jn(e) {
+function Yn(e) {
 	return e.length === 1 ? e[0] : e.length === 2 ? x("time.and_2", {
 		value: e[0],
 		value2: e[1]
@@ -8768,7 +8884,7 @@ function Jn(e) {
 		value: e[e.length - 1]
 	});
 }
-function Yn(e) {
+function Xn(e) {
 	let t = [], n = 0;
 	for (; n < 7;) {
 		let r = e[String(n)] ?? [];
@@ -8785,14 +8901,14 @@ function Yn(e) {
 			from: a[n],
 			to: a[i]
 		});
-		t.push(`${o} ${Jn(r)}`), n = i + 1;
+		t.push(`${o} ${Yn(r)}`), n = i + 1;
 	}
 	return t.length ? t.join(", ") : x("time.no_days_yet");
 }
-function Xn(e) {
+function Zn(e) {
 	switch (e.type) {
 		case "none": return x("common.on_demand");
-		case "schedule": return Yn(e.days);
+		case "schedule": return Xn(e.days);
 		case "every_n_days": return e.every_n_days === 1 ? x("time.every_day_after_you_finish_at", { time: e.time }) : x("time.days_after_you_finish_at", {
 			every_n_days: e.every_n_days,
 			time: e.time
@@ -8800,11 +8916,11 @@ function Xn(e) {
 	}
 }
 // src/boopli-away.ts
-function Zn(e, t, n) {
-	let [r, i, a] = Vn(/* @__PURE__ */ new Date(), n).split("-").map(Number);
+function Qn(e, t, n) {
+	let [r, i, a] = Hn(/* @__PURE__ */ new Date(), n).split("-").map(Number);
 	return `${new Date(Date.UTC(r, i - 1, a + e)).toISOString().slice(0, 10)}T${String(t).padStart(2, "0")}:00`;
 }
-function Qn(e, t) {
+function $n(e, t) {
 	let n = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
 		timeZone: t,
 		year: "numeric",
@@ -8816,14 +8932,14 @@ function Qn(e, t) {
 	}).formatToParts(new Date(e)).map((e) => [e.type, e.value]));
 	return `${n.year}-${n.month}-${n.day}T${n.hour}:${n.minute}`;
 }
-function $n(e, t, n, r) {
-	let i = e.until ? x("away.until_2", { when: Un(e.until, t, n) }) : x("away.until_you_turn_it_off");
+function er(e, t, n, r) {
+	let i = e.until ? x("away.until_2", { when: Wn(e.until, t, n) }) : x("away.until_you_turn_it_off");
 	return r || !e.start ? i : x("away.from_2", {
-		when: Un(e.start, t, n),
+		when: Wn(e.start, t, n),
 		until: i
 	});
 }
-var er = class extends v {
+var tr = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -8844,10 +8960,10 @@ var er = class extends v {
 		return this._changing;
 	}
 	constructor() {
-		super(), this._seeded = !1, this.nowMs = Date.now(), this._changing = !1, this._expanded = !1, this._later = !1, this._start = Zn(1, 8, "UTC"), this._open = !1, this._until = Zn(7, 18, "UTC"), this._keep = {}, this._busy = !1, this._error = "";
+		super(), this._seeded = !1, this.nowMs = Date.now(), this._changing = !1, this._expanded = !1, this._later = !1, this._start = Qn(1, 8, "UTC"), this._open = !1, this._until = Qn(7, 18, "UTC"), this._keep = {}, this._busy = !1, this._error = "";
 	}
 	willUpdate() {
-		!this._seeded && this.snapshot && (this._seeded = !0, this._start = Zn(1, 8, this.snapshot.time_zone), this._until = Zn(7, 18, this.snapshot.time_zone), this._seedKeep());
+		!this._seeded && this.snapshot && (this._seeded = !0, this._start = Qn(1, 8, this.snapshot.time_zone), this._until = Qn(7, 18, this.snapshot.time_zone), this._seedKeep());
 	}
 	_seedKeep() {
 		this._keep = Object.fromEntries(this._chores().map((e) => [e.id, e.keeps_going ?? !1]));
@@ -8857,7 +8973,7 @@ var er = class extends v {
 	}
 	_change(e) {
 		let t = this.snapshot?.time_zone ?? "UTC";
-		this._later = !!e.start && new Date(e.start).getTime() > Date.now(), e.start && (this._start = Qn(e.start, t)), this._open = !e.until, e.until && (this._until = Qn(e.until, t)), this._seedKeep(), this._error = "", this._changing = !0, this._expanded = !0;
+		this._later = !!e.start && new Date(e.start).getTime() > Date.now(), e.start && (this._start = $n(e.start, t)), this._open = !e.until, e.until && (this._until = $n(e.until, t)), this._seedKeep(), this._error = "", this._changing = !0, this._expanded = !0;
 	}
 	_toggle() {
 		let e = this._expanded || this._changing;
@@ -8890,7 +9006,7 @@ var er = class extends v {
 	_renderOn(e) {
 		let t = !!this.snapshot?.away_now, n = this.snapshot?.time_zone ?? "UTC";
 		return m`
-      <p>${$n(e, this.nowMs, n, t)}</p>
+      <p>${er(e, this.nowMs, n, t)}</p>
       <p class="muted small">
         ${x(t ? "common.nothing_starts_and_nothing_nudges_you" : "common.boopli_carries_on_as_usual_until")}
       </p>
@@ -8968,7 +9084,7 @@ var er = class extends v {
     `;
 	}
 	render() {
-		let e = this.snapshot?.away, t = this.snapshot?.time_zone ?? "UTC", n = !!this.snapshot?.away_now, r = this._expanded || this._changing, i = e?.active ? `${x(n ? "away.on" : "away.planned")}: ${$n(e, this.nowMs, t, n)}` : x("rung.off");
+		let e = this.snapshot?.away, t = this.snapshot?.time_zone ?? "UTC", n = !!this.snapshot?.away_now, r = this._expanded || this._changing, i = e?.active ? `${x(n ? "away.on" : "away.planned")}: ${er(e, this.nowMs, t, n)}` : x("rung.off");
 		return m`
       <div class="head-row">
         <button type="button" class="head" aria-expanded=${r} @click=${() => this._toggle()}>
@@ -9076,9 +9192,9 @@ var er = class extends v {
     `];
 	}
 };
-customElements.define("boopli-away", er);
+customElements.define("boopli-away", tr);
 // src/today.ts
-function tr(e, t) {
+function nr(e, t) {
 	let n = e.time_zone, r = e.runs.flatMap((e) => e.steps.filter((e) => e.status === "active").map((t) => ({
 		run: e,
 		step: t,
@@ -9086,7 +9202,7 @@ function tr(e, t) {
 		total: e.steps.length
 	}))).sort((e, t) => (e.step.active_at ? Date.parse(e.step.active_at) : Infinity) - (t.step.active_at ? Date.parse(t.step.active_at) : Infinity))[0] ?? null, i = [...e.runs].sort((e, t) => Date.parse(e.started_at) - Date.parse(t.started_at)), a = (e, t) => !(r && r.run.id === e.id && r.step.step_id === t.step_id), o = (e) => {
 		let n = "";
-		return e.status === "active" ? n = x("common.ready_now_hint") : e.status === "waiting" && e.active_at ? n = Kn(e.active_at, t) : e.status === "waiting" && (e.wait_for ?? []).length > 0 ? n = x("today.waits_for_something_to_happen") : e.wait_minutes > 0 && (n = x("today.after_the_step_before", { duration: Gn(e.wait_minutes) })), {
+		return e.status === "active" ? n = x("common.ready_now_hint") : e.status === "waiting" && e.active_at ? n = qn(e.active_at, t) : e.status === "waiting" && (e.wait_for ?? []).length > 0 ? n = x("today.waits_for_something_to_happen") : e.wait_minutes > 0 && (n = x("today.after_the_step_before", { duration: Kn(e.wait_minutes) })), {
 			stepId: e.step_id,
 			title: e.title,
 			status: e.status,
@@ -9106,16 +9222,16 @@ function tr(e, t) {
 		now: r,
 		ready: s,
 		groups: c,
-		dueToday: u.filter((e) => Wn(e.at, t, n)),
-		upcoming: u.filter((e) => !Wn(e.at, t, n) && Date.parse(e.at) > t)
+		dueToday: u.filter((e) => Gn(e.at, t, n)),
+		upcoming: u.filter((e) => !Gn(e.at, t, n) && Date.parse(e.at) > t)
 	};
 }
 // src/wall-night.ts
-function nr(e) {
+function rr(e) {
 	let t = /^\+?(\d+)\s*:\s*\+?(\d+)$/.exec(String(e).trim());
 	return !t || Number(t[1]) > 23 || Number(t[2]) > 59 ? NaN : Number(t[1]) * 60 + Number(t[2]);
 }
-function rr(e, t) {
+function ir(e, t) {
 	let n = new Intl.DateTimeFormat("en-GB", {
 		timeZone: t,
 		weekday: "short",
@@ -9136,41 +9252,41 @@ function rr(e, t) {
 		now: Number(n.hour) * 60 + Number(n.minute)
 	};
 }
-function ir(e, t, n) {
+function ar(e, t, n) {
 	if (!e?.enabled) return !1;
-	let { day: r, now: i } = rr(t, n), a = e.days?.[String(r)];
+	let { day: r, now: i } = ir(t, n), a = e.days?.[String(r)];
 	if (!a) return !1;
-	let o = nr(a.start), s = nr(a.stop);
+	let o = rr(a.start), s = rr(a.stop);
 	return Number.isNaN(o) || Number.isNaN(s) ? !1 : i < o || i >= s;
 }
-function ar(e) {
+function or(e) {
 	return `${String(Math.floor(e / 60)).padStart(2, "0")}:${String(e % 60).padStart(2, "0")}`;
 }
-function or(e, t, n) {
-	if (!ir(e, t, n)) return null;
-	let { day: r, now: i } = rr(t, n), a = e?.days?.[String(r)], o = a ? nr(a.start) : NaN;
+function sr(e, t, n) {
+	if (!ar(e, t, n)) return null;
+	let { day: r, now: i } = ir(t, n), a = e?.days?.[String(r)], o = a ? rr(a.start) : NaN;
 	if (!Number.isNaN(o) && i < o) return {
 		when: "today",
-		time: ar(o)
+		time: or(o)
 	};
-	let s = e?.days?.[String((r + 1) % 7)], c = s ? nr(s.start) : NaN;
+	let s = e?.days?.[String((r + 1) % 7)], c = s ? rr(s.start) : NaN;
 	return Number.isNaN(c) ? {
 		when: "midnight",
 		time: ""
 	} : {
 		when: "tomorrow",
-		time: ar(c)
+		time: or(c)
 	};
 }
-function sr(e) {
+function cr(e) {
 	return e.when === "today" ? x("common.quiet_hours_until", { time: e.time }) : e.when === "tomorrow" ? x("common.quiet_hours_until_tomorrow", { time: e.time }) : x("common.quiet_hours_until_midnight");
 }
 // src/room-art.ts
-var j = "#101010", cr = h`<svg viewBox="0 0 24 24" aria-hidden="true">
+var j = "#101010", lr = h`<svg viewBox="0 0 24 24" aria-hidden="true">
   <path d="M12 3 L20 9 L12 21 L4 9 Z" fill="#5CE1E6" stroke=${j} stroke-width="2" stroke-linejoin="round"/>
   <path d="M4 9 H20 M9 9 L12 3 L15 9 M9 9 L12 21 M15 9 L12 21" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" opacity="0.75"/>
   <path d="M7.4 7 L9.6 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
-</svg>`, lr = h`<svg viewBox="0 0 56 32" aria-hidden="true">
+</svg>`, ur = h`<svg viewBox="0 0 56 32" aria-hidden="true">
   <ellipse cx="28" cy="28" rx="22" ry="3" fill="#000" opacity="0.2"/>
   <g stroke=${j} stroke-width="2.5" fill="#FFF1D6">
     <circle cx="9" cy="14" r="5.5"/><circle cx="9" cy="23" r="5.5"/>
@@ -9180,19 +9296,19 @@ var j = "#101010", cr = h`<svg viewBox="0 0 24 24" aria-hidden="true">
   <rect x="6" y="14.5" width="8" height="7" fill="#FFF1D6"/>
   <rect x="42" y="14.5" width="8" height="7" fill="#FFF1D6"/>
   <path d="M16 16 H36" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-</svg>`, ur = h`<svg viewBox="0 0 48 36" aria-hidden="true">
+</svg>`, dr = h`<svg viewBox="0 0 48 36" aria-hidden="true">
   <ellipse cx="24" cy="32" rx="18" ry="3" fill="#000" opacity="0.2"/>
   <path d="M34 28 Q44 30 46 24 Q40 26 36 24" fill="none" stroke="#FF6FA5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="22" cy="19" r="12.5" fill="#FF6FA5" stroke=${j} stroke-width="2.5"/>
   <path d="M12 14 Q22 22 32 12 M10 20 Q22 28 34 18 M14 27 Q24 29 31 25" fill="none" stroke="#FFC2DA" stroke-width="2" stroke-linecap="round"/>
-</svg>`, dr = h`<svg viewBox="0 0 48 36" aria-hidden="true">
+</svg>`, fr = h`<svg viewBox="0 0 48 36" aria-hidden="true">
   <ellipse cx="24" cy="32" rx="18" ry="3" fill="#000" opacity="0.2"/>
   <g transform="rotate(-18 24 18)">
     <path d="M12 18 Q12 6 24 5 Q36 6 36 18 Q36 31 24 31 Q12 31 12 18 Z" fill="#9A6A3F" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M13 12 Q18 15 24 12 Q30 15 35 12 M12 18 Q18 21 24 18 Q30 21 36 18 M13 24 Q18 27 24 24 Q30 27 35 24" fill="none" stroke="#C99663" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M24 5 L24 2" stroke=${j} stroke-width="2.5" stroke-linecap="round"/>
   </g>
-</svg>`, fr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
+</svg>`, pr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
   <ellipse cx="24" cy="36" rx="18" ry="3" fill="#000" opacity="0.2"/>
   <path d="M10 14 Q6 32 14 34 H34 Q42 32 38 14 Z" fill="#F5B83D" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M9 14 H39 V9 H9 Z" fill="#8A5A2B" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
@@ -9200,51 +9316,51 @@ var j = "#101010", cr = h`<svg viewBox="0 0 24 24" aria-hidden="true">
   <rect x="15" y="23" width="18" height="8" rx="3" fill="#FFF1D6" stroke=${j} stroke-width="1.6"/>
   <path d="M24 30.4 C19 27 19 24.6 21.6 24.6 C23 24.6 24 25.6 24 26.4 C24 25.6 25 24.6 26.4 24.6 C29 24.6 29 27 24 30.4 Z" fill="#E8505B" stroke=${j} stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M13 20 Q12 28 15 31" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-</svg>`, pr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
+</svg>`, mr = h`<svg viewBox="0 0 48 40" aria-hidden="true">
   <ellipse cx="24" cy="36" rx="16" ry="3" fill="#000" opacity="0.2"/>
   <circle cx="24" cy="20" r="14" fill="#B98CFF" stroke=${j} stroke-width="2.5"/>
   <path d="M14 14 Q24 8 34 14 M11 22 Q24 30 37 22 M18 9 L18 31 M30 9 L30 31" fill="none" stroke="#E6D4FF" stroke-width="1.6" opacity="0.7"/>
   <path d="M17 12 Q20 9 24 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
   <path d="M36 8 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2 -2.6 -2.6 -1.2 2.6 -1.2 z" fill="#FFE45C"/>
   <path d="M10 12 l.9 2 2 .9 -2 .9 -.9 2 -.9 -2 -2 -.9 2 -.9 z" fill="#fff"/>
-</svg>`, mr = h`<svg viewBox="0 0 44 52" aria-hidden="true">
+</svg>`, hr = h`<svg viewBox="0 0 44 52" aria-hidden="true">
   <path d="M22 2 L6 10 M22 2 L38 10" fill="none" stroke=${j} stroke-width="2" stroke-linecap="round" opacity="0.5"/>
   <rect x="4" y="8" width="36" height="40" rx="3" fill="#C98A5A" stroke=${j} stroke-width="2.5"/>
   <rect x="9" y="13" width="26" height="30" rx="1.5" fill="#BDE7FF" stroke=${j} stroke-width="1.8"/>
   <circle cx="27" cy="21" r="4.6" fill="#FFE45C" stroke=${j} stroke-width="1.6"/>
   <path d="M9 43 L9 34 Q16 26 22 34 Q28 28 35 35 L35 43 Z" fill="#6FCF7F" stroke=${j} stroke-width="1.8" stroke-linejoin="round"/>
-</svg>`, hr = h`<svg viewBox="0 0 44 44" aria-hidden="true">
+</svg>`, gr = h`<svg viewBox="0 0 44 44" aria-hidden="true">
   <circle cx="22" cy="22" r="19" fill="#FFF1D6" stroke=${j} stroke-width="3"/>
   <circle cx="22" cy="22" r="14.5" fill="#fff" stroke=${j} stroke-width="1.4"/>
   <path d="M22 9 V12 M22 32 V35 M9 22 H12 M32 22 H35" stroke=${j} stroke-width="2" stroke-linecap="round"/>
   <path d="M22 22 V14" stroke=${j} stroke-width="2.6" stroke-linecap="round"/>
   <path d="M22 22 L28 25" stroke="#E8505B" stroke-width="2.2" stroke-linecap="round"/>
   <circle cx="22" cy="22" r="2" fill=${j}/>
-</svg>`, gr = h`<svg viewBox="0 0 40 64" aria-hidden="true">
+</svg>`, _r = h`<svg viewBox="0 0 40 64" aria-hidden="true">
   <ellipse cx="20" cy="60" rx="15" ry="3" fill="#000" opacity="0.2"/>
   <path d="M20 40 Q8 34 7 16 Q19 18 20 40 Z" fill="#4FB36B" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M20 40 Q32 34 33 14 Q21 16 20 40 Z" fill="#6FCF7F" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M20 40 Q15 24 20 6 Q26 24 20 40 Z" fill="#3E9E5B" stroke=${j} stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M9 40 H31 L28 58 H12 Z" fill="#E08A5B" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M8 40 H32 V45 H8 Z" fill="#F2A878" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
-</svg>`, _r = h`<svg viewBox="0 0 48 28" aria-hidden="true">
+</svg>`, vr = h`<svg viewBox="0 0 48 28" aria-hidden="true">
   <path d="M5 8 Q24 2 43 8 Q46 14 43 20 Q24 26 5 20 Q2 14 5 8 Z" fill="#FF8FB5" stroke=${j} stroke-width="2.5" stroke-linejoin="round"/>
   <circle cx="24" cy="14" r="2.2" fill="#FFE0EC" stroke=${j} stroke-width="1.4"/>
   <path d="M24 14 L9 9 M24 14 L9 19 M24 14 L39 9 M24 14 L39 19" stroke=${j} stroke-width="1.2" opacity="0.35"/>
-</svg>`, vr = h`<svg viewBox="0 0 24 32" aria-hidden="true">
+</svg>`, yr = h`<svg viewBox="0 0 24 32" aria-hidden="true">
   <path d="M12 14 Q11 24 12 31" fill="none" stroke="#3E9E5B" stroke-width="2.4" stroke-linecap="round"/>
   <path d="M12 24 Q5 22 4 17 Q10 17 12 24 Z" fill="#6FCF7F" stroke=${j} stroke-width="1.5" stroke-linejoin="round"/>
   <g fill="#FFB3D1" stroke=${j} stroke-width="1.6">
     <circle cx="12" cy="5" r="3.6"/><circle cx="18" cy="10" r="3.6"/><circle cx="6" cy="10" r="3.6"/><circle cx="9" cy="16" r="3.6"/><circle cx="15" cy="16" r="3.6"/>
   </g>
   <circle cx="12" cy="11" r="3.4" fill="#FFE45C" stroke=${j} stroke-width="1.6"/>
-</svg>`, yr = {
+</svg>`, br = {
 	common: "#aeb4bc",
 	uncommon: "#7fcf8a",
 	rare: "#6aa8f0",
 	epic: "#b07fe0",
 	legendary: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)"
-}, br = {
+}, xr = {
 	steps: () => "<ellipse cx='8' cy='16' rx='3.2' ry='4.4'/><circle cx='5.8' cy='9.6' r='1.2'/><circle cx='8.2' cy='8.8' r='1.2'/><circle cx='10.6' cy='9.6' r='1.2'/><ellipse cx='17' cy='11' rx='3.2' ry='4.4'/><circle cx='14.8' cy='4.6' r='1.2'/><circle cx='17.2' cy='3.8' r='1.2'/><circle cx='19.6' cy='4.6' r='1.2'/>",
 	chores: (e) => "<path d='M17 3 L20 6 L12.5 13.5 L9.5 10.5 Z'/><path d='M9.5 10.5 L12.5 13.5 L9 21.5 L2.5 15 Z'/><path d='M7 14.2 L9.4 16.6 M5 16.2 L7.3 18.4' stroke='" + e + "' stroke-width='1.3' stroke-linecap='round'/>",
 	meals: (e) => "<ellipse cx='9' cy='9' rx='7.2' ry='5.6' transform='rotate(45 9 9)'/><path d='M13.5 13.5 L18 18' stroke='#fff' stroke-width='2.8' stroke-linecap='round'/><circle cx='19' cy='17' r='2.1'/><circle cx='17' cy='19' r='2.1'/><path d='M5.2 8 Q6.6 5.2 9.8 5' fill='none' stroke='" + e + "' stroke-width='1.4' stroke-linecap='round'/>",
@@ -9253,38 +9369,38 @@ var j = "#101010", cr = h`<svg viewBox="0 0 24 24" aria-hidden="true">
 	egg: () => "<circle cx='12' cy='13.5' r='7.5'/><path d='M4.8 9.5 L5.4 2.2 L11 6.6 Z M19.2 9.5 L18.6 2.2 L13 6.6 Z'/>",
 	first_chore: (e) => "<rect x='4.5' y='4' width='15' height='18.5' rx='2.2'/><rect x='8.5' y='1.8' width='7' height='4.4' rx='1.2'/><path d='M8 11 H16 M8 15 H16 M8 19 H13' stroke='" + e + "' stroke-width='1.6' stroke-linecap='round'/>",
 	setup: (e) => "<path d='M12 1.5 C16.5 5 17.5 10.5 16 16.5 H8 C6.5 10.5 7.5 5 12 1.5 Z'/><path d='M8 12 L4 17.5 L8 16.5 Z M16 12 L20 17.5 L16 16.5 Z'/><path d='M10.4 18 L12 23 L13.6 18 Z'/><circle cx='12' cy='9' r='2' fill='" + e + "'/>"
-}, xr = {
+}, Sr = {
 	egg: "#f4b183",
 	first_chore: "#7fc8bd",
 	setup: "#8f9cf0"
-}, Sr = (e) => e.startsWith("#") ? e : "#d9a62e";
-function Cr(e, t) {
-	let n = Sr(t), r = br[e](n), i = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='#fff' fill-opacity='0.78' transform='translate(2 2)'>" + r + "</g><g fill='#fff' fill-opacity='0.5' transform='translate(22 22) scale(0.7)'>" + r + "</g></svg>";
+}, Cr = (e) => e.startsWith("#") ? e : "#d9a62e";
+function wr(e, t) {
+	let n = Cr(t), r = xr[e](n), i = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='#fff' fill-opacity='0.78' transform='translate(2 2)'>" + r + "</g><g fill='#fff' fill-opacity='0.5' transform='translate(22 22) scale(0.7)'>" + r + "</g></svg>";
 	return "url(\"data:image/svg+xml," + encodeURIComponent(i) + "\") 0 0 / 38px 38px, " + t;
 }
-var wr = {};
+var Tr = {};
 for (let e of [
 	"steps",
 	"chores",
 	"meals",
 	"streak",
 	"level"
-]) for (let [t, n] of Object.entries(yr)) wr[`design_${e}_${t}`] = Cr(e, n);
-for (let [e, t] of Object.entries(xr)) wr[`design_${e}`] = Cr(e, t);
+]) for (let [t, n] of Object.entries(br)) Tr[`design_${e}_${t}`] = wr(e, n);
+for (let [e, t] of Object.entries(Sr)) Tr[`design_${e}`] = wr(e, t);
 // src/pet-work.ts
-var M = "#101010", Tr = {
+var M = "#101010", Er = {
 	levelup: 2800,
 	wake: 2600,
 	tap: 700,
 	done: 1700
 };
-function Er() {
+function Dr() {
 	return h`
     <ellipse class="smudge" cx="26" cy="191" rx="20" ry="4.5" fill="#6B4A2E" opacity="0.85"/>
     <g class="tub"><ellipse cx="24" cy="178" rx="22" ry="6" fill="#BFE9FF" stroke=${M} stroke-width="3"/></g>
-    <g transform="translate(198 144)"><g class="bagfall">${Or()}</g></g>`;
+    <g transform="translate(198 144)"><g class="bagfall">${kr()}</g></g>`;
 }
-function Dr() {
+function Or() {
 	return h`<g class="tub">
     <path d="M2 178 Q4 199 24 199 Q44 199 46 178 Q24 187 2 178 Z" fill="#5B8DEF" stroke=${M} stroke-width="3" stroke-linejoin="round"/>
     <path d="M9 186 Q10 193 18 195" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
@@ -9294,12 +9410,12 @@ function Dr() {
     <circle class="suds s4" cx="28" cy="179" r="3.6" fill="#fff" stroke=${M} stroke-width="1.4"/>
   </g>`;
 }
-function Or() {
+function kr() {
 	return h`<circle r="9" fill="#3F4A5A" stroke=${M} stroke-width="2.5"/>
     <path d="M-4 -7 L0 -15 L4 -7 Z" fill="#3F4A5A" stroke=${M} stroke-width="2.2" stroke-linejoin="round"/>
     <path d="M-5 -2 Q-3 2 -5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.4"/>`;
 }
-function kr(e) {
+function Ar(e) {
 	let t = e.shoulders?.l ?? [46, 150], n = e.shoulders?.r ?? [154, 150], r = e.armD?.l ?? "M46 150 Q28 160 22 180", i = e.armD?.r ?? "M154 150 Q168 158 170 176";
 	return h`
     <g class="arm armL" style="transform-origin:${t[0]}px ${t[1]}px">
@@ -9321,17 +9437,17 @@ function kr(e) {
       <path d=${i} fill="none" stroke=${e.ink ?? M} stroke-width=${13 * e.thick} stroke-linecap="round"/>
       <path d=${i} fill="none" stroke=${e.color} stroke-width=${7 * e.thick} stroke-linecap="round"/>
       <circle cx="170" cy="177" r=${7.5 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>
-      <g class="bagarm" transform="translate(170 176)">${Or()}</g>
+      <g class="bagarm" transform="translate(170 176)">${kr()}</g>
     </g>`;
 }
-function Ar() {
-	return h`${Dr()}<g class="bin" transform="translate(184 160)">
+function jr() {
+	return h`${Or()}<g class="bin" transform="translate(184 160)">
     <path d="M0 6 L26 6 L23 32 L3 32 Z" fill="#9AA7B5" stroke=${M} stroke-width="3" stroke-linejoin="round"/>
     <path d="M8 11 L9 28 M13 11 V28 M18 11 L17 28" stroke=${M} stroke-width="1.6" opacity="0.45" stroke-linecap="round"/>
     <g class="lid"><rect x="-2" y="0" width="30" height="7" rx="3" fill="#7D8A99" stroke=${M} stroke-width="2.5"/></g>
   </g>`;
 }
-function jr(e) {
+function Mr(e) {
 	let t = h`<circle class="hand h1" cx="68" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>
     <circle class="hand h2" cx="132" cy="152" r=${7 * e.thick} fill=${e.color} stroke=${e.ink ?? M} stroke-width="3"/>`;
 	return h`
@@ -9348,17 +9464,17 @@ function jr(e) {
       <text class="c3" x="122" y="62">01</text>
     </g>`;
 }
-function Mr(e) {
-	return e === "housework" ? Er() : h``;
-}
-function Nr(e, t) {
-	return e === "housework" ? kr(t) : h``;
+function Nr(e) {
+	return e === "housework" ? Dr() : h``;
 }
 function Pr(e, t) {
-	return e === "housework" ? Ar() : e === "typing" ? jr(t) : h``;
+	return e === "housework" ? Ar(t) : h``;
 }
-var Fr = "M0 -9 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 z";
-function Ir(e, t, n = {}) {
+function Fr(e, t) {
+	return e === "housework" ? jr() : e === "typing" ? Mr(t) : h``;
+}
+var Ir = "M0 -9 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 z";
+function Lr(e, t, n = {}) {
 	let r = n.mouth ?? [100, 153];
 	switch (e) {
 		case "levelup": return h`${[
@@ -9397,7 +9513,7 @@ function Ir(e, t, n = {}) {
 				-84,
 				"#7CFF5B"
 			]
-		].map(([e, t, n], r) => h`<g transform="translate(100 110)"><g class="burst" style="--dx:${e}px;--dy:${t}px;animation-delay:${.45 + r * .04}s"><path d=${Fr} fill=${n} stroke=${M} stroke-width="1.6" stroke-linejoin="round"/></g></g>`)}
+		].map(([e, t, n], r) => h`<g transform="translate(100 110)"><g class="burst" style="--dx:${e}px;--dy:${t}px;animation-delay:${.45 + r * .04}s"><path d=${Ir} fill=${n} stroke=${M} stroke-width="1.6" stroke-linejoin="round"/></g></g>`)}
       <g transform="translate(0 ${n.badgeDy ?? 0})"><g class="badge"><rect x="100" y="16" width="96" height="28" rx="14" fill="#FFD166" stroke=${M} stroke-width="3"/>
         <text x="148" y="35" text-anchor="middle">${t || x("pet_work.level_up")}</text></g></g>`;
 		case "done": return h`<path class="spark d1" d="M30 90 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFE45C"/>
@@ -9413,20 +9529,20 @@ var N = 12;
 function P(e, t) {
 	return `@keyframes ${e}{${t.map(([e, t]) => `${e}%{${t}}`).join("")}}`;
 }
-function Lr(e, t, n, r, i) {
+function Rr(e, t, n, r, i) {
 	let a = [], o = 0;
 	for (let s = e; s <= t + .001; s += n) a.push([Math.round(s * 100) / 100, o++ % 2 ? i : r]);
 	return a;
 }
-var F = "transform:translate(0px,0px) rotate(0deg)", Rr = [
+var F = "transform:translate(0px,0px) rotate(0deg)", zr = [
 	[0, F],
-	...Lr(2, 30, 2, "transform:translate(-5px,0px) rotate(-8deg)", "transform:translate(8px,0px) rotate(8deg)"),
+	...Rr(2, 30, 2, "transform:translate(-5px,0px) rotate(-8deg)", "transform:translate(8px,0px) rotate(8deg)"),
 	[32, F],
 	[34, F],
-	...Lr(36, 62, 3.4, "transform:translate(0px,-5px) rotate(0deg)", "transform:translate(0px,6px) rotate(0deg)"),
+	...Rr(36, 62, 3.4, "transform:translate(0px,-5px) rotate(0deg)", "transform:translate(0px,6px) rotate(0deg)"),
 	[64, F],
 	[100, F]
-], zr = [
+], Br = [
 	[0, `${F};opacity:0`],
 	[64, `${F};opacity:0`],
 	[66, `${F};opacity:1`],
@@ -9437,7 +9553,7 @@ var F = "transform:translate(0px,0px) rotate(0deg)", Rr = [
 	[98, `${F};opacity:1`],
 	[100, `${F};opacity:0`]
 ];
-function Br(e, t) {
+function Vr(e, t) {
 	return [
 		[0, "opacity:0"],
 		[Math.max(.1, e - 1), "opacity:0"],
@@ -9447,7 +9563,7 @@ function Br(e, t) {
 		[100, "opacity:0"]
 	];
 }
-function Vr(e) {
+function Hr(e) {
 	return [
 		[0, "opacity:0;transform:scale(0.3) translate(0px,0px)"],
 		[e, "opacity:0;transform:scale(0.3) translate(0px,0px)"],
@@ -9456,14 +9572,14 @@ function Vr(e) {
 		[100, "opacity:0;transform:scale(1.5) translate(0px,-9px)"]
 	];
 }
-var Hr = o`
+var Ur = o`
   ${a([
-	P("arm-l", Rr),
-	P("arm-r", zr),
-	P("vis-cloth", Br(1, 31)),
-	P("vis-sock", Br(35, 63)),
-	P("vis-bagarm", Br(66, 79.5)),
-	P("vis-bin", Br(63, 98)),
+	P("arm-l", zr),
+	P("arm-r", Br),
+	P("vis-cloth", Vr(1, 31)),
+	P("vis-sock", Vr(35, 63)),
+	P("vis-bagarm", Vr(66, 79.5)),
+	P("vis-bin", Vr(63, 98)),
 	P("vis-tub", [
 		[0, "opacity:0;transform:scale(0.6)"],
 		[32, "opacity:0;transform:scale(0.6)"],
@@ -9480,9 +9596,9 @@ var Hr = o`
 		[99, "opacity:0.85"],
 		[100, "opacity:0.85"]
 	]),
-	P("pop-1", Vr(4)),
-	P("pop-2", Vr(12)),
-	P("pop-3", Vr(20)),
+	P("pop-1", Hr(4)),
+	P("pop-2", Hr(12)),
+	P("pop-3", Hr(20)),
 	P("clean-star", [
 		[0, "opacity:0;transform:scale(0.2)"],
 		[59, "opacity:0;transform:scale(0.2)"],
@@ -9904,13 +10020,13 @@ var Hr = o`
   .d2 {
     animation-delay: 0.2s;
   }
-`, Ur = "#101010";
-function Wr(e, t = {}) {
+`, Wr = "#101010";
+function Gr(e, t = {}) {
 	let n = t.z ?? [0, 0], r = t.tear ?? [0, 0];
 	switch (e) {
 		case "sleepy": return h`<g class="zzz" transform="translate(${n[0]} ${n[1]})"><text class="z z1" x="146" y="84">z</text><text class="z z2" x="158" y="64">z</text></g>`;
 		case "hibernating": return h`<g class="zzz slow" transform="translate(${n[0]} ${n[1]})"><text class="z z1" x="146" y="84">z</text><text class="z z2" x="158" y="64">z</text><text class="z z3" x="170" y="42">Z</text></g>`;
-		case "sad": return h`<g transform="translate(${r[0]} ${r[1]})"><path class="tear" d="M130 150 q-6 9 0 14 q6 -5 0 -14 z" fill="#5CC8FF" stroke=${Ur} stroke-width="2" stroke-linejoin="round"/></g>`;
+		case "sad": return h`<g transform="translate(${r[0]} ${r[1]})"><path class="tear" d="M130 150 q-6 9 0 14 q6 -5 0 -14 z" fill="#5CC8FF" stroke=${Wr} stroke-width="2" stroke-linejoin="round"/></g>`;
 		case "happy": return h`<path class="spark s1" d="M26 84 l3.5 8 8 3.5 -8 3.5 -3.5 8 -3.5 -8 -8 -3.5 8 -3.5 z" fill="#FFE45C"/>
         <path class="spark s2" d="M176 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFE45C"/>
         <path class="spark s3" d="M168 118 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2 z" fill="#fff"/>`;
@@ -9921,7 +10037,7 @@ function I(e, t, n) {
 	let r = (e, t) => parseInt(e.slice(1 + t * 2, 3 + t * 2), 16), i = (i) => Math.round(r(e, i) + (r(t, i) - r(e, i)) * n).toString(16).padStart(2, "0");
 	return `#${i(0)}${i(1)}${i(2)}`;
 }
-function Gr(e) {
+function Kr(e) {
 	return [
 		["--fur", e],
 		["--fur-dark", I(e, "#000000", .22)],
@@ -9933,23 +10049,23 @@ function Gr(e) {
 		["--fur-line", I(e, "#000000", .7)]
 	].map(([e, t]) => `${e}:${t}`).join(";");
 }
-function Kr(e) {
+function qr(e) {
 	let [t, n = ""] = e.split("|");
 	return {
 		color: t,
 		stripe: n
 	};
 }
-function qr(e, t) {
+function Jr(e, t) {
 	if (!e) return h``;
-	let { color: n, stripe: r } = Kr(e), i = t.x - t.w / 2, a = t.x + t.w / 2, o = t.y, s = I(n, "#000000", .25);
+	let { color: n, stripe: r } = qr(e), i = t.x - t.w / 2, a = t.x + t.w / 2, o = t.y, s = I(n, "#000000", .25);
 	return h`<g class="scarf">
-    <path d="M${t.x + t.w * .12} ${o + 8} L${t.x + t.w * .12 + 3} ${o + 30} L${t.x + t.w * .12 + 16} ${o + 27} L${t.x + t.w * .12 + 12} ${o + 5} Z" fill=${s} stroke=${Ur} stroke-width="3" stroke-linejoin="round"/>
-    <path d="M${i} ${o - 6} Q${t.x} ${o + 10} ${a} ${o - 6} L${a - 2} ${o + 6} Q${t.x} ${o + 22} ${i + 2} ${o + 6} Z" fill=${n} stroke=${Ur} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${t.x + t.w * .12} ${o + 8} L${t.x + t.w * .12 + 3} ${o + 30} L${t.x + t.w * .12 + 16} ${o + 27} L${t.x + t.w * .12 + 12} ${o + 5} Z" fill=${s} stroke=${Wr} stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${i} ${o - 6} Q${t.x} ${o + 10} ${a} ${o - 6} L${a - 2} ${o + 6} Q${t.x} ${o + 22} ${i + 2} ${o + 6} Z" fill=${n} stroke=${Wr} stroke-width="3" stroke-linejoin="round"/>
     <path d="M${i + t.w * .28} ${o + 2} L${i + t.w * .3} ${o + 14} M${i + t.w * .5} ${o + 5} L${i + t.w * .5} ${o + 17} M${i + t.w * .72} ${o + 2} L${i + t.w * .7} ${o + 14}" fill="none" stroke=${r || "#fff"} stroke-width=${r ? 4 : 2.4} stroke-linecap="round" opacity=${r ? 1 : .55}/>
   </g>`;
 }
-var Jr = o`
+var Yr = o`
   .pet-art {
     width: 100%;
     height: 100%;
@@ -10249,62 +10365,62 @@ var Jr = o`
     }
   }
 `, L = "#101010";
-function Yr(e, t, n, r) {
+function Xr(e, t, n, r) {
 	return h`<polygon points=${Array.from({ length: 10 }, (r, i) => {
 		let a = -Math.PI / 2 + i * Math.PI / 5, o = i % 2 ? n * .45 : n;
 		return `${(e + o * Math.cos(a)).toFixed(1)},${(t + o * Math.sin(a)).toFixed(1)}`;
 	}).join(" ")} fill=${r} stroke=${L} stroke-width="2.5" stroke-linejoin="round"/>`;
 }
-function Xr(e, t, n) {
+function Zr(e, t, n) {
 	return h`${Array.from({ length: 5 }, (r, i) => {
 		let a = -Math.PI / 2 + i * 2 * Math.PI / 5;
 		return h`<circle cx=${(e + 6.5 * Math.cos(a)).toFixed(1)} cy=${(t + 6.5 * Math.sin(a)).toFixed(1)} r="6" fill=${n} stroke=${L} stroke-width="2.5"/>`;
 	})}<circle cx=${e} cy=${t} r="4.5" fill="#FFE45C" stroke=${L} stroke-width="2"/>`;
 }
-function Zr(e, t, n, r) {
+function Qr(e, t, n, r) {
 	return h`<ellipse cx="0" cy="0" rx="56" ry="10" fill=${t} stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-32 -2 L-36 -78 L36 -78 L32 -2 Z" fill=${e} stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <ellipse cx="0" cy="-78" rx="36" ry="7" fill=${n} stroke=${L} stroke-width="4"/>
     <path d="M-33 -22 L33 -22 L32.5 -8 L-32.5 -8 Z" fill=${r} stroke=${L} stroke-width="4" stroke-linejoin="round"/>
     <path d="M-24 -70 L-22.5 -32" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.22"/>`;
 }
-var Qr = {
+var $r = {
 	steps: h`<ellipse cx="-3.5" cy="-1.5" rx="2.6" ry="4.2" fill="#fff" transform="rotate(-12 -3.5 -1.5)"/><ellipse cx="3.5" cy="2.5" rx="2.6" ry="4.2" fill="#fff" transform="rotate(12 3.5 2.5)"/>`,
 	chores: h`<path d="M-6 0 L-2 4.5 L6.5 -5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
 	meals: h`<path d="M-7.5 -1 H7.5 A7.5 6.5 0 0 1 -7.5 -1 Z" fill="#fff"/><path d="M-2 -4 q-2 -2 0 -4 M2.5 -4 q-2 -2 0 -4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,
 	streak: h`<path d="M0 -8 C4 -3 7 0 6 3.5 C5 7 2 8 0 8 C-2 8 -5 7 -6 3.5 C-7 0 -3 -2 -2 -6 C-1 -3 0 -2 1 -2 C1.5 -4 1 -6 0 -8 Z" fill="#fff"/>`,
 	level: h`<polygon points="0,-8 2.3,-2.7 8,-2.5 3.6,1.1 5,6.8 0,3.6 -5,6.8 -3.6,1.1 -8,-2.5 -2.3,-2.7" fill="#fff"/>`
 };
-function $r(e, t, n, r, i) {
+function ei(e, t, n, r, i) {
 	return h`<circle cx=${t} cy=${n} r=${r} fill=${i} stroke=${L} stroke-width="4"/>
-    <g transform="translate(${t} ${n}) scale(${(r / 12).toFixed(2)})">${Qr[e]}</g>`;
+    <g transform="translate(${t} ${n}) scale(${(r / 12).toFixed(2)})">${$r[e]}</g>`;
 }
-var ei = (e, t, n, r, i = 3) => h`<circle cx=${e} cy=${t} r=${n} fill=${r} stroke=${L} stroke-width=${i}/>`, ti = {
+var ti = (e, t, n, r, i = 3) => h`<circle cx=${e} cy=${t} r=${n} fill=${r} stroke=${L} stroke-width=${i}/>`, ni = {
 	steps: h`<path d="M-40 -14 L-36 -52 L-27 -24 L-18 -58 L-9 -26 L0 -68 L9 -26 L18 -58 L27 -24 L36 -52 L40 -14 Z" fill="#F3C941" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${ei(-36, -53, 4.5, "#4FB36B")}${ei(-18, -59, 4.5, "#4FB36B")}${ei(0, -69, 5, "#4FB36B")}${ei(18, -59, 4.5, "#4FB36B")}${ei(36, -53, 4.5, "#4FB36B")}
+    ${ti(-36, -53, 4.5, "#4FB36B")}${ti(-18, -59, 4.5, "#4FB36B")}${ti(0, -69, 5, "#4FB36B")}${ti(18, -59, 4.5, "#4FB36B")}${ti(36, -53, 4.5, "#4FB36B")}
     <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#2F8F4E" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${$r("steps", 0, -28, 12, "#4FB36B")}`,
+    ${ei("steps", 0, -28, 12, "#4FB36B")}`,
 	chores: h`<path d="M-36 -14 C-36 -54 36 -54 36 -14 Z" fill="#3E6FD0" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-36 -14 C-34 -46 -10 -56 0 -56 C10 -56 34 -46 36 -14 M0 -14 V-56" fill="none" stroke=${L} stroke-width="11" stroke-linecap="round"/>
     <path d="M-36 -14 C-34 -46 -10 -56 0 -56 C10 -56 34 -46 36 -14 M0 -14 V-56" fill="none" stroke="#F3C941" stroke-width="5" stroke-linecap="round"/>
-    ${ei(0, -64, 8, "#F3C941", 4)}<path d="M0 -76 V-70 M-3 -73 H3" stroke=${L} stroke-width="3" stroke-linecap="round"/>
+    ${ti(0, -64, 8, "#F3C941", 4)}<path d="M0 -76 V-70 M-3 -73 H3" stroke=${L} stroke-width="3" stroke-linecap="round"/>
     <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#D9A62E" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${$r("chores", 0, -8, 11, "#4F86E0")}`,
+    ${ei("chores", 0, -8, 11, "#4F86E0")}`,
 	meals: h`<path d="M-40 -12 C-50 -40 -24 -50 -20 -28 C-18 -54 18 -54 20 -28 C24 -50 50 -40 40 -12 Z" fill="#F0A36B" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <rect x="-41" y="-16" width="82" height="18" rx="9" fill="#C8693A" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <circle cx="-30" cy="-7" r="3.5" fill="#FFF6EA"/><circle cx="-18" cy="-7" r="3.5" fill="#FFF6EA"/><circle cx="18" cy="-7" r="3.5" fill="#FFF6EA"/><circle cx="30" cy="-7" r="3.5" fill="#FFF6EA"/>
-    ${$r("meals", 0, -30, 12, "#F08A3C")}`,
+    ${ei("meals", 0, -30, 12, "#F08A3C")}`,
 	streak: h`<path d="M-40 -10 C-50 -30 -38 -42 -30 -56 C-26 -42 -20 -38 -18 -32 C-18 -50 -8 -58 0 -74 C8 -58 18 -50 18 -32 C20 -38 26 -42 30 -56 C38 -42 50 -30 40 -10 Z" fill="#FF7A3C" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-26 -12 C-30 -24 -22 -30 -20 -38 C-16 -30 -10 -28 -8 -24 C-8 -36 -2 -42 0 -52 C2 -42 8 -36 8 -24 C10 -28 16 -30 20 -38 C22 -30 30 -24 26 -12 Z" fill="#FFD24A"/>
     <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#B8323C" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${ei(-26, -7, 4, "#FFD24A", 2.5)}${ei(26, -7, 4, "#FFD24A", 2.5)}
-    ${$r("streak", 0, -7, 9, "#E8505B")}`,
+    ${ti(-26, -7, 4, "#FFD24A", 2.5)}${ti(26, -7, 4, "#FFD24A", 2.5)}
+    ${ei("streak", 0, -7, 9, "#E8505B")}`,
 	level: h`<path d="M-40 -14 L-36 -40 L-20 -22 L0 -46 L20 -22 L36 -40 L40 -14 Z" fill="#D7DEE6" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-30 -18 L-33 -32" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
-    ${Yr(0, -56, 15, "#F7D56A")}${Yr(-37, -43, 8, "#B07FE0")}${Yr(37, -43, 8, "#B07FE0")}
+    ${Xr(0, -56, 15, "#F7D56A")}${Xr(-37, -43, 8, "#B07FE0")}${Xr(37, -43, 8, "#B07FE0")}
     <rect x="-41" y="-16" width="82" height="18" rx="3" fill="#7A45B8" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${$r("level", 0, -7, 9, "#B07FE0")}`
-}, ni = 1.2, ri = (e) => h`<g transform="scale(${ni})">${ti[e]}</g>`, ii = {
+    ${ei("level", 0, -7, 9, "#B07FE0")}`
+}, ri = 1.2, ii = (e) => h`<g transform="scale(${ri})">${ni[e]}</g>`, ai = {
 	hat_beanie: h`<circle cx="0" cy="-66" r="13" fill="#FFF3F3" stroke=${L} stroke-width="5"/>
     <path d="M-44 0 C-46 -40 -26 -62 0 -62 C26 -62 46 -40 44 0 Z" fill="#E8505B" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-20 -8 C-22 -30 -14 -48 -6 -56 M20 -8 C22 -30 14 -48 6 -56" fill="none" stroke="#B83A44" stroke-width="3" stroke-linecap="round"/>
@@ -10342,11 +10458,11 @@ var ei = (e, t, n, r, i = 3) => h`<circle cx=${e} cy=${t} r=${n} fill=${r} strok
     <path d="M-54 0 Q0 -16 54 0" fill="none" stroke="#4FB36B" stroke-width="5" stroke-linecap="round"/>
     <ellipse cx="-33" cy="-1" rx="7" ry="4" fill="#4FB36B" stroke=${L} stroke-width="2" transform="rotate(-30 -33 -1)"/>
     <ellipse cx="33" cy="-1" rx="7" ry="4" fill="#4FB36B" stroke=${L} stroke-width="2" transform="rotate(30 33 -1)"/>
-    ${Xr(-46, -3, "#FF7FB0")}${Xr(-22, -10, "#FFFFFF")}${Xr(0, -13, "#B07FE0")}${Xr(22, -10, "#FF9F5C")}${Xr(46, -3, "#FF7FB0")}`,
+    ${Zr(-46, -3, "#FF7FB0")}${Zr(-22, -10, "#FFFFFF")}${Zr(0, -13, "#B07FE0")}${Zr(22, -10, "#FF9F5C")}${Zr(46, -3, "#FF7FB0")}`,
 	hat_chef: h`<path d="M-30 -16 C-56 -20 -58 -58 -32 -60 C-30 -84 -4 -90 6 -76 C20 -92 48 -80 40 -58 C62 -54 58 -20 30 -16 Z" fill="#FFFFFF" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-12 -18 V-42 M10 -18 V-44" stroke="#CFCFCF" stroke-width="3" stroke-linecap="round"/>
     <rect x="-34" y="-20" width="68" height="22" rx="4" fill="#F2F2F2" stroke=${L} stroke-width="5"/>`,
-	hat_tophat: Zr("#26262E", "#1E1E24", "#33333D", "#E8505B"),
+	hat_tophat: Qr("#26262E", "#1E1E24", "#33333D", "#E8505B"),
 	hat_cowboy: h`<path d="M-34 -2 C-38 -30 -34 -56 -18 -58 C-8 -50 8 -50 18 -58 C34 -56 38 -30 34 -2 Z" fill="#B07A44" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
     <path d="M-35 -15 Q0 -9 35 -15 L34.5 -5 Q0 1 -34.5 -5 Z" fill="#5A3A1E" stroke=${L} stroke-width="4" stroke-linejoin="round"/>
     <path d="M-80 -16 C-68 6 -30 8 0 8 C30 8 68 6 80 -16 C66 -3 40 -5 0 -5 C-40 -5 -66 -3 -80 -16 Z" fill="#9A6A3A" stroke=${L} stroke-width="5" stroke-linejoin="round"/>`,
@@ -10357,15 +10473,15 @@ var ei = (e, t, n, r, i = 3) => h`<circle cx=${e} cy=${t} r=${n} fill=${r} strok
     <circle cx="-3.6" cy="-38" r="2.6" fill=${L}/><circle cx="3.6" cy="-38" r="2.6" fill=${L}/>`,
 	hat_wizard: h`<ellipse cx="0" cy="-2" rx="60" ry="12" fill="#4B2E8A" stroke=${L} stroke-width="5"/>
     <path d="M-34 -6 C-24 -40 -6 -70 10 -92 C18 -102 32 -98 36 -88 C22 -86 16 -70 20 -50 C24 -30 30 -16 34 -6 Z" fill="#5B37A6" stroke=${L} stroke-width="5" stroke-linejoin="round"/>
-    ${Yr(-10, -28, 7, "#FFE45C")}${Yr(12, -54, 5.5, "#FFE45C")}${Yr(14, -18, 4.5, "#FFE45C")}
+    ${Xr(-10, -28, 7, "#FFE45C")}${Xr(12, -54, 5.5, "#FFE45C")}${Xr(14, -18, 4.5, "#FFE45C")}
     <path d="M-34 -8 Q0 2 34 -8" fill="none" stroke="#FFE45C" stroke-width="4" stroke-linecap="round"/>`,
-	hat_tophat_gold: Zr("#E8B830", "#C9961C", "#F7D56A", "#1E1E24"),
-	crown_steps: ri("steps"),
-	crown_chores: ri("chores"),
-	crown_meals: ri("meals"),
-	crown_streak: ri("streak"),
-	crown_level: ri("level")
-}, ai = Object.keys(ii), oi = {
+	hat_tophat_gold: Qr("#E8B830", "#C9961C", "#F7D56A", "#1E1E24"),
+	crown_steps: ii("steps"),
+	crown_chores: ii("chores"),
+	crown_meals: ii("meals"),
+	crown_streak: ii("streak"),
+	crown_level: ii("level")
+}, oi = Object.keys(ai), si = {
 	hat_beanie: [
 		-56,
 		-84,
@@ -10450,20 +10566,20 @@ var ei = (e, t, n, r, i = 3) => h`<circle cx=${e} cy=${t} r=${n} fill=${r} strok
 		120,
 		104
 	]
-}, si = [
+}, ci = [
 	-60,
 	-96,
 	120,
 	104
 ];
-function ci(e, t) {
-	let n = e ? ii[e] : void 0;
+function li(e, t) {
+	let n = e ? ai[e] : void 0;
 	return n ? h`<g class="hat" transform="translate(${t.x} ${t.y}) rotate(${t.tilt}) scale(${t.w / 100})">${n}</g>` : h``;
 }
-function li(e) {
-	return h`<svg viewBox=${(oi[e] ?? si).join(" ")} aria-hidden="true">${ii[e] ?? h``}</svg>`;
+function ui(e) {
+	return h`<svg viewBox=${(si[e] ?? ci).join(" ")} aria-hidden="true">${ai[e] ?? h``}</svg>`;
 }
-var ui = {
+var di = {
 	scarf_red: { scarf: "#E8505B" },
 	scarf_blue: { scarf: "#4F86E0" },
 	scarf_green: { scarf: "#4FB36B" },
@@ -10485,33 +10601,33 @@ var ui = {
 		knot: "#E8B830",
 		trim: "#E8B830"
 	} }
-}, di = Object.keys(ui);
-function fi(e) {
+}, fi = Object.keys(di);
+function pi(e) {
 	return h`<path d="M0 0 L-20 -9 L-20 9 Z" fill=${e.wing} stroke=${e.edge} stroke-width="2.4" stroke-linejoin="round"/>
     <path d="M0 0 L20 -9 L20 9 Z" fill=${e.wing} stroke=${e.edge} stroke-width="2.4" stroke-linejoin="round"/>
     ${e.trim ? h`<path d="M-16 -5.5 L-16 5.5 M16 -5.5 L16 5.5" fill="none" stroke=${e.trim} stroke-width="2"/>` : h``}
     <circle cx="0" cy="0" r="5" fill=${e.knot} stroke=${e.edge} stroke-width="2.4"/>`;
 }
-function pi(e, t) {
-	let n = e ? ui[e] : void 0;
-	return n && "scarf" in n ? qr(n.scarf, t) : h``;
-}
 function mi(e, t) {
-	let n = e ? ui[e] : void 0;
+	let n = e ? di[e] : void 0;
+	return n && "scarf" in n ? Jr(n.scarf, t) : h``;
+}
+function hi(e, t) {
+	let n = e ? di[e] : void 0;
 	if (!n || !("bow" in n)) return h``;
 	let r = Math.min(1.5, Math.max(1.2, t.w / 45));
-	return h`<g class="bow" transform="translate(${t.x} ${t.y}) scale(${r.toFixed(3)})">${fi(n.bow)}</g>`;
-}
-function hi(e) {
-	let t = ui[e];
-	return t && "scarf" in t ? t.scarf : "";
+	return h`<g class="bow" transform="translate(${t.x} ${t.y}) scale(${r.toFixed(3)})">${pi(n.bow)}</g>`;
 }
 function gi(e) {
-	let t = ui[e];
-	return !t || !("bow" in t) ? "" : h`<svg viewBox="-24 -14 48 28" aria-hidden="true">${fi(t.bow)}</svg>`;
+	let t = di[e];
+	return t && "scarf" in t ? t.scarf : "";
+}
+function _i(e) {
+	let t = di[e];
+	return !t || !("bow" in t) ? "" : h`<svg viewBox="-24 -14 48 28" aria-hidden="true">${pi(t.bow)}</svg>`;
 }
 // src/shop-art.ts
-var R = "#101010", _i = h`<svg viewBox="0 0 72 48" aria-hidden="true">
+var R = "#101010", vi = h`<svg viewBox="0 0 72 48" aria-hidden="true">
   <ellipse cx="36" cy="43.5" rx="31" ry="4" fill="#000" opacity="0.2"/>
   <path d="M7 19 Q8 43 36 43 Q64 43 65 19 Z" fill="#4FB0F2" stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M10 27 Q36 36 62 27 L60.5 33 Q36 41.5 11.5 33 Z" fill="#fff"/>
@@ -10522,7 +10638,7 @@ var R = "#101010", _i = h`<svg viewBox="0 0 72 48" aria-hidden="true">
   <ellipse cx="36" cy="19.6" rx="23.5" ry="5.6" fill="#2F9BE8"/>
   <ellipse class="ripple" cx="36" cy="19.6" rx="7" ry="1.9" fill="none" stroke="#fff" stroke-width="1.4"/>
   <path d="M19 18.6 Q25 16.4 31 18" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-</svg>`, vi = h`<svg viewBox="0 0 72 48" aria-hidden="true">
+</svg>`, yi = h`<svg viewBox="0 0 72 48" aria-hidden="true">
   <ellipse cx="36" cy="43.5" rx="31" ry="4" fill="#000" opacity="0.2"/>
   <path d="M7 19 Q8 43 36 43 Q64 43 65 19 Z" fill="#F08A4B" stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M10 27 Q36 36 62 27 L60.5 33 Q36 41.5 11.5 33 Z" fill="#FFF1E2"/>
@@ -10540,18 +10656,18 @@ var R = "#101010", _i = h`<svg viewBox="0 0 72 48" aria-hidden="true">
     <circle style="--i:5" cx="29" cy="20" r="3.2" fill="#C98A5A" stroke=${R} stroke-width="1.5"/>
     <circle style="--i:2" cx="43" cy="20.4" r="3.2" fill="#C98A5A" stroke=${R} stroke-width="1.5"/>
   </g>
-</svg>`, yi = (e) => h`<svg viewBox="0 0 28 20" aria-hidden="true" class="meal ${e ? "full" : "empty"}">
+</svg>`, bi = (e) => h`<svg viewBox="0 0 28 20" aria-hidden="true" class="meal ${e ? "full" : "empty"}">
   <path d="M3 8 Q4 18 14 18 Q24 18 25 8 Z" fill=${e ? "#F08A4B" : "none"} stroke=${e ? R : "currentColor"} stroke-width="2" stroke-linejoin="round" opacity=${e ? 1 : .55}/>
   <ellipse cx="14" cy="8" rx="11" ry="3.4" fill=${e ? "#7A4A2A" : "none"} stroke=${e ? R : "currentColor"} stroke-width="2" opacity=${e ? 1 : .55}/>
   ${e ? h`<circle cx="10.5" cy="6.4" r="2.2" fill="#C98A5A" stroke=${R} stroke-width="1.2"/><circle cx="16" cy="5.6" r="2.2" fill="#B6784A" stroke=${R} stroke-width="1.2"/><circle cx="19.5" cy="7.4" r="2" fill="#C98A5A" stroke=${R} stroke-width="1.2"/>` : ""}
-</svg>`, bi = h`<svg viewBox="0 0 32 32" aria-hidden="true" class="coin-art">
+</svg>`, xi = h`<svg viewBox="0 0 32 32" aria-hidden="true" class="coin-art">
   <circle cx="16" cy="16" r="14" fill="#FFC83D" stroke=${R} stroke-width="2"/>
   <circle cx="16" cy="16" r="10.6" fill="none" stroke="#FFE59A" stroke-width="1.6"/>
   <path d="M16 6.8 C17.4 9.6 22.6 11.4 22.6 17.6 C22.6 21.6 19.8 24 16 24 C12.2 24 9.4 21.6 9.4 17.6 C9.4 11.4 14.6 9.6 16 6.8 Z" fill="#6BE04B" stroke=${R} stroke-width="1.6" stroke-linejoin="round"/>
   <circle cx="13.2" cy="17.6" r="1.3" fill=${R}/><circle cx="18.8" cy="17.6" r="1.3" fill=${R}/>
   <path d="M14 20.6 Q16 22.2 18 20.6" fill="none" stroke=${R} stroke-width="1.2" stroke-linecap="round"/>
   <path d="M12.6 12.8 Q13.4 11.2 14.8 10.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-</svg>`, xi = () => m`<span class="coin" aria-hidden="true">${bi}</span>`, Si = h`<svg viewBox="0 0 120 64" aria-hidden="true">
+</svg>`, Si = () => m`<span class="coin" aria-hidden="true">${xi}</span>`, Ci = h`<svg viewBox="0 0 120 64" aria-hidden="true">
   <ellipse cx="60" cy="58" rx="56" ry="5" fill="#000" opacity="0.2"/>
   <path d="M6 42 Q2 6 60 6 Q118 6 114 42 L114 52 Q60 64 6 52 Z" fill="#A98BFF" stroke=${R} stroke-width="3" stroke-linejoin="round"/>
   <path d="M14 34 Q18 14 60 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
@@ -10561,7 +10677,7 @@ var R = "#101010", _i = h`<svg viewBox="0 0 72 48" aria-hidden="true">
   <ellipse cx="60" cy="42" rx="47" ry="13" fill="#E3D6FF" stroke=${R} stroke-width="2.5"/>
   <rect x="12" y="26" width="31" height="17" rx="8.5" fill="#FFF1B8" stroke=${R} stroke-width="2.5"/>
   <path d="M18 34 H37" stroke=${R} stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.4"/>
-</svg>`, Ci = h`<svg viewBox="0 0 120 64" aria-hidden="true">
+</svg>`, wi = h`<svg viewBox="0 0 120 64" aria-hidden="true">
   <g class="blanket">
     <path d="M18 38 Q24 33 30 38 Q36 33 42 38 Q48 33 54 38 Q60 33 66 38 Q72 33 78 38 Q84 33 90 38 Q96 33 102 38 L104 52 Q60 62 16 52 Z" fill="#FF9EC0" stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M22 44 Q60 52 98 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
@@ -10569,14 +10685,14 @@ var R = "#101010", _i = h`<svg viewBox="0 0 72 48" aria-hidden="true">
   </g>
   <path d="M8 44 Q60 60 112 44 Q118 56 104 60 Q60 68 16 60 Q2 56 8 44 Z" fill="#8B5CF6" stroke=${R} stroke-width="3" stroke-linejoin="round"/>
   <path d="M16 52 Q60 62 104 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
-</svg>`, z = (e, t, n) => h`<circle cx=${e} cy=${t} r="5.5" fill=${n} stroke=${R} stroke-width="2"/>`, wi = h`<svg viewBox="0 0 48 48" aria-hidden="true">
+</svg>`, z = (e, t, n) => h`<circle cx=${e} cy=${t} r="5.5" fill=${n} stroke=${R} stroke-width="2"/>`, Ti = h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="40" rx="18" ry="4" fill="#000" opacity="0.18"/>
   ${z(18, 33, "#C98A5A")}${z(29, 34, "#B6784A")}${z(24, 26, "#C98A5A")}
-</svg>`, Ti = h`<svg viewBox="0 0 48 48" aria-hidden="true">
+</svg>`, Ei = h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="41" rx="20" ry="4" fill="#000" opacity="0.18"/>
   ${z(13, 35, "#B6784A")}${z(24, 36, "#C98A5A")}${z(35, 35, "#B6784A")}
   ${z(18, 26, "#C98A5A")}${z(30, 26, "#B6784A")}${z(24, 17, "#C98A5A")}
-</svg>`, Ei = h`<svg viewBox="0 0 48 48" aria-hidden="true">
+</svg>`, Di = h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="43" rx="22" ry="4" fill="#000" opacity="0.18"/>
   <path d="M8 22 Q24 10 40 22 L43 42 H5 Z" fill="#FFB86B" stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M10 28 Q24 20 38 28" fill="none" stroke="#fff" stroke-width="2" opacity="0.6"/>
@@ -10585,11 +10701,11 @@ var R = "#101010", _i = h`<svg viewBox="0 0 72 48" aria-hidden="true">
     <circle cx="-9" cy="-2.8" r="2.8" fill="#F6E3B4" stroke=${R} stroke-width="1.6"/><circle cx="-9" cy="2.8" r="2.8" fill="#F6E3B4" stroke=${R} stroke-width="1.6"/>
     <circle cx="9" cy="-2.8" r="2.8" fill="#F6E3B4" stroke=${R} stroke-width="1.6"/><circle cx="9" cy="2.8" r="2.8" fill="#F6E3B4" stroke=${R} stroke-width="1.6"/>
   </g>
-</svg>`, Di = (e) => h`<svg viewBox="0 0 48 48" aria-hidden="true">
+</svg>`, Oi = (e) => h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <ellipse cx="24" cy="26" rx="21" ry="15" fill="#F4F1FF" stroke=${R} stroke-width="2.5"/>
   <ellipse cx="24" cy="26" rx="14" ry="9.5" fill="#E6E0FF" stroke=${R} stroke-width="1.5"/>
   <text x="24" y="31" text-anchor="middle" font-size="14" font-weight="700" fill=${R} font-family="sans-serif">${e}</text>
-</svg>`, Oi = (e) => m`<span class="swatch" style="background:${e}"></span>`, ki = {
+</svg>`, ki = (e) => m`<span class="swatch" style="background:${e}"></span>`, Ai = {
 	color_sky: "#9fd3f5",
 	pattern_dots: "radial-gradient(circle, rgba(255,255,255,0.85) 22%, transparent 24%) 0 0 / 18px 18px, #c7b3f0",
 	pattern_stripes: "repeating-linear-gradient(90deg, rgba(255,255,255,0.55) 0 8px, transparent 8px 16px), #f5a3b8",
@@ -10601,12 +10717,12 @@ var R = "#101010", _i = h`<svg viewBox="0 0 72 48" aria-hidden="true">
 	color_blue: "#6aa8f0",
 	color_purple: "#b07fe0",
 	color_gold: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)",
-	...wr
+	...Tr
 };
-function Ai(e) {
-	return e && ki[e] || "";
+function ji(e) {
+	return e && Ai[e] || "";
 }
-var ji = {
+var Mi = {
 	"floor-1": {
 		l: "7%",
 		b: "3cqh",
@@ -10659,28 +10775,28 @@ var ji = {
 		pr: "14%",
 		pw: "22cqh"
 	}
-}, Mi = [
+}, Ni = [
 	{
 		id: "water_bowl",
-		art: m`${_i}`,
+		art: m`${vi}`,
 		spot: "floor-1"
 	},
 	{
 		id: "food_bowl",
-		art: m`${vi}`,
+		art: m`${yi}`,
 		spot: "floor-2",
 		role: "food"
 	},
 	{
 		id: "bed",
-		art: m`${Si}`,
-		front: m`${Ci}`,
+		art: m`${Ci}`,
+		front: m`${wi}`,
 		spot: "floor-right",
 		role: "bed"
 	},
 	{
 		id: "bowl_gem",
-		art: m`${cr}`,
+		art: m`${lr}`,
 		attach: {
 			to: "food_bowl",
 			x: 37,
@@ -10690,52 +10806,52 @@ var ji = {
 	},
 	{
 		id: "dog_bone",
-		art: m`${lr}`,
+		art: m`${ur}`,
 		spot: "floor-gap",
 		species: "dog"
 	},
 	{
 		id: "toy_yarn",
-		art: m`${ur}`,
+		art: m`${dr}`,
 		spot: "floor-gap",
 		species: "cat"
 	},
 	{
 		id: "toy_cone",
-		art: m`${dr}`,
+		art: m`${fr}`,
 		spot: "floor-gap",
 		species: "fox"
 	},
 	{
 		id: "toy_honey",
-		art: m`${fr}`,
+		art: m`${pr}`,
 		spot: "floor-gap",
 		species: "bear"
 	},
 	{
 		id: "toy_glitter",
-		art: m`${pr}`,
+		art: m`${mr}`,
 		spot: "floor-gap",
 		species: "slime"
 	},
 	{
 		id: "wall_picture",
-		art: m`${mr}`,
+		art: m`${hr}`,
 		spot: "wall-left"
 	},
 	{
 		id: "wall_clock",
-		art: m`${hr}`,
+		art: m`${gr}`,
 		spot: "wall-right"
 	},
 	{
 		id: "plant",
-		art: m`${gr}`,
+		art: m`${_r}`,
 		spot: "floor-plant"
 	},
 	{
 		id: "bed_pillow",
-		art: m`${_r}`,
+		art: m`${vr}`,
 		attach: {
 			to: "bed",
 			x: 52,
@@ -10745,7 +10861,7 @@ var ji = {
 	},
 	{
 		id: "bowl_flower",
-		art: m`${vr}`,
+		art: m`${yr}`,
 		attach: {
 			to: "water_bowl",
 			x: 62,
@@ -10753,7 +10869,7 @@ var ji = {
 			w: 24
 		}
 	}
-], Ni = {
+], Pi = {
 	fur_snow: "#F4F1EA",
 	fur_ginger: "#E39A52",
 	fur_cocoa: "#8A5A3C",
@@ -10763,65 +10879,65 @@ var ji = {
 	fur_midnight: "#2F3C6B",
 	fur_gold: "#E8C45A"
 };
-function Pi(e) {
+function Fi(e) {
 	let t = (e, t) => t && e.includes(t) ? t : "";
 	return {
-		fur: Ni[e?.fur ?? ""] ?? "",
-		neck: t(di, e?.neck),
-		head: t(ai, e?.head)
+		fur: Pi[e?.fur ?? ""] ?? "",
+		neck: t(fi, e?.neck),
+		head: t(oi, e?.head)
 	};
 }
-var Fi = (e) => {
-	let { color: t, stripe: n } = Kr(e);
+var Ii = (e) => {
+	let { color: t, stripe: n } = qr(e);
 	return h`<svg viewBox="0 0 48 48" aria-hidden="true">
   <path d="M26 24 L28 44 L38 42 L35 22 Z" fill=${t} stroke=${R} stroke-width="2.5" stroke-linejoin="round" opacity="0.85"/>
   <path d="M6 14 Q24 32 42 14 L40 26 Q24 42 8 26 Z" fill=${t} stroke=${R} stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M15 21 L16 31 M24 25 L24 35 M33 21 L32 31" fill="none" stroke=${n || "#fff"} stroke-width=${n ? 3.6 : 2.4} stroke-linecap="round" opacity=${n ? 1 : .6}/>
 </svg>`;
 };
-function Ii(e) {
-	let t = Mi.find((t) => t.id === e);
+function Li(e) {
+	let t = Ni.find((t) => t.id === e);
 	if (t) return t.art;
-	if (Ni[e]) return Oi(Ni[e]);
-	if (hi(e)) return m`${Fi(hi(e))}`;
-	let n = gi(e);
+	if (Pi[e]) return ki(Pi[e]);
+	if (gi(e)) return m`${Ii(gi(e))}`;
+	let n = _i(e);
 	if (n) return m`${n}`;
-	if (ai.includes(e)) return m`${li(e)}`;
+	if (oi.includes(e)) return m`${ui(e)}`;
 	switch (e) {
-		case "food_small": return m`${wi}`;
-		case "food_medium": return m`${Ti}`;
-		case "food_big": return m`${Ei}`;
-		case "meal_4": return m`${Di(4)}`;
-		case "meal_5": return m`${Di(5)}`;
-		default: return Oi(ki[e] ?? "var(--divider-color, #888)");
+		case "food_small": return m`${Ti}`;
+		case "food_medium": return m`${Ei}`;
+		case "food_big": return m`${Di}`;
+		case "meal_4": return m`${Oi(4)}`;
+		case "meal_5": return m`${Oi(5)}`;
+		default: return ki(Ai[e] ?? "var(--divider-color, #888)");
 	}
 }
-function Li(e) {
-	return Ii(`food_${e}`);
+function Ri(e) {
+	return Li(`food_${e}`);
 }
 function B(e) {
 	return x(`shop.item_${e}`);
 }
 // src/pet-bear.ts
-var Ri = "#3A1204", zi = "var(--fur, #8A2A0B)", Bi = "var(--fur-dark, #6E1F07)", Vi = {
+var zi = "#3A1204", Bi = "var(--fur, #8A2A0B)", Vi = "var(--fur-dark, #6E1F07)", Hi = {
 	x: 100,
 	y: 115,
 	w: 78
-}, Hi = {
+}, Ui = {
 	x: 100,
 	y: 50,
 	w: 70,
 	tilt: 0
-}, Ui = "#D79563", V = "#190703", Wi = {
+}, Wi = "#D79563", V = "#190703", Gi = {
 	l: "M54 130 C40 138 38 158 46 170",
 	r: "M146 130 C160 138 162 158 154 170"
 };
-function Gi(e) {
-	return h`<path d=${e} fill="none" stroke=${Ri} stroke-width="19.5" stroke-linecap="round"/>
-    <path d=${e} fill="none" stroke=${zi} stroke-width="10.5" stroke-linecap="round"/>`;
+function Ki(e) {
+	return h`<path d=${e} fill="none" stroke=${zi} stroke-width="19.5" stroke-linecap="round"/>
+    <path d=${e} fill="none" stroke=${Bi} stroke-width="10.5" stroke-linecap="round"/>`;
 }
-var Ki = {
-	color: zi,
+var qi = {
+	color: Bi,
 	thick: 1.5,
 	shoulders: {
 		l: [54, 130],
@@ -10833,8 +10949,8 @@ var Ki = {
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, qi = "M54 182 C40 182 36 160 44 138 C52 118 74 110 100 110 C126 110 148 118 156 138 C164 160 160 182 146 182 Z", Ji = "M52 80 C52 56 70 42 100 42 C130 42 148 56 148 80 C148 104 130 118 100 118 C70 118 52 104 52 80 Z";
-function Yi(e) {
+}, Ji = "M54 182 C40 182 36 160 44 138 C52 118 74 110 100 110 C126 110 148 118 156 138 C164 160 160 182 146 182 Z", Yi = "M52 80 C52 56 70 42 100 42 C130 42 148 56 148 80 C148 104 130 118 100 118 C70 118 52 104 52 80 Z";
+function Xi(e) {
 	switch (e) {
 		case "happy": return h`<path d="M72 72 Q80 61 88 72" fill="none" stroke=${V} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M112 72 Q120 61 128 72" fill="none" stroke=${V} stroke-width="4.5" stroke-linecap="round"/>`;
@@ -10854,12 +10970,12 @@ function Yi(e) {
       </g>`;
 	}
 }
-function Xi(e) {
+function Zi(e) {
 	let t = e === "sad" || e === "hibernating" ? .4 : .75;
 	return h`<ellipse cx="66" cy="88" rx="6" ry="3.6" fill="#FF8FB0" opacity=${t}/>
     <ellipse cx="134" cy="88" rx="6" ry="3.6" fill="#FF8FB0" opacity=${t}/>`;
 }
-function Zi(e) {
+function Qi(e) {
 	let t = h`<path d="M100 93 V98" stroke=${V} stroke-width="3.2" stroke-linecap="round"/>`;
 	switch (e) {
 		case "happy": return h`${t}<path d="M90 98 Q100 118 110 98 Z" fill=${V} stroke=${V} stroke-width="3.2" stroke-linejoin="round"/>
@@ -10870,46 +10986,46 @@ function Zi(e) {
 		default: return h`${t}<path d="M91 98 Q100 108 109 98" fill="none" stroke=${V} stroke-width="3.6" stroke-linecap="round"/>`;
 	}
 }
-function Qi(e) {
+function $i(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="112" cy="94" r="7" fill="#FFF1DD" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="109.5" cy="91.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function $i(e, t = {}) {
+function ea(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art bear ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
-      <clipPath id="bear-body-clip"><path d=${qi}/></clipPath>
+      <clipPath id="bear-body-clip"><path d=${Ji}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="62" ry="8" fill="#000" opacity="0.22"/>
-    ${Mr(n)} ${Nr(n, Ki)}
+    ${Nr(n)} ${Pr(n, qi)}
     <g class="jelly">
-      <g class="ear earL"><circle cx="62" cy="48" r="17" fill=${zi} stroke=${Ri} stroke-width="4"/><circle cx="63" cy="49" r="9" fill=${Ui}/></g>
-      <g class="ear earR"><circle cx="138" cy="48" r="17" fill=${zi} stroke=${Ri} stroke-width="4"/><circle cx="137" cy="49" r="9" fill=${Ui}/></g>
-      ${n ? h`` : h`${Gi(Wi.l)}${Gi(Wi.r)}`}
-      <path d=${qi} fill=${zi}/>
+      <g class="ear earL"><circle cx="62" cy="48" r="17" fill=${Bi} stroke=${zi} stroke-width="4"/><circle cx="63" cy="49" r="9" fill=${Wi}/></g>
+      <g class="ear earR"><circle cx="138" cy="48" r="17" fill=${Bi} stroke=${zi} stroke-width="4"/><circle cx="137" cy="49" r="9" fill=${Wi}/></g>
+      ${n ? h`` : h`${Ki(Gi.l)}${Ki(Gi.r)}`}
+      <path d=${Ji} fill=${Bi}/>
       <g clip-path="url(#bear-body-clip)">
-        <ellipse cx="100" cy="196" rx="86" ry="30" fill=${Bi} opacity="0.55"/>
-        <ellipse cx="100" cy="152" rx="29" ry="32" fill=${Ui}/>
+        <ellipse cx="100" cy="196" rx="86" ry="30" fill=${Vi} opacity="0.55"/>
+        <ellipse cx="100" cy="152" rx="29" ry="32" fill=${Wi}/>
       </g>
-      <path d=${qi} fill="none" stroke=${Ri} stroke-width="4" stroke-linejoin="round"/>
-      <g class="foot"><ellipse cx="72" cy="178" rx="19" ry="10" fill=${zi} stroke=${Ri} stroke-width="4"/><ellipse cx="72" cy="180" rx="10" ry="5" fill=${Ui}/></g>
-      <g class="foot"><ellipse cx="128" cy="178" rx="19" ry="10" fill=${zi} stroke=${Ri} stroke-width="4"/><ellipse cx="128" cy="180" rx="10" ry="5" fill=${Ui}/></g>
-      ${pi(t.neck, Vi)}
-      <path d=${Ji} fill=${zi} stroke=${Ri} stroke-width="4" stroke-linejoin="round"/>
+      <path d=${Ji} fill="none" stroke=${zi} stroke-width="4" stroke-linejoin="round"/>
+      <g class="foot"><ellipse cx="72" cy="178" rx="19" ry="10" fill=${Bi} stroke=${zi} stroke-width="4"/><ellipse cx="72" cy="180" rx="10" ry="5" fill=${Wi}/></g>
+      <g class="foot"><ellipse cx="128" cy="178" rx="19" ry="10" fill=${Bi} stroke=${zi} stroke-width="4"/><ellipse cx="128" cy="180" rx="10" ry="5" fill=${Wi}/></g>
+      ${mi(t.neck, Hi)}
+      <path d=${Yi} fill=${Bi} stroke=${zi} stroke-width="4" stroke-linejoin="round"/>
       <path d="M60 70 C60 58 70 50 82 48" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.16"/>
-      <ellipse cx="100" cy="96" rx="25" ry="19" fill=${Ui}/>
-      ${Xi(e)} ${Yi(e)}
+      <ellipse cx="100" cy="96" rx="25" ry="19" fill=${Wi}/>
+      ${Zi(e)} ${Xi(e)}
       <rect x="88" y="80" width="24" height="14" rx="7" fill=${V}/>
       <ellipse cx="94" cy="84" rx="4.5" ry="2" fill="#fff" opacity="0.8"/>
-      ${r === "wake" ? h`<path d="M100 93 V98" stroke=${V} stroke-width="3.2" stroke-linecap="round"/>` : Zi(e)}
-      ${Qi(e)}
-      ${mi(t.neck, Vi)} ${ci(t.head, Hi)}
+      ${r === "wake" ? h`<path d="M100 93 V98" stroke=${V} stroke-width="3.2" stroke-linecap="round"/>` : Qi(e)}
+      ${$i(e)}
+      ${hi(t.neck, Hi)} ${li(t.head, Ui)}
     </g>
-    ${Pr(n, Ki)}
-    ${n ? h`` : Wr(e, {
+    ${Fr(n, qi)}
+    ${n ? h`` : Gr(e, {
 		z: [10, -30],
 		tear: [-8, -68]
 	})}
-    ${Ir(r, t.text ?? "", {
+    ${Lr(r, t.text ?? "", {
 		mouth: [100, 106],
 		badgeDy: -16,
 		xpDy: -42,
@@ -10917,7 +11033,7 @@ function $i(e, t = {}) {
 	})}
   </svg>`;
 }
-var ea = o`
+var ta = o`
   /* A bear is heavy: it only squashes a third as much as the slime. */
   .bear {
     --k: 0.3;
@@ -10950,18 +11066,18 @@ var ea = o`
   .bear.sad .ear {
     animation: none;
   }
-`, ta = "var(--fur-rim, #8C78CC)", na = "#1B1133", ra = "var(--fur, #2F2054)", ia = "var(--fur-dark, #170E2E)", aa = "var(--fur-vest, #3C2C70)", oa = {
+`, na = "var(--fur-rim, #8C78CC)", ra = "#1B1133", ia = "var(--fur, #2F2054)", aa = "var(--fur-dark, #170E2E)", oa = "var(--fur-vest, #3C2C70)", sa = {
 	x: 100,
 	y: 121,
 	w: 52
-}, sa = {
+}, ca = {
 	x: 100,
 	y: 54,
 	w: 68,
 	tilt: 0
-}, ca = "#C4B6F0", H = "var(--fur-line, #C4B6F0)", la = "#D69AE8", ua = {
+}, la = "#C4B6F0", H = "var(--fur-line, #C4B6F0)", ua = "#D69AE8", da = {
 	color: "var(--fur-deep, #2A1B4A)",
-	ink: ta,
+	ink: na,
 	thick: 1.4,
 	shoulders: {
 		l: [80, 130],
@@ -10973,8 +11089,8 @@ var ea = o`
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, da = "M72 182 C66 162 68 134 80 120 C88 112 112 112 120 120 C132 134 134 162 128 182 Z", fa = "M54 78 C54 54 74 46 100 46 C126 46 146 54 146 78 C146 102 126 118 100 118 C74 118 54 102 54 78 Z", pa = "M124 176 C168 184 182 156 164 144 C150 135 154 116 174 112";
-function ma(e) {
+}, fa = "M72 182 C66 162 68 134 80 120 C88 112 112 112 120 120 C132 134 134 162 128 182 Z", pa = "M54 78 C54 54 74 46 100 46 C126 46 146 54 146 78 C146 102 126 118 100 118 C74 118 54 102 54 78 Z", ma = "M124 176 C168 184 182 156 164 144 C150 135 154 116 174 112";
+function ha(e) {
 	switch (e) {
 		case "happy": return h`<path d="M71 84 Q80 71 89 84" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M111 84 Q120 71 129 84" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>`;
@@ -10983,21 +11099,21 @@ function ma(e) {
 		case "hibernating": return h`<path d="M72 79 Q80 88 88 79" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M112 79 Q120 88 128 79" fill="none" stroke=${H} stroke-width="4.5" stroke-linecap="round"/>`;
 		case "sad": return h`<g class="eyes">
-          <g class="eye"><circle cx="80" cy="82" r="9.5" fill=${ca}/><ellipse cx="80" cy="83" rx="5.4" ry="6.6" fill=${na}/><circle cx="78" cy="80" r="2.2" fill="#fff"/></g>
-          <g class="eye"><circle cx="120" cy="82" r="9.5" fill=${ca}/><ellipse cx="120" cy="83" rx="5.4" ry="6.6" fill=${na}/><circle cx="118" cy="80" r="2.2" fill="#fff"/></g>
+          <g class="eye"><circle cx="80" cy="82" r="9.5" fill=${la}/><ellipse cx="80" cy="83" rx="5.4" ry="6.6" fill=${ra}/><circle cx="78" cy="80" r="2.2" fill="#fff"/></g>
+          <g class="eye"><circle cx="120" cy="82" r="9.5" fill=${la}/><ellipse cx="120" cy="83" rx="5.4" ry="6.6" fill=${ra}/><circle cx="118" cy="80" r="2.2" fill="#fff"/></g>
         </g>
         <path d="M69 69 L90 63" stroke=${H} stroke-width="3.4" stroke-linecap="round"/>
         <path d="M131 69 L110 63" stroke=${H} stroke-width="3.4" stroke-linecap="round"/>`;
 		default: return h`<g class="eyes look">
-        <g class="eye"><circle cx="80" cy="80" r="9.5" fill=${ca}/><circle cx="80" cy="80" r="5" fill=${na}/><circle cx="82" cy="78" r="1.9" fill="#fff"/></g>
-        <g class="eye"><circle cx="120" cy="80" r="9.5" fill=${ca}/><circle cx="120" cy="80" r="5" fill=${na}/><circle cx="122" cy="78" r="1.9" fill="#fff"/></g>
+        <g class="eye"><circle cx="80" cy="80" r="9.5" fill=${la}/><circle cx="80" cy="80" r="5" fill=${ra}/><circle cx="82" cy="78" r="1.9" fill="#fff"/></g>
+        <g class="eye"><circle cx="120" cy="80" r="9.5" fill=${la}/><circle cx="120" cy="80" r="5" fill=${ra}/><circle cx="122" cy="78" r="1.9" fill="#fff"/></g>
       </g>`;
 	}
 }
-function ha(e) {
+function ga(e) {
 	let t = h`<path d="M100 95 V98" stroke=${H} stroke-width="2.8" stroke-linecap="round"/>`;
 	switch (e) {
-		case "happy": return h`${t}<path d="M91 99 Q100 114 109 99 Z" fill=${na} stroke=${H} stroke-width="2.8" stroke-linejoin="round"/>
+		case "happy": return h`${t}<path d="M91 99 Q100 114 109 99 Z" fill=${ra} stroke=${H} stroke-width="2.8" stroke-linejoin="round"/>
         <path d="M95 106 Q100 101 105 106 Q100 111 95 106 Z" fill="#FF7FA3"/>`;
 		case "sleepy": return h`${t}<ellipse cx="100" cy="104" rx="3.2" ry="2.6" fill=${H}/>`;
 		case "sad": return h`${t}<path d="M92 107 Q100 99 108 107" fill="none" stroke=${H} stroke-width="3" stroke-linecap="round"/>`;
@@ -11005,60 +11121,60 @@ function ha(e) {
 		default: return h`${t}<path d="M92 100 Q96 106 100 98 Q104 106 108 100" fill="none" stroke=${H} stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 	}
 }
-function ga() {
+function _a() {
 	return h`<g class="whiskers" fill="none" stroke=${H} stroke-width="2" stroke-linecap="round" opacity="0.85">
     <path d="M68 92 L34 84"/><path d="M68 97 L32 98"/><path d="M70 102 L38 112"/>
     <path d="M132 92 L166 84"/><path d="M132 97 L168 98"/><path d="M130 102 L162 112"/>
   </g>`;
 }
-function _a(e) {
+function va(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="113" cy="98" r="7" fill="#E9E0FF" fill-opacity="0.45" stroke="#fff" stroke-width="2"/><circle cx="110.5" cy="95.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function va(e, t = {}) {
+function ya(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art cat ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
       <linearGradient id="cat-fill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color=${ra}/>
-        <stop offset="1" stop-color=${ia}/>
+        <stop offset="0" stop-color=${ia}/>
+        <stop offset="1" stop-color=${aa}/>
       </linearGradient>
-      <clipPath id="cat-body-clip"><path d=${da}/></clipPath>
+      <clipPath id="cat-body-clip"><path d=${fa}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.3"/>
-    ${Mr(n)} ${Nr(n, ua)}
+    ${Nr(n)} ${Pr(n, da)}
     <g class="jelly">
       <g class="tail">
-        <path d=${pa} fill="none" stroke=${ta} stroke-width="17" stroke-linecap="round"/>
-        <path d=${pa} fill="none" stroke=${na} stroke-width="10.5" stroke-linecap="round"/>
+        <path d=${ma} fill="none" stroke=${na} stroke-width="17" stroke-linecap="round"/>
+        <path d=${ma} fill="none" stroke=${ra} stroke-width="10.5" stroke-linecap="round"/>
       </g>
-      <g class="ear earL"><path d="M56 72 C52 52 52 36 56 22 C70 28 84 38 92 50 Z" fill="url(#cat-fill)" stroke=${ta} stroke-width="3.5" stroke-linejoin="round"/>
+      <g class="ear earL"><path d="M56 72 C52 52 52 36 56 22 C70 28 84 38 92 50 Z" fill="url(#cat-fill)" stroke=${na} stroke-width="3.5" stroke-linejoin="round"/>
         <path d="M63 58 C61 48 61 40 63 33 C70 37 77 42 81 48 Z" fill="#6E5AA8"/></g>
-      <g class="ear earR"><path d="M144 72 C148 52 148 36 144 22 C130 28 116 38 108 50 Z" fill="url(#cat-fill)" stroke=${ta} stroke-width="3.5" stroke-linejoin="round"/>
+      <g class="ear earR"><path d="M144 72 C148 52 148 36 144 22 C130 28 116 38 108 50 Z" fill="url(#cat-fill)" stroke=${na} stroke-width="3.5" stroke-linejoin="round"/>
         <path d="M137 58 C139 48 139 40 137 33 C130 37 123 42 119 48 Z" fill="#6E5AA8"/></g>
-      <path d=${da} fill="url(#cat-fill)"/>
+      <path d=${fa} fill="url(#cat-fill)"/>
       <g clip-path="url(#cat-body-clip)">
-        <path d="M86 116 L100 128 L114 116 L117 176 L83 176 Z" fill=${aa}/>
+        <path d="M86 116 L100 128 L114 116 L117 176 L83 176 Z" fill=${oa}/>
         <path d="M100 128 V176" stroke="#2A1C52" stroke-width="2.4"/>
         <ellipse cx="100" cy="198" rx="70" ry="22" fill="#000" opacity="0.25"/>
       </g>
-      <path d=${da} fill="none" stroke=${ta} stroke-width="3.5" stroke-linejoin="round"/>
-      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${aa} stroke=${ta} stroke-width="3.5"/>
-      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${aa} stroke=${ta} stroke-width="3.5"/>
-      ${pi(t.neck, oa)}
-      <path d=${fa} fill="url(#cat-fill)" stroke=${ta} stroke-width="3.5" stroke-linejoin="round"/>
+      <path d=${fa} fill="none" stroke=${na} stroke-width="3.5" stroke-linejoin="round"/>
+      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${oa} stroke=${na} stroke-width="3.5"/>
+      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${oa} stroke=${na} stroke-width="3.5"/>
+      ${mi(t.neck, sa)}
+      <path d=${pa} fill="url(#cat-fill)" stroke=${na} stroke-width="3.5" stroke-linejoin="round"/>
       <path d="M62 70 C62 60 70 54 82 52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.14"/>
-      ${ga()} ${ma(e)}
-      <path d="M94.5 89 L105.5 89 L100 96 Z" fill=${la} stroke=${la} stroke-width="2" stroke-linejoin="round"/>
-      ${r === "wake" ? h`<path d="M100 95 V98" stroke=${H} stroke-width="2.8" stroke-linecap="round"/>` : ha(e)}
-      ${_a(e)}
-      ${mi(t.neck, oa)} ${ci(t.head, sa)}
+      ${_a()} ${ha(e)}
+      <path d="M94.5 89 L105.5 89 L100 96 Z" fill=${ua} stroke=${ua} stroke-width="2" stroke-linejoin="round"/>
+      ${r === "wake" ? h`<path d="M100 95 V98" stroke=${H} stroke-width="2.8" stroke-linecap="round"/>` : ga(e)}
+      ${va(e)}
+      ${hi(t.neck, sa)} ${li(t.head, ca)}
     </g>
-    ${Pr(n, ua)}
-    ${n ? h`` : Wr(e, {
+    ${Fr(n, da)}
+    ${n ? h`` : Gr(e, {
 		z: [10, -30],
 		tear: [-10, -62]
 	})}
-    ${Ir(r, t.text ?? "", {
+    ${Lr(r, t.text ?? "", {
 		mouth: [100, 106],
 		badgeDy: -18,
 		xpDy: -46,
@@ -11066,7 +11182,7 @@ function va(e, t = {}) {
 	})}
   </svg>`;
 }
-var ya = o`
+var ba = o`
   /* A cat is graceful: it squashes a bit less than the slime. */
   .cat {
     --k: 0.4;
@@ -11144,17 +11260,17 @@ var ya = o`
       transform: scaleY(1.12);
     }
   }
-`, U = "#2F2E5C", ba = "var(--fur, #F9A03B)", xa = "var(--fur-dark, #E0821F)", Sa = {
+`, U = "#2F2E5C", xa = "var(--fur, #F9A03B)", Sa = "var(--fur-dark, #E0821F)", Ca = {
 	x: 100,
 	y: 116,
 	w: 58
-}, Ca = {
+}, wa = {
 	x: 100,
 	y: 48,
 	w: 72,
 	tilt: 0
-}, wa = "#FFF4E2", Ta = "#9C6A57", Ea = "#B8826C", Da = "#FF8FA3", Oa = "#FF6B8A", ka = {
-	color: ba,
+}, Ta = "#FFF4E2", Ea = "#9C6A57", Da = "#B8826C", Oa = "#FF8FA3", ka = "#FF6B8A", Aa = {
+	color: xa,
 	thick: 1.4,
 	shoulders: {
 		l: [80, 130],
@@ -11166,8 +11282,8 @@ var ya = o`
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, Aa = "M122 185 C158 190 186 168 184 136 C183 108 154 98 141 115 C133 128 143 137 151 141 C156 147 150 163 137 167 C129 169 121 167 115 163 Z", ja = "M72 182 C66 160 68 130 78 116 C86 106 114 106 122 116 C132 130 134 160 128 182 Z", Ma = "M50 80 C50 54 72 40 100 40 C128 40 150 54 150 80 C150 106 128 118 100 118 C72 118 50 106 50 80 Z", Na = "M51 82 Q100 62 149 82 C150 106 128 118 100 118 C72 118 50 106 51 82 Z";
-function Pa(e) {
+}, ja = "M122 185 C158 190 186 168 184 136 C183 108 154 98 141 115 C133 128 143 137 151 141 C156 147 150 163 137 167 C129 169 121 167 115 163 Z", Ma = "M72 182 C66 160 68 130 78 116 C86 106 114 106 122 116 C132 130 134 160 128 182 Z", Na = "M50 80 C50 54 72 40 100 40 C128 40 150 54 150 80 C150 106 128 118 100 118 C72 118 50 106 50 80 Z", Pa = "M51 82 Q100 62 149 82 C150 106 128 118 100 118 C72 118 50 106 51 82 Z";
+function Fa(e) {
 	switch (e) {
 		case "happy": return h`<path d="M73 85 Q82 72 91 85" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M109 85 Q118 72 127 85" fill="none" stroke=${U} stroke-width="4.5" stroke-linecap="round"/>`;
@@ -11187,77 +11303,77 @@ function Pa(e) {
       </g>`;
 	}
 }
-function Fa(e) {
-	let t = e === "sad" || e === "hibernating" ? .55 : .9;
-	return h`<ellipse cx="65" cy="98" rx="10" ry="7" fill=${Da} opacity=${t}/>
-    <ellipse cx="135" cy="98" rx="10" ry="7" fill=${Da} opacity=${t}/>`;
-}
 function Ia(e) {
+	let t = e === "sad" || e === "hibernating" ? .55 : .9;
+	return h`<ellipse cx="65" cy="98" rx="10" ry="7" fill=${Oa} opacity=${t}/>
+    <ellipse cx="135" cy="98" rx="10" ry="7" fill=${Oa} opacity=${t}/>`;
+}
+function La(e) {
 	let t = h`<path d="M100 97 V101" stroke=${U} stroke-width="3" stroke-linecap="round"/>`;
 	switch (e) {
 		case "happy": return h`${t}<path d="M88 101 Q100 122 112 101 Z" fill=${U} stroke=${U} stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M94 112 Q100 104 106 112 Q100 119 94 112 Z" fill=${Oa}/>`;
+        <path d="M94 112 Q100 104 106 112 Q100 119 94 112 Z" fill=${ka}/>`;
 		case "sleepy": return h`${t}<ellipse cx="100" cy="106" rx="3.6" ry="3" fill=${U}/>`;
 		case "sad": return h`${t}<path d="M91 110 Q100 101 109 110" fill="none" stroke=${U} stroke-width="3.6" stroke-linecap="round"/>`;
 		case "hibernating": return h`${t}<path d="M94 104 Q100 108 106 104" fill="none" stroke=${U} stroke-width="3.4" stroke-linecap="round"/>`;
 		default: return h`${t}<path d="M90 102 Q95 109 100 101 Q105 109 110 102" fill="none" stroke=${U} stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
 	}
 }
-function La(e) {
+function Ra(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="112" cy="97" r="7" fill="#FFF1DD" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="109.5" cy="94.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function Ra(e, t = {}) {
+function za(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art dog ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
-      <clipPath id="dog-body-clip"><path d=${ja}/></clipPath>
-      <clipPath id="dog-tail-clip"><path d=${Aa}/></clipPath>
-      <clipPath id="dog-head-clip"><path d=${Ma}/></clipPath>
+      <clipPath id="dog-body-clip"><path d=${Ma}/></clipPath>
+      <clipPath id="dog-tail-clip"><path d=${ja}/></clipPath>
+      <clipPath id="dog-head-clip"><path d=${Na}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.22"/>
-    ${Mr(n)} ${Nr(n, ka)}
+    ${Nr(n)} ${Pr(n, Aa)}
     <g class="jelly">
       <g class="tail">
-        <path d=${Aa} fill=${ba}/>
+        <path d=${ja} fill=${xa}/>
         <g clip-path="url(#dog-tail-clip)">
-          <circle cx="158" cy="118" r="15" fill=${wa}/>
-          <path d="M122 182 C150 182 168 168 170 150" fill="none" stroke=${xa} stroke-width="8" opacity="0.45"/>
+          <circle cx="158" cy="118" r="15" fill=${Ta}/>
+          <path d="M122 182 C150 182 168 168 170 150" fill="none" stroke=${Sa} stroke-width="8" opacity="0.45"/>
         </g>
-        <path d=${Aa} fill="none" stroke=${U} stroke-width="4" stroke-linejoin="round"/>
+        <path d=${ja} fill="none" stroke=${U} stroke-width="4" stroke-linejoin="round"/>
       </g>
-      <g class="ear earL"><path d="M64 50 C44 40 24 56 26 86 C27 100 42 104 50 92 C58 80 66 66 64 50 Z" fill=${Ta} stroke=${U} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M44 56 C34 62 32 78 36 90" fill="none" stroke=${Ea} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
-      <g class="ear earR"><path d="M136 50 C156 40 176 56 174 86 C173 100 158 104 150 92 C142 80 134 66 136 50 Z" fill=${Ta} stroke=${U} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M156 56 C166 62 168 78 164 90" fill="none" stroke=${Ea} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
-      <path d=${ja} fill=${ba}/>
+      <g class="ear earL"><path d="M64 50 C44 40 24 56 26 86 C27 100 42 104 50 92 C58 80 66 66 64 50 Z" fill=${Ea} stroke=${U} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M44 56 C34 62 32 78 36 90" fill="none" stroke=${Da} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
+      <g class="ear earR"><path d="M136 50 C156 40 176 56 174 86 C173 100 158 104 150 92 C142 80 134 66 136 50 Z" fill=${Ea} stroke=${U} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M156 56 C166 62 168 78 164 90" fill="none" stroke=${Da} stroke-width="4" stroke-linecap="round" opacity="0.7"/></g>
+      <path d=${Ma} fill=${xa}/>
       <g clip-path="url(#dog-body-clip)">
-        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${xa} opacity="0.5"/>
-        <path d="M86 108 Q100 130 114 108 L118 170 Q100 178 82 170 Z" fill=${wa}/>
+        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${Sa} opacity="0.5"/>
+        <path d="M86 108 Q100 130 114 108 L118 170 Q100 178 82 170 Z" fill=${Ta}/>
       </g>
-      <path d=${ja} fill="none" stroke=${U} stroke-width="4" stroke-linejoin="round"/>
+      <path d=${Ma} fill="none" stroke=${U} stroke-width="4" stroke-linejoin="round"/>
       ${n ? h`` : h`<path d="M97 140 V178 M103 140 V178" stroke=${U} stroke-width="3" stroke-linecap="round"/>`}
       <ellipse cx="86" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${U} stroke-width="4"/>
       <ellipse cx="114" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${U} stroke-width="4"/>
-      ${pi(t.neck, Sa)}
-      <path d=${Ma} fill=${ba}/>
+      ${mi(t.neck, Ca)}
+      <path d=${Na} fill=${xa}/>
       <g clip-path="url(#dog-head-clip)">
-        <path d=${Na} fill=${wa}/>
+        <path d=${Pa} fill=${Ta}/>
         <ellipse cx="100" cy="53" rx="7" ry="4" fill="#FFD9A0"/>
       </g>
-      <path d=${Ma} fill="none" stroke=${U} stroke-width="4" stroke-linejoin="round"/>
-      ${Fa(e)} ${Pa(e)}
+      <path d=${Na} fill="none" stroke=${U} stroke-width="4" stroke-linejoin="round"/>
+      ${Ia(e)} ${Fa(e)}
       <ellipse cx="100" cy="93" rx="6" ry="4.4" fill=${U}/>
       <ellipse cx="98" cy="91.6" rx="1.8" ry="1" fill="#fff" opacity="0.7"/>
-      ${r === "wake" ? h`<path d="M100 97 V101" stroke=${U} stroke-width="3" stroke-linecap="round"/>` : Ia(e)}
-      ${La(e)}
-      ${mi(t.neck, Sa)} ${ci(t.head, Ca)}
+      ${r === "wake" ? h`<path d="M100 97 V101" stroke=${U} stroke-width="3" stroke-linecap="round"/>` : La(e)}
+      ${Ra(e)}
+      ${hi(t.neck, Ca)} ${li(t.head, wa)}
     </g>
-    ${Pr(n, ka)}
-    ${n ? h`` : Wr(e, {
+    ${Fr(n, Aa)}
+    ${n ? h`` : Gr(e, {
 		z: [10, -30],
 		tear: [-8, -58]
 	})}
-    ${Ir(r, t.text ?? "", {
+    ${Lr(r, t.text ?? "", {
 		mouth: [100, 110],
 		badgeDy: -14,
 		xpDy: -42,
@@ -11265,7 +11381,7 @@ function Ra(e, t = {}) {
 	})}
   </svg>`;
 }
-var za = o`
+var Ba = o`
   /* A puppy is lively: it squashes about half as much as the slime. */
   .dog {
     --k: 0.5;
@@ -11345,17 +11461,17 @@ var za = o`
       transform: rotate(9deg);
     }
   }
-`, W = "#3B2A3F", Ba = "var(--fur, #F28A30)", Va = "var(--fur-dark, #D96E1B)", Ha = {
+`, W = "#3B2A3F", Va = "var(--fur, #F28A30)", Ha = "var(--fur-dark, #D96E1B)", Ua = {
 	x: 100,
 	y: 118,
 	w: 56
-}, Ua = {
+}, Wa = {
 	x: 100,
 	y: 52,
 	w: 66,
 	tilt: 0
-}, Wa = "#F6EDD6", Ga = "#4B2E3A", Ka = "#FF6B8A", qa = {
-	color: Ba,
+}, Ga = "#F6EDD6", Ka = "#4B2E3A", qa = "#FF6B8A", Ja = {
+	color: Va,
 	thick: 1.4,
 	shoulders: {
 		l: [80, 130],
@@ -11367,8 +11483,8 @@ var za = o`
 	},
 	typingBehind: !0,
 	codeAt: [66, 34]
-}, Ja = "M70 182 C64 160 66 132 78 118 C86 108 114 108 122 118 C134 132 136 160 130 182 Z", Ya = "M100 44 C124 44 146 52 154 68 L162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 L46 68 C54 52 76 44 100 44 Z", Xa = "M38 90 C60 98 82 82 100 100 C118 82 140 98 162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 Z", Za = "M120 186 C162 194 198 164 192 122 C188 92 170 74 154 84 C146 96 158 108 160 124 C162 148 146 166 120 168 Z";
-function Qa(e) {
+}, Ya = "M70 182 C64 160 66 132 78 118 C86 108 114 108 122 118 C134 132 136 160 130 182 Z", Xa = "M100 44 C124 44 146 52 154 68 L162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 L46 68 C54 52 76 44 100 44 Z", Za = "M38 90 C60 98 82 82 100 100 C118 82 140 98 162 90 C142 102 128 116 100 124 C72 116 58 102 38 90 Z", Qa = "M120 186 C162 194 198 164 192 122 C188 92 170 74 154 84 C146 96 158 108 160 124 C162 148 146 166 120 168 Z";
+function $a(e) {
 	switch (e) {
 		case "happy": return h`<path d="M70 84 Q78 72 86 84" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>
         <path d="M114 84 Q122 72 130 84" fill="none" stroke=${W} stroke-width="4.5" stroke-linecap="round"/>`;
@@ -11388,76 +11504,76 @@ function Qa(e) {
       </g>`;
 	}
 }
-function $a(e) {
+function eo(e) {
 	let t = e === "sad" || e === "hibernating" ? .4 : .7;
 	return h`<ellipse cx="66" cy="97" rx="7" ry="4.4" fill="#FFA08A" opacity=${t}/>
     <ellipse cx="134" cy="97" rx="7" ry="4.4" fill="#FFA08A" opacity=${t}/>`;
 }
-function eo(e) {
+function to(e) {
 	let t = h`<path d="M100 109 V112" stroke=${W} stroke-width="3" stroke-linecap="round"/>`;
 	switch (e) {
 		case "happy": return h`${t}<path d="M92 112 Q100 126 108 112 Z" fill=${W} stroke=${W} stroke-width="3" stroke-linejoin="round"/>
-        <path d="M96 118 Q100 114 104 118 Q100 123 96 118 Z" fill=${Ka}/>`;
+        <path d="M96 118 Q100 114 104 118 Q100 123 96 118 Z" fill=${qa}/>`;
 		case "sleepy": return h`${t}<ellipse cx="100" cy="117" rx="3.4" ry="2.8" fill=${W}/>`;
 		case "sad": return h`${t}<path d="M93 119 Q100 112 107 119" fill="none" stroke=${W} stroke-width="3.4" stroke-linecap="round"/>`;
 		case "hibernating": return h`${t}<path d="M95 115 Q100 119 105 115" fill="none" stroke=${W} stroke-width="3.2" stroke-linecap="round"/>`;
 		default: return h`${t}<path d="M92 114 Q96 120 100 112 Q104 120 108 114" fill="none" stroke=${W} stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
 	}
 }
-function to(e) {
+function no(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="113" cy="108" r="7" fill="#FFF1DD" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="110.5" cy="105.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function no(e, t = {}) {
+function ro(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art fox ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
-      <clipPath id="fox-body-clip"><path d=${Ja}/></clipPath>
-      <clipPath id="fox-head-clip"><path d=${Ya}/></clipPath>
-      <clipPath id="fox-tail-clip"><path d=${Za}/></clipPath>
+      <clipPath id="fox-body-clip"><path d=${Ya}/></clipPath>
+      <clipPath id="fox-head-clip"><path d=${Xa}/></clipPath>
+      <clipPath id="fox-tail-clip"><path d=${Qa}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="56" ry="8" fill="#000" opacity="0.22"/>
-    ${Mr(n)} ${Nr(n, qa)}
+    ${Nr(n)} ${Pr(n, Ja)}
     <g class="jelly">
       <g class="tail">
-        <path d=${Za} fill=${Ba}/>
+        <path d=${Qa} fill=${Va}/>
         <g clip-path="url(#fox-tail-clip)">
-          <circle cx="166" cy="86" r="20" fill=${Wa}/>
-          <path d="M120 188 C166 196 200 164 194 122" fill="none" stroke=${Va} stroke-width="9" opacity="0.5"/>
+          <circle cx="166" cy="86" r="20" fill=${Ga}/>
+          <path d="M120 188 C166 196 200 164 194 122" fill="none" stroke=${Ha} stroke-width="9" opacity="0.5"/>
         </g>
-        <path d=${Za} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+        <path d=${Qa} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
       </g>
-      <g class="ear earL"><path d="M56 64 L50 18 C64 20 84 34 92 50 Z" fill=${Ba} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M60 54 L57 30 C66 34 76 42 80 50 Z" fill=${Ga}/></g>
-      <g class="ear earR"><path d="M144 64 L150 18 C136 20 116 34 108 50 Z" fill=${Ba} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-        <path d="M140 54 L143 30 C134 34 124 42 120 50 Z" fill=${Ga}/></g>
-      <path d=${Ja} fill=${Ba}/>
+      <g class="ear earL"><path d="M56 64 L50 18 C64 20 84 34 92 50 Z" fill=${Va} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M60 54 L57 30 C66 34 76 42 80 50 Z" fill=${Ka}/></g>
+      <g class="ear earR"><path d="M144 64 L150 18 C136 20 116 34 108 50 Z" fill=${Va} stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+        <path d="M140 54 L143 30 C134 34 124 42 120 50 Z" fill=${Ka}/></g>
+      <path d=${Ya} fill=${Va}/>
       <g clip-path="url(#fox-body-clip)">
-        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${Va} opacity="0.5"/>
-        <path d="M86 110 Q100 132 114 110 L118 170 Q100 178 82 170 Z" fill=${Wa}/>
-      </g>
-      <path d=${Ja} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-      ${n ? h`` : h`<path d="M97 144 V166 M103 144 V166" stroke=${W} stroke-width="3" stroke-linecap="round"/>`}
-      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${Ga} stroke=${W} stroke-width="4"/>
-      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${Ga} stroke=${W} stroke-width="4"/>
-      ${pi(t.neck, Ha)}
-      <path d=${Ya} fill=${Ba}/>
-      <g clip-path="url(#fox-head-clip)">
-        <path d=${Xa} fill=${Wa}/>
+        <ellipse cx="100" cy="196" rx="70" ry="26" fill=${Ha} opacity="0.5"/>
+        <path d="M86 110 Q100 132 114 110 L118 170 Q100 178 82 170 Z" fill=${Ga}/>
       </g>
       <path d=${Ya} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
-      ${$a(e)} ${Qa(e)}
+      ${n ? h`` : h`<path d="M97 144 V166 M103 144 V166" stroke=${W} stroke-width="3" stroke-linecap="round"/>`}
+      <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${Ka} stroke=${W} stroke-width="4"/>
+      <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${Ka} stroke=${W} stroke-width="4"/>
+      ${mi(t.neck, Ua)}
+      <path d=${Xa} fill=${Va}/>
+      <g clip-path="url(#fox-head-clip)">
+        <path d=${Za} fill=${Ga}/>
+      </g>
+      <path d=${Xa} fill="none" stroke=${W} stroke-width="4" stroke-linejoin="round"/>
+      ${eo(e)} ${$a(e)}
       <ellipse cx="100" cy="105" rx="6.4" ry="4.6" fill=${W}/>
       <ellipse cx="98" cy="103.4" rx="1.9" ry="1" fill="#fff" opacity="0.7"/>
-      ${r === "wake" ? h`<path d="M100 109 V112" stroke=${W} stroke-width="3" stroke-linecap="round"/>` : eo(e)}
-      ${to(e)}
-      ${mi(t.neck, Ha)} ${ci(t.head, Ua)}
+      ${r === "wake" ? h`<path d="M100 109 V112" stroke=${W} stroke-width="3" stroke-linecap="round"/>` : to(e)}
+      ${no(e)}
+      ${hi(t.neck, Ua)} ${li(t.head, Wa)}
     </g>
-    ${Pr(n, qa)}
-    ${n ? h`` : Wr(e, {
+    ${Fr(n, Ja)}
+    ${n ? h`` : Gr(e, {
 		z: [14, -30],
 		tear: [-8, -60]
 	})}
-    ${Ir(r, t.text ?? "", {
+    ${Lr(r, t.text ?? "", {
 		mouth: [100, 118],
 		badgeDy: -16,
 		xpDy: -46,
@@ -11465,7 +11581,7 @@ function no(e, t = {}) {
 	})}
   </svg>`;
 }
-var ro = o`
+var io = o`
   /* A fox is light and quick: it squashes a bit less than the slime. */
   .fox {
     --k: 0.4;
@@ -11528,21 +11644,21 @@ var ro = o`
       transform: rotate(6deg);
     }
   }
-`, G = "#101010", io = {
+`, G = "#101010", ao = {
 	x: 100,
 	y: 167,
 	w: 96
-}, ao = {
+}, oo = {
 	x: 100,
 	y: 80,
 	w: 68,
 	tilt: 0
-}, oo = {
+}, so = {
 	color: "var(--fur-lt, #4DFF2B)",
 	thick: 1,
 	typingBehind: !0
-}, so = "M100 64 C106 64 108 70 114 73 C146 80 166 108 166 138 C166 164 146 182 118 182 L82 182 C54 182 34 164 34 138 C34 108 54 80 86 73 C92 70 94 64 100 64 Z";
-function co(e) {
+}, co = "M100 64 C106 64 108 70 114 73 C146 80 166 108 166 138 C166 164 146 182 118 182 L82 182 C54 182 34 164 34 138 C34 108 54 80 86 73 C92 70 94 64 100 64 Z";
+function lo(e) {
 	switch (e) {
 		case "happy": return h`<path d="M70 137 Q80 119 90 137" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>
         <path d="M110 137 Q120 119 130 137" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>`;
@@ -11562,12 +11678,12 @@ function co(e) {
       </g>`;
 	}
 }
-function lo(e) {
+function uo(e) {
 	let t = e === "sad" || e === "hibernating" ? .45 : .85;
 	return h`<ellipse cx="61" cy="151" rx="7" ry="4.2" fill="#FF9EC0" opacity=${t}/>
     <ellipse cx="139" cy="151" rx="7" ry="4.2" fill="#FF9EC0" opacity=${t}/>`;
 }
-function uo(e) {
+function fo(e) {
 	switch (e) {
 		case "happy": return h`<path d="M87 147 Q100 176 113 147 Z" fill=${G} stroke=${G} stroke-width="4" stroke-linejoin="round"/>
         <path d="M93 162 Q100 154 107 162 Q100 170 93 162 Z" fill="#FF6B8A"/>`;
@@ -11577,10 +11693,10 @@ function uo(e) {
 		default: return h`<path d="M90 150 Q100 161 110 150" fill="none" stroke=${G} stroke-width="5" stroke-linecap="round"/>`;
 	}
 }
-function fo(e) {
+function po(e) {
 	return e === "hibernating" ? h`<g class="snore"><circle cx="113" cy="152" r="7" fill="#D8FFE2" fill-opacity="0.55" stroke="#fff" stroke-width="2"/><circle cx="110.5" cy="149.5" r="1.8" fill="#fff"/></g>` : h``;
 }
-function po(e, t = {}) {
+function mo(e, t = {}) {
 	let n = t.activity ?? "", r = t.moment ?? "";
 	return e = n ? "content" : e, h`<svg class="pet-art slime ${e} ${n ? `work ${n}` : ""} ${r}" viewBox="0 0 200 200" aria-hidden="true">
     <defs>
@@ -11590,13 +11706,13 @@ function po(e, t = {}) {
         <stop offset="0.62" stop-color="var(--fur, #39FF14)"/>
         <stop offset="1" stop-color="var(--fur-dark, #10B83A)"/>
       </radialGradient>
-      <clipPath id="slime-clip"><path d=${so}/></clipPath>
+      <clipPath id="slime-clip"><path d=${co}/></clipPath>
     </defs>
     <ellipse class="shadow" cx="100" cy="187" rx="58" ry="8" fill="#000" opacity="0.22"/>
     <ellipse class="puddle" cx="100" cy="184" rx="66" ry="9" fill="var(--fur, #39FF14)" opacity="0.35"/>
-    ${Mr(n)} ${Nr(n, oo)}
+    ${Nr(n)} ${Pr(n, so)}
     <g class="jelly">
-      <path class="body" d=${so} fill="url(#slime-fill)"/>
+      <path class="body" d=${co} fill="url(#slime-fill)"/>
       <g clip-path="url(#slime-clip)">
         <ellipse cx="100" cy="196" rx="84" ry="34" fill="var(--fur-deep, #047A28)" opacity="0.38"/>
         <ellipse cx="160" cy="132" rx="14" ry="48" fill="#fff" opacity="0.13"/>
@@ -11604,22 +11720,22 @@ function po(e, t = {}) {
         <circle class="bubble b2" cx="132" cy="176" r="3" fill="#fff" fill-opacity="0.1" stroke="#fff" stroke-opacity="0.38" stroke-width="1.5"/>
         <circle class="bubble b3" cx="54" cy="172" r="4" fill="#fff" fill-opacity="0.1" stroke="#fff" stroke-opacity="0.38" stroke-width="1.6"/>
       </g>
-      <path class="body-line" d=${so} fill="none" stroke=${G} stroke-width="5" stroke-linejoin="round"/>
+      <path class="body-line" d=${co} fill="none" stroke=${G} stroke-width="5" stroke-linejoin="round"/>
       <ellipse cx="76" cy="100" rx="17" ry="9" transform="rotate(-32 76 100)" fill="#fff" opacity="0.4"/>
       <path d="M50 128 C49 108 60 92 78 86" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
       <circle cx="49" cy="143" r="3.6" fill="#fff" opacity="0.65"/>
-      ${lo(e)} ${co(e)}
-      ${r === "wake" ? h`` : uo(e)} ${fo(e)}
-      ${pi(t.neck, io)}
-      ${mi(t.neck, io)} ${ci(t.head, ao)}
+      ${uo(e)} ${lo(e)}
+      ${r === "wake" ? h`` : fo(e)} ${po(e)}
+      ${mi(t.neck, ao)}
+      ${hi(t.neck, ao)} ${li(t.head, oo)}
     </g>
-    ${Pr(n, oo)}
-    ${n ? h`` : Wr(e)}
-    ${Ir(r, t.text ?? "")}
+    ${Fr(n, so)}
+    ${n ? h`` : Gr(e)}
+    ${Lr(r, t.text ?? "")}
   </svg>`;
 }
 // src/pets.ts
-var mo = () => [
+var ho = () => [
 	{
 		kind: "slime",
 		label: x("pets.slime"),
@@ -11650,24 +11766,24 @@ var mo = () => [
 		emoji: "🦊",
 		art: !0
 	}
-], ho = [
+], go = [
 	"happy",
 	"content",
 	"sleepy",
 	"sad",
 	"hibernating"
 ];
-function go(e) {
-	return mo().find((t) => t.kind === e) ?? mo()[0];
+function _o(e) {
+	return ho().find((t) => t.kind === e) ?? ho()[0];
 }
 // src/boopli-pet.ts
-var _o = {
+var vo = {
 	happy: "✨",
 	content: "",
 	sleepy: "💤",
 	sad: "💧",
 	hibernating: "🌙💤"
-}, vo = class extends v {
+}, yo = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -11713,18 +11829,18 @@ var _o = {
 		e.has("momentSeq") && this.moment && this._play(this.moment, this.momentText);
 	}
 	async _play(e, t = "") {
-		window.clearTimeout(this._momentTimer), this._momentTimer = 0, this._playing = "", await this.updateComplete, this.offsetWidth, this._text = t, this._playing = e, this._momentLeft = Tr[e], document.hidden || this._startMomentTimer();
+		window.clearTimeout(this._momentTimer), this._momentTimer = 0, this._playing = "", await this.updateComplete, this.offsetWidth, this._text = t, this._playing = e, this._momentLeft = Er[e], document.hidden || this._startMomentTimer();
 	}
 	_art() {
-		let e = go(this.kind), t = {
+		let e = _o(this.kind), t = {
 			activity: this.activity,
 			moment: this._playing,
 			text: this._text,
 			neck: this.neck || void 0,
 			head: this.head || void 0
 		};
-		return e.art && e.kind === "slime" ? po(this.mood, t) : e.art && e.kind === "bear" ? $i(this.mood, t) : e.art && e.kind === "dog" ? Ra(this.mood, t) : e.art && e.kind === "cat" ? va(this.mood, t) : e.art && e.kind === "fox" ? no(this.mood, t) : m`<span class="emoji" aria-hidden="true">${e.emoji}</span>
-      <span class="badge" aria-hidden="true">${this.away ? "🧳" : _o[this.mood]}</span>`;
+		return e.art && e.kind === "slime" ? mo(this.mood, t) : e.art && e.kind === "bear" ? ea(this.mood, t) : e.art && e.kind === "dog" ? za(this.mood, t) : e.art && e.kind === "cat" ? ya(this.mood, t) : e.art && e.kind === "fox" ? ro(this.mood, t) : m`<span class="emoji" aria-hidden="true">${e.emoji}</span>
+      <span class="badge" aria-hidden="true">${this.away ? "🧳" : vo[this.mood]}</span>`;
 	}
 	_tap() {
 		!this._playing && !this.still && this._play("tap");
@@ -11741,7 +11857,7 @@ var _o = {
 		let e = this._showHunger;
 		return m`<div
       class="pet ${this.mood} ${e ? "hungry" : ""}"
-      style=${this.fur ? Gr(this.fur) : ""}
+      style=${this.fur ? Kr(this.fur) : ""}
       role="img"
       aria-label=${e ? x("pet.your_pet_is", { mood: x("pet.mood_hungry") }) : x("pet.your_pet_is", { mood: x(`pet.mood_${this.mood}`) })}
       @click=${() => this._tap()}
@@ -11754,12 +11870,12 @@ var _o = {
 	}
 	static {
 		this.styles = [
-			Jr,
-			ea,
-			ya,
-			za,
-			ro,
-			Hr,
+			Yr,
+			ta,
+			ba,
+			Ba,
+			io,
+			Ur,
 			o`
       :host {
         display: block;
@@ -11880,14 +11996,14 @@ var _o = {
 		];
 	}
 };
-customElements.define("boopli-pet", vo);
+customElements.define("boopli-pet", yo);
 // src/boopli-stage.ts
-var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
-  <path d="M17 17 V11 Q17 7 21 7 H29 Q33 7 33 11 V17" fill="none" stroke=${yo} stroke-width="3" stroke-linecap="round"/>
-  <rect x="5" y="16" width="40" height="30" rx="6" fill="#FF8A3D" stroke=${yo} stroke-width="3"/>
-  <path d="M17 16 V46 M33 16 V46" stroke=${yo} stroke-width="2.5" opacity="0.55"/>
-  <rect x="22" y="28" width="6" height="5" rx="1.5" fill="#FFD166" stroke=${yo} stroke-width="2"/>
-</svg>`, xo = class extends v {
+var bo = "#101010", xo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
+  <path d="M17 17 V11 Q17 7 21 7 H29 Q33 7 33 11 V17" fill="none" stroke=${bo} stroke-width="3" stroke-linecap="round"/>
+  <rect x="5" y="16" width="40" height="30" rx="6" fill="#FF8A3D" stroke=${bo} stroke-width="3"/>
+  <path d="M17 16 V46 M33 16 V46" stroke=${bo} stroke-width="2.5" opacity="0.55"/>
+  <rect x="22" y="28" width="6" height="5" rx="1.5" fill="#FFD166" stroke=${bo} stroke-width="2"/>
+</svg>`, So = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -11930,7 +12046,7 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
         title=${x("stage.open_the_shop")}
         @click=${() => this._open("open-shop")}
       >
-        ${xi()}<span class="n">${this.blubs}</span>
+        ${Si()}<span class="n">${this.blubs}</span>
       </button>
       <button
         type="button"
@@ -11953,7 +12069,7 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
 			max: this.mealsMax
 		})}
       >
-        ${Array.from({ length: this.mealsMax }, (e, t) => yi(t >= this.mealsEaten))}
+        ${Array.from({ length: this.mealsMax }, (e, t) => bi(t >= this.mealsEaten))}
       </span>
     </div>` : _;
 	}
@@ -11982,7 +12098,7 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
 		this._clearFeed(), this._feed = "", document.removeEventListener("visibilitychange", this._onVisibility), super.disconnectedCallback();
 	}
 	_items() {
-		let e = Mi.filter((e) => this.owned.includes(e.id) && (!e.species || e.species === this.kind));
+		let e = Ni.filter((e) => this.owned.includes(e.id) && (!e.species || e.species === this.kind));
 		return e.filter((t) => !t.attach || e.some((e) => e.id === t.attach?.to));
 	}
 	_attachments(e, t) {
@@ -12001,21 +12117,21 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
 		].filter(([, e]) => e).map(([e, t]) => `--${e}:${t}`).join(";");
 	}
 	render() {
-		let e = this._items(), t = Pi(this.placed), n = e.find((e) => e.role === "bed"), r = e.find((e) => e.role === "food"), i = !!n, a = n?.spot ? ji[n.spot] : void 0, o = r?.spot ? ji[r.spot] : void 0, s = e.filter((e) => e.spot), c = [
+		let e = this._items(), t = Fi(this.placed), n = e.find((e) => e.role === "bed"), r = e.find((e) => e.role === "food"), i = !!n, a = n?.spot ? Mi[n.spot] : void 0, o = r?.spot ? Mi[r.spot] : void 0, s = e.filter((e) => e.spot), c = [
 			a?.sleep && `--sleep:${a.sleep}`,
 			a?.psleep && `--psleep:${a.psleep}`,
 			o?.stand && `--stand:${o.stand}`,
 			o?.pstand && `--pstand:${o.pstand}`
-		], l = Ai(this.placed.wall), u = Ai(this.placed.floor), d = this.away ? "hibernating" : this.mood, ee = this.away ? "" : this.activity, te = i && !ee && (d === "sleepy" || d === "hibernating"), ne = te && d === "hibernating", f = this._feed ? `feed-${this._feed}` : "";
+		], l = ji(this.placed.wall), u = ji(this.placed.floor), d = this.away ? "hibernating" : this.mood, f = this.away ? "" : this.activity, ee = i && !f && (d === "sleepy" || d === "hibernating"), te = ee && d === "hibernating", ne = this._feed ? `feed-${this._feed}` : "";
 		return m`<div
-      class="scene ${te ? "sleeping" : ""} ${ne ? "deep" : ""} ${f} ${te || ee ? "stays" : ""}"
+      class="scene ${ee ? "sleeping" : ""} ${te ? "deep" : ""} ${ne} ${ee || f ? "stays" : ""}"
       style=${[l && `background:${l}`, ...c].filter(Boolean).join(";")}
       role="group"
       aria-label=${x("stage.your_pets_room")}
     >
       <div class="floor" style=${u ? `background:${u}` : ""}></div>
       ${this._renderControls()}
-      ${s.map((t) => m`<div class="prop item role-${t.role ?? "none"}" style=${this._spotStyle(ji[t.spot])}>${t.art}${this._attachments(e, t.id)}</div>`)}
+      ${s.map((t) => m`<div class="prop item role-${t.role ?? "none"}" style=${this._spotStyle(Mi[t.spot])}>${t.art}${this._attachments(e, t.id)}</div>`)}
       <div class="actor">
         <boopli-pet
           .kind=${this.kind}
@@ -12026,14 +12142,14 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
           .fur=${t.fur}
           .neck=${t.neck}
           .head=${t.head}
-          .activity=${ee}
+          .activity=${f}
           .moment=${this.moment}
           .momentSeq=${this.momentSeq}
           .momentText=${this.momentText}
         ></boopli-pet>
       </div>
-      ${s.map((e) => e.front ? m`<div class="prop item front role-${e.role ?? "none"}" style=${this._spotStyle(ji[e.spot])}>${e.front}</div>` : _)}
-      ${this.away ? m`<div class="prop suitcase">${bo}</div>` : _}
+      ${s.map((e) => e.front ? m`<div class="prop item front role-${e.role ?? "none"}" style=${this._spotStyle(Mi[e.spot])}>${e.front}</div>` : _)}
+      ${this.away ? m`<div class="prop suitcase">${xo}</div>` : _}
     </div>`;
 	}
 	static {
@@ -12310,7 +12426,7 @@ var yo = "#101010", bo = h`<svg viewBox="0 0 50 50" aria-hidden="true">
     `];
 	}
 };
-customElements.define("boopli-stage", xo);
+customElements.define("boopli-stage", So);
 // src/achievements.ts
 var K = [
 	"common",
@@ -12318,29 +12434,29 @@ var K = [
 	"rare",
 	"epic",
 	"legendary"
-], So = {
+], Co = {
 	common: "#aeb4bc",
 	uncommon: "#7fcf8a",
 	rare: "#6aa8f0",
 	epic: "#b07fe0",
 	legendary: "linear-gradient(135deg, #f7d56a, #d9a62e 55%, #f3cf5e)"
-}, Co = {
+}, wo = {
 	common: "linear-gradient(140deg, #fbfcfd 0%, #c3c9d0 24%, #7f8790 52%, #dfe3e7 74%, #9aa1a9 100%)",
 	uncommon: "linear-gradient(140deg, #e4fbe8 0%, #8fdc9b 24%, #3f9b56 52%, #b4efbe 74%, #55b46b 100%)",
 	rare: "linear-gradient(140deg, #e3efff 0%, #84b6f6 24%, #3a73c4 52%, #a9cdfa 74%, #4f8be0 100%)",
 	epic: "linear-gradient(140deg, #f1e4ff 0%, #bc92ea 24%, #7a45b8 52%, #d2b3f4 74%, #9560d0 100%)",
 	legendary: "linear-gradient(140deg, #fff6c2 0%, #f6cf55 22%, #b2801a 50%, #f9e286 72%, #c89322 100%)"
-}, wo = [
+}, To = [
 	"steps",
 	"chores",
 	"meals",
 	"streak",
 	"level"
-], To = [
+], Eo = [
 	"egg",
 	"first_chore",
 	"setup"
-], Eo = {
+], Do = {
 	steps: "shoe-print",
 	chores: "broom",
 	meals: "food-drumstick",
@@ -12349,9 +12465,9 @@ var K = [
 	egg: "cat",
 	first_chore: "clipboard-plus",
 	setup: "rocket-launch"
-}, Do = (e, t) => e.includes(t);
-function Oo(e) {
-	if (Do(To, e)) return {
+}, Oo = (e, t) => e.includes(t);
+function ko(e) {
+	if (Oo(Eo, e)) return {
 		id: e,
 		series: "",
 		tier: ""
@@ -12359,20 +12475,20 @@ function Oo(e) {
 	let t = e.lastIndexOf("_");
 	if (t < 1) return null;
 	let n = e.slice(0, t), r = e.slice(t + 1);
-	return !Do(wo, n) || !Do(K, r) ? null : {
+	return !Oo(To, n) || !Oo(K, r) ? null : {
 		id: e,
 		series: n,
 		tier: r
 	};
 }
-function ko(e) {
-	return Eo[e] ?? "star";
-}
 function Ao(e) {
+	return Do[e] ?? "star";
+}
+function jo(e) {
 	return e.tier ? x(`news.badge_${e.tier}`, { series: x(`news.series_${e.series}`) }) : x(`news.single_${e.id}`);
 }
-function jo(e, t) {
-	let n = Oo(e);
+function Mo(e, t) {
+	let n = ko(e);
 	if (!n) return x("shop.needs_an_achievement");
 	if (!n.tier) return x(`shop.needs_${n.id}`);
 	let r = t?.series.find((e) => e.id === n.series)?.targets[K.indexOf(n.tier)];
@@ -12383,11 +12499,11 @@ function jo(e, t) {
 		goal: x(`shop.goal_${n.series}`, { count: r })
 	});
 }
-function Mo(e) {
+function No(e) {
 	return e.tier ? x(`news.joke_${e.tier}`) : x(`news.joke_${e.id}`);
 }
 // src/modal-styles.ts
-var No = o`
+var Po = o`
   dialog {
     --wood: color-mix(in srgb, #a8743c 30%, var(--card-background-color, #1c1c1c));
     --wood-dark: color-mix(in srgb, #5b3a17 65%, var(--card-background-color, #1c1c1c));
@@ -12718,7 +12834,7 @@ var No = o`
       padding: 0 10px;
     }
   }
-`, Po = [
+`, Fo = [
 	{
 		id: "food",
 		icon: "bowl-mix-outline",
@@ -12753,8 +12869,8 @@ var No = o`
 		title: () => x("shop.upgrades"),
 		kinds: ["upgrade"]
 	}
-], Fo = (e, t) => Number(e.locked !== "") - Number(t.locked !== "") || e.min_level - t.min_level || e.price - t.price;
-function Io(e, t) {
+], Io = (e, t) => Number(e.locked !== "") - Number(t.locked !== "") || e.min_level - t.min_level || e.price - t.price;
+function Lo(e, t) {
 	if (e !== "looks") return [{
 		title: "",
 		items: [...t].sort((e, t) => e.price - t.price)
@@ -12763,11 +12879,11 @@ function Io(e, t) {
 	return [
 		{
 			title: x("shop.section_colors"),
-			items: t.filter((e) => e.kind === "color").sort(Fo)
+			items: t.filter((e) => e.kind === "color").sort(Io)
 		},
 		{
 			title: x("shop.section_patterns"),
-			items: t.filter((e) => e.kind === "pattern" && !n(e)).sort(Fo)
+			items: t.filter((e) => e.kind === "pattern" && !n(e)).sort(Io)
 		},
 		{
 			title: x("shop.section_designs"),
@@ -12775,7 +12891,7 @@ function Io(e, t) {
 		}
 	].filter((e) => e.items.length);
 }
-var Lo = class extends v {
+var Ro = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -12815,7 +12931,7 @@ var Lo = class extends v {
 		if (this.hass && !this._busy) {
 			this._busy = e.id, this._error = "", this._note = "";
 			try {
-				await Tn(this.hass, e.id), this._note = x("shop.is_yours", { item: B(e.id) }), !e.food && this._sel === e.id && (this._sel = "");
+				await En(this.hass, e.id), this._note = x("shop.is_yours", { item: B(e.id) }), !e.food && this._sel === e.id && (this._sel = "");
 			} catch (e) {
 				this._error = C(e);
 			} finally {
@@ -12824,7 +12940,7 @@ var Lo = class extends v {
 		}
 	}
 	_why(e, t) {
-		return e.locked === "level" ? x("shop.from_level", { level: e.min_level }) : e.locked === "achievement" ? jo(e.achievement, t.badges) : e.locked === "requires" ? x("shop.needs_something_first") : e.price > t.blubs ? x("shop.not_enough_blubs_yet") : "";
+		return e.locked === "level" ? x("shop.from_level", { level: e.min_level }) : e.locked === "achievement" ? Mo(e.achievement, t.badges) : e.locked === "requires" ? x("shop.needs_something_first") : e.price > t.blubs ? x("shop.not_enough_blubs_yet") : "";
 	}
 	_slot(e, t) {
 		let n = e.locked !== "" || e.price > t.blubs;
@@ -12836,8 +12952,8 @@ var Lo = class extends v {
       @click=${() => this._sel = e.id}
     >
       ${e.locked === "" ? _ : m`<span class="lock">${D("lock-outline")}</span>`}
-      <span class="pic">${Ii(e.id)}</span>
-      <span class="tag">${xi()} ${e.price}</span>
+      <span class="pic">${Li(e.id)}</span>
+      <span class="tag">${Si()} ${e.price}</span>
     </button>`;
 	}
 	_detail(e) {
@@ -12845,7 +12961,7 @@ var Lo = class extends v {
 		if (!t) return m`<div class="detail"><span class="dtext muted">${x("shop.tap_something_to_see_more")}</span></div>`;
 		let n = this._why(t, e), r = t.locked !== "" || t.price > e.blubs || !!this._busy;
 		return m`<div class="detail">
-      <span class="dpic">${Ii(t.id)}</span>
+      <span class="dpic">${Li(t.id)}</span>
       <span class="dtext">
         <div class="dname">${B(t.id)}</div>
         <div class="dnote">${t.food ? x("inventory.fed_xp", { xp: t.xp }) : _} ${n}</div>
@@ -12860,12 +12976,12 @@ var Lo = class extends v {
 		})}
         @click=${() => this._buy(t)}
       >
-        ${x("shop.buy")} ${xi()} ${t.price}
+        ${x("shop.buy")} ${Si()} ${t.price}
       </button>
     </div>`;
 	}
 	render() {
-		let e = this.pet, t = e ? Po.map((t) => ({
+		let e = this.pet, t = e ? Fo.map((t) => ({
 			...t,
 			items: e.items.filter((e) => t.kinds.includes(e.kind) && (!e.owned || e.kind === "food"))
 		})).filter((e) => e.items.length) : [], n = t.find((e) => e.id === this._cat) ?? t[0];
@@ -12879,7 +12995,7 @@ var Lo = class extends v {
       ${e ? m`<div class="win">
             <div class="head">
               <h3>${D("store-outline")} ${x("shop.shop")}</h3>
-              <span class="wallet" title=${x("shop.your_blubs")}>${xi()} ${x("shop.n_blubs", { count: e.blubs })}</span>
+              <span class="wallet" title=${x("shop.your_blubs")}>${Si()} ${x("shop.n_blubs", { count: e.blubs })}</span>
               <button type="button" class="shopbtn" aria-label=${x("inventory.inventory")} @click=${() => this._toInventory()}>${D("bag-personal-outline")}<span class="lbl">${x("inventory.inventory")}</span></button>
               <button type="button" class="close" aria-label=${x("common.close")} @click=${() => this._close()}>✕</button>
             </div>
@@ -12898,7 +13014,7 @@ var Lo = class extends v {
             <div class="body">
               ${this._note ? m`<p class="muted note" role="status">${this._note}</p>` : _}
               ${this._error ? m`<p class="error note" role="alert">${this._error}</p>` : _}
-              ${n ? Io(n.id, n.items).map((t) => t.title ? m`<div class="group"><h4>${t.title}</h4><div class="slots">${t.items.map((t) => this._slot(t, e))}</div></div>` : m`<div class="slots">${t.items.map((t) => this._slot(t, e))}</div>`) : _}
+              ${n ? Lo(n.id, n.items).map((t) => t.title ? m`<div class="group"><h4>${t.title}</h4><div class="slots">${t.items.map((t) => this._slot(t, e))}</div></div>` : m`<div class="slots">${t.items.map((t) => this._slot(t, e))}</div>`) : _}
             </div>
             ${this._detail(e)}
           </div>` : _}
@@ -12907,7 +13023,7 @@ var Lo = class extends v {
 	static {
 		this.styles = [
 			w,
-			No,
+			Po,
 			o`
       .cat span {
         white-space: nowrap;
@@ -12916,13 +13032,13 @@ var Lo = class extends v {
 		];
 	}
 };
-customElements.define("boopli-shop", Lo);
+customElements.define("boopli-shop", Ro);
 // src/boopli-inventory.ts
-var Ro = [
+var zo = [
 	"small",
 	"medium",
 	"big"
-], zo = {
+], Bo = {
 	wall: {
 		kinds: ["color", "pattern"],
 		title: () => x("inventory.wall"),
@@ -12948,7 +13064,7 @@ var Ro = [
 		title: () => x("inventory.head"),
 		none: () => x("inventory.nothing")
 	}
-}, Bo = (e) => e in zo, Vo = class extends v {
+}, Vo = (e) => e in Bo, Ho = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -12997,10 +13113,10 @@ var Ro = [
 		}
 	}
 	_feed(e, t) {
-		this._run(() => Dn(this.hass, e), x("inventory.fed_xp", { xp: t?.xp ?? 0 }));
+		this._run(() => On(this.hass, e), x("inventory.fed_xp", { xp: t?.xp ?? 0 }));
 	}
 	_place(e, t) {
-		this._run(() => En(this.hass, e, t));
+		this._run(() => Dn(this.hass, e, t));
 	}
 	_inUse(e, t) {
 		return t ? `${e}, ${x("inventory.in_use")}` : e;
@@ -13018,7 +13134,7 @@ var Ro = [
     </button>`;
 	}
 	_food(e) {
-		let t = e.meals_today >= e.meals_max, n = Ro.some((t) => (e.food[t] ?? 0) > 0);
+		let t = e.meals_today >= e.meals_max, n = zo.some((t) => (e.food[t] ?? 0) > 0);
 		return m`<div class="group">
       <h4>${x("inventory.food")}</h4>
       <p class="muted meals">
@@ -13028,21 +13144,21 @@ var Ro = [
 		})}
       </p>
       <div class="slots">
-        ${Ro.map((t) => {
+        ${zo.map((t) => {
 			let n = e.food[t] ?? 0;
-			return this._slot(`food:${t}`, `${B(`food_${t}`)} · ${x("inventory.n_in_stock", { count: n })}`, Li(t), n, n <= 0);
+			return this._slot(`food:${t}`, `${B(`food_${t}`)} · ${x("inventory.n_in_stock", { count: n })}`, Ri(t), n, n <= 0);
 		})}
       </div>
       ${n ? _ : m`<p class="muted">${x("inventory.no_food_yet")}</p>`}
     </div>`;
 	}
 	_paint(e, t, n) {
-		let r = e.items.filter((e) => zo[t].kinds.includes(e.kind) && e.owned), i = e.placed[t] ?? "";
+		let r = e.items.filter((e) => Bo[t].kinds.includes(e.kind) && e.owned), i = e.placed[t] ?? "";
 		return m`<div class="group">
       <h4>${n}</h4>
       <div class="slots" role="group" aria-label=${n}>
-        ${this._slot(`${t}:`, this._inUse(zo[t].none(), i === ""), m`<span class="swatch plain"></span>`, i === "" ? "✓" : "")}
-        ${r.map((e) => this._slot(`${t}:${e.id}`, this._inUse(B(e.id), i === e.id), Ii(e.id), i === e.id ? "✓" : ""))}
+        ${this._slot(`${t}:`, this._inUse(Bo[t].none(), i === ""), m`<span class="swatch plain"></span>`, i === "" ? "✓" : "")}
+        ${r.map((e) => this._slot(`${t}:${e.id}`, this._inUse(B(e.id), i === e.id), Li(e.id), i === e.id ? "✓" : ""))}
       </div>
     </div>`;
 	}
@@ -13051,9 +13167,9 @@ var Ro = [
 			"fur",
 			"neck",
 			"head"
-		].filter((t) => e.items.some((e) => zo[t].kinds.includes(e.kind) && e.owned));
+		].filter((t) => e.items.some((e) => Bo[t].kinds.includes(e.kind) && e.owned));
 		return t.length ? m`<div class="group"><h4>${x("inventory.pet_looks", { name: e.name })}</h4></div>
-      ${t.map((t) => this._paint(e, t, zo[t].title()))}` : _;
+      ${t.map((t) => this._paint(e, t, Bo[t].title()))}` : _;
 	}
 	_room(e) {
 		let t = e.items.filter((e) => e.owned && e.kind === "extra"), n = e.items.some((e) => (e.kind === "color" || e.kind === "pattern") && e.owned);
@@ -13064,7 +13180,7 @@ var Ro = [
       ${n ? m`${this._paint(e, "wall", x("inventory.wall"))}${this._paint(e, "floor", x("inventory.floor"))}` : _}
       ${t.length ? m`<div class="group">
             <h4>${x("inventory.unlocked")}</h4>
-            <div class="slots">${t.map((e) => this._slot(`thing:${e.id}`, B(e.id), Ii(e.id), "", !0))}</div>
+            <div class="slots">${t.map((e) => this._slot(`thing:${e.id}`, B(e.id), Li(e.id), "", !0))}</div>
           </div>` : _}`;
 	}
 	_detail(e) {
@@ -13073,7 +13189,7 @@ var Ro = [
 		if (t === "food") {
 			let t = r, n = e.items.find((e) => e.food === t), i = e.food[t] ?? 0, a = e.meals_today >= e.meals_max;
 			return m`<div class="detail">
-        <span class="dpic">${Li(t)}</span>
+        <span class="dpic">${Ri(t)}</span>
         <span class="dtext">
           <div class="dname">${B(`food_${t}`)}</div>
           <div class="dnote">${x("inventory.fed_xp", { xp: n?.xp ?? 0 })} · ${x("inventory.n_in_stock", { count: i })}</div>
@@ -13081,13 +13197,13 @@ var Ro = [
         <button type="button" class="go" ?disabled=${a || i <= 0 || this._busy} @click=${() => this._feed(t, n)}>${x("inventory.feed")}</button>
       </div>`;
 		}
-		if (Bo(t)) {
-			let n = (e.placed[t] ?? "") === r, i = r ? B(r) : zo[t].none();
+		if (Vo(t)) {
+			let n = (e.placed[t] ?? "") === r, i = r ? B(r) : Bo[t].none();
 			return m`<div class="detail">
-        <span class="dpic">${r ? Ii(r) : m`<span class="swatch plain"></span>`}</span>
+        <span class="dpic">${r ? Li(r) : m`<span class="swatch plain"></span>`}</span>
         <span class="dtext">
           <div class="dname">${i}</div>
-          <div class="dnote">${zo[t].title()}</div>
+          <div class="dnote">${Bo[t].title()}</div>
         </span>
         <button type="button" class="go" ?disabled=${n || this._busy} @click=${() => this._place(t, r)}>
           ${x(n ? "inventory.in_use" : "inventory.use")}
@@ -13095,7 +13211,7 @@ var Ro = [
       </div>`;
 		}
 		return m`<div class="detail">
-      <span class="dpic">${Ii(r)}</span>
+      <span class="dpic">${Li(r)}</span>
       <span class="dtext"><div class="dname">${B(r)}</div></span>
     </div>`;
 	}
@@ -13126,7 +13242,7 @@ var Ro = [
 	static {
 		this.styles = [
 			w,
-			No,
+			Po,
 			o`
       .meals {
         margin: 0 0 6px;
@@ -13135,9 +13251,9 @@ var Ro = [
 		];
 	}
 };
-customElements.define("boopli-inventory", Vo);
+customElements.define("boopli-inventory", Ho);
 // src/boopli-news.ts
-var Ho = class extends v {
+var Uo = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -13152,7 +13268,7 @@ var Ho = class extends v {
 		return this.pet?.news?.celebrated_level ?? this.pet?.level ?? 1;
 	}
 	_badges() {
-		return (this.pet?.news?.achievements ?? []).map(Oo).filter((e) => e !== null).sort((e, t) => K.indexOf(t.tier || "common") - K.indexOf(e.tier || "common"));
+		return (this.pet?.news?.achievements ?? []).map(ko).filter((e) => e !== null).sort((e, t) => K.indexOf(t.tier || "common") - K.indexOf(e.tier || "common"));
 	}
 	_levelUp() {
 		return !!this.pet && this.pet.level > this._levelFrom;
@@ -13175,7 +13291,7 @@ var Ho = class extends v {
 		if (this.hass && this.pet && this._closingKey !== e) {
 			this._closingKey = e, this._closedKey = e, this.requestUpdate();
 			try {
-				await kn(this.hass, this.pet.level, this.pet.news?.achievements ?? []);
+				await An(this.hass, this.pet.level, this.pet.news?.achievements ?? []);
 			} catch {} finally {
 				this._closingKey === e && (this._closingKey = ""), this.requestUpdate();
 			}
@@ -13186,7 +13302,7 @@ var Ho = class extends v {
 		if (!e || this.hold || this._key() === this._closedKey) return _;
 		let t = this._badges(), n = this._levelUp();
 		if (!n && t.length === 0) return _;
-		let r = this._unlocks(), i = n && t.length ? x("news.title_both") : x(n ? "news.title_level" : "news.title_badge"), a = t.length ? Mo(t[0]) : x(`news.level_joke_${e.level % 3}`);
+		let r = this._unlocks(), i = n && t.length ? x("news.title_both") : x(n ? "news.title_level" : "news.title_badge"), a = t.length ? No(t[0]) : x(`news.level_joke_${e.level % 3}`);
 		return m`<dialog
       aria-label=${i}
       @cancel=${(e) => {
@@ -13200,15 +13316,15 @@ var Ho = class extends v {
               <span class="what">${x("news.level_reached", { level: e.level })}</span>
             </li>` : _}
         ${t.map((e) => m`<li>
-            <span class="medal ${e.tier ? `t-${e.tier}` : ""}" style="background:${Co[e.tier || "legendary"]}" aria-hidden="true">${D(ko(e.series || e.id))}</span>
-            <span class="what">${Ao(e)}</span>
+            <span class="medal ${e.tier ? `t-${e.tier}` : ""}" style="background:${wo[e.tier || "legendary"]}" aria-hidden="true">${D(Ao(e.series || e.id))}</span>
+            <span class="what">${jo(e)}</span>
           </li>`)}
       </ul>
       <p class="joke">${a}</p>
       ${r.length ? m`<div class="unlocked">
             <h4>${x("news.unlocked")}</h4>
             <ul>
-              ${r.map((e) => m`<li><span class="pic">${Ii(e.id)}</span><span>${B(e.id)}</span></li>`)}
+              ${r.map((e) => m`<li><span class="pic">${Li(e.id)}</span><span>${B(e.id)}</span></li>`)}
             </ul>
           </div>` : _}
       <button type="button" class="primary" @click=${() => this._close()}>${x("news.ok")}</button>
@@ -13348,14 +13464,14 @@ var Ho = class extends v {
   `;
 	}
 };
-customElements.define("boopli-news", Ho);
+customElements.define("boopli-news", Uo);
 // src/boopli-egg.ts
-var Uo = 30, Wo = 1.5, Go = .55, Ko = 6.1, qo = 60 / 140, Jo = 260, Yo = 227, Xo = new URL("./easter-egg.mp3", "" + import.meta.url).href, Zo = new URL("./easter-egg-intro.webm", "" + import.meta.url).href, Qo = new URL("./easter-egg-loop.webm", "" + import.meta.url).href, $o = 12;
-function es() {
+var Wo = 30, Go = 1.5, Ko = .55, qo = 6.1, Jo = 60 / 140, Yo = 260, Xo = 227, Zo = new URL("./easter-egg.mp3", "" + import.meta.url).href, Qo = new URL("./easter-egg-intro.webm", "" + import.meta.url).href, $o = new URL("./easter-egg-loop.webm", "" + import.meta.url).href, es = 12;
+function ts() {
 	let e = navigator.userAgent, t = /iPhone|iPad|iPod/.test(e) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, n = /safari/i.test(e) && !/chrome|chromium|crios|fxios|edg|android/i.test(e);
 	return t || n;
 }
-var ts = class extends v {
+var ns = class extends v {
 	static {
 		this.properties = {
 			_muted: { state: !0 },
@@ -13367,15 +13483,15 @@ var ts = class extends v {
 		super(), this._started = 0, this._lastHop = -1, this._hasSound = !1, this._over = !1, this._muted = !1, this._cat = !1, this._note = !1;
 	}
 	connectedCallback() {
-		if (super.connectedCallback(), es()) {
-			this._note = !0, this._noteTimer = window.setTimeout(() => this._stop(!0), $o * 1e3);
+		if (super.connectedCallback(), ts()) {
+			this._note = !0, this._noteTimer = window.setTimeout(() => this._stop(!0), es * 1e3);
 			return;
 		}
 		let e = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? !1;
 		this._cat = !e && document.createElement("video").canPlayType("video/webm; codecs=\"vp9\"") !== "", this._started = performance.now();
 		try {
-			let e = new Audio(Xo);
-			e.volume = Go, e.muted = this._muted, this._audio = e, e.play().then(() => this._hasSound = !0, () => void 0);
+			let e = new Audio(Zo);
+			e.volume = Ko, e.muted = this._muted, this._audio = e, e.play().then(() => this._hasSound = !0, () => void 0);
 		} catch {}
 		this.dispatchEvent(new CustomEvent("egg-started", {
 			bubbles: !0,
@@ -13393,18 +13509,18 @@ var ts = class extends v {
 		e && e.play().catch(() => void 0);
 		let i = !1;
 		if (n) {
-			let e = (window.innerWidth - Jo) / 2, t = (window.innerHeight - Yo) / 2;
+			let e = (window.innerWidth - Yo) / 2, t = (window.innerHeight - Xo) / 2;
 			n.style.transform = `translate(${e}px, ${t}px) scale(1)`;
 		}
 		let a = () => {
-			let o = this._time(), s = Uo - o, c = Math.max(0, Math.min(1, s / Wo));
-			if (r && (r.style.opacity = String(c)), this._audio && (this._audio.volume = Go * c), s <= 0) this._stop(!0);
+			let o = this._time(), s = Wo - o, c = Math.max(0, Math.min(1, s / Go));
+			if (r && (r.style.opacity = String(c)), this._audio && (this._audio.volume = Ko * c), s <= 0) this._stop(!0);
 			else {
-				if (e && t && !i && (this._hasSound && Math.abs(e.currentTime - o) > .15 && (e.currentTime = o), (e.ended || e.currentTime >= e.duration - .04) && (i = !0, t.hidden = !1, t.play().catch(() => void 0), e.hidden = !0)), n && o >= Ko) {
-					let e = Math.floor((o - Ko) / qo);
+				if (e && t && !i && (this._hasSound && Math.abs(e.currentTime - o) > .15 && (e.currentTime = o), (e.ended || e.currentTime >= e.duration - .04) && (i = !0, t.hidden = !1, t.play().catch(() => void 0), e.hidden = !0)), n && o >= qo) {
+					let e = Math.floor((o - qo) / Jo);
 					if (e !== this._lastHop) {
 						this._lastHop = e;
-						let t = .75 + Math.random() * .7, r = Jo * t, i = Yo * t, a = Math.random() * Math.max(1, window.innerWidth - r), o = Math.random() * Math.max(1, window.innerHeight - i);
+						let t = .75 + Math.random() * .7, r = Yo * t, i = Xo * t, a = Math.random() * Math.max(1, window.innerWidth - r), o = Math.random() * Math.max(1, window.innerHeight - i);
 						n.style.transform = `translate(${a}px, ${o}px) scale(${t})`;
 					}
 				}
@@ -13430,8 +13546,8 @@ var ts = class extends v {
         <button type="button" class="ctl" aria-label=${x("common.close")} @click=${() => this._stop(!0)}>✕</button>
       </div>` : m`${this._cat ? m`<div class="egg-layer" aria-hidden="true">
             <div class="egg-cat">
-              <video class="intro" src=${Zo} muted playsinline preload="auto"></video>
-              <video class="loop" src=${Qo} muted playsinline loop preload="auto" hidden></video>
+              <video class="intro" src=${Qo} muted playsinline preload="auto"></video>
+              <video class="loop" src=${$o} muted playsinline loop preload="auto" hidden></video>
             </div>
           </div>` : ""}
       <div class="controls">
@@ -13518,7 +13634,7 @@ var ts = class extends v {
   `;
 	}
 };
-customElements.define("boopli-egg", ts);
+customElements.define("boopli-egg", ns);
 // src/helpers.ts
 function q(e) {
 	return e?.access ?? {
@@ -13528,12 +13644,12 @@ function q(e) {
 		all: !0
 	};
 }
-var ns = "amzn_sfx_scifi_alarm_01", rs = "amzn_sfx_doorbell_chime_01", is = [
+var rs = "amzn_sfx_scifi_alarm_01", is = "amzn_sfx_doorbell_chime_01", as = [
 	"siren",
 	"switch",
 	"input_boolean",
 	"script"
-], as = {
+], os = {
 	start: "07:00",
 	stop: "22:00"
 };
@@ -13544,7 +13660,7 @@ function J(e, t) {
 function Y(e, t, n = []) {
 	return Object.keys(e?.states ?? {}).filter((e) => t.includes(e.split(".")[0]) && !n.includes(e)).sort((t, n) => J(e, t).localeCompare(J(e, n)));
 }
-function os(e, t, n) {
+function ss(e, t, n) {
 	let r;
 	return r = t === "alexa_media" ? Object.keys(e?.services?.notify ?? {}).filter((e) => e.startsWith("alexa_media_") && e !== "alexa_media").sort().map((e) => ({
 		value: e,
@@ -13560,7 +13676,7 @@ function os(e, t, n) {
 		label: x("speakers.not_found", { current: n })
 	}), r;
 }
-function ss(e) {
+function cs(e) {
 	return {
 		entity_id: e,
 		mode: "blink",
@@ -13575,13 +13691,13 @@ function ss(e) {
 		start_at: 1
 	};
 }
-function cs(e) {
+function ls(e) {
 	return {
 		entity_id: e,
 		cue: {
 			enabled: !0,
 			kind: "alexa",
-			sound: rs,
+			sound: is,
 			start_at: 1,
 			seconds: 30,
 			repeat_s: 5
@@ -13596,21 +13712,21 @@ function cs(e) {
 		alarm: {
 			enabled: !0,
 			kind: "alexa",
-			sound: ns,
+			sound: rs,
 			start_at: 4,
 			seconds: 30,
 			repeat_s: 5
 		}
 	};
 }
-function ls(e) {
+function us(e) {
 	return {
 		entity_id: e,
 		seconds: 30,
 		start_at: 4
 	};
 }
-function us(e) {
+function ds(e) {
 	let t = parseInt(e.replace("#", ""), 16);
 	return [
 		t >> 16 & 255,
@@ -13618,24 +13734,24 @@ function us(e) {
 		t & 255
 	];
 }
-function ds(e) {
+function fs(e) {
 	return "#" + e.map((e) => e.toString(16).padStart(2, "0")).join("");
 }
 function X(e) {
 	return e.replace("mobile_app_", "");
 }
-var fs = () => ({
+var ps = () => ({
 	normal: x("helpers.level_normal"),
 	high: x("helpers.level_high"),
 	alarm: x("helpers.level_alarm"),
 	alarm_max: x("helpers.level_alarm_max")
-}), ps = () => ({
+}), ms = () => ({
 	quiet: x("common.quiet"),
 	one: x("helpers.one_nudge"),
 	escalating: x("helpers.escalating"),
 	persistent: x("helpers.persistent")
 });
-function ms(e, t) {
+function hs(e, t) {
 	let n = e?.states[t]?.attributes?.supported_color_modes;
 	return !Array.isArray(n) || n.some((e) => [
 		"rgb",
@@ -13645,14 +13761,14 @@ function ms(e, t) {
 		"hs"
 	].includes(String(e)));
 }
-function hs() {
+function gs() {
 	try {
 		return crypto.randomUUID().replace(/-/g, "").slice(0, 12);
 	} catch {
 		return Math.random().toString(16).slice(2, 14).padEnd(12, "0");
 	}
 }
-function gs(e, t) {
+function _s(e, t) {
 	let n = {
 		one: "standard_one",
 		escalating: "standard_escalating",
@@ -13668,14 +13784,14 @@ function Z(e) {
 	}[e.id];
 	return t && e.name === t[0] ? t[1]() : e.name;
 }
-function _s(e, t) {
+function vs(e, t) {
 	if (e.startsWith("ladder:")) {
 		let n = t?.find((t) => `ladder:${t.id}` === e);
 		return n ? Z(n) : x("chore_editor.a_ladder_that_is_gone");
 	}
-	return ps()[e] ?? e;
+	return ms()[e] ?? e;
 }
-function vs(e) {
+function ys(e) {
 	if (!e.enabled) return x("helpers.off_boopli_nudges_at_any_time");
 	let t = [], n = 0;
 	for (; n < 7;) {
@@ -13693,16 +13809,16 @@ function vs(e) {
 	}
 	return x("helpers.nudges_allowed", { hours: t.join(", ") });
 }
-function ys(e) {
+function bs(e) {
 	let t = e.speech.route === "tts" ? x("helpers.tts_voice") : e.speech.route === "alexa_devices" ? x("helpers.alexa_devices") : x("helpers.alexa_media_player");
 	return e.speech.target && e.speech.enabled ? x("helpers.speaks", { kind: t }) : x("helpers.no_speaking_device_yet", { kind: t });
 }
-function bs(e) {
+function xs(e) {
 	return e.mode === "indicator" ? x("helpers.status_light_stays_on") : x("helpers.blinks");
 }
 // src/boopli-today.ts
-var xs = 6, Ss = 200;
-function Cs(e, t) {
+var Ss = 6, Cs = 200;
+function ws(e, t) {
 	if (!t.group) return null;
 	let n = e.steps.filter((e) => e.group === t.group), r = e.steps.some((e) => e.group !== t.group && e.status !== "done");
 	return {
@@ -13711,7 +13827,7 @@ function Cs(e, t) {
 		canPark: r
 	};
 }
-function ws(e) {
+function Ts(e) {
 	return e.away ? x("today.is_resting_while_you_are_away", { name: e.name }) : {
 		happy: x("today.nice_you_got_things_done_today"),
 		content: x("today.ready_when_you_are"),
@@ -13720,7 +13836,7 @@ function ws(e) {
 		hibernating: x("today.is_curled_up_resting_until_you", { name: e.name })
 	}[e.mood];
 }
-var Ts = class extends v {
+var Es = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -13777,7 +13893,7 @@ var Ts = class extends v {
 	}
 	_renderQuick() {
 		if (!q(this.snapshot).all) return _;
-		let e = Ln(this.snapshot);
+		let e = Rn(this.snapshot);
 		return m`
       <section class="card quick">
         <span class="mark" aria-hidden="true">${D("auto-fix")}</span>
@@ -13849,7 +13965,7 @@ var Ts = class extends v {
 			xp: e.xp_in_level,
 			xp_needed: e.xp_for_level
 		})}</div>
-          <div class="small">${ws(e)}</div>
+          <div class="small">${Ts(e)}</div>
           ${r ? m`<div class="small muted meals">${x("common.is_full_for_today", { name: e.name })}</div>` : _}
         </div>
       </section>
@@ -13902,7 +14018,7 @@ var Ts = class extends v {
 	}
 	async _closeQuest() {
 		if (this.hass) try {
-			await On(this.hass), this._questHandled = !0, this._questError = "", this._quest = !1;
+			await kn(this.hass), this._questHandled = !0, this._questError = "", this._quest = !1;
 		} catch (e) {
 			if (this._questError) {
 				this._questHandled = !0, this._questError = "", this._quest = !1;
@@ -13916,7 +14032,7 @@ var Ts = class extends v {
 		this._quest && e && !e.open && e.showModal();
 	}
 	_renderTrail(e) {
-		let t = e.done / e.total * 100, n = Math.min(94, Math.max(6, t)), r = e.total <= 6, i = Pi(this.snapshot?.pet?.placed);
+		let t = e.done / e.total * 100, n = Math.min(94, Math.max(6, t)), r = e.total <= 6, i = Fi(this.snapshot?.pet?.placed);
 		return m`<div class="trail">
       <div
         class="track"
@@ -13953,7 +14069,7 @@ var Ts = class extends v {
 		if (this.hass && !this._busy) {
 			this._busy = !0, this._error = "";
 			try {
-				await mn(this.hass, e, t);
+				await hn(this.hass, e, t);
 			} catch (e) {
 				this._error = C(e);
 			} finally {
@@ -14018,7 +14134,7 @@ var Ts = class extends v {
 			else {
 				this._busy = !0, this._error = "";
 				try {
-					t.choreId ? await Sn(this.hass, t.choreId, e, t.at) : await xn(this.hass, t.runId ?? "", t.group ?? "", e, t.at), this._park = null;
+					t.choreId ? await Cn(this.hass, t.choreId, e, t.at) : await Sn(this.hass, t.runId ?? "", t.group ?? "", e, t.at), this._park = null;
 				} catch (e) {
 					this._error = C(e);
 				} finally {
@@ -14061,7 +14177,7 @@ var Ts = class extends v {
       <div class="away-icon" aria-hidden="true">${D("bag-suitcase")}</div>
       <div class="away-text">
         <div class="away-title">${x(n ? "today.away_mode_is_on" : "today.away_mode_is_planned")}</div>
-        <div class="away-when">${$n(t, this.nowMs, e, n)}</div>
+        <div class="away-when">${er(t, this.nowMs, e, n)}</div>
         <div class="away-note">
           ${x(n ? "common.nothing_starts_and_nothing_nudges_you" : "common.boopli_carries_on_as_usual_until")}
         </div>
@@ -14080,8 +14196,8 @@ var Ts = class extends v {
     </section>`;
 	}
 	_renderQuiet(e) {
-		let t = or(this.snapshot?.settings?.quiet_hours, this.nowMs || Date.now(), e);
-		return t ? m`<div class="quiet-line" role="status">${D("weather-night")}<span>${sr(t)}</span></div>` : _;
+		let t = sr(this.snapshot?.settings?.quiet_hours, this.nowMs || Date.now(), e);
+		return t ? m`<div class="quiet-line" role="status">${D("weather-night")}<span>${cr(t)}</span></div>` : _;
 	}
 	_renderQuestions() {
 		return (this.snapshot?.runs ?? []).filter((e) => e.questions_open && (e.questions ?? []).length > 0).map((e) => m`<section class="card now ask">
@@ -14224,7 +14340,7 @@ var Ts = class extends v {
       ${n.map((e) => m`<div class="group">
           <div class="row">
             <span class="group-name">${e.chore.name}</span>
-            <span class="hint">${Un(e.at, this.nowMs, t)}</span>
+            <span class="hint">${Wn(e.at, this.nowMs, t)}</span>
           </div>
         </div>`)}
       ${e.upcoming.length > n.length ? m`<div class="muted small more">${x("today.and_more_in_the_chores_tab", { count: e.upcoming.length - n.length })}</div>` : _}
@@ -14241,7 +14357,7 @@ var Ts = class extends v {
           <div class="part-name">${e.name}</div>
           <div class="muted small">
             ${x("common.steps_count", { count: e.steps.length })} ·
-            ${e.next_due ? x("today.comes_back", { when: Un(e.next_due, this.nowMs, t) }) : x("today.waiting_until_you_start_it")}
+            ${e.next_due ? x("today.comes_back", { when: Wn(e.next_due, this.nowMs, t) }) : x("today.waiting_until_you_start_it")}
           </div>
           ${this._park?.choreId === e.id ? this._renderParkAsk() : m`<div class="part-actions">
                 <button class="primary" ?disabled=${this._busy} @click=${() => this._partAction(() => sn(this.hass, e.id))}>
@@ -14265,9 +14381,9 @@ var Ts = class extends v {
 	_renderDone() {
 		let e = this.snapshot;
 		if (!e) return _;
-		let t = e.time_zone, n = e.history.filter((e) => Wn(e.ts, this.nowMs, t)), r = new Set(n.filter((e) => e.kind === "chore_done").map((e) => e.run_id)), i = n.filter((e) => e.kind === "step_done").reverse();
+		let t = e.time_zone, n = e.history.filter((e) => Gn(e.ts, this.nowMs, t)), r = new Set(n.filter((e) => e.kind === "chore_done").map((e) => e.run_id)), i = n.filter((e) => e.kind === "step_done").reverse();
 		if (i.length === 0) return _;
-		let a = i.slice(0, xs), o = i.length - a.length, s = e.history.length >= Ss && Wn(e.history[0].ts, this.nowMs, t), c = /* @__PURE__ */ new Set();
+		let a = i.slice(0, Ss), o = i.length - a.length, s = e.history.length >= Cs && Gn(e.history[0].ts, this.nowMs, t), c = /* @__PURE__ */ new Set();
 		return m`
       <section class="sec sec-done soft">
         <span class="mark" aria-hidden="true">${D("check-all")}</span>
@@ -14288,7 +14404,7 @@ var Ts = class extends v {
 	}
 	render() {
 		if (!this.snapshot) return m`<p class="muted">${x("common.loading")}</p>`;
-		let e = this.snapshot.time_zone, t = tr(this.snapshot, this.nowMs), n = this.snapshot.chores.length > 0, r = this.snapshot.setup?.status;
+		let e = this.snapshot.time_zone, t = nr(this.snapshot, this.nowMs), n = this.snapshot.chores.length > 0, r = this.snapshot.setup?.status;
 		return m`
       ${this._renderAway(e)}
       ${this._renderQuiet(e)}
@@ -14324,7 +14440,7 @@ var Ts = class extends v {
               <h2>${t.now.step.title}</h2>
               ${t.now.total > 1 ? this._renderTrail(t.now) : _}
               ${(() => {
-			let e = Cs(t.now.run, t.now.step);
+			let e = ws(t.now.run, t.now.step);
 			return e && e.total > 1 ? m`<div class="muted small">${x("today.step_of_2", {
 				group: t.now.step.group ?? "",
 				min: Math.min(e.done + 1, e.total),
@@ -14332,7 +14448,7 @@ var Ts = class extends v {
 			})}</div>` : _;
 		})()}
               ${t.now.step.active_at ? m`<div class="muted small">
-                    ${qn(t.now.step.active_at, e)}
+                    ${Jn(t.now.step.active_at, e)}
                   </div>` : _}
               ${t.now.step.snoozed_until && Date.parse(t.now.step.snoozed_until) > this.nowMs ? m`<div class="muted small">
                     ${x("today.snoozed_until", { time: k(t.now.step.snoozed_until, e) })}
@@ -14370,7 +14486,7 @@ var Ts = class extends v {
                   ${x("today.snooze_for", { minutes: this.snapshot.settings.snooze_minutes })}
                 </button>
               </div>
-              ${Cs(t.now.run, t.now.step)?.canPark ? this._park && this._park.runId === t.now.run.id ? this._renderParkAsk() : m`<button
+              ${ws(t.now.run, t.now.step)?.canPark ? this._park && this._park.runId === t.now.run.id ? this._renderParkAsk() : m`<button
                   class="link later-btn"
                   ?disabled=${this._busy}
                   @click=${() => this._openPark({
@@ -15211,34 +15327,34 @@ var Ts = class extends v {
     `];
 	}
 };
-customElements.define("boopli-today", Ts);
+customElements.define("boopli-today", Es);
 // src/button-names.ts
-var Es = [
+var Ds = [
 	"event",
 	"input_button",
 	"button"
-], Ds = [
+], Os = [
 	"identify",
 	"restart",
 	"update"
 ];
-function Os(e) {
-	return Y(e, Es).filter((t) => !e?.entities?.[t]?.entity_category && !Ds.includes(String(e?.states[t]?.attributes?.device_class ?? "")));
+function ks(e) {
+	return Y(e, Ds).filter((t) => !e?.entities?.[t]?.entity_category && !Os.includes(String(e?.states[t]?.attributes?.device_class ?? "")));
 }
-function ks(e, t) {
+function As(e, t) {
 	if (!t.device_id) return J(e, t.entity_id);
 	let n = e?.devices?.[t.device_id];
 	return n?.name_by_user || n?.name || t.device_id;
 }
-function As(e, t, n) {
+function js(e, t, n) {
 	let r = (t) => e?.areas?.[e?.devices?.[t]?.area_id ?? ""]?.name ?? "", i = r(t);
 	return i && n.every((e) => e === t || r(e) !== i) ? i : t.slice(-6);
 }
-function js(e, t) {
+function Ms(e, t) {
 	let n = e?.states[t]?.attributes?.event_types;
 	return Array.isArray(n) ? n.map(String) : [];
 }
-var Ms = {
+var Ns = {
 	single: "buttons.press_single",
 	double: "buttons.press_double",
 	triple: "buttons.press_triple",
@@ -15254,31 +15370,31 @@ var Ms = {
 	remote_button_triple_press: "buttons.press_triple",
 	remote_button_long_press: "buttons.press_hold",
 	remote_button_long_release: "buttons.press_release"
-}, Ns = (e) => {
+}, Ps = (e) => {
 	let t = e.replace(/_/g, " ").trim();
 	return t.charAt(0).toUpperCase() + t.slice(1);
 };
-function Ps(e, t) {
+function Fs(e, t) {
 	let n = e.split("|"), r = n.length >= 3, i = r ? n[1] : "", a = r ? n.slice(2).join("|") : e, o = (e) => t.some((t) => t.split("|").slice(2).join("|") === e);
 	if (a === "brightness_move_up" && o("on")) return x("buttons.press_on_held");
 	if (a === "brightness_move_down" && o("off")) return x("buttons.press_off_held");
 	if (r && i !== "action") return x("buttons.press_of", {
-		button: Ns(a),
-		press: Ms[i] ? x(Ms[i]) : Ns(i)
+		button: Ps(a),
+		press: Ns[i] ? x(Ns[i]) : Ps(i)
 	});
-	if (Ms[a]) return x(Ms[a]);
+	if (Ns[a]) return x(Ns[a]);
 	let s = /^(.+)_(single|double|triple|hold|long|release)$/.exec(a);
 	return s ? x("buttons.press_of", {
-		button: Ns(s[1]),
-		press: x(Ms[s[2]])
-	}) : Ns(a);
+		button: Ps(s[1]),
+		press: x(Ns[s[2]])
+	}) : Ps(a);
 }
-function Fs(e, t = [e]) {
-	let n = Ps(e, t);
-	return t.filter((e) => Ps(e, t) === n).length > 1 ? `${n} (${e.split("|").slice(-1)[0]})` : n;
+function Is(e, t = [e]) {
+	let n = Fs(e, t);
+	return t.filter((e) => Fs(e, t) === n).length > 1 ? `${n} (${e.split("|").slice(-1)[0]})` : n;
 }
 // src/boopli-button-picker.ts
-var Is = 60, Ls = class extends v {
+var Ls = 60, Rs = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15358,16 +15474,16 @@ var Is = 60, Ls = class extends v {
 			}
 			this._stop = t, this._timer = window.setTimeout(() => {
 				this._stopListening(), this._note = x("buttons.heard_nothing");
-			}, Is * 1e3);
+			}, Ls * 1e3);
 		} catch (t) {
 			if (e !== this._round) return;
 			this._stopListening(), this._note = C(t);
 		}
 	}
 	render() {
-		let e = this.value, t = e.device_id ? this._devices?.find((t) => t.device_id === e.device_id) : void 0, n = e.device_id ? `d:${e.device_id}` : e.entity_id ? `e:${e.entity_id}` : "", r = this._devices ?? [], i = (e) => As(this.hass, e.device_id, r.filter((t) => t.name === e.name).map((e) => e.device_id)), a = [...Os(this.hass).map((e) => ({
+		let e = this.value, t = e.device_id ? this._devices?.find((t) => t.device_id === e.device_id) : void 0, n = e.device_id ? `d:${e.device_id}` : e.entity_id ? `e:${e.entity_id}` : "", r = this._devices ?? [], i = (e) => js(this.hass, e.device_id, r.filter((t) => t.name === e.name).map((e) => e.device_id)), a = [...ks(this.hass).map((e) => ({
 			value: `e:${e}`,
-			name: ks(this.hass, {
+			name: As(this.hass, {
 				entity_id: e,
 				press: ""
 			}),
@@ -15379,10 +15495,10 @@ var Is = 60, Ls = class extends v {
 		}))].sort((e, t) => e.name.localeCompare(t.name));
 		n && !a.some((e) => e.value === n) && a.unshift({
 			value: n,
-			name: ks(this.hass, e),
+			name: As(this.hass, e),
 			id: e.entity_id || (e.device_id ?? "")
 		});
-		let o = (e) => a.filter((t) => t.name === e).length > 1, s = e.device_id ? this._devices !== void 0 && !t : !!e.entity_id && !this.hass?.states[e.entity_id], c = e.device_id ? t?.presses ?? [] : js(this.hass, e.entity_id), l = [.../* @__PURE__ */ new Set([
+		let o = (e) => a.filter((t) => t.name === e).length > 1, s = e.device_id ? this._devices !== void 0 && !t : !!e.entity_id && !this.hass?.states[e.entity_id], c = e.device_id ? t?.presses ?? [] : Ms(this.hass, e.entity_id), l = [.../* @__PURE__ */ new Set([
 			...c,
 			this._kept,
 			e.press
@@ -15403,7 +15519,7 @@ var Is = 60, Ls = class extends v {
       ${l.length ? m`<div class="field" role="group" aria-labelledby="press">
             <label id="press">${x("buttons.which_press")}</label>
             <div class="chips">
-              ${e.device_id ? _ : this._chip("", x("buttons.any_press"))} ${l.map((e) => this._chip(e, Fs(e, l)))}
+              ${e.device_id ? _ : this._chip("", x("buttons.any_press"))} ${l.map((e) => this._chip(e, Is(e, l)))}
             </div>
             <div class="detect">
               ${this._listening ? m`<span role="status">${x("buttons.press_now")}</span>
@@ -15449,9 +15565,9 @@ var Is = 60, Ls = class extends v {
     `];
 	}
 };
-customElements.define("boopli-button-picker", Ls);
+customElements.define("boopli-button-picker", Rs);
 // src/boopli-triggers.ts
-var Rs = {
+var zs = {
 	binary_sensor: ["on", "off"],
 	switch: ["on", "off"],
 	input_boolean: ["on", "off"],
@@ -15461,10 +15577,10 @@ var Rs = {
 	person: ["home", "not_home"],
 	device_tracker: ["home", "not_home"]
 };
-function zs(e) {
+function Bs(e) {
 	return e.state ? "state" : e.above !== null && e.below !== null ? "between" : e.below === null ? e.above === null ? "state" : "above" : "below";
 }
-function Bs(e) {
+function Vs(e) {
 	return {
 		kind: e,
 		entity_id: "",
@@ -15479,7 +15595,7 @@ function Bs(e) {
 		device_id: ""
 	};
 }
-var Vs = class extends v {
+var Hs = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15521,7 +15637,7 @@ var Vs = class extends v {
 		} : n));
 	}
 	_add(e) {
-		this._emit([...this.triggers, Bs(e)]);
+		this._emit([...this.triggers, Vs(e)]);
 	}
 	_remove(e) {
 		this._cancelScan(), this._emit(this.triggers.filter((t, n) => n !== e));
@@ -15576,7 +15692,7 @@ var Vs = class extends v {
 		}
 	}
 	_renderState(e, t) {
-		let n = e.entity_id.split(".")[0], r = this.hass?.states[e.entity_id], i = Rs[n] ?? [], a = zs(e);
+		let n = e.entity_id.split(".")[0], r = this.hass?.states[e.entity_id], i = zs[n] ?? [], a = Bs(e);
 		return m`
       <div class="field">
         <label for="t${t}-entity">${x("triggers.which_entity")}</label>
@@ -15819,13 +15935,13 @@ var Vs = class extends v {
     `];
 	}
 };
-customElements.define("boopli-triggers", Vs);
+customElements.define("boopli-triggers", Hs);
 // src/boopli-picture.ts
-var Hs = /\.(jpe?g|png|gif)$/i, Us = /^camera\.[a-z0-9_]+$/;
-function Ws(e) {
-	return Us.test(e) && !Hs.test(e);
+var Us = /\.(jpe?g|png|gif)$/i, Ws = /^camera\.[a-z0-9_]+$/;
+function Gs(e) {
+	return Ws.test(e) && !Us.test(e);
 }
-var Gs = class extends v {
+var Ks = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -15839,7 +15955,7 @@ var Gs = class extends v {
 		super(), this._timer = 0, this._seq = 0, this._seeded = !1, this._emitted = null, this.value = "", this._mode = "none", this._src = "", this._note = "";
 	}
 	willUpdate(e) {
-		this._seeded ? e.has("value") && this.value && this.value !== this._emitted && (this._mode = Ws(this.value) ? "camera" : "file") : (this._seeded = !0, this._mode = this.value ? Ws(this.value) ? "camera" : "file" : "none"), e.has("value") && this._preview();
+		this._seeded ? e.has("value") && this.value && this.value !== this._emitted && (this._mode = Gs(this.value) ? "camera" : "file") : (this._seeded = !0, this._mode = this.value ? Gs(this.value) ? "camera" : "file" : "none"), e.has("value") && this._preview();
 	}
 	disconnectedCallback() {
 		window.clearTimeout(this._timer), super.disconnectedCallback();
@@ -15862,7 +15978,7 @@ var Gs = class extends v {
 			if (this._mode === "camera") {
 				let e = this.hass?.states[t]?.attributes?.entity_picture;
 				typeof e == "string" && e ? this._src = e : this._note = x("picture.this_camera_gives_no_picture_right");
-			} else Hs.test(t) ? this._timer = window.setTimeout(async () => {
+			} else Us.test(t) ? this._timer = window.setTimeout(async () => {
 				try {
 					let n = await this.hass?.callWS({
 						type: "media_source/resolve_media",
@@ -15877,7 +15993,7 @@ var Gs = class extends v {
 		}
 	}
 	render() {
-		let e = Y(this.hass, ["camera"]), t = e.length > 0 || Ws(this.value);
+		let e = Y(this.hass, ["camera"]), t = e.length > 0 || Gs(this.value);
 		return m`
       <div class="row">
         <span class="muted small">${x("picture.picture_in_the_phone_notification_optional")}</span>
@@ -15959,9 +16075,9 @@ var Gs = class extends v {
     `];
 	}
 };
-customElements.define("boopli-picture", Gs);
+customElements.define("boopli-picture", Ks);
 // src/boopli-schedule-days.ts
-var Ks = [
+var qs = [
 	0,
 	1,
 	2,
@@ -15969,13 +16085,13 @@ var Ks = [
 	4,
 	5,
 	6
-], qs = 6;
-function Js(e) {
+], Js = 6;
+function Ys(e) {
 	if (e.length === 0) return "09:00";
 	let [t, n] = e[e.length - 1].split(":").map(Number);
 	return `${String(Math.min(23, (t || 0) + 4)).padStart(2, "0")}:${String(n || 0).padStart(2, "0")}`;
 }
-var Ys = class extends v {
+var Xs = class extends v {
 	static {
 		this.properties = {
 			days: { attribute: !1 },
@@ -16006,7 +16122,7 @@ var Ys = class extends v {
 		n && this._setDay(e, this._times(e).map((e, r) => r === t ? n : e));
 	}
 	_shownDays() {
-		return this.onlyActive ? Ks.filter((e) => this._times(e).length > 0) : Ks;
+		return this.onlyActive ? qs.filter((e) => this._times(e).length > 0) : qs;
 	}
 	render() {
 		let e = this._shownDays();
@@ -16020,7 +16136,7 @@ var Ys = class extends v {
                   <input
                     type="checkbox"
                     .checked=${a}
-                    @change=${(e) => this._setDay(t, e.target.checked ? [Js([])] : [])}
+                    @change=${(e) => this._setDay(t, e.target.checked ? [Ys([])] : [])}
                   />
                   ${x("schedule_days.runs")}
                 </label>`}
@@ -16044,7 +16160,7 @@ var Ys = class extends v {
                             ✕
                           </button>` : _}
                     </span>`)}
-                  ${r.length < qs ? m`<button type="button" class="chip" @click=${() => this._setDay(t, [...r, Js(r)])}>${x("schedule_days.time")}</button>` : _}
+                  ${r.length < Js ? m`<button type="button" class="chip" @click=${() => this._setDay(t, [...r, Ys(r)])}>${x("schedule_days.time")}</button>` : _}
                 </div>` : m`<span class="muted small">${x("schedule_days.no_run_this_day")}</span>`}
             ${i === null ? _ : m`<button
                   type="button"
@@ -16119,9 +16235,9 @@ var Ys = class extends v {
     `];
 	}
 };
-customElements.define("boopli-schedule-days", Ys);
+customElements.define("boopli-schedule-days", Xs);
 // src/boopli-schedule-wizard.ts
-var Xs = {
+var Zs = {
 	none: ["how", "done"],
 	schedule: [
 		"how",
@@ -16136,14 +16252,14 @@ var Xs = {
 		"preview",
 		"done"
 	]
-}, Zs = () => ({
+}, Qs = () => ({
 	how: x("schedule_wizard.how_often"),
 	days: x("schedule_wizard.which_days"),
 	times: x("schedule_wizard.what_time_on_each_day"),
 	interval: x("schedule_wizard.every_how_many_days"),
 	preview: x("schedule_wizard.the_next_runs"),
 	done: x("common.all_set")
-}), Qs = () => [
+}), $s = () => [
 	{
 		value: "none",
 		label: x("common.on_demand"),
@@ -16159,7 +16275,7 @@ var Xs = {
 		label: x("schedule_wizard.every_few_days_after_i_finish"),
 		text: x("schedule_wizard.it_comes_back_a_number_of")
 	}
-], $s = [
+], ec = [
 	0,
 	1,
 	2,
@@ -16167,7 +16283,7 @@ var Xs = {
 	4,
 	5,
 	6
-], ec = class extends v {
+], tc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -16189,7 +16305,7 @@ var Xs = {
 		!this._draft && this.repeat && (this._before = structuredClone(this.repeat), this._draft = structuredClone(this.repeat));
 	}
 	get _steps() {
-		return Xs[this._draft?.type ?? "none"];
+		return Zs[this._draft?.type ?? "none"];
 	}
 	get _step() {
 		return this._steps[Math.min(this._index, this._steps.length - 1)];
@@ -16206,7 +16322,7 @@ var Xs = {
 		(t[String(e)] ?? []).length > 0 ? delete t[String(e)] : t[String(e)] = ["09:00"], this._patch({ days: t });
 	}
 	_activeDays() {
-		return $s.filter((e) => (this._draft?.days[String(e)] ?? []).length > 0);
+		return ec.filter((e) => (this._draft?.days[String(e)] ?? []).length > 0);
 	}
 	async _next() {
 		if (!this.hass || !this._draft || this._busy) return;
@@ -16247,7 +16363,7 @@ var Xs = {
 	_renderHow(e) {
 		return m`
       <p>${this.choreName ? S("schedule_wizard.how_often_should_named", { chore: this.choreName }) : x("schedule_wizard.how_often_should_this_chore")}</p>
-      ${Qs().map((t) => m`<label class="inline option">
+      ${$s().map((t) => m`<label class="inline option">
           <input
             type="radio"
             name="how"
@@ -16263,7 +16379,7 @@ var Xs = {
 		return m`
       <p>${x("schedule_wizard.tap_the_days_it_should_come")}</p>
       <div class="chips">
-        ${$s.map((e) => m`<button
+        ${ec.map((e) => m`<button
             type="button"
             class="chip big ${t.includes(e) ? "on" : ""}"
             aria-pressed=${t.includes(e)}
@@ -16276,7 +16392,7 @@ var Xs = {
         <button
           type="button"
           class="chip"
-          @click=${() => this._patch({ days: Object.fromEntries($s.map((t) => [String(t), e.days[String(t)]?.length ? e.days[String(t)] : ["09:00"]])) })}
+          @click=${() => this._patch({ days: Object.fromEntries(ec.map((t) => [String(t), e.days[String(t)]?.length ? e.days[String(t)] : ["09:00"]])) })}
         >
           ${x("schedule_wizard.every_day")}
         </button>
@@ -16335,7 +16451,7 @@ var Xs = {
       <p>
         ${e.type === "every_n_days" ? x("schedule_wizard.the_first_time_and_then_every") : x("schedule_wizard.this_is_when_it_comes_up")}
       </p>
-      ${t.length === 0 ? m`<p class="muted">${x("schedule_wizard.nothing_is_scheduled")}</p>` : m`<ul>${t.map((e) => m`<li>${Un(e, n, this.timeZone)}</li>`)}</ul>`}
+      ${t.length === 0 ? m`<p class="muted">${x("schedule_wizard.nothing_is_scheduled")}</p>` : m`<ul>${t.map((e) => m`<li>${Wn(e, n, this.timeZone)}</li>`)}</ul>`}
       ${e.type === "every_n_days" ? m`<p class="muted small">${x("schedule_wizard.after_that_days_after_you_finish", {
 			count: e.every_n_days,
 			every_n_days: e.every_n_days,
@@ -16344,7 +16460,7 @@ var Xs = {
     `;
 	}
 	_renderDone(e) {
-		let t = this._before ? Xn(this._before) : "", n = Xn(e), r = JSON.stringify(this._before) === JSON.stringify(e);
+		let t = this._before ? Zn(this._before) : "", n = Zn(e), r = JSON.stringify(this._before) === JSON.stringify(e);
 		return m`
       <p>${this.choreName ? S("schedule_wizard.what_changed_for_named", { chore: this.choreName }) : S("schedule_wizard.what_changed_for_this_chore")}</p>
       ${r ? m`<p class="muted">${x("schedule_wizard.nothing_changed", { after: n })}</p>` : m`<ul><li>${x("schedule_wizard.schedule_changed", {
@@ -16376,7 +16492,7 @@ var Xs = {
           <div class="rail-title">${this.choreName ? x("schedule_wizard.schedule_named", { chore: this.choreName }) : x("schedule_wizard.schedule")}</div>
           ${t.map((e, t) => m`<div class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}">
               <span class="mark">${t < this._index ? "✓" : t + 1}</span>
-              <span>${Zs()[e]}</span>
+              <span>${Qs()[e]}</span>
             </div>`)}
         </nav>
         <section class="card main">
@@ -16388,7 +16504,7 @@ var Xs = {
             <button type="button" class="link" @click=${() => this._cancel()}>${x("common.close")}</button>
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / t.length * 100}%"></div></div>
-          <h2>${Zs()[n]}</h2>
+          <h2>${Qs()[n]}</h2>
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -16569,14 +16685,14 @@ var Xs = {
     `];
 	}
 };
-customElements.define("boopli-schedule-wizard", ec);
+customElements.define("boopli-schedule-wizard", tc);
 // src/boopli-wait.ts
-var tc = 30;
-function nc(e) {
+var nc = 30;
+function rc(e) {
 	let t = Math.max(0, Math.round(e));
 	return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 }
-var rc = class extends v {
+var ic = class extends v {
 	static {
 		this.properties = {
 			label: { type: String },
@@ -16593,7 +16709,7 @@ var rc = class extends v {
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._since = Date.now(), this._elapsed = 0, this._timer = window.setInterval(() => {
-			this._elapsed = (Date.now() - this._since) / 1e3, !this._eggShown && this._elapsed >= tc && (this._eggShown = !0, this._egg = !0);
+			this._elapsed = (Date.now() - this._since) / 1e3, !this._eggShown && this._elapsed >= nc && (this._eggShown = !0, this._egg = !0);
 		}, 500);
 	}
 	disconnectedCallback() {
@@ -16604,11 +16720,11 @@ var rc = class extends v {
 		return e < 20 ? x("wait.this_usually_takes_under_a_minute") : e < 60 ? x("wait.still_working_free_models_can_be") : e < this.max * .85 ? x("wait.still_working_this_one_is_slow") : x("wait.nearly_at_the_limit_if_there");
 	}
 	render() {
-		let e = Math.min(1, this._elapsed / Math.max(1, this.max)), t = Pi(this.placed);
+		let e = Math.min(1, this._elapsed / Math.max(1, this.max)), t = Fi(this.placed);
 		return m`<div class="wait" role="status" aria-live="polite">
       ${this._egg ? m`<boopli-egg @egg-done=${() => this._egg = !1}></boopli-egg>` : _}
       <div class="head">
-        ${this.pet && go(this.pet).art ? m`<span class="typist"><boopli-pet kind=${this.pet} .fur=${t.fur} .neck=${t.neck} .head=${t.head} activity="typing"></boopli-pet></span>` : m`<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`}
+        ${this.pet && _o(this.pet).art ? m`<span class="typist"><boopli-pet kind=${this.pet} .fur=${t.fur} .neck=${t.neck} .head=${t.head} activity="typing"></boopli-pet></span>` : m`<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`}
         <span class="label">${this.label}</span>
       </div>
       <div
@@ -16622,8 +16738,8 @@ var rc = class extends v {
         <div class="fill" style="width:${e * 100}%"></div>
       </div>
       <div class="time">
-        <span>${x("wait.so_far", { time: nc(this._elapsed) })}</span>
-        <span>${x("wait.gives_up_after", { time: nc(this.max) })}</span>
+        <span>${x("wait.so_far", { time: rc(this._elapsed) })}</span>
+        <span>${x("wait.gives_up_after", { time: rc(this.max) })}</span>
       </div>
       <div class="hint">${this._hint()}</div>
       ${this.stoppable ? m`<button type="button" class="link" @click=${() => this.dispatchEvent(new CustomEvent("stop-waiting", {
@@ -16732,10 +16848,10 @@ var rc = class extends v {
   `;
 	}
 };
-customElements.define("boopli-wait", rc);
+customElements.define("boopli-wait", ic);
 // src/photos.ts
-var ic = 8e5;
-async function ac(e) {
+var ac = 8e5;
+async function oc(e) {
 	let t = URL.createObjectURL(e);
 	try {
 		let e = await new Promise((e, n) => {
@@ -16751,7 +16867,7 @@ async function ac(e) {
 			a.width = Math.max(1, Math.round(e.naturalWidth * i)), a.height = Math.max(1, Math.round(e.naturalHeight * i));
 			let o = a.getContext("2d");
 			if (!o) throw Error(x("photos.this_browser_cannot_prepare_photos"));
-			if (o.drawImage(e, 0, 0, a.width, a.height), n = a.toDataURL("image/jpeg", r), n.length <= ic) break;
+			if (o.drawImage(e, 0, 0, a.width, a.height), n = a.toDataURL("image/jpeg", r), n.length <= ac) break;
 		}
 		return n;
 	} finally {
@@ -16759,7 +16875,7 @@ async function ac(e) {
 	}
 }
 // src/boopli-breakdown.ts
-var oc = () => [
+var sc = () => [
 	{
 		value: "small",
 		letter: x("breakdown.letter_small"),
@@ -16778,11 +16894,11 @@ var oc = () => [
 		label: x("breakdown.big_hard_or_long"),
 		blubs: 20
 	}
-], sc = {
+], cc = {
 	small: 10,
 	medium: 15,
 	big: 20
-}, cc = 20, lc = 50, uc = class extends v {
+}, lc = 20, uc = 50, dc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -16912,7 +17028,7 @@ var oc = () => [
 		this._error = "", this._looking = !0;
 		try {
 			let n = [];
-			for (let r of Array.from(e).slice(0, t)) n.push(await ac(r));
+			for (let r of Array.from(e).slice(0, t)) n.push(await oc(r));
 			this._photos = [...this._photos, ...n], e.length > t && (this._error = x("breakdown.up_to_photos_the_rest_were", { max_photos: 4 }));
 		} catch (e) {
 			this._error = C(e);
@@ -16926,7 +17042,7 @@ var oc = () => [
 		this._lookVia = e, this._sending = !0, this._looking = !0;
 		try {
 			if (await this._guess(), t !== this._lookId) return;
-			let n = await Cn(this.hass, this._task.trim(), this._photos, this._rooms, e);
+			let n = await wn(this.hass, this._task.trim(), this._photos, this._rooms, e);
 			if (t !== this._lookId) return;
 			this._scene = n.scene, this._photos = [], this._photosOpen = !1, this._preview = null;
 		} catch (e) {
@@ -16938,7 +17054,7 @@ var oc = () => [
 		this._lookId++, this._looking = !1, this._sending = !1, this._error = x("common.you_stopped_waiting_your_photos_are");
 	}
 	_renderScene() {
-		if (!Ln(this.snapshot)) return _;
+		if (!Rn(this.snapshot)) return _;
 		if (this._scene) return m`<div class="scene">
         <label for="scene">${x("breakdown.what_the_ai_sees_today_from")}</label>
         <textarea
@@ -16971,7 +17087,7 @@ var oc = () => [
             .label=${this._lookVia === "claude" ? x("common.claude_is_looking_at_your_photos") : x("common.the_ai_is_looking_at_your")}
             .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
             .placed=${this.snapshot?.pet?.placed}
-            .max=${Rn(this.snapshot, this._lookVia)}
+            .max=${zn(this.snapshot, this._lookVia)}
             @stop-waiting=${() => this._stopLooking()}
           ></boopli-wait>` : this._looking ? m`<div class="muted" role="status">${x("breakdown.preparing")}</div>` : m`<div class="actions">
             <label class="filebtn ${e ? "off" : ""}">
@@ -17005,7 +17121,7 @@ var oc = () => [
     </div>`;
 	}
 	_aiOn() {
-		return Ln(this.snapshot);
+		return Rn(this.snapshot);
 	}
 	_choose(e) {
 		this._via = e ?? (T(this.snapshot) ? this._via : "claude");
@@ -17076,7 +17192,7 @@ var oc = () => [
 		let n = ++this._askId;
 		if (await this._guess(), n !== this._askId) return;
 		let r = await this._ask(() => Rt(this.hass, this._task.trim(), this.kind, this._answers, this._notes, this._rooms, this._scene, t), this._questions.length ? "interview" : "task");
-		r && (this._steps = r.steps.slice(0, lc), this._checks = this.kind === "recurring" ? r.questions ?? [] : [], r.summary && !this._notes.includes(r.summary) && (this._notes = [this._notes, r.summary].filter(Boolean).join("\n")), this._phase = "review");
+		r && (this._steps = r.steps.slice(0, uc), this._checks = this.kind === "recurring" ? r.questions ?? [] : [], r.summary && !this._notes.includes(r.summary) && (this._notes = [this._notes, r.summary].filter(Boolean).join("\n")), this._phase = "review");
 	}
 	_patchStep(e, t) {
 		this._steps = this._steps.map((n, r) => r === e ? {
@@ -17094,7 +17210,7 @@ var oc = () => [
 		this._steps = this._steps.filter((t, n) => n !== e);
 	}
 	_add(e) {
-		if (this._steps.length >= lc) return;
+		if (this._steps.length >= uc) return;
 		let t = this._steps[e]?.group ?? "", n = [...this._steps];
 		n.splice(e + 1, 0, {
 			title: "",
@@ -17251,12 +17367,12 @@ var oc = () => [
       .label=${this._via === "claude" ? x("common.asking_claude_this_takes_a_little") : this._answers.length || this._steps.length ? x("breakdown.writing_the_steps") : x("common.thinking")}
       .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
       .placed=${this.snapshot?.pet?.placed}
-      .max=${Rn(this.snapshot, this._via)}
+      .max=${zn(this.snapshot, this._via)}
       @stop-waiting=${() => this._stopWaiting()}
     ></boopli-wait>`;
 	}
 	_blubs() {
-		return this._steps.reduce((e, t) => e + sc[t.size], 0) + cc;
+		return this._steps.reduce((e, t) => e + cc[t.size], 0) + lc;
 	}
 	_renderStep(e, t) {
 		return m`
@@ -17271,7 +17387,7 @@ var oc = () => [
           @input=${(e) => this._patchStep(t, { title: e.target.value })}
         />
         <span class="sizes" role="group" aria-label=${x("breakdown.size")}>
-          ${oc().map((n) => m`<button
+          ${sc().map((n) => m`<button
               type="button"
               class="chip size ${e.size === n.value ? "on" : ""}"
               title=${x("breakdown.blubs", {
@@ -17288,7 +17404,7 @@ var oc = () => [
         <span class="tools">
           <button type="button" aria-label=${x("ladders.move_up")} ?disabled=${t === 0} @click=${() => this._move(t, -1)}>↑</button>
           <button type="button" aria-label=${x("ladders.move_down")} ?disabled=${t === this._steps.length - 1} @click=${() => this._move(t, 1)}>↓</button>
-          <button type="button" aria-label=${x("breakdown.add_a_step_after_this")} ?disabled=${this._steps.length >= lc} @click=${() => this._add(t)}>+</button>
+          <button type="button" aria-label=${x("breakdown.add_a_step_after_this")} ?disabled=${this._steps.length >= uc} @click=${() => this._add(t)}>+</button>
           <button type="button" aria-label=${x("common.remove")} @click=${() => this._remove(t)}>✕</button>
         </span>
       </div>
@@ -17325,7 +17441,7 @@ var oc = () => [
       ${this._renderChecks()}
       <div class="steps">${e.map((e, t) => this._renderStep(e, t))}</div>
       <div class="inline-actions">
-        <button type="button" ?disabled=${e.length >= lc} @click=${() => this._add(e.length - 1)}>${x("breakdown.add_a_step")}</button>
+        <button type="button" ?disabled=${e.length >= uc} @click=${() => this._add(e.length - 1)}>${x("breakdown.add_a_step")}</button>
         <button type="button" ?disabled=${this._busy} @click=${() => this._loadSteps()}>${x("breakdown.try_again")}</button>
         ${T(this.snapshot) && E(this.snapshot) ? m`<button type="button" ?disabled=${this._busy} @click=${() => this._loadSteps("claude")}>
               ${D("creation")} ${x("breakdown.ask_claude_instead")}
@@ -17691,16 +17807,16 @@ var oc = () => [
     `];
 	}
 };
-customElements.define("boopli-breakdown", uc);
+customElements.define("boopli-breakdown", dc);
 // src/boopli-chore-editor.ts
-var dc = 8;
-function fc(e) {
+var fc = 8;
+function pc(e) {
 	return (e.triggers ?? []).some((e) => e.does !== "snooze") || (e.wait_for ?? []).length > 0;
 }
-var pc = () => [{
+var mc = () => [{
 	value: "quiet",
 	label: x("chore_editor.quiet_only_shown_in_boopli_no")
-}], mc = () => [
+}], hc = () => [
 	{
 		minutes: 0,
 		label: x("chore_editor.no_wait")
@@ -17721,7 +17837,7 @@ var pc = () => [{
 		minutes: 180,
 		label: x("chore_editor.wait_h", { n: 3 })
 	}
-], hc = () => [
+], gc = () => [
 	{
 		value: "none",
 		label: x("chore_editor.on_demand_i_start_it")
@@ -17734,7 +17850,7 @@ var pc = () => [{
 		value: "every_n_days",
 		label: x("chore_editor.every_n_days_after_i_finish")
 	}
-], gc = Object.fromEntries([
+], _c = Object.fromEntries([
 	0,
 	1,
 	2,
@@ -17742,7 +17858,7 @@ var pc = () => [{
 	4,
 	5,
 	6
-].map((e) => [String(e), ["09:00"]])), _c = class extends v {
+].map((e) => [String(e), ["09:00"]])), vc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -17849,7 +17965,7 @@ var pc = () => [{
 		})), o = [...n, ...(e.questions ?? []).map((e) => ({
 			...e,
 			id: i.get(e.id) ?? e.id
-		}))].slice(0, dc), s = this.draft.steps.filter((e) => e.title.trim() !== ""), c = t ? [...s, ...a] : a;
+		}))].slice(0, fc), s = this.draft.steps.filter((e) => e.title.trim() !== ""), c = t ? [...s, ...a] : a;
 		this._update({
 			steps: c.slice(0, 50),
 			notes: e.notes,
@@ -17858,7 +17974,7 @@ var pc = () => [{
 	}
 	_addQuestion() {
 		let e = [...this.draft.questions ?? []];
-		e.length >= dc || (e.push({
+		e.length >= fc || (e.push({
 			id: `q${Math.random().toString(36).slice(2, 8)}`,
 			text: ""
 		}), this._update({ questions: e }));
@@ -17906,7 +18022,7 @@ var pc = () => [{
 					title: e.title.trim(),
 					only_if: e.only_if && n.has(e.only_if) ? e.only_if : "",
 					image: (e.image ?? "").trim(),
-					starts_chore: !!e.starts_chore && fc(e)
+					starts_chore: !!e.starts_chore && pc(e)
 				}))
 			}, i = !1, a = this.draft, o = this._given, s = JSON.stringify(a), c = await rn(this.hass, r);
 			return this._given === o ? JSON.stringify(this.draft) === s ? e ? this._close() : (this._update({
@@ -17943,14 +18059,14 @@ var pc = () => [{
           id="repeat"
           .value=${e.type}
           @change=${(t) => {
-			let n = t.target.value, r = n === "schedule" && Object.keys(e.days).length === 0 ? gc : e.days;
+			let n = t.target.value, r = n === "schedule" && Object.keys(e.days).length === 0 ? _c : e.days;
 			this._updateRepeat({
 				type: n,
 				days: r
 			});
 		}}
         >
-          ${hc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.type}>${t.label}</option>`)}
+          ${gc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.type}>${t.label}</option>`)}
         </select>
       </div>
       ${e.type === "schedule" ? m`<div class="field">
@@ -17959,7 +18075,7 @@ var pc = () => [{
               .days=${e.days}
               @days-change=${(e) => this._updateRepeat({ days: e.detail })}
             ></boopli-schedule-days>
-            <div class="muted small summary">${Xn(e)}</div>
+            <div class="muted small summary">${Zn(e)}</div>
           </div>` : _}
       ${e.type === "every_n_days" ? m`<div class="field">
               <label for="n">${x("chore_editor.number_of_days")}</label>
@@ -18045,7 +18161,7 @@ var pc = () => [{
             ${(t.wait_for ?? []).length > 0 ? x("chore_editor.longest_it_waits_0_as_long") : x("chore_editor.wait_before_this_step")}
           </span>
           <div class="chips">
-            ${mc().map((n) => m`<button
+            ${hc().map((n) => m`<button
                 type="button"
                 class="chip ${t.wait_minutes === n.minutes ? "on" : ""}"
                 @click=${() => this._updateStep(e, { wait_minutes: n.minutes })}
@@ -18103,7 +18219,7 @@ var pc = () => [{
             @triggers-change=${(t) => this._updateStep(e, { triggers: t.detail })}
           ></boopli-triggers>
         </details>
-        ${fc(t) ? m`<div class="field check starts-chore">
+        ${pc(t) ? m`<div class="field check starts-chore">
               <label class="inline">
                 <input
                   type="checkbox"
@@ -18166,34 +18282,34 @@ var pc = () => [{
           <label for="style">${x("chore_editor.how_should_boopli_nudge_you")}</label>
           <select
             id="style"
-            .value=${gs(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
+            .value=${_s(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
             @change=${(e) => this._update({ nudge_style: e.target.value })}
           >
-            ${[...pc(), ...(this.snapshot?.settings?.ladders ?? []).map((e) => ({
+            ${[...mc(), ...(this.snapshot?.settings?.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: e.id.startsWith("standard_") ? Z(e) : x("chore_editor.my_own_ladder", { name: e.name })
 		}))].map((t) => m`<option
                 value=${t.value}
-                ?selected=${t.value === gs(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
+                ?selected=${t.value === _s(e.nudge_style ?? this.defaultStyle, this.snapshot?.settings?.ladders)}
               >
                 ${t.label}
               </option>`)}
             ${(e.nudge_style ?? this.defaultStyle).startsWith("ladder:") && !(this.snapshot?.settings?.ladders ?? []).some((t) => `ladder:${t.id}` === (e.nudge_style ?? this.defaultStyle)) ? m`<option value=${e.nudge_style ?? this.defaultStyle} selected>${x("chore_editor.a_ladder_that_is_gone")}</option>` : _}
           </select>
         </div>
-        ${(this.snapshot?.settings?.lights ?? []).some((e) => ms(this.hass, e.entity_id)) ? m`<div class="field">
+        ${(this.snapshot?.settings?.lights ?? []).some((e) => hs(this.hass, e.entity_id)) ? m`<div class="field">
           <label for="lightcolor">${x("chore_editor.light_color_for_this_chore_optional")}</label>
           <div class="colorrow">
             <input
               id="lightcolor"
               type="color"
               class="swatch"
-              .value=${e.light_color ? ds(e.light_color) : ds(this.snapshot?.settings?.lights?.[0]?.color ?? [
+              .value=${e.light_color ? fs(e.light_color) : fs(this.snapshot?.settings?.lights?.[0]?.color ?? [
 			255,
 			90,
 			0
 		])}
-              @input=${(e) => this._update({ light_color: us(e.target.value) })}
+              @input=${(e) => this._update({ light_color: ds(e.target.value) })}
             />
             <button type="button" class="chip" ?disabled=${!e.light_color} @click=${() => this._update({ light_color: void 0 })}>
               ${x("chore_editor.use_the_lights_own_color")}
@@ -18244,7 +18360,7 @@ var pc = () => [{
               />
               <button type="button" aria-label=${x("chore_editor.remove_this_question")} @click=${() => this._removeQuestion(e.id)}>✕</button>
             </div>`)}
-          <button type="button" ?disabled=${(e.questions ?? []).length >= dc} @click=${() => this._addQuestion()}>
+          <button type="button" ?disabled=${(e.questions ?? []).length >= fc} @click=${() => this._addQuestion()}>
             ${x("chore_editor.add_a_question")}
           </button>
         </details>
@@ -18483,21 +18599,21 @@ var pc = () => [{
     `];
 	}
 };
-customElements.define("boopli-chore-editor", _c);
+customElements.define("boopli-chore-editor", vc);
 // src/templates.ts
-function vc(e) {
-	let t = new Set(e), n = bc().map((e) => e.draft.name), r = wt(() => bc().map((e) => e.draft.name));
+function yc(e) {
+	let t = new Set(e), n = xc().map((e) => e.draft.name), r = wt(() => xc().map((e) => e.draft.name));
 	return (e) => {
 		let i = n.indexOf(e);
 		return t.has(e) || i >= 0 && r.some((e) => t.has(e[i]));
 	};
 }
-var yc = {
+var bc = {
 	type: "none",
 	time: "09:00",
 	every_n_days: 1,
 	days: {}
-}, bc = () => [
+}, xc = () => [
 	{
 		label: x("templates.dishwasher"),
 		draft: {
@@ -18506,7 +18622,7 @@ var yc = {
 			enabled: !0,
 			one_off: !1,
 			repeat: {
-				...yc,
+				...bc,
 				days: {}
 			},
 			steps: [
@@ -18537,7 +18653,7 @@ var yc = {
 			enabled: !0,
 			one_off: !1,
 			repeat: {
-				...yc,
+				...bc,
 				days: {}
 			},
 			steps: [
@@ -18606,7 +18722,7 @@ var yc = {
 		}
 	}
 ];
-function xc() {
+function Sc() {
 	return {
 		name: "",
 		where: "home",
@@ -18625,7 +18741,7 @@ function xc() {
 	};
 }
 // src/boopli-chores.ts
-var Sc = class extends v {
+var Cc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -18800,7 +18916,7 @@ var Sc = class extends v {
 		let e = this.snapshot.time_zone, t = new Set(this.snapshot.runs.map((e) => e.chore_id)), n = [...this.snapshot.chores].sort((e, t) => e.name.localeCompare(t.name)), r = q(this.snapshot).all;
 		return m`
       ${r ? m`<div class="toolbar">
-        <button class="primary" @click=${() => this._editing = xc()}>
+        <button class="primary" @click=${() => this._editing = Sc()}>
           ${D("plus")} ${x("chores.new_chore")}
         </button>
         <button
@@ -18816,7 +18932,7 @@ var Sc = class extends v {
 
       ${r ? m`<div class="templates">
         <span class="muted small">${x("chores.start_from_a_template")}</span>
-        ${bc().map((e) => m`<button
+        ${xc().map((e) => m`<button
             class="chip"
             @click=${() => this._editing = structuredClone(e.draft)}
           >
@@ -18832,11 +18948,11 @@ var Sc = class extends v {
                 <div class="chore-main">
                   <div class="name">${n.name}</div>
                   <div class="muted small">
-                    ${Xn(n.repeat)} · ${n.where === "home" ? x("chore_editor.home_only") : x("chores.anywhere")}
+                    ${Zn(n.repeat)} · ${n.where === "home" ? x("chore_editor.home_only") : x("chores.anywhere")}
                     · ${x("common.steps_count", { count: n.steps.length })}
                   </div>
                   <div class=${t.has(n.id) ? "status live" : "muted small status"}>
-                    ${t.has(n.id) ? m`${D("progress-clock")} ${x("chores.in_progress")}` : n.enabled && n.next_due ? x("chores.next", { when: Un(n.next_due, this.nowMs, e) }) : n.repeat.type === "none" ? "" : x("chores.not_scheduled")}
+                    ${t.has(n.id) ? m`${D("progress-clock")} ${x("chores.in_progress")}` : n.enabled && n.next_due ? x("chores.next", { when: Wn(n.next_due, this.nowMs, e) }) : n.repeat.type === "none" ? "" : x("chores.not_scheduled")}
                   </div>
                 </div>
                 <div class="chore-actions">
@@ -18929,12 +19045,12 @@ var Sc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-chores", Sc);
+customElements.define("boopli-chores", Cc);
 // node_modules/lit-html/directive-helpers.js
-var { I: Cc } = Ge, wc = (e) => e.strings === void 0, Tc = {}, Ec = (e, t = Tc) => e._$AH = t, Dc = nt(class extends rt {
+var { I: wc } = Ge, Tc = (e) => e.strings === void 0, Ec = {}, Dc = (e, t = Ec) => e._$AH = t, Oc = nt(class extends rt {
 	constructor(e) {
 		if (super(e), e.type !== tt.PROPERTY && e.type !== tt.ATTRIBUTE && e.type !== tt.BOOLEAN_ATTRIBUTE) throw Error("The `live` directive is not allowed on child or event bindings");
-		if (!wc(e)) throw Error("`live` bindings can only contain a single expression");
+		if (!Tc(e)) throw Error("`live` bindings can only contain a single expression");
 	}
 	render(e) {
 		return e;
@@ -18947,9 +19063,9 @@ var { I: Cc } = Ge, wc = (e) => e.strings === void 0, Tc = {}, Ec = (e, t = Tc) 
 		} else if (e.type === tt.BOOLEAN_ATTRIBUTE) {
 			if (!!t === n.hasAttribute(r)) return g;
 		} else if (e.type === tt.ATTRIBUTE && n.getAttribute(r) === t + "") return g;
-		return Ec(e), t;
+		return Dc(e), t;
 	}
-}), Oc = [
+}), kc = [
 	[
 		"amzn_sfx_scifi_alarm_01",
 		"Scifi Alarm (1)",
@@ -19032,21 +19148,21 @@ var { I: Cc } = Ge, wc = (e) => e.strings === void 0, Tc = {}, Ec = (e, t = Tc) 
 	id: e,
 	name: t,
 	seconds: n
-})), kc = new Set(Oc.map((e) => e.id)), Ac = (e) => {
+})), Ac = new Set(kc.map((e) => e.id)), jc = (e) => {
 	let t = e.id.replace(/^amzn_sfx_/, "");
 	return Ot(`common.alexa_snd_${t}`) ? x(`common.alexa_snd_${t}`) : e.name;
-}, jc = (e, t) => e.localeCompare(t, A(), { numeric: !0 });
-function Mc(e, t, n) {
-	let r = kc.has(e), i = Oc.map((e) => ({
+}, Mc = (e, t) => e.localeCompare(t, A(), { numeric: !0 });
+function Nc(e, t, n) {
+	let r = Ac.has(e), i = kc.map((e) => ({
 		...e,
-		label: Ac(e)
-	})).sort((e, t) => jc(e.label, t.label));
+		label: jc(e)
+	})).sort((e, t) => Mc(e.label, t.label));
 	return m`
     <label class="num wide">
       ${x("common.alexa_sound_which")}
       <select @change=${(e) => t(e.target.value)}>
-        ${r ? _ : m`<option value="" .selected=${Dc(!0)} disabled>${x(e ? "common.alexa_sound_own_in_use" : "common.alexa_sound_pick")}</option>`}
-        ${i.map((t) => m`<option value=${t.id} .selected=${Dc(t.id === e)}>${t.label} · ${t.seconds.toFixed(1)} s</option>`)}
+        ${r ? _ : m`<option value="" .selected=${Oc(!0)} disabled>${x(e ? "common.alexa_sound_own_in_use" : "common.alexa_sound_pick")}</option>`}
+        ${i.map((t) => m`<option value=${t.id} .selected=${Oc(t.id === e)}>${t.label} · ${t.seconds.toFixed(1)} s</option>`)}
       </select>
     </label>
     ${n ? m`<div class="soundtest">
@@ -19056,18 +19172,18 @@ function Mc(e, t, n) {
   `;
 }
 // src/boopli-speakers.ts
-var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
+var Pc = "amzn_sfx_scifi_alarm_01", Fc = "amzn_sfx_doorbell_chime_01", Ic = [
 	"siren",
 	"switch",
 	"input_boolean",
 	"script"
-], Ic = () => [{
+], Lc = () => [{
 	value: "alexa",
 	label: x("common.alexa_sound")
 }, {
 	value: "file",
 	label: x("common.file_in_my_media_folder")
-}], Lc = () => [
+}], Rc = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -19080,7 +19196,7 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], Rc = class extends v {
+], zc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -19182,7 +19298,7 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
 			cue: {
 				enabled: !0,
 				kind: n ? "alexa" : "bundled",
-				sound: n ? Pc : "ding",
+				sound: n ? Fc : "ding",
 				start_at: 1,
 				seconds: 30,
 				repeat_s: 5
@@ -19190,7 +19306,7 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
 			alarm: {
 				enabled: !0,
 				kind: n ? "alexa" : "bundled",
-				sound: n ? Nc : "alarm",
+				sound: n ? Pc : "alarm",
 				start_at: 4,
 				seconds: 30,
 				repeat_s: 5
@@ -19253,7 +19369,7 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
 		};
 		i(x("common.sending"));
 		try {
-			i(gn(await en(this.hass, e, t)));
+			i(_n(await en(this.hass, e, t)));
 		} catch (e) {
 			i(C(e));
 		}
@@ -19271,7 +19387,7 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
 		let e = new Set(this._sounds().map((e) => e.name.toLowerCase())), t = this._sounds().length + 1;
 		for (; e.has(x("speakers.sound", { n: t }).toLowerCase());) t++;
 		this._patch({ sounds: [...this._sounds(), {
-			id: hs(),
+			id: gs(),
 			name: x("speakers.sound", { n: t }),
 			kind: "alexa",
 			sound: ""
@@ -19292,7 +19408,7 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
 		};
 		a(x("common.sending"));
 		try {
-			a(gn(await en(this.hass, r, `sound:${e.id}`, this._sounds())));
+			a(_n(await en(this.hass, r, `sound:${e.id}`, this._sounds())));
 		} catch (e) {
 			a(C(e));
 		}
@@ -19305,10 +19421,10 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
       <label class="num wide">
         ${x("common.sound_type")}
         <select .value=${e} @change=${(e) => r(e.target.value)}>
-          ${Ic().map((t) => m`<option value=${t.value} ?selected=${t.value === e}>${t.label}</option>`)}
+          ${Lc().map((t) => m`<option value=${t.value} ?selected=${t.value === e}>${t.label}</option>`)}
         </select>
       </label>
-      ${e === "alexa" ? Mc(t, i, a) : m`<label class="num wide">
+      ${e === "alexa" ? Nc(t, i, a) : m`<label class="num wide">
             ${x("speakers.file_for_example_boopli_mp3", { example: n })}
             <input type="text" .value=${t} placeholder=${`boopli/${n}.mp3`} @change=${(e) => i(e.target.value.trim())} />
           </label>`}
@@ -19366,7 +19482,7 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
     </label>`;
 	}
 	_speakerBody(e) {
-		let t = e.speech, n = e.entity_id, r = t.route !== "tts", i = this._targets(t.route, t.target), a = Lc().find((e) => e.value === t.route)?.label ?? t.route, o = i.find((e) => e.value === t.target)?.label ?? x("speakers.no_device_chosen_yet"), s = !!this._open["spk:" + n], c = [
+		let t = e.speech, n = e.entity_id, r = t.route !== "tts", i = this._targets(t.route, t.target), a = Rc().find((e) => e.value === t.route)?.label ?? t.route, o = i.find((e) => e.value === t.target)?.label ?? x("speakers.no_device_chosen_yet"), s = !!this._open["spk:" + n], c = [
 			...t.route === "alexa_media" ? [{
 				level: "speech_chime",
 				label: x("speakers.test_announcement")
@@ -19402,7 +19518,7 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
                 <label class="num wide">
                   ${x("speakers.what_kind_of_speaker")}
                   <select aria-label=${x("speakers.what_kind_of_speaker")} @change=${(e) => this._setRoute(n, e.target.value)}>
-                    ${Lc().map((e) => m`<option value=${e.value} ?selected=${e.value === t.route}>${e.label}</option>`)}
+                    ${Rc().map((e) => m`<option value=${e.value} ?selected=${e.value === t.route}>${e.label}</option>`)}
                   </select>
                 </label>
                 <label class="num wide">
@@ -19618,13 +19734,13 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
 		let t = `device:${e.entity_id}`;
 		this._note(t, x("common.sending"));
 		try {
-			this._note(t, gn(await tn(this.hass, e)));
+			this._note(t, _n(await tn(this.hass, e)));
 		} catch (e) {
 			this._note(t, C(e));
 		}
 	}
 	_renderDevices(e) {
-		let t = e.alarm_devices.map((e) => e.entity_id), n = this._ids(Fc, t);
+		let t = e.alarm_devices.map((e) => e.entity_id), n = this._ids(Ic, t);
 		return m`
       <section class="card">
         <h2>${D("bell-ring-outline")} ${x("speakers.alarm_devices")}</h2>
@@ -19937,19 +20053,19 @@ var Nc = "amzn_sfx_scifi_alarm_01", Pc = "amzn_sfx_doorbell_chime_01", Fc = [
     `];
 	}
 };
-customElements.define("boopli-speakers", Rc);
-function zc(e, t) {
-	let n = ks(e, t), r = t.does === "snooze" ? x("buttons.does_snooze_short") : x("buttons.does_done_short");
+customElements.define("boopli-speakers", zc);
+function Bc(e, t) {
+	let n = As(e, t), r = t.does === "snooze" ? x("buttons.does_snooze_short") : x("buttons.does_done_short");
 	return t.press ? x("buttons.summary_press", {
 		name: n,
-		press: Fs(t.press),
+		press: Is(t.press),
 		does: r
 	}) : x("buttons.summary_any", {
 		name: n,
 		does: r
 	});
 }
-var Bc = class extends v {
+var Vc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -19993,7 +20109,7 @@ var Bc = class extends v {
 		}];
 		return m`<div class="button-row">
       <div class="head">
-        <b>${e.entity_id || e.device_id ? ks(this.hass, e) : x("buttons.new_button")}</b>
+        <b>${e.entity_id || e.device_id ? As(this.hass, e) : x("buttons.new_button")}</b>
         <button type="button" aria-label=${x("common.remove")} @click=${() => this._remove(t)}>✕</button>
       </div>
       <boopli-button-picker
@@ -20057,9 +20173,9 @@ var Bc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-buttons", Bc);
+customElements.define("boopli-buttons", Vc);
 // src/boopli-rung.ts
-var Vc = 1, Hc = 720, Uc = () => [
+var Hc = 1, Uc = 720, Wc = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -20077,7 +20193,7 @@ var Vc = 1, Hc = 720, Uc = () => [
 		label: x("rung.max_volume")
 	}
 ];
-function Wc(e, t = []) {
+function Gc(e, t = []) {
 	let n = [], r = e.speech?.route !== "tts", i = (e) => !!e?.sound && (e.kind !== "alexa" || r);
 	i(e.cue) && n.push({
 		value: "cue",
@@ -20098,7 +20214,7 @@ function Wc(e, t = []) {
 		label: x("rung.alarm")
 	}), n;
 }
-var Gc = class extends v {
+var Kc = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -20157,10 +20273,10 @@ var Gc = class extends v {
 	_setGap(e) {
 		let t = Math.round(Number(e.value));
 		if (e.value.trim() === "" || Number.isNaN(t)) {
-			e.value = String(this.rung?.gap ?? Vc);
+			e.value = String(this.rung?.gap ?? Hc);
 			return;
 		}
-		let n = Math.min(Hc, Math.max(Vc, t));
+		let n = Math.min(Uc, Math.max(Hc, t));
 		e.value = String(n), this._change((e) => e.gap = n);
 	}
 	render() {
@@ -20172,8 +20288,8 @@ var Gc = class extends v {
             ${x("rung.wait")}
             <input
               type="number"
-              min=${Vc}
-              max=${Hc}
+              min=${Hc}
+              max=${Uc}
               .value=${String(t.gap)}
               aria-label=${x("ladders.minutes_before_nudge", { n })}
               @change=${(e) => this._setGap(e.target)}
@@ -20194,7 +20310,7 @@ var Gc = class extends v {
               @change=${(t) => this._setPhone(e.service, t.target.value)}
             >
               <option value="" ?selected=${!t.phones[e.service]}>${x("rung.off")}</option>
-              ${Uc().map((n) => m`<option value=${n.value} ?selected=${t.phones[e.service] === n.value}>${n.label}</option>`)}
+              ${Wc().map((n) => m`<option value=${n.value} ?selected=${t.phones[e.service] === n.value}>${n.label}</option>`)}
             </select>
           </label>`)}
         ${e.lights.map((e) => {
@@ -20215,7 +20331,7 @@ var Gc = class extends v {
                 <option value="own" ?selected=${r?.mode === ""}>${x("rung.as_set_for_the_light")}</option>
               </select>
             </label>
-            ${r && ms(this.hass, e.entity_id) ? m`<div class="dev colorrow">
+            ${r && hs(this.hass, e.entity_id) ? m`<div class="dev colorrow">
                   <span>${x("settings.color")}</span>
                   <input
                     type="color"
@@ -20224,8 +20340,8 @@ var Gc = class extends v {
 				name: i,
 				n
 			})}
-                    .value=${ds(r.color ?? e.color)}
-                    @input=${(t) => this._setLightColor(e.entity_id, us(t.target.value))}
+                    .value=${fs(r.color ?? e.color)}
+                    @input=${(t) => this._setLightColor(e.entity_id, ds(t.target.value))}
                   />
                   <button type="button" class="chip" ?disabled=${!r.color} @click=${() => this._setLightColor(e.entity_id, null)}>
                     ${x("rung.use_the_normal_color")}
@@ -20234,7 +20350,7 @@ var Gc = class extends v {
           </div>`;
 		})}
         ${e.speakers.map((r) => {
-			let i = Wc(r, e.sounds), a = t.speakers[r.entity_id], o = J(this.hass, r.entity_id);
+			let i = Gc(r, e.sounds), a = t.speakers[r.entity_id], o = J(this.hass, r.entity_id);
 			return m`<label class="dev">
             <span>${D("volume-high")} ${o}</span>
             <select
@@ -20341,16 +20457,16 @@ var Gc = class extends v {
     `];
 	}
 };
-customElements.define("boopli-rung", Gc);
+customElements.define("boopli-rung", Kc);
 // src/boopli-ladders.ts
-var Kc = 30, qc = 12, Jc = 1, Yc = 720, Xc = 40, Zc = () => [{
+var qc = 30, Jc = 12, Yc = 1, Xc = 720, Zc = 40, Qc = () => [{
 	value: "quiet",
 	label: x("ladders.quiet_no_nudges")
 }];
-function Qc(e) {
+function $c(e) {
 	return structuredClone(e);
 }
-var $c = class extends v {
+var el = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -20395,7 +20511,7 @@ var $c = class extends v {
 	}
 	_add() {
 		let e = this.settings;
-		if (!e || this._ladders.length >= Kc) return;
+		if (!e || this._ladders.length >= qc) return;
 		let t = {
 			gap: 5,
 			phones: Object.fromEntries(e.phones.map((e) => [e.service, e.level])),
@@ -20403,7 +20519,7 @@ var $c = class extends v {
 			speakers: {},
 			alarms: []
 		}, n = {
-			id: hs(),
+			id: gs(),
 			name: this._uniqueName(x("ladders.my_ladder")),
 			rungs: [t],
 			repeat_last: !1
@@ -20419,9 +20535,9 @@ var $c = class extends v {
 	}
 	_addRung(e) {
 		this._edit(e, (e) => {
-			if (e.rungs.length >= qc) return;
+			if (e.rungs.length >= Jc) return;
 			let t = e.rungs[e.rungs.length - 1];
-			e.rungs.push(t ? Qc(t) : {
+			e.rungs.push(t ? $c(t) : {
 				gap: 5,
 				phones: {},
 				lights: {},
@@ -20432,7 +20548,7 @@ var $c = class extends v {
 	}
 	_duplicateRung(e, t) {
 		this._edit(e, (e) => {
-			e.rungs.length >= qc || e.rungs.splice(t + 1, 0, Qc(e.rungs[t]));
+			e.rungs.length >= Jc || e.rungs.splice(t + 1, 0, $c(e.rungs[t]));
 		});
 	}
 	_removeRung(e, t) {
@@ -20453,12 +20569,12 @@ var $c = class extends v {
 			r && (n.value = String(r.gap));
 			return;
 		}
-		let i = Math.min(Yc, Math.max(Jc, r));
+		let i = Math.min(Xc, Math.max(Yc, r));
 		n.value = String(i), this._editRung(e, t, (e) => e.gap = i);
 	}
 	_who(e) {
 		let t = [];
-		for (let [n, r] of Object.entries(e.phones)) t.push(`${X(n)} (${fs()[r] ?? r})`);
+		for (let [n, r] of Object.entries(e.phones)) t.push(`${X(n)} (${ps()[r] ?? r})`);
 		for (let [n, r] of Object.entries(e.lights)) {
 			let e = r.mode === "indicator" ? x("ladders.how_status_light") : r.mode === "blink" ? x("ladders.how_blink") : "";
 			t.push(`${J(this.hass, n)}${e ? ` (${e}${r.color ? x("ladders.how_own_color") : ""})` : ""}`);
@@ -20469,7 +20585,7 @@ var $c = class extends v {
 				t.push(x("ladders.not_set_up_any_more", { device: J(this.hass, n) }));
 				continue;
 			}
-			let i = Wc(e, this.settings?.sounds).find((e) => e.value === r)?.label ?? r;
+			let i = Gc(e, this.settings?.sounds).find((e) => e.value === r)?.label ?? r;
 			t.push(`${J(this.hass, n)} (${i.toLowerCase()})`);
 		}
 		for (let n of e.alarms) t.push(x("ladders.alarm", { device: J(this.hass, n) }));
@@ -20492,8 +20608,8 @@ var $c = class extends v {
               ${x(n === 0 ? "ladders.right_away_then_repeats_every" : "rung.wait")}
               <input
                 type="number"
-                min=${Jc}
-                max=${Yc}
+                min=${Yc}
+                max=${Xc}
                 .value=${String(t.gap)}
                 aria-label=${x("ladders.minutes_before_nudge", { n: n + 1 })}
                 @change=${(t) => this._setGap(e.id, n, t.target)}
@@ -20505,7 +20621,7 @@ var $c = class extends v {
           @click=${() => this._moveRung(e.id, n, -1)}>↑</button>
         <button class="chip" title=${x("ladders.move_down")} aria-label=${x("ladders.move_nudge_down", { n: n + 1 })} ?disabled=${n === e.rungs.length - 1}
           @click=${() => this._moveRung(e.id, n, 1)}>↓</button>
-        <button class="chip" title=${x("ladders.copy_this_nudge")} aria-label=${x("ladders.copy_nudge", { n: n + 1 })} ?disabled=${e.rungs.length >= qc}
+        <button class="chip" title=${x("ladders.copy_this_nudge")} aria-label=${x("ladders.copy_nudge", { n: n + 1 })} ?disabled=${e.rungs.length >= Jc}
           @click=${() => this._duplicateRung(e.id, n)}>⧉</button>
         <button class="chip" title=${x("ladders.remove_this_nudge")} aria-label=${x("ladders.remove_nudge", { n: n + 1 })} ?disabled=${!r}
           @click=${() => this._removeRung(e.id, n)}>✕</button>
@@ -20525,17 +20641,17 @@ var $c = class extends v {
         <label for="name-${e.id}">${x("common.name")}</label>
         <input
           id="name-${e.id}"
-          maxlength=${Xc}
+          maxlength=${Zc}
           .value=${Z(e)}
           @input=${(t) => this._edit(e.id, (e) => e.name = t.target.value)}
         />
       </div>
       ${e.rungs.map((t, n) => this._renderRung(e, t, n))}
       <div class="row">
-        <button ?disabled=${e.rungs.length >= qc} @click=${() => this._addRung(e.id)}>${x("ladders.add_a_nudge")}</button>
+        <button ?disabled=${e.rungs.length >= Jc} @click=${() => this._addRung(e.id)}>${x("ladders.add_a_nudge")}</button>
         <span class="muted small">${x("ladders.of", {
 			count: e.rungs.length,
-			max_nudges: qc
+			max_nudges: Jc
 		})}</span>
       </div>
       <div class="field">
@@ -20569,12 +20685,12 @@ var $c = class extends v {
           id="default-style"
           @change=${(e) => this._patch(t, { default_style: e.target.value })}
         >
-          ${Zc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.default_style}>${t.label}</option>`)}
+          ${Qc().map((t) => m`<option value=${t.value} ?selected=${t.value === e.default_style}>${t.label}</option>`)}
           ${t.map((t) => m`<option value=${`ladder:${t.id}`} ?selected=${`ladder:${t.id}` === e.default_style}>
               ${Z(t) || x("ladders.no_name")}
 
             </option>`)}
-          ${e.default_style.startsWith("ladder:") && !t.some((t) => `ladder:${t.id}` === e.default_style) ? m`<option value=${e.default_style} selected>${_s(e.default_style, t)}</option>` : _}
+          ${e.default_style.startsWith("ladder:") && !t.some((t) => `ladder:${t.id}` === e.default_style) ? m`<option value=${e.default_style} selected>${vs(e.default_style, t)}</option>` : _}
         </select>
       </div>
       ${t.length === 0 ? m`<p class="muted">${x("ladders.no_ladders_yet_the_built_in")}</p>` : t.map((e) => {
@@ -20594,7 +20710,7 @@ var $c = class extends v {
 		})}
       ${this._note ? m`<div class="error" role="alert">${this._note}</div>` : _}
       <div class="row">
-        <button class="primary" ?disabled=${t.length >= Kc} @click=${() => this._add()}>${x("ladders.new_ladder")}</button>
+        <button class="primary" ?disabled=${t.length >= qc} @click=${() => this._add()}>${x("ladders.new_ladder")}</button>
       </div>
     </section>`;
 	}
@@ -20691,9 +20807,9 @@ var $c = class extends v {
     `];
 	}
 };
-customElements.define("boopli-ladders", $c);
+customElements.define("boopli-ladders", el);
 // src/boopli-pet-picker.ts
-var el = class extends v {
+var tl = class extends v {
 	static {
 		this.properties = {
 			value: { type: String },
@@ -20711,19 +20827,19 @@ var el = class extends v {
 		}));
 	}
 	_key(e, t) {
-		let n = mo().length - 1, r = t;
+		let n = ho().length - 1, r = t;
 		if (e.key === "ArrowRight" || e.key === "ArrowDown") r = t === n ? 0 : t + 1;
 		else if (e.key === "ArrowLeft" || e.key === "ArrowUp") r = t === 0 ? n : t - 1;
 		else if (e.key === "Home") r = 0;
 		else if (e.key === "End") r = n;
 		else return;
-		e.preventDefault(), this._pick(mo()[r].kind), (this.shadowRoot?.querySelectorAll("button.choice")[r])?.focus();
+		e.preventDefault(), this._pick(ho()[r].kind), (this.shadowRoot?.querySelectorAll("button.choice")[r])?.focus();
 	}
 	render() {
-		let e = go(this.value);
+		let e = _o(this.value);
 		return m`
       <div class="grid" role="radiogroup" aria-label=${x("common.your_pet")}>
-        ${mo().map((t, n) => m`<button
+        ${ho().map((t, n) => m`<button
             type="button"
             role="radio"
             class="choice ${t.kind === e.kind ? "on" : ""}"
@@ -20738,7 +20854,7 @@ var el = class extends v {
           </button>`)}
       </div>
       ${this.moods ? m`<div class="moods" aria-label=${x("pet_picker.in_every_mood", { label: e.label })}>
-            ${ho.map((t) => m`<div class="mood">
+            ${go.map((t) => m`<div class="mood">
                 <span class="pic"><boopli-pet .kind=${e.kind} .mood=${t} still></boopli-pet></span>
                 <span class="small muted">${t}</span>
               </div>`)}
@@ -20806,9 +20922,9 @@ var el = class extends v {
     `];
 	}
 };
-customElements.define("boopli-pet-picker", el);
+customElements.define("boopli-pet-picker", tl);
 // src/boopli-pet-preview.ts
-var tl = () => [
+var nl = () => [
 	{
 		value: "levelup",
 		label: x("pet_preview.level_up")
@@ -20825,7 +20941,7 @@ var tl = () => [
 		value: "done",
 		label: x("pet_preview.step_done")
 	}
-], nl = () => [
+], rl = () => [
 	{
 		value: "",
 		label: x("pet_preview.nothing")
@@ -20838,7 +20954,7 @@ var tl = () => [
 		value: "typing",
 		label: x("pet_preview.typing")
 	}
-], rl = class extends v {
+], il = class extends v {
 	static {
 		this.properties = {
 			kind: { type: String },
@@ -20870,7 +20986,7 @@ var tl = () => [
 		return m`<button type="button" class="chip ${t ? "on" : ""}" aria-pressed=${t} @click=${n}>${e}</button>`;
 	}
 	render() {
-		let e = go(this.kind);
+		let e = _o(this.kind);
 		return m`
       <button type="button" class="open" @click=${() => this._open()}>${x("pet_preview.preview_your_pet")}</button>
       <dialog
@@ -20903,18 +21019,18 @@ var tl = () => [
 
           <div class="group">
             <div class="label">${x("pet_preview.mood")}</div>
-            <div class="chips">${ho.map((e) => this._chip(x(`pet.mood_${e}`), this._mood === e, () => this._mood = e))}</div>
+            <div class="chips">${go.map((e) => this._chip(x(`pet.mood_${e}`), this._mood === e, () => this._mood = e))}</div>
           </div>
           <div class="group">
             <div class="label">${x("pet_preview.busy_with")}</div>
             <div class="chips">
-              ${nl().map((e) => this._chip(e.label, this._activity === e.value, () => this._activity = e.value))}
+              ${rl().map((e) => this._chip(e.label, this._activity === e.value, () => this._activity = e.value))}
             </div>
           </div>
           <div class="group">
             <div class="label">${x("pet_preview.moments_they_play_once")}</div>
             <div class="chips">
-              ${tl().map((e) => m`<button type="button" class="chip" @click=${() => this._play(e.value)}>${e.label}</button>`)}
+              ${nl().map((e) => m`<button type="button" class="chip" @click=${() => this._play(e.value)}>${e.label}</button>`)}
             </div>
           </div>
           <div class="group row">
@@ -21037,9 +21153,9 @@ var tl = () => [
     `];
 	}
 };
-customElements.define("boopli-pet-preview", rl);
+customElements.define("boopli-pet-preview", il);
 // src/diff.ts
-function il(e, t, n) {
+function al(e, t, n) {
 	let r = new Map(e.map((e) => [n(e), e])), i = new Map(t.map((e) => [n(e), e]));
 	return {
 		added: [...i].filter(([e]) => !r.has(e)).map(([, e]) => e),
@@ -21050,7 +21166,7 @@ function il(e, t, n) {
 		}))
 	};
 }
-function al(e, t, n, r) {
+function ol(e, t, n, r) {
 	let i = [];
 	return t.enabled !== n.enabled && i.push(x("diff.sound_state", {
 		name: e,
@@ -21073,14 +21189,14 @@ function al(e, t, n, r) {
 		after: n.repeat_s
 	}))), i;
 }
-function ol(e, t) {
-	let n = [...al(x("diff.sound_ding"), e.cue, t.cue, !1), ...al(x("diff.sound_alarm"), e.alarm, t.alarm, !0)];
+function sl(e, t) {
+	let n = [...ol(x("diff.sound_ding"), e.cue, t.cue, !1), ...ol(x("diff.sound_alarm"), e.alarm, t.alarm, !0)];
 	return e.speech.enabled !== t.speech.enabled && n.push(x("diff.speech_state", { state: t.speech.enabled ? x("common.state_on") : x("common.state_off") })), t.speech.enabled && ((e.speech.target !== t.speech.target || e.speech.route !== t.speech.route) && n.push(x("diff.speech_goes_to", { target: t.speech.target || x("diff.nothing") })), e.speech.start_at !== t.speech.start_at && n.push(x("diff.speech_starts_at_nudge", {
 		before: e.speech.start_at,
 		after: t.speech.start_at
 	}))), n;
 }
-function sl(e, t, n) {
+function cl(e, t, n) {
 	let r = (e) => J(n, e), i = [];
 	e.pet_name !== t.pet_name && i.push(x("diff.pet_name", {
 		before: e.pet_name,
@@ -21092,15 +21208,15 @@ function sl(e, t, n) {
 		before: e.accent || x("diff.the_pets_own"),
 		after: t.accent || x("diff.the_pets_own")
 	}));
-	let a = il(e.phones, t.phones, (e) => e.service);
+	let a = al(e.phones, t.phones, (e) => e.service);
 	a.added.forEach((e) => i.push(x("diff.phone_added", {
 		phone: X(e.service),
-		level: fs()[e.level] ?? e.level
+		level: ps()[e.level] ?? e.level
 	}))), a.removed.forEach((e) => i.push(x("diff.phone_removed", { phone: X(e.service) }))), a.kept.forEach(({ before: e, after: t }) => {
 		e.level !== t.level && i.push(x("diff.level", {
 			phone: X(t.service),
-			before: fs()[e.level],
-			after: fs()[t.level]
+			before: ps()[e.level],
+			after: ps()[t.level]
 		})), e.start_at !== t.start_at && i.push(x("diff.starts_at_nudge_2", {
 			phone: X(t.service),
 			before: e.start_at,
@@ -21134,8 +21250,8 @@ function sl(e, t, n) {
 		before: e.check_in_minutes ?? 30,
 		after: t.check_in_minutes ?? 30
 	})), e.default_style !== t.default_style && i.push(x("diff.default_style", {
-		before: _s(e.default_style, e.ladders),
-		after: _s(t.default_style, t.ladders)
+		before: vs(e.default_style, e.ladders),
+		after: vs(t.default_style, t.ladders)
 	}));
 	let c = new Map((e.sounds ?? []).map((e) => [e.id, e.name])), l = new Map((t.sounds ?? []).map((e) => [e.id, e.name]));
 	for (let [e, t] of l) c.has(e) || i.push(x("diff.sound_added", { label: t }));
@@ -21144,7 +21260,7 @@ function sl(e, t, n) {
 		let t = (e.sounds ?? []).find((e) => e.id === n.id);
 		t && (t.name !== n.name || t.kind !== n.kind || t.sound !== n.sound) && i.push(x("diff.sound_changed", { name: n.name }));
 	}
-	let u = il(e.boards ?? [], t.boards ?? [], (e) => e.id);
+	let u = al(e.boards ?? [], t.boards ?? [], (e) => e.id);
 	u.added.forEach((e) => i.push(x("diff.wall_board_added_tiles", {
 		name: e.name,
 		count: e.tiles.length
@@ -21164,7 +21280,7 @@ function sl(e, t, n) {
 			t: t.tiles
 		}) && i.push(x("diff.wall_board_changed", { name: t.name }));
 	});
-	let d = il(e.ladders ?? [], t.ladders ?? [], (e) => e.id);
+	let d = al(e.ladders ?? [], t.ladders ?? [], (e) => e.id);
 	d.added.forEach((e) => i.push(x("diff.nudge_ladder_added_nudges", {
 		name: Z(e),
 		count: e.rungs.length
@@ -21180,13 +21296,13 @@ function sl(e, t, n) {
 			x: t.repeat_last
 		}) && i.push(x("diff.nudge_ladder_changed", { name: Z(t) }));
 	});
-	let ee = il(e.lights, t.lights, (e) => e.entity_id);
-	ee.added.forEach((e) => i.push(x("diff.reminder_light_added", {
+	let f = al(e.lights, t.lights, (e) => e.entity_id);
+	f.added.forEach((e) => i.push(x("diff.reminder_light_added", {
 		name: r(e.entity_id),
-		light: bs(e)
-	}))), ee.removed.forEach((e) => i.push(x("diff.reminder_light_removed", { name: r(e.entity_id) }))), ee.kept.forEach(({ before: e, after: t }) => {
+		light: xs(e)
+	}))), f.removed.forEach((e) => i.push(x("diff.reminder_light_removed", { name: r(e.entity_id) }))), f.kept.forEach(({ before: e, after: t }) => {
 		let n = r(t.entity_id);
-		e.mode !== t.mode && i.push(`${n}: ${bs(e)} → ${bs(t)}`), e.color.join() !== t.color.join() && i.push(x("diff.color_changed", { n })), e.blink_ms !== t.blink_ms && i.push(x("diff.blink_length_ms", {
+		e.mode !== t.mode && i.push(`${n}: ${xs(e)} → ${xs(t)}`), e.color.join() !== t.color.join() && i.push(x("diff.color_changed", { n })), e.blink_ms !== t.blink_ms && i.push(x("diff.blink_length_ms", {
 			n,
 			before: e.blink_ms,
 			after: t.blink_ms
@@ -21204,13 +21320,13 @@ function sl(e, t, n) {
 			after: t.start_at
 		}));
 	});
-	let te = il(e.speakers, t.speakers, (e) => e.entity_id);
-	te.added.forEach((e) => i.push(x("diff.speaker_added", { name: r(e.entity_id) }))), te.removed.forEach((e) => i.push(x("diff.speaker_removed", { name: r(e.entity_id) }))), te.kept.forEach(({ before: e, after: t }) => ol(e, t).forEach((e) => i.push(`${r(t.entity_id)}: ${e}`))), e.speech_template !== t.speech_template && i.push(x("diff.spoken_sentence", {
+	let ee = al(e.speakers, t.speakers, (e) => e.entity_id);
+	ee.added.forEach((e) => i.push(x("diff.speaker_added", { name: r(e.entity_id) }))), ee.removed.forEach((e) => i.push(x("diff.speaker_removed", { name: r(e.entity_id) }))), ee.kept.forEach(({ before: e, after: t }) => sl(e, t).forEach((e) => i.push(`${r(t.entity_id)}: ${e}`))), e.speech_template !== t.speech_template && i.push(x("diff.spoken_sentence", {
 		before: e.speech_template,
 		after: t.speech_template
 	}));
-	let ne = il(e.alarm_devices, t.alarm_devices, (e) => e.entity_id);
-	ne.added.forEach((e) => i.push(x("diff.alarm_device_added", { name: r(e.entity_id) }))), ne.removed.forEach((e) => i.push(x("diff.alarm_device_removed", { name: r(e.entity_id) }))), ne.kept.forEach(({ before: e, after: t }) => {
+	let te = al(e.alarm_devices, t.alarm_devices, (e) => e.entity_id);
+	te.added.forEach((e) => i.push(x("diff.alarm_device_added", { name: r(e.entity_id) }))), te.removed.forEach((e) => i.push(x("diff.alarm_device_removed", { name: r(e.entity_id) }))), te.kept.forEach(({ before: e, after: t }) => {
 		e.seconds !== t.seconds && i.push(x("diff.on_for_s", {
 			name: r(t.entity_id),
 			before: e.seconds,
@@ -21221,9 +21337,9 @@ function sl(e, t, n) {
 			after: t.start_at
 		}));
 	});
-	let f = il(e.buttons ?? [], t.buttons ?? [], (e) => `${e.device_id || e.entity_id}|${e.press}`);
-	if (f.added.forEach((e) => i.push(x("diff.button_added", { button: zc(n, e) }))), f.removed.forEach((e) => i.push(x("diff.button_removed", { button: zc(n, e) }))), f.kept.forEach(({ before: e, after: t }) => {
-		e.does !== t.does && i.push(x("diff.button_changed", { button: zc(n, t) }));
+	let ne = al(e.buttons ?? [], t.buttons ?? [], (e) => `${e.device_id || e.entity_id}|${e.press}`);
+	if (ne.added.forEach((e) => i.push(x("diff.button_added", { button: Bc(n, e) }))), ne.removed.forEach((e) => i.push(x("diff.button_removed", { button: Bc(n, e) }))), ne.kept.forEach(({ before: e, after: t }) => {
+		e.does !== t.does && i.push(x("diff.button_changed", { button: Bc(n, t) }));
 	}), e.ai.enabled !== t.ai.enabled && i.push(x("diff.ai_help_state", {
 		before: e.ai.enabled ? x("common.state_on") : x("common.state_off"),
 		after: t.ai.enabled ? x("common.state_on") : x("common.state_off")
@@ -21254,7 +21370,7 @@ function sl(e, t, n) {
 	return i;
 }
 // src/boopli-backup.ts
-var cl = 8388608, ll = ".adhd", ul = () => ({
+var ll = 8388608, ul = ".adhd", dl = () => ({
 	settings: {
 		title: x("common.settings"),
 		text: x("backup.devices_timing_nudge_ladders_wall_boards")
@@ -21272,11 +21388,11 @@ var cl = 8388608, ll = ".adhd", ul = () => ({
 		text: x("backup.your_pets_level_and_xp_and")
 	}
 });
-function dl() {
+function fl() {
 	let e = /* @__PURE__ */ new Date(), t = (e) => String(e).padStart(2, "0");
 	return `${e.getFullYear()}-${t(e.getMonth() + 1)}-${t(e.getDate())}`;
 }
-var fl = class extends v {
+var pl = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -21309,7 +21425,7 @@ var fl = class extends v {
 	}
 	async _download(e) {
 		if (!this.hass) return null;
-		let t = await Pt(this.hass, e), n = `boopli-backup-${dl()}${ll}`, r = URL.createObjectURL(new Blob([JSON.stringify(t, null, 2)], { type: "application/octet-stream" })), i = document.createElement("a");
+		let t = await Pt(this.hass, e), n = `boopli-backup-${fl()}${ul}`, r = URL.createObjectURL(new Blob([JSON.stringify(t, null, 2)], { type: "application/octet-stream" })), i = document.createElement("a");
 		return i.href = r, i.download = n, document.body.appendChild(i), i.click(), i.remove(), window.setTimeout(() => URL.revokeObjectURL(r), 1e4), n;
 	}
 	async _export() {
@@ -21341,7 +21457,7 @@ var fl = class extends v {
 	async _choose(e) {
 		let t = e.target.files?.[0];
 		if (!t || !this.hass) return;
-		if (this._error = "", this._failure = "", this._file = null, this._preview = null, this._copyName = "", t.size > cl) {
+		if (this._error = "", this._failure = "", this._file = null, this._preview = null, this._copyName = "", t.size > ll) {
 			this._error = x("backup.this_file_is_too_big_to");
 			return;
 		}
@@ -21376,7 +21492,7 @@ var fl = class extends v {
 			try {
 				let e = await It(this.hass, this._file.data, this._parts);
 				this._done = [
-					x("backup.imported_list", { list: e.imported.map((e) => ul()[e].title.toLowerCase()).join(", ") }),
+					x("backup.imported_list", { list: e.imported.map((e) => dl()[e].title.toLowerCase()).join(", ") }),
 					...e.imported.includes("chores") ? [x("backup.chores_set_up_now", { count: e.chores })] : [],
 					...e.runs_ended ? [x("backup.runs_ended_with_replaced", { count: e.runs_ended })] : []
 				];
@@ -21390,15 +21506,15 @@ var fl = class extends v {
 	_renderParts(e, t) {
 		let n = (e) => t ? e === "settings" ? x("backup.wall_boards_and_text", {
 			count: t.boards,
-			text: ul()[e].text
+			text: dl()[e].text
 		}) : e === "chores" ? x("backup.count_chores", { count: t.chores }) : e === "home" ? x("backup.count_rooms", { count: t.rooms }) : x("backup.level_things_done_on_record", {
 			level: t.level,
 			history: t.history
-		}) : ul()[e].text;
+		}) : dl()[e].text;
 		return m`<div class="parts" role="group" aria-label=${x("backup.what_to_include")}>
       ${Nt.filter((t) => e.includes(t)).map((e) => m`<label class="part">
           <input type="checkbox" .checked=${this._parts.includes(e)} ?disabled=${this._busy} @change=${(t) => this._toggle(e, t.target.checked)} />
-          <span><b>${ul()[e].title}</b><br /><span class="muted small">${n(e)}</span></span>
+          <span><b>${dl()[e].title}</b><br /><span class="muted small">${n(e)}</span></span>
         </label>`)}
     </div>`;
 	}
@@ -21406,7 +21522,7 @@ var fl = class extends v {
 		let e = this.snapshot?.settings, t = this._preview?.settings;
 		if (!e || !t || !this._parts.includes("settings")) return [];
 		try {
-			return sl(e, t, this.hass);
+			return cl(e, t, this.hass);
 		} catch {
 			return null;
 		}
@@ -21417,7 +21533,7 @@ var fl = class extends v {
       <p>${x("backup.save_your_setup_to_one_file")}</p>
       ${this._renderParts([...Nt])}
       <p class="muted small">
-        ${S("backup.the_file_ends_in_and_is", { extension: ll })}
+        ${S("backup.the_file_ends_in_and_is", { extension: ul })}
       </p>
       <div class="foot">
         <button class="primary" ?disabled=${this._busy || !this._parts.length} @click=${() => this._export()}>${this._busy ? x("common.saving") : x("backup.download_backup")}</button>
@@ -21430,8 +21546,8 @@ var fl = class extends v {
 		return m`
       <h2>${D("content-save-outline")} ${x("common.import_a_backup")}</h2>
       <div class="field">
-        <label for="file">${x("backup.choose_a_backup_file", { extension: ll })}</label>
-        <input id="file" type="file" accept="${ll},.json,application/json" ?disabled=${this._busy} @change=${(e) => void this._choose(e)} />
+        <label for="file">${x("backup.choose_a_backup_file", { extension: ul })}</label>
+        <input id="file" type="file" accept="${ul},.json,application/json" ?disabled=${this._busy} @change=${(e) => void this._choose(e)} />
       </div>
       ${e && this._file ? m`
             <p class="muted small">
@@ -21587,9 +21703,9 @@ var fl = class extends v {
     `];
 	}
 };
-customElements.define("boopli-backup", fl);
+customElements.define("boopli-backup", pl);
 // src/boopli-claude-guide.ts
-var pl = class extends v {
+var ml = class extends v {
 	static {
 		this.properties = {
 			snapshot: { attribute: !1 },
@@ -21602,20 +21718,20 @@ var pl = class extends v {
 	}
 	async _copy() {
 		try {
-			await navigator.clipboard.writeText(Bn()), this._note = x("wizard.copied");
+			await navigator.clipboard.writeText(Vn()), this._note = x("wizard.copied");
 		} catch {
 			this._note = x("wizard.your_browser_did_not_allow_copying");
 		}
 	}
 	render() {
-		let e = !this.haUrl.trim() && this.snapshot?.settings?.ai?.claude_ha_url?.trim() ? "" : zn(this.haUrl, this.snapshot);
+		let e = !this.haUrl.trim() && this.snapshot?.settings?.ai?.claude_ha_url?.trim() ? "" : Bn(this.haUrl, this.snapshot);
 		return m`
       <p>${S("wizard.do_this_once_on_claude_ai")}</p>
       <ol class="how">
         <li>${S("wizard.make_a_new_routine_name_it", { item: x("wizard.boopli") })}</li>
         <li>
           ${x("wizard.paste_this_as_its_instructions")}
-          <textarea class="code" rows="6" readonly aria-label=${x("wizard.routine_instructions")} .value=${Bn()}></textarea>
+          <textarea class="code" rows="6" readonly aria-label=${x("wizard.routine_instructions")} .value=${Vn()}></textarea>
           <div class="actions">
             <button type="button" @click=${() => this._copy()}>${x("wizard.copy_the_instructions")}</button>
           </div>
@@ -21677,9 +21793,9 @@ var pl = class extends v {
     `];
 	}
 };
-customElements.define("boopli-claude-guide", pl);
+customElements.define("boopli-claude-guide", ml);
 // src/boopli-claude.ts
-var ml = class extends v {
+var hl = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -21709,7 +21825,7 @@ var ml = class extends v {
 		if (!this.hass) return !1;
 		this._busy = !0, this._bad = !1;
 		try {
-			return await An(this.hass, this._token), this._token = "", this._changing = !1, this._note = x("claude.token_saved_boopli_keeps_it_out"), !0;
+			return await jn(this.hass, this._token), this._token = "", this._changing = !1, this._note = x("claude.token_saved_boopli_keeps_it_out"), !0;
 		} catch (e) {
 			return this._bad = !0, this._note = C(e), !1;
 		} finally {
@@ -21724,7 +21840,7 @@ var ml = class extends v {
 			this._busy = !0, this._bad = !1, this._note = x("claude.asking_claude_this_can_take_up");
 			try {
 				this.beforeTest && await this.beforeTest();
-				let e = await jn(this.hass);
+				let e = await Mn(this.hass);
 				this._note = x("claude.it_works_claude_answered_in_seconds", { seconds: e.seconds });
 			} catch (e) {
 				this._bad = !0, this._note = C(e);
@@ -21855,15 +21971,15 @@ var ml = class extends v {
     `];
 	}
 };
-customElements.define("boopli-claude", ml);
+customElements.define("boopli-claude", hl);
 // src/accent.ts
-var hl = {
+var gl = {
 	slime: "#5ee05a",
 	bear: "#d79563",
 	dog: "#f5b544",
 	fox: "#f28a30",
 	cat: "#a894e8"
-}, gl = () => [
+}, _l = () => [
 	{
 		name: x("accent.green"),
 		hex: "#5ee05a"
@@ -21896,45 +22012,45 @@ var hl = {
 		name: x("accent.gold"),
 		hex: "#f5b544"
 	}
-], _l = /^#[0-9a-f]{6}$/i;
-function vl(e) {
-	return typeof e == "string" && _l.test(e);
+], vl = /^#[0-9a-f]{6}$/i;
+function yl(e) {
+	return typeof e == "string" && vl.test(e);
 }
-function yl(e, t) {
-	return vl(t) ? t.toLowerCase() : hl[e ?? "slime"] ?? hl.slime;
+function bl(e, t) {
+	return yl(t) ? t.toLowerCase() : gl[e ?? "slime"] ?? gl.slime;
 }
-function bl(e) {
+function xl(e) {
 	return [
 		1,
 		3,
 		5
 	].map((t) => parseInt(e.slice(t, t + 2), 16));
 }
-function xl(e) {
-	let [t, n, r] = bl(e).map((e) => {
+function Sl(e) {
+	let [t, n, r] = xl(e).map((e) => {
 		let t = e / 255;
 		return t <= .03928 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
 	});
 	return .2126 * t + .7152 * n + .0722 * r;
 }
-function Sl(e) {
-	let t = xl(e), n = (t + .05) / (xl("#14210f") + .05), r = 1.05 / (t + .05);
+function Cl(e) {
+	let t = Sl(e), n = (t + .05) / (Sl("#14210f") + .05), r = 1.05 / (t + .05);
 	return Math.max(n, r) < 4.5 ? "#000000" : n >= r ? "#14210f" : "#ffffff";
 }
-function Cl(e) {
-	let [t, n, r] = bl(e).map((e) => Math.round(e * .62));
+function wl(e) {
+	let [t, n, r] = xl(e).map((e) => Math.round(e * .62));
 	return `#${[
 		t,
 		n,
 		r
 	].map((e) => e.toString(16).padStart(2, "0")).join("")}`;
 }
-function wl(e, t, n) {
-	let r = yl(t, n);
-	e.style.setProperty("--boopli-accent", r), e.style.setProperty("--boopli-accent-ink", Sl(r)), e.style.setProperty("--boopli-accent-deep", Cl(r));
+function Tl(e, t, n) {
+	let r = bl(t, n);
+	e.style.setProperty("--boopli-accent", r), e.style.setProperty("--boopli-accent-ink", Cl(r)), e.style.setProperty("--boopli-accent-deep", wl(r));
 }
 // src/boopli-settings.ts
-var Tl = "@address", El = () => ({
+var El = "@address", Dl = () => ({
 	phone: {
 		icon: "cellphone",
 		title: x("settings.phone"),
@@ -22034,7 +22150,7 @@ var Tl = "@address", El = () => ({
 		title: x("settings.language"),
 		keys: []
 	}
-}), Dl = () => [
+}), Ol = () => [
 	{
 		title: x("settings.devices"),
 		areas: [
@@ -22065,7 +22181,7 @@ var Tl = "@address", El = () => ({
 			"language"
 		]
 	}
-], Ol = Dl().flatMap((e) => e.areas), kl = () => [
+], kl = Ol().flatMap((e) => e.areas), Al = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -22082,16 +22198,16 @@ var Tl = "@address", El = () => ({
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], Al = () => [{
+], jl = () => [{
 	value: "blink",
 	label: x("rung.blink")
 }, {
 	value: "indicator",
 	label: x("settings.indicator_lamp_on_until_done")
-}], jl = {
+}], Ml = {
 	start: "07:00",
 	stop: "22:00"
-}, Ml = class extends v {
+}, Nl = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -22118,7 +22234,7 @@ var Tl = "@address", El = () => ({
 		super(), this._justSaved = !1, this._lastDirty = !1, this._flashTimer = 0, this._addLight = "", this._busy = !1, this._message = "", this._languageNote = "", this._error = "", this._notes = {}, this._modal = "", this._flash = "", this._defaults = null, this._aiNote = "", this._claudeOpen = !1, this._accessBusy = !1, this._accessError = "", this._accessOpen = !1, this._backup = "";
 	}
 	willUpdate() {
-		this._draft && wl(this, this._draft.pet_kind, this._draft.accent);
+		this._draft && Tl(this, this._draft.pet_kind, this._draft.accent);
 		let e = this.snapshot?.settings;
 		if (e) {
 			if (!this._draft || !this._base) this._base = structuredClone(e), this._draft = structuredClone(e);
@@ -22233,7 +22349,7 @@ var Tl = "@address", El = () => ({
 				level: t,
 				start_at: 1
 			});
-			this._note(`phone:${e}`, gn(n));
+			this._note(`phone:${e}`, _n(n));
 		} catch (t) {
 			this._note(`phone:${e}`, C(t));
 		}
@@ -22287,7 +22403,7 @@ var Tl = "@address", El = () => ({
 			this._note(`light:${e.entity_id}`, x("common.testing"));
 			try {
 				let t = await Qt(this.hass, e);
-				this._note(`light:${e.entity_id}`, gn(t));
+				this._note(`light:${e.entity_id}`, _n(t));
 			} catch (t) {
 				this._note(`light:${e.entity_id}`, C(t));
 			}
@@ -22296,7 +22412,7 @@ var Tl = "@address", El = () => ({
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(O().map((e, t) => [String(t), { ...jl }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries(O().map((e, t) => [String(t), { ...Ml }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -22349,7 +22465,7 @@ var Tl = "@address", El = () => ({
                     .value=${n?.level ?? "normal"}
                     @change=${(e) => this._setPhoneLevel(t, e.target.value)}
                   >
-                    ${kl().map((e) => m`<option value=${e.value} ?selected=${e.value === (n?.level ?? "normal")}>${e.label}</option>`)}
+                    ${Al().map((e) => m`<option value=${e.value} ?selected=${e.value === (n?.level ?? "normal")}>${e.label}</option>`)}
                   </select>
                   <button @click=${() => this._testPhone(t)}>${x("common.test")}</button>
                 </div>
@@ -22380,9 +22496,9 @@ var Tl = "@address", El = () => ({
                 .value=${e.mode}
                 @change=${(e) => this._setLightMode(n, e.target.value)}
               >
-                ${Al().map((t) => m`<option value=${t.value} ?selected=${t.value === e.mode}>${t.label}</option>`)}
+                ${jl().map((t) => m`<option value=${t.value} ?selected=${t.value === e.mode}>${t.label}</option>`)}
               </select>
-              ${ms(this.hass, n) ? m`<input
+              ${hs(this.hass, n) ? m`<input
                     type="color"
                     class="swatch"
                     aria-label=${x("settings.color")}
@@ -22474,7 +22590,7 @@ var Tl = "@address", El = () => ({
                       <input
                         type="checkbox"
                         .checked=${r === null}
-                        @change=${(e) => this._setDay(n, e.target.checked ? null : { ...jl })}
+                        @change=${(e) => this._setDay(n, e.target.checked ? null : { ...Ml })}
                       />
                       ${x("common.no_limit")}
                     </label>
@@ -22555,7 +22671,7 @@ var Tl = "@address", El = () => ({
     `;
 	}
 	_renderAccent(e) {
-		let t = yl(e.pet_kind, ""), n = vl(e.accent) ? e.accent.toLowerCase() : "", r = (e) => this._set({ accent: e });
+		let t = bl(e.pet_kind, ""), n = yl(e.accent) ? e.accent.toLowerCase() : "", r = (e) => this._set({ accent: e });
 		return m`<div class="field">
       <label id="accent-label">${x("settings.accent_colour")}</label>
       <div class="swatches" role="group" aria-labelledby="accent-label">
@@ -22569,7 +22685,7 @@ var Tl = "@address", El = () => ({
         >
           ${x("settings.pets_colour")}
         </button>
-        ${gl().map((e) => m`<button
+        ${_l().map((e) => m`<button
             type="button"
             class="acc dot ${n === e.hex ? "on" : ""}"
             style="--sw:${e.hex}"
@@ -22784,15 +22900,15 @@ var Tl = "@address", El = () => ({
 	_summary(e, t) {
 		let n = (e) => J(this.hass, e);
 		switch (e) {
-			case "phone": return t.phones.length ? t.phones.map((e) => `${X(e.service)}: ${fs()[e.level] ?? e.level}`) : [x("settings.no_phone_set_up_yet")];
-			case "lights": return t.lights.length ? t.lights.map((e) => `${n(e.entity_id)}: ${bs(e)}`) : [x("settings.no_reminder_lights_yet")];
-			case "speakers": return t.speakers.length ? t.speakers.map((e) => `${n(e.entity_id)}: ${ys(e)}`) : [x("settings.no_speakers_yet")];
+			case "phone": return t.phones.length ? t.phones.map((e) => `${X(e.service)}: ${ps()[e.level] ?? e.level}`) : [x("settings.no_phone_set_up_yet")];
+			case "lights": return t.lights.length ? t.lights.map((e) => `${n(e.entity_id)}: ${xs(e)}`) : [x("settings.no_reminder_lights_yet")];
+			case "speakers": return t.speakers.length ? t.speakers.map((e) => `${n(e.entity_id)}: ${bs(e)}`) : [x("settings.no_speakers_yet")];
 			case "alarms": return t.alarm_devices.length ? t.alarm_devices.map((e) => x("settings.on_for_s", {
 				name: n(e.entity_id),
 				seconds: e.seconds
 			})) : [x("settings.no_alarm_devices_yet")];
-			case "buttons": return (t.buttons ?? []).length ? (t.buttons ?? []).map((e) => zc(this.hass, e)) : [x("buttons.none_yet")];
-			case "quiet": return [vs(t.quiet_hours)];
+			case "buttons": return (t.buttons ?? []).length ? (t.buttons ?? []).map((e) => Bc(this.hass, e)) : [x("buttons.none_yet")];
+			case "quiet": return [ys(t.quiet_hours)];
 			case "timing": return [
 				x("settings.snooze_minutes", { snooze_minutes: t.snooze_minutes }),
 				x("settings.still_on_it_after_minutes", { value: t.check_in_minutes ?? 30 }),
@@ -22801,7 +22917,7 @@ var Tl = "@address", El = () => ({
 			case "ladders": {
 				let e = t.ladders ?? [];
 				return [
-					x("settings.new_chores", { style: _s(t.default_style, e) }),
+					x("settings.new_chores", { style: vs(t.default_style, e) }),
 					...e.map((e) => x("settings.ladder_nudges", {
 						name: Z(e),
 						count: e.rungs.length
@@ -22824,8 +22940,8 @@ var Tl = "@address", El = () => ({
 			case "presence": return [t.presence_entity ? n(t.presence_entity) : x("settings.not_set_boopli_assumes_you_are")];
 			case "pet": return [x("settings.the", {
 				pet_name: t.pet_name,
-				value: go(t.pet_kind).label
-			}), vl(t.accent) ? x("settings.accent_colour_2", { value: t.accent.toLowerCase() }) : x("settings.accent_colour_your_pets_own")];
+				value: _o(t.pet_kind).label
+			}), yl(t.accent) ? x("settings.accent_colour_2", { value: t.accent.toLowerCase() }) : x("settings.accent_colour_your_pets_own")];
 			case "backup": return [x("settings.save_your_whole_setup_to_one")];
 			case "language":
 			case "access": return [];
@@ -22833,7 +22949,7 @@ var Tl = "@address", El = () => ({
 		}
 	}
 	_renderLanguageCard() {
-		let e = El().language, t = mt(), n = [...yt(), ct], r = new URLSearchParams(location.search).get("lang") ?? "", i = r ? Tl : t;
+		let e = Dl().language, t = mt(), n = [...yt(), ct], r = new URLSearchParams(location.search).get("lang") ?? "", i = r ? El : t;
 		return m`<section id="card-language" class="card area">
       <div class="card-head">
         <span class="card-icon">${D(e.icon)}</span>
@@ -22846,7 +22962,7 @@ var Tl = "@address", El = () => ({
           .value=${i}
           @change=${(e) => {
 			let t = e.target, n = t.value;
-			if (n === Tl) return;
+			if (n === El) return;
 			if (this.renderRoot.querySelector("boopli-away")?.editing) {
 				t.value = i, this._languageNote = x("settings.language_save_first");
 				return;
@@ -22859,7 +22975,7 @@ var Tl = "@address", El = () => ({
 			r.searchParams.delete("lang"), history.replaceState(null, "", r), location.reload();
 		}}
         >
-          ${r ? m`<option value=${Tl} selected>${x("settings.language_from_address", { code: r })}</option>` : _}
+          ${r ? m`<option value=${El} selected>${x("settings.language_from_address", { code: r })}</option>` : _}
           <option value="" ?selected=${i === ""}>${x("settings.language_same_as_home_assistant")}</option>
           ${n.map((e) => m`<option value=${e} ?selected=${i === e}>${xt(e)}</option>`)}
         </select>
@@ -22871,7 +22987,7 @@ var Tl = "@address", El = () => ({
 		return e === "backup" || e === "access" ? q(this.snapshot).admin : !0;
 	}
 	_renderAccessCard() {
-		let e = El().access, t = q(this.snapshot).level, n = [
+		let e = Dl().access, t = q(this.snapshot).level, n = [
 			{
 				value: 1,
 				label: x("settings.access_use"),
@@ -22919,7 +23035,7 @@ var Tl = "@address", El = () => ({
                     <input
                       type="radio"
                       name="access"
-                      .checked=${Dc(t === e.value)}
+                      .checked=${Oc(t === e.value)}
                       ?disabled=${this._accessBusy}
                       @change=${() => void this._setAccess(e.value)}
                     />
@@ -22947,7 +23063,7 @@ var Tl = "@address", El = () => ({
 	_card(e, t) {
 		if (e === "language") return this._renderLanguageCard();
 		if (e === "access") return this._renderAccessCard();
-		let n = El()[e], r = this._changed(...n.keys);
+		let n = Dl()[e], r = this._changed(...n.keys);
 		return m`<section id="card-${e}" class="card area ${e === "pet" ? "accented" : ""} ${r ? "changed" : ""} ${this._flash === e ? "flash" : ""}">
       <div class="card-head">
         <span class="card-icon">${D(n.icon)}</span>
@@ -22957,7 +23073,7 @@ var Tl = "@address", El = () => ({
         </h3>
       </div>
       <div class="summary">
-        ${this._summary(e, t).map((n) => m`<div class=${this._dimLines().includes(n) ? "muted" : ""}>${e === "pet" && vl(t.accent) && n === this._summary(e, t)[1] ? m`<span class="accent-dot"></span>` : _}${n}</div>`)}
+        ${this._summary(e, t).map((n) => m`<div class=${this._dimLines().includes(n) ? "muted" : ""}>${e === "pet" && yl(t.accent) && n === this._summary(e, t)[1] ? m`<span class="accent-dot"></span>` : _}${n}</div>`)}
       </div>
       <div class="buttons">
         ${e === "backup" ? m`<button type="button" class="textlink" aria-label=${x("common.export_a_backup")} @click=${() => this._backup = "export"}>${x("settings.export")}</button>
@@ -23015,7 +23131,7 @@ var Tl = "@address", El = () => ({
 		}
 	}
 	_renderModal(e) {
-		let t = this._modal ? El()[this._modal] : null;
+		let t = this._modal ? Dl()[this._modal] : null;
 		return m`<dialog
       aria-labelledby="win-title"
       @cancel=${(e) => {
@@ -23053,12 +23169,12 @@ var Tl = "@address", El = () => ({
 	}
 	_renderSaveBar() {
 		if (!this._isDirty()) return _;
-		let e = Ol.filter((e) => this._changed(...El()[e].keys));
+		let e = kl.filter((e) => this._changed(...Dl()[e].keys));
 		return m`${this._error && !this._modal ? m`<div class="error" role="alert">${this._error}</div>` : _}
       <div class="savebar" role="status">
         <div class="where">
           <b aria-hidden="true">●</b> ${x("settings.unsaved_changes_in")}
-          ${e.map((e) => m`<button type="button" class="chip where-chip" @click=${() => this._show(e)}>${El()[e].title}</button>`)}
+          ${e.map((e) => m`<button type="button" class="chip where-chip" @click=${() => this._show(e)}>${Dl()[e].title}</button>`)}
         </div>
         <span class="spacer"></span>
         <button class="primary" ?disabled=${this._busy} @click=${() => this._save()}>${x("common.save")}</button>
@@ -23071,7 +23187,7 @@ var Tl = "@address", El = () => ({
       <section class="card away-card ${this.snapshot?.away?.active ? "on" : ""}">
         <boopli-away .hass=${this.hass} .snapshot=${this.snapshot}></boopli-away>
       </section>
-      ${Dl().map((t) => m`<h2 class="group">${t.title}</h2>
+      ${Ol().map((t) => m`<h2 class="group">${t.title}</h2>
           <div class="cards">${t.areas.filter((e) => this._shown(e)).map((t) => this._card(t, e))}</div>`)}
       <p class="muted small">
         ${x("settings.want_to_do_all_of_it")}
@@ -23590,13 +23706,13 @@ var Tl = "@address", El = () => ({
     `];
 	}
 };
-customElements.define("boopli-settings", Ml);
+customElements.define("boopli-settings", Nl);
 // src/boopli-home.ts
-var Nl = 2e3;
-function Pl() {
+var Pl = 2e3;
+function Fl() {
 	return `r${Math.random().toString(36).slice(2, 10)}`;
 }
-var Fl = class extends v {
+var Il = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -23668,7 +23784,7 @@ var Fl = class extends v {
 		e && this._draft && (this._draft = {
 			...this._draft,
 			rooms: [...this._draft.rooms, {
-				id: Pl(),
+				id: Fl(),
 				name: e,
 				area_id: "",
 				notes: "",
@@ -23683,7 +23799,7 @@ var Fl = class extends v {
 		});
 	}
 	_aiOn() {
-		return Ln(this.snapshot);
+		return Rn(this.snapshot);
 	}
 	_room(e) {
 		return this._draft?.rooms.find((t) => t.id === e);
@@ -23743,7 +23859,7 @@ var Fl = class extends v {
 		this._patchTool({ working: !0 });
 		try {
 			let t = [];
-			for (let r of Array.from(e).slice(0, n)) t.push(await ac(r));
+			for (let r of Array.from(e).slice(0, n)) t.push(await oc(r));
 			let i = this._tool;
 			if (i?.kind !== "photos" || i.roomId !== r) return;
 			this._patchTool({ photos: [...i.photos, ...t] }), e.length > n && (this._error = x("home.up_to_photos_per_room_the", { max_photos: 4 }));
@@ -23764,7 +23880,7 @@ var Fl = class extends v {
 			via: e
 		});
 		try {
-			let i = await _n(this.hass, n.name, n.notes, t.photos, e);
+			let i = await vn(this.hass, n.name, n.notes, t.photos, e);
 			if (r !== this._run) return;
 			this._review(n.id, "photos", i.notes, e);
 		} catch (e) {
@@ -23803,7 +23919,7 @@ var Fl = class extends v {
 		if (!this.hass || e?.kind !== "chat") return;
 		let t = e.roomId ? this._room(e.roomId) : void 0, n = ++this._promptAsk;
 		try {
-			let r = await vn(this.hass, e.include, t?.name ?? "", t?.notes ?? "", t ? void 0 : this._liveRooms().map((e) => ({
+			let r = await yn(this.hass, e.include, t?.name ?? "", t?.notes ?? "", t ? void 0 : this._liveRooms().map((e) => ({
 				name: e.name,
 				notes: e.notes
 			})));
@@ -23834,10 +23950,10 @@ var Fl = class extends v {
 			this._error = "", this._patchTool({ working: !0 });
 			try {
 				if (e.roomId) {
-					let t = await yn(this.hass, e.pasted);
+					let t = await bn(this.hass, e.pasted);
 					this._review(e.roomId, "paste", t.notes);
 				} else {
-					let t = await bn(this.hass, e.pasted, this._liveRooms().map((e) => ({
+					let t = await xn(this.hass, e.pasted, this._liveRooms().map((e) => ({
 						id: e.id,
 						name: e.name
 					})));
@@ -23866,12 +23982,12 @@ var Fl = class extends v {
 		if (e?.kind !== "flat" || !this._draft) return;
 		let t = [...this._draft.rooms], n = 0;
 		for (let r of e.items) {
-			let e = r.notes.trim().slice(0, Nl);
+			let e = r.notes.trim().slice(0, Pl);
 			r.on && e && (n += 1, r.id && t.some((e) => e.id === r.id) ? t = t.map((t) => t.id === r.id ? {
 				...t,
 				notes: e
 			} : t) : t.push({
-				id: Pl(),
+				id: Fl(),
 				name: r.name,
 				area_id: "",
 				notes: e,
@@ -23960,7 +24076,7 @@ var Fl = class extends v {
 	}
 	_acceptNotes() {
 		let e = this._iv;
-		e && (this._patchRoom(e.roomId, { notes: e.result.trim().slice(0, Nl) }), this._iv = null);
+		e && (this._patchRoom(e.roomId, { notes: e.result.trim().slice(0, Pl) }), this._iv = null);
 	}
 	_renderQuestion(e, t, n) {
 		let r = n.picked[t] ?? [];
@@ -24003,7 +24119,7 @@ var Fl = class extends v {
             .label=${e.via === "claude" ? x("common.asking_claude_this_takes_a_little") : e.answers.length ? x("home.writing_the_notes") : x("common.thinking")}
             .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
             .placed=${this.snapshot?.pet?.placed}
-            .max=${Rn(this.snapshot, e.via)}
+            .max=${zn(this.snapshot, e.via)}
             @stop-waiting=${() => this._stopWaiting()}
           ></boopli-wait>` : _}
       ${e.phase === "questions" ? m`
@@ -24068,7 +24184,7 @@ var Fl = class extends v {
             .label=${e.via === "claude" ? x("common.claude_is_looking_at_your_photos") : x("common.the_ai_is_looking_at_your")}
             .pet=${this.snapshot?.settings?.pet_kind ?? "slime"}
             .placed=${this.snapshot?.pet?.placed}
-            .max=${Rn(this.snapshot, e.via)}
+            .max=${zn(this.snapshot, e.via)}
             @stop-waiting=${() => this._stopWaiting()}
           ></boopli-wait>` : m`
             <div class="thumbs">
@@ -24225,7 +24341,7 @@ var Fl = class extends v {
         id="n-${e.id}"
         class="notes"
         rows="5"
-        maxlength=${Nl}
+        maxlength=${Pl}
         placeholder=${x("home.for_example_dishwasher_is_under_the")}
         .value=${e.notes}
         @input=${(t) => this._patchRoom(e.id, { notes: t.target.value })}
@@ -24654,15 +24770,15 @@ var Fl = class extends v {
     `];
 	}
 };
-customElements.define("boopli-home", Fl);
+customElements.define("boopli-home", Il);
 // src/boopli-badges.ts
-var Il = {
+var Ll = {
 	steps: "#4f9cf0",
 	chores: "#2fc4a4",
 	meals: "#f2a03d",
 	streak: "#f0614a",
 	level: "#a46bf0"
-}, Ll = "#e0a84a", Rl = class extends v {
+}, Rl = "#e0a84a", zl = class extends v {
 	static {
 		this.properties = { snapshot: { attribute: !1 } };
 	}
@@ -24671,7 +24787,7 @@ var Il = {
 		return m`<li class="medal-box ${t ? "got" : ""} ${n ? "next" : ""}" title=${a}>
       <span
         class="medal t-${e}"
-        style=${t ? `background:${Co[e]}` : ""}
+        style=${t ? `background:${wo[e]}` : ""}
         role="img"
         aria-label=${`${a}${t ? `, ${x("badges.earned")}` : ""}`}
         >${D(i)}</span
@@ -24702,8 +24818,8 @@ var Il = {
       </section>
       <div class="series">
         ${t.series.map((e) => {
-			let r = t.counts[e.stat] ?? 0, i = (t) => n.has(`${e.id}_${K[t]}`), a = e.targets.findIndex((e, t) => !i(t)), o = a === -1 ? void 0 : e.targets[a], s = e.targets.filter((e, t) => i(t)).length, c = s > 0 ? K[Math.max(...e.targets.map((e, t) => i(t) ? t : -1))] : "", l = a > 0 ? e.targets[a - 1] : 0, u = o === void 0 ? 100 : Math.max(0, Math.min(100, (r - l) / (o - l) * 100)), d = ko(e.id), ee = a === -1 ? So.legendary : So[K[a]];
-			return m`<section class="card top-${c}" style=${`--hue:${Il[e.id] ?? Ll}`}>
+			let r = t.counts[e.stat] ?? 0, i = (t) => n.has(`${e.id}_${K[t]}`), a = e.targets.findIndex((e, t) => !i(t)), o = a === -1 ? void 0 : e.targets[a], s = e.targets.filter((e, t) => i(t)).length, c = s > 0 ? K[Math.max(...e.targets.map((e, t) => i(t) ? t : -1))] : "", l = a > 0 ? e.targets[a - 1] : 0, u = o === void 0 ? 100 : Math.max(0, Math.min(100, (r - l) / (o - l) * 100)), d = Ao(e.id), f = a === -1 ? Co.legendary : Co[K[a]];
+			return m`<section class="card top-${c}" style=${`--hue:${Ll[e.id] ?? Rl}`}>
             <span class="mark" aria-hidden="true">${D(d)}</span>
             <div class="head">
               <span class="seal" aria-hidden="true">${D(d)}</span>
@@ -24717,7 +24833,7 @@ var Il = {
               ${e.targets.map((e, t) => this._medal(K[t], i(t), t === a, e, d))}
             </ul>
             <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(u)} aria-label=${x(`news.series_${e.id}`)}>
-              <div class="fill" style=${`width:${u}%;background:${ee}`}></div>
+              <div class="fill" style=${`width:${u}%;background:${f}`}></div>
             </div>
             <p class="nextline">
               <span>${o === void 0 ? x("badges.all_earned") : x("badges.next", {
@@ -24736,8 +24852,8 @@ var Il = {
       <ul class="singles">
         ${r.map((e) => {
 			let t = n.has(e.id);
-			return m`<li class=${t ? "got" : ""} style=${`--hue:${Ll}`}>
-            <span class="medal small" style=${t ? `background:${Co.legendary}` : ""} aria-hidden="true">${D(ko(e.id))}</span>
+			return m`<li class=${t ? "got" : ""} style=${`--hue:${Rl}`}>
+            <span class="medal small" style=${t ? `background:${wo.legendary}` : ""} aria-hidden="true">${D(Ao(e.id))}</span>
             <span>${x(t ? `news.single_${e.id}` : `badges.hint_${e.id}`)}</span>
           </li>`;
 		})}
@@ -25108,9 +25224,9 @@ var Il = {
     `];
 	}
 };
-customElements.define("boopli-badges", Rl);
+customElements.define("boopli-badges", zl);
 // src/wall-hues.ts
-var zl = {
+var Bl = {
 	clock: "#8793a6",
 	note: "#8793a6",
 	camera: "#8793a6",
@@ -25120,8 +25236,8 @@ var zl = {
 	pet: "#f2a03d",
 	calendar: "#a46bf0",
 	entity: "#4caf50"
-}, Bl = "#8793a6", Vl = /^#[0-9a-f]{6}$/;
-function Hl(e) {
+}, Vl = "#8793a6", Hl = /^#[0-9a-f]{6}$/;
+function Ul(e) {
 	let [t, n, r] = [
 		1,
 		3,
@@ -25132,13 +25248,13 @@ function Hl(e) {
 	});
 	return .2126 * t + .7152 * n + .0722 * r;
 }
-function Ul(e, t) {
+function Wl(e, t) {
 	return (Math.max(e, t) + .05) / (Math.min(e, t) + .05);
 }
-function Wl(e) {
-	return Hl(e) > .5 ? "#1a1a1a" : "#fff";
+function Gl(e) {
+	return Ul(e) > .5 ? "#1a1a1a" : "#fff";
 }
-function Gl(e, t) {
+function Kl(e, t) {
 	let n = e.trim().toLowerCase(), r, i = 1;
 	if (/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(n)) {
 		let e = n.length <= 5 ? [...n.slice(1)].map((e) => e + e).join("") : n.slice(1), t = [
@@ -25154,9 +25270,9 @@ function Gl(e, t) {
 		r = e.slice(1, 4).map((e) => Math.min(255, Number(e))), e[4] !== void 0 && (i = Math.min(1, Number(e[4]) / (e[5] ? 100 : 1)));
 	}
 	let a = "#" + r.map((e) => Math.round(e).toString(16).padStart(2, "0")).join("");
-	return t && i < 1 ? Kl(a, t, i) : a;
+	return t && i < 1 ? ql(a, t, i) : a;
 }
-function Kl(e, t, n) {
+function ql(e, t, n) {
 	return "#" + [
 		1,
 		3,
@@ -25166,12 +25282,12 @@ function Kl(e, t, n) {
 		return Math.round(i).toString(16).padStart(2, "0");
 	}).join("");
 }
-function ql(e, t = "#e1e1e1", n = "#1c1c1c") {
-	return Ul(Hl(Kl(e, t, .55)), Hl(Kl(e, n, .2))) >= 4.5;
+function Jl(e, t = "#e1e1e1", n = "#1c1c1c") {
+	return Wl(Ul(ql(e, t, .55)), Ul(ql(e, n, .2))) >= 4.5;
 }
-function Jl(e, t) {
+function Yl(e, t) {
 	let n = typeof t == "string" ? t.trim().toLowerCase() : "";
-	return Vl.test(n) ? n : zl[e] ?? Bl;
+	return Hl.test(n) ? n : Bl[e] ?? Vl;
 }
 // src/wall-tile.ts
 var Q = class extends v {
@@ -25195,10 +25311,10 @@ var Q = class extends v {
 		let t = this.hass?.themes;
 		if (!e.has("options") && t === this._themes) return;
 		this._themes = t, this.toggleAttribute("old", this.text("style", "new") === "old");
-		let n = Jl(this.tileType, this.options.color);
-		this.style.setProperty("--hue", n), this.style.setProperty("--hue-ink", Wl(n));
-		let r = getComputedStyle(this), i = Gl(r.getPropertyValue("--card-background-color")), a = i && Gl(r.getPropertyValue("--primary-text-color"), i);
-		this.toggleAttribute("plain-label", !i || !a || !ql(n, a, i));
+		let n = Yl(this.tileType, this.options.color);
+		this.style.setProperty("--hue", n), this.style.setProperty("--hue-ink", Gl(n));
+		let r = getComputedStyle(this), i = Kl(r.getPropertyValue("--card-background-color")), a = i && Kl(r.getPropertyValue("--primary-text-color"), i);
+		this.toggleAttribute("plain-label", !i || !a || !Jl(n, a, i));
 	}
 	text(e, t = "") {
 		let n = this.options[e];
@@ -25237,7 +25353,7 @@ var Q = class extends v {
     border: 1px solid color-mix(in srgb, var(--hue) 45%, transparent);
     background: linear-gradient(155deg, color-mix(in srgb, var(--hue) 20%, var(--pane)), var(--pane) 62%);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
-    font-family: ${a(Nn)};
+    font-family: ${a(Pn)};
   }
   :host([old]) {
     --pad: 12px 8px 0;
@@ -25331,7 +25447,7 @@ var Q = class extends v {
     color: var(--error-color, #db4437);
     font-size: clamp(12px, 3.2cqw, 18px);
   }
-`, Yl = class extends Q {
+`, Xl = class extends Q {
 	render() {
 		let e = this.snapshot?.time_zone, t = new Date(this.nowMs || Date.now()), n = new Intl.DateTimeFormat(A(), {
 			timeZone: e,
@@ -25355,9 +25471,9 @@ var Q = class extends v {
 		this.styles = [$, o``];
 	}
 };
-customElements.define("wall-tile-clock", Yl);
+customElements.define("wall-tile-clock", Xl);
 // src/wall-tile-pet.ts
-var Xl = class extends Q {
+var Zl = class extends Q {
 	render() {
 		let e = this.snapshot?.pet;
 		if (!e) return m`<div class="center muted normal">${x("common.loading")}</div>`;
@@ -25399,9 +25515,9 @@ var Xl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-pet", Xl);
+customElements.define("wall-tile-pet", Zl);
 // src/wall-tile-due.ts
-var Zl = class extends Q {
+var Ql = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -25426,7 +25542,7 @@ var Zl = class extends Q {
 	}
 	render() {
 		if (!this.snapshot) return m`<div class="center muted normal">${x("common.loading")}</div>`;
-		let e = tr(this.snapshot, this.nowMs).now;
+		let e = nr(this.snapshot, this.nowMs).now;
 		if (!e) return m`<div class="center"><div><div class="big">${x("wall_tile_due.all_clear")}</div><div class="normal muted">${x("wall_tile_due.nothing_is_due_right_now")}</div></div></div>`;
 		let { run: t, step: n } = e, r = !!n.on_it_until;
 		return m`<div class="due">
@@ -25437,7 +25553,7 @@ var Zl = class extends Q {
 			total: e.total
 		})}</div>` : _}
       <div class="actions">
-        <button class="primary" ?disabled=${this._busy} @click=${() => this._act(() => mn(this.hass, t.id, n.step_id))}>
+        <button class="primary" ?disabled=${this._busy} @click=${() => this._act(() => hn(this.hass, t.id, n.step_id))}>
           ${x("common.done")}
         </button>
         <button ?disabled=${this._busy} @click=${() => this._act(() => (r ? Zt : Xt)(this.hass, t.id, n.step_id))}>
@@ -25495,12 +25611,12 @@ var Zl = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-due-now", Zl);
+customElements.define("wall-tile-due-now", Ql);
 // src/wall-tile-next.ts
-var Ql = class extends Q {
+var $l = class extends Q {
 	render() {
 		if (!this.snapshot) return m`<div class="center muted normal">${x("common.loading")}</div>`;
-		let e = this.snapshot.time_zone, t = tr(this.snapshot, this.nowMs), n = [
+		let e = this.snapshot.time_zone, t = nr(this.snapshot, this.nowMs), n = [
 			...t.ready.flatMap((e) => e.steps.map((t) => ({
 				title: `${e.run.chore_name}: ${t.title}`,
 				when: x("common.ready_now_hint")
@@ -25515,7 +25631,7 @@ var Ql = class extends Q {
 			})),
 			...t.upcoming.map((t) => ({
 				title: t.chore.name,
-				when: Un(t.at, this.nowMs, e)
+				when: Wn(t.at, this.nowMs, e)
 			}))
 		].slice(0, this.num("count", 3));
 		return m`<div class="label">${x("wall_tile_next.coming_up")}</div>
@@ -25540,9 +25656,9 @@ var Ql = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-coming-up", Ql);
+customElements.define("wall-tile-coming-up", $l);
 // src/wall-tile-entity.ts
-var $l = {
+var eu = {
 	light: ["homeassistant", "toggle"],
 	switch: ["homeassistant", "toggle"],
 	input_boolean: ["homeassistant", "toggle"],
@@ -25554,7 +25670,7 @@ var $l = {
 	scene: ["scene", "turn_on"],
 	button: ["button", "press"],
 	input_button: ["input_button", "press"]
-}, eu = {
+}, tu = {
 	light: "lightbulb-outline",
 	switch: "power-plug-outline",
 	input_boolean: "toggle-switch-outline",
@@ -25569,9 +25685,9 @@ var $l = {
 	button: "gesture-tap-button",
 	person: "account-outline",
 	media_player: "speaker"
-}, tu = class extends Q {
+}, nu = class extends Q {
 	_tap() {
-		let e = this.text("entity_id"), t = $l[e.split(".")[0]];
+		let e = this.text("entity_id"), t = eu[e.split(".")[0]];
 		if (this.preview || !this.hass?.callService || !t || this.text("tap", "toggle") !== "toggle") return;
 		let [n, r] = t;
 		this.hass.callService(n, r, { entity_id: e });
@@ -25579,7 +25695,7 @@ var $l = {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_entity.pick_an_entity_in_the_board")}</div>`;
-		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = $l[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D(eu[n] ?? "shape-outline")}</div>
+		let t = this.hass?.states[e], n = e.split(".")[0], r = this.text("name") || J(this.hass, e), i = typeof t?.attributes?.unit_of_measurement == "string" ? ` ${t.attributes.unit_of_measurement}` : "", a = t?.state === "on", o = eu[n]?.[1], s = !!o && this.text("tap", "toggle") === "toggle" && !this.preview, c = m`<div class="icon big">${D(tu[n] ?? "shape-outline")}</div>
       <div>
         <div class="label">${r}</div>
         <div class="big">${t ? `${t.state}${i}` : x("wall_tile_entity.not_found")}</div>
@@ -25626,9 +25742,9 @@ var $l = {
     `];
 	}
 };
-customElements.define("wall-tile-entity", tu);
+customElements.define("wall-tile-entity", nu);
 // src/wall-tile-weather.ts
-var nu = {
+var ru = {
 	"clear-night": "weather-night",
 	cloudy: "weather-cloudy",
 	exceptional: "alert-outline",
@@ -25644,7 +25760,7 @@ var nu = {
 	sunny: "weather-sunny",
 	windy: "weather-windy",
 	"windy-variant": "weather-windy-variant"
-}, ru = class extends Q {
+}, iu = class extends Q {
 	render() {
 		let e = this.text("entity_id");
 		if (!e) return m`<div class="center muted normal">${x("wall_tile_weather.pick_a_weather_entity_in_the")}</div>`;
@@ -25652,7 +25768,7 @@ var nu = {
 		if (!t) return m`<div class="center muted normal">${x("wall_tile_weather.weather_not_found")}</div>`;
 		let n = t.attributes, r = n.temperature === void 0 ? "" : `${n.temperature}${n.temperature_unit ?? "°"}`, i = n.humidity === void 0 ? "" : x("wall_tile_weather.humidity", { percent: n.humidity });
 		return m`<div class="w">
-      <div class="huge sky">${D(nu[t.state] ?? "thermometer")}</div>
+      <div class="huge sky">${D(ru[t.state] ?? "thermometer")}</div>
       <div>
         <div class="big">${r}</div>
         <div class="normal">${t.state.replace(/-/g, " ")}</div>
@@ -25681,9 +25797,9 @@ var nu = {
     `];
 	}
 };
-customElements.define("wall-tile-weather", ru);
+customElements.define("wall-tile-weather", iu);
 // src/wall-tile-calendar.ts
-function iu(e, t) {
+function au(e, t) {
 	let n = new Intl.DateTimeFormat("en-US", {
 		timeZone: t,
 		year: "numeric",
@@ -25698,7 +25814,7 @@ function iu(e, t) {
 		time: `${n.hour}:${n.minute}`
 	};
 }
-var au = 6e5, ou = 7, su = class extends Q {
+var ou = 6e5, su = 7, cu = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -25710,7 +25826,7 @@ var au = 6e5, ou = 7, su = class extends Q {
 		super(), this._loadedFor = "", this._seq = 0, this._events = [], this._error = "";
 	}
 	connectedCallback() {
-		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), au);
+		super.connectedCallback(), this._timer = window.setInterval(() => void this._load(!0), ou);
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), window.clearInterval(this._timer);
@@ -25726,7 +25842,7 @@ var au = 6e5, ou = 7, su = class extends Q {
 		}
 		if (!this.hass?.callApi || !e && this._loadedFor === t) return;
 		this._loadedFor !== t && (this._events = [], this._error = ""), this._loadedFor = t;
-		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + ou * 864e5);
+		let n = ++this._seq, r = /* @__PURE__ */ new Date(), i = new Date(r.getTime() + su * 864e5);
 		try {
 			let e = await this.hass.callApi("GET", `calendars/${t}?start=${encodeURIComponent(r.toISOString())}&end=${encodeURIComponent(i.toISOString())}`);
 			if (n !== this._seq) return;
@@ -25744,7 +25860,7 @@ var au = 6e5, ou = 7, su = class extends Q {
 				}
 				let n = Date.parse(e.start.dateTime);
 				if (Number.isNaN(n)) return null;
-				let { day: r } = iu(n, a);
+				let { day: r } = au(n, a);
 				return {
 					title: t,
 					at: n,
@@ -25760,7 +25876,7 @@ var au = 6e5, ou = 7, su = class extends Q {
 		let t = this.snapshot?.time_zone, n = (e) => {
 			let t = /* @__PURE__ */ new Date(`${e}T12:00:00Z`);
 			return t.setUTCDate(t.getUTCDate() + 1), t.toISOString().slice(0, 10);
-		}, r = iu(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(A(), {
+		}, r = au(this.nowMs || Date.now(), t).day, i = e.day, a = i === r ? x("wall_tile_calendar.today") : i === n(r) ? x("wall_tile_calendar.tomorrow") : new Intl.DateTimeFormat(A(), {
 			timeZone: "UTC",
 			weekday: "short",
 			day: "numeric",
@@ -25775,7 +25891,7 @@ var au = 6e5, ou = 7, su = class extends Q {
 	}
 	render() {
 		if (!this.text("entity_id")) return m`<div class="center muted normal">${x("wall_tile_calendar.pick_a_calendar_in_the_board")}</div>`;
-		let e = iu(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
+		let e = au(this.nowMs || Date.now(), this.snapshot?.time_zone).day, t = this._events.filter((t) => t.day >= e).slice(0, this.num("count", 4));
 		return m`<div class="label">${x("wall_tile_calendar.calendar")}</div>
       ${this._error ? m`<div class="error">${this._error}</div>` : t.length ? t.map((e) => m`<div class="row normal"><span class="t">${e.title}</span><span class="muted small">${this._when(e)}</span></div>`) : m`<div class="normal muted">${x("wall_tile_calendar.nothing_in_the_next_week")}</div>`}`;
 	}
@@ -25798,9 +25914,9 @@ var au = 6e5, ou = 7, su = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-calendar", su);
+customElements.define("wall-tile-calendar", cu);
 // src/wall-tile-camera.ts
-var cu = class extends Q {
+var lu = class extends Q {
 	static {
 		this.properties = {
 			...Q.properties,
@@ -25841,9 +25957,9 @@ var cu = class extends Q {
     `];
 	}
 };
-customElements.define("wall-tile-camera", cu);
+customElements.define("wall-tile-camera", lu);
 // src/wall-tile-note.ts
-var lu = class extends Q {
+var uu = class extends Q {
 	render() {
 		let e = this.text("text").trim();
 		return e ? m`<div class="center"><div class=${this.flag("big") ? "big" : "normal"}>${e}</div></div>` : m`<div class="center muted normal">${x("wall_tile_note.write_a_note_in_the_board")}</div>`;
@@ -25852,18 +25968,143 @@ var lu = class extends Q {
 		this.styles = [$, o`.center div { white-space: pre-line; }`];
 	}
 };
-customElements.define("wall-tile-note", lu);
+customElements.define("wall-tile-note", uu);
+// src/ha-cards.ts
+var du = 8e3, fu, pu, mu = !1, hu = !1, gu = /* @__PURE__ */ new Map(), _u = /* @__PURE__ */ new Set();
+async function vu(e) {
+	fu ??= xu().catch((e) => {
+		throw fu = void 0, e;
+	}), pu ??= bu(e);
+	let [t] = await Promise.all([fu, pu]);
+	return t;
+}
+function yu(e) {
+	mu && !hu && (pu = bu(e));
+}
+function bu(e) {
+	return Promise.race([Cu(e), new Promise((e) => window.setTimeout(e, du))]);
+}
+async function xu() {
+	let e = window;
+	if (e.loadCardHelpers || await Su(), !e.loadCardHelpers) throw Error("no card helpers");
+	return e.loadCardHelpers();
+}
+async function Su() {
+	await customElements.whenDefined("partial-panel-resolver");
+	let e = document.createElement("partial-panel-resolver");
+	e.hass = { panels: [{
+		url_path: "boopli-cards",
+		component_name: "lovelace"
+	}] }, e._updateRoutes?.(), await e.routerOptions?.routes["boopli-cards"]?.load?.();
+}
+async function Cu(e) {
+	hu = !0, mu = !1;
+	try {
+		let t = await e.callWS({ type: "lovelace/resources" });
+		hu = !1, await Promise.all(t.filter((e) => !_u.has(e.url)).map((e) => gu.get(e.url) ?? wu(e)));
+	} catch {
+		hu = !1, mu = !0;
+	}
+}
+function wu(e) {
+	let t = Tu(e).then(() => _u.add(e.url), () => mu = !0).finally(() => gu.delete(e.url));
+	return gu.set(e.url, t), t;
+}
+async function Tu(e) {
+	let t = new URL(e.url, location.origin).href;
+	if (e.type === "module") return import(
+		/* @vite-ignore */
+		t
+);
+	let n = e.type === "css";
+	if ((n || e.type === "js") && ![...document.querySelectorAll(n ? "link" : "script")].some((e) => ("src" in e ? e.src : e.href) === t)) return new Promise((e, r) => {
+		let i = n ? Object.assign(document.createElement("link"), {
+			rel: "stylesheet",
+			href: t
+		}) : Object.assign(document.createElement("script"), { src: t });
+		i.onload = e, i.onerror = (e) => {
+			i.remove(), r(e);
+		}, document.head.appendChild(i);
+	});
+}
+// src/wall-tile-ha-card.ts
+var Eu = class extends Q {
+	static {
+		this.properties = {
+			...Q.properties,
+			_state: { state: !0 }
+		};
+	}
+	constructor() {
+		super(), this._down = !1, this._state = "empty";
+	}
+	willUpdate(e) {
+		super.willUpdate(e);
+		let t = this.text("config").trim(), n = this.hass?.connected === !1, r = this._down && !n;
+		this._down = n, r && this.hass && t && yu(this.hass), this.hass && (t !== this._built || r && this._state === "failed") && (this._built = t, this._build(t)), this._card && e.has("hass") && (this._card.hass = this.hass);
+	}
+	async _build(e) {
+		if (this._card = void 0, !e) this._state = "empty";
+		else {
+			this._state = "loading";
+			try {
+				let t = JSON.parse(e);
+				if (typeof t?.type != "string") throw Error("no card type");
+				let n = await vu(this.hass);
+				if (this._built !== e) return;
+				let r = n.createCardElement(t);
+				r.layout = "grid", r.hass = this.hass, r.addEventListener("ll-rebuild", (t) => {
+					t.stopPropagation(), this._card === r && this._build(e);
+				}), this._card = r, this._state = "ready";
+			} catch (t) {
+				if (this._built !== e) return;
+				console.warn(t), this._state = "failed";
+			}
+		}
+	}
+	render() {
+		if (this._card && this._state === "ready") return m`<div class="card" ?inert=${this.preview}>${this._card}</div>`;
+		let e = {
+			empty: "wall_tile_ha_card.pick_a_card",
+			loading: "common.loading",
+			failed: "wall_tile_ha_card.cannot_show",
+			ready: "common.loading"
+		}[this._state];
+		return m`<div class="center muted normal">${x(e)}</div>`;
+	}
+	static {
+		this.styles = [$, o`
+      /* the card brings its own box */
+      :host,
+      :host([old]) {
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+      }
+      .card {
+        height: 100%;
+        overflow: auto; /* a card that is taller than the tile scrolls */
+      }
+      .card > * {
+        display: block;
+        height: 100%;
+      }
+    `];
+	}
+};
+customElements.define("wall-tile-ha-card", Eu);
 // src/wall-layout.ts
-function uu(e, t) {
+function Du(e, t) {
 	return e.x < t.x + t.w && t.x < e.x + e.w && e.y < t.y + t.h && t.y < e.y + e.h;
 }
-function du(e) {
+function Ou(e) {
 	return e.reduce((e, t) => Math.max(e, t.y + t.h), 0);
 }
-function fu(e) {
+function ku(e) {
 	return e.reduce((e, t) => Math.max(e, t.x + t.w), 0);
 }
-function pu(e, t, n = "") {
+function Au(e, t, n = "") {
 	let r = e.map((e) => ({
 		...e,
 		options: e.options
@@ -25872,7 +26113,7 @@ function pu(e, t, n = "") {
 	let o = r.filter((e) => e !== a).sort((e, t) => e.y - t.y || e.x - t.x);
 	for (let e of o) {
 		for (;;) {
-			let t = i.filter((t) => uu(t, e));
+			let t = i.filter((t) => Du(t, e));
 			if (!t.length) break;
 			e.y = Math.max(...t.map((e) => e.y + e.h));
 		}
@@ -25881,9 +26122,9 @@ function pu(e, t, n = "") {
 	}
 	return r;
 }
-function mu(e, t, n, r, i) {
+function ju(e, t, n, r, i) {
 	r = Math.min(r, t);
-	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => uu({
+	for (let a = 0; a + i <= n; a++) for (let n = 0; n + r <= t; n++) if (!e.some((e) => Du({
 		x: n,
 		y: a,
 		w: r,
@@ -25894,7 +26135,7 @@ function mu(e, t, n, r, i) {
 	};
 	return null;
 }
-function hu(e, t) {
+function Mu(e, t) {
 	return t === 2 ? e.map((e) => ({
 		...e,
 		x: e.x * 2,
@@ -25910,7 +26151,7 @@ function hu(e, t) {
 	}));
 }
 // src/wall-tiles.ts
-var gu = () => [{
+var Nu = () => [{
 	key: "style",
 	label: x("wall_tiles.style"),
 	kind: "choice",
@@ -25921,10 +26162,10 @@ var gu = () => [{
 	label: x("wall_tiles.color"),
 	kind: "color",
 	default: ""
-}], _u = () => vu().map((e) => ({
+}], Pu = () => Fu().map((e) => ({
 	...e,
-	options: [...e.options, ...gu()]
-})), vu = () => [
+	options: e.bare ? e.options : [...e.options, ...Nu()]
+})), Fu = () => [
 	{
 		type: "clock",
 		label: x("wall_tiles.clock"),
@@ -26086,21 +26327,37 @@ var gu = () => [{
 			kind: "bool",
 			default: !1
 		}]
+	},
+	{
+		type: "ha_card",
+		label: x("wall_tiles.ha_card"),
+		icon: "view-dashboard-outline",
+		blurb: x("wall_tiles.any_card_from_your_dashboards"),
+		defaultW: 6,
+		defaultH: 4,
+		bare: !0,
+		adminOnly: !0,
+		options: [{
+			key: "config",
+			label: x("wall_tiles.ha_card"),
+			kind: "card",
+			default: ""
+		}]
 	}
-], yu = { due_now: [3, 2] };
-function bu(e) {
-	return _u().find((t) => t.type === e);
+], Iu = { due_now: [3, 2] };
+function Lu(e) {
+	return Pu().find((t) => t.type === e);
 }
-function xu(e, t = [], n = 16, r = 9) {
-	let i = bu(e), a = {};
+function Ru(e, t = [], n = 16, r = 9) {
+	let i = Lu(e), a = {};
 	for (let e of i?.options ?? []) a[e.key] = e.default;
-	let [o, s] = yu[e] ?? [1, 1];
+	let [o, s] = Iu[e] ?? [1, 1];
 	if (n < o || r < s) return null;
 	let c = Math.max(o, Math.min(Math.round((i?.defaultW ?? 2) * n / 16), n)), l = Math.max(s, Math.min(Math.round((i?.defaultH ?? 2) * r / 9), r));
 	for (;;) {
-		let i = mu(t, n, r, c, l);
+		let i = ju(t, n, r, c, l);
 		if (i) return {
-			id: hs(),
+			id: gs(),
 			type: e,
 			...i,
 			w: c,
@@ -26111,19 +26368,19 @@ function xu(e, t = [], n = 16, r = 9) {
 		(c >= l ? c > o : l <= s) ? --c : --l;
 	}
 }
-function Su(e = 16, t = 9) {
-	let n = xu("clock", [], e, t), r = xu("due_now", [n], e, t);
+function zu(e = 16, t = 9) {
+	let n = Ru("clock", [], e, t), r = Ru("due_now", [n], e, t);
 	return r ? [n, r] : [n];
 }
-function Cu(e, t) {
+function Bu(e, t) {
 	let n = e ?? [], r = t.trim().toLowerCase();
 	return r && n.find((e) => e.name.toLowerCase() === r || e.id === t) || n[0];
 }
-function wu(e) {
+function Vu(e) {
 	return `${location.origin}${location.pathname}?wall=${encodeURIComponent(e.name)}`;
 }
 // src/boopli-wizard.ts
-var Tu = {
+var Hu = {
 	first: [
 		"welcome",
 		"phone",
@@ -26173,13 +26430,13 @@ var Tu = {
 	],
 	ladders: ["lad_start", "done"],
 	wall: ["wall_start", "done"]
-}, Eu = [
+}, Uu = [
 	"spk_pick",
 	"spk_ding",
 	"spk_speech",
 	"spk_alarm",
 	"alarm_devices"
-], Du = () => ({
+], Wu = () => ({
 	first: x("wizard.first_setup"),
 	phone: x("wizard.phone_setup"),
 	quiet: x("wizard.quiet_hours_setup"),
@@ -26193,7 +26450,7 @@ var Tu = {
 	ai: x("wizard.ai_help_setup"),
 	ladders: x("common.nudge_it_your_way"),
 	wall: x("common.wall_board")
-}), Ou = 10, ku = 30, Au = () => ({
+}), Gu = 10, Ku = 30, qu = () => ({
 	welcome: x("wizard.welcome"),
 	phone: x("wizard.your_phone"),
 	phone_detail: x("wizard.phone_details"),
@@ -26226,16 +26483,16 @@ var Tu = {
 	lad_delete: x("wizard.delete_a_ladder"),
 	wall_start: x("wizard.which_board"),
 	done: x("common.all_set")
-}), ju = [
+}), Ju = [
 	"phone_detail",
 	"lights_detail",
 	"spk_when",
 	"alarm_detail"
-], Mu = () => [{
+], Yu = () => [{
 	value: "quiet",
 	label: x("common.quiet"),
 	text: x("wizard.only_shown_in_boopli_never_nudges")
-}], Nu = () => [
+}], Xu = () => [
 	{
 		value: "normal",
 		label: x("common.normal_notification")
@@ -26252,7 +26509,7 @@ var Tu = {
 		value: "alarm_max",
 		label: x("common.max_volume_not_on_every_phone")
 	}
-], Pu = () => [
+], Zu = () => [
 	{
 		value: "alexa_media",
 		label: x("helpers.alexa_media_player")
@@ -26265,7 +26522,7 @@ var Tu = {
 		value: "tts",
 		label: x("common.a_tts_voice_on_this_speaker")
 	}
-], Fu = () => [
+], Qu = () => [
 	{
 		value: "alexa",
 		label: x("common.alexa_sound")
@@ -26278,7 +26535,7 @@ var Tu = {
 		value: "bundled",
 		label: x("speakers.built_in_sound")
 	}
-], Iu = [
+], $u = [
 	0,
 	1,
 	2,
@@ -26286,7 +26543,7 @@ var Tu = {
 	4,
 	5,
 	6
-], Lu = class extends v {
+], ed = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -26322,16 +26579,16 @@ var Tu = {
 	}
 	willUpdate() {
 		if (this._started || !this.snapshot) return;
-		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = Tu[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
+		this._started = !0, this._saved = structuredClone(this.snapshot.settings), this._baseline = structuredClone(this.snapshot.settings), this._draft = structuredClone(this.snapshot.settings), this._steps = Hu[this.wizard].filter((e) => q(this.snapshot).admin || !e.startsWith("claude_"));
 		let e = this.startAt;
-		if (this._first && Eu.includes(e)) {
+		if (this._first && Uu.includes(e)) {
 			let e = this._steps.indexOf("speaker_gate");
-			this._steps.splice(e + 1, 0, ...Eu);
+			this._steps.splice(e + 1, 0, ...Uu);
 		}
 		let t = this._steps.indexOf(e);
 		this._index = t >= 0 ? t : 0;
-		let n = vc(this.snapshot.chores.map((e) => e.name));
-		this._picked = bc().filter((e) => !n(e.draft.name)).map((e) => e.label), this.snapshot.settings.speakers.length === 1 && (this._speaker = this.snapshot.settings.speakers[0].entity_id), this._enter();
+		let n = yc(this.snapshot.chores.map((e) => e.name));
+		this._picked = xc().filter((e) => !n(e.draft.name)).map((e) => e.label), this.snapshot.settings.speakers.length === 1 && (this._speaker = this.snapshot.settings.speakers[0].entity_id), this._enter();
 	}
 	_set(e) {
 		this._draft &&= {
@@ -26420,7 +26677,7 @@ var Tu = {
 					...this._steps.slice(this._index + 1)
 				]), this._rungAt(this._nudgesBefore(this._index + 1))), t === "gate" && (this._steps = [
 					...this._steps.slice(0, this._index + 1),
-					...Eu,
+					...Uu,
 					...this._steps.slice(this._index + 1)
 				]);
 				let n = Math.max(0, Math.min(this._index + e, this._steps.length - 1));
@@ -26458,7 +26715,7 @@ var Tu = {
 			this._busy = !0, this._error = "";
 			try {
 				if (await kt(this.hass, this._draft), this._first) {
-					for (let e of bc().filter((e) => this._picked.includes(e.label))) await rn(this.hass, {
+					for (let e of xc().filter((e) => this._picked.includes(e.label))) await rn(this.hass, {
 						...e.draft,
 						repeat: {
 							type: "none",
@@ -26511,15 +26768,15 @@ var Tu = {
 		}
 		let n = this._boardName.trim();
 		if (!n) throw Error(x("wizard.give_the_new_board_a_name"));
-		if (t.length >= Ou) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: Ou }));
+		if (t.length >= Gu) throw Error(x("wizard.you_have_boards_the_most_edit", { max_boards: Gu }));
 		if (t.some((e) => e.name.toLowerCase() === n.toLowerCase())) throw Error(x("wizard.there_is_already_a_board_called", { name: n }));
 		let r = {
-			id: hs(),
+			id: gs(),
 			name: n,
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: Su(16, 9)
+			tiles: zu(16, 9)
 		};
 		this._boardId = r.id, this._boardPick = r.id, this._set({ boards: [...t, r] });
 	}
@@ -26555,7 +26812,7 @@ var Tu = {
 				];
 				return;
 			}
-			if (e.length >= ku) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: ku }));
+			if (e.length >= Ku) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Ku }));
 			this._ladderId = "", this._ladderName = "", this._steps = [
 				"lad_start",
 				"lad_name",
@@ -26618,8 +26875,8 @@ var Tu = {
 			}));
 			return;
 		}
-		if ((e.ladders ?? []).length >= ku) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: ku }));
-		let n = hs();
+		if ((e.ladders ?? []).length >= Ku) throw Error(x("wizard.you_have_ladders_the_most_edit", { max_ladders: Ku }));
+		let n = gs();
 		this._ladderId = n, this._createdId = n, this._set({ ladders: [...e.ladders ?? [], {
 			id: n,
 			name: t,
@@ -26645,7 +26902,7 @@ var Tu = {
 		}));
 	}
 	_title(e, t) {
-		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : Au()[e];
+		return e === "lad_nudge" ? x("wizard.nudge", { n: this._nudgesBefore(t) + 1 }) : qu()[e];
 	}
 	_renderLadStart(e) {
 		let t = e.ladders ?? [], n = t.length === 0, r = t.filter((e) => !e.id.startsWith("standard_")), i = (e, t, n, r = !1) => m`<label class="inline option">
@@ -26659,7 +26916,7 @@ var Tu = {
       <span><b>${t}</b> <span class="muted small">${n}</span></span>
     </label>`;
 		return m`
-      ${i("create", x("wizard.create_a_ladder"), t.length >= ku ? x("wizard.you_have_ladders_the_most", { max_ladders: ku }) : x("wizard.a_new_list_of_nudges"), t.length >= ku)}
+      ${i("create", x("wizard.create_a_ladder"), t.length >= Ku ? x("wizard.you_have_ladders_the_most", { max_ladders: Ku }) : x("wizard.a_new_list_of_nudges"), t.length >= Ku)}
       ${i("edit", x("wizard.edit_a_ladder"), x(n ? "wizard.you_have_no_ladders_yet" : "wizard.change_its_name_its_nudges_or"), n)}
       ${i("delete", x("wizard.delete_a_ladder"), r.length === 0 ? x("wizard.only_your_own_ladders_can_be") : x("wizard.remove_one_of_your_own_that"), r.length === 0)}
       ${this._ladderAction !== "create" && !n ? m`<div class="field">
@@ -26774,7 +27031,7 @@ var Tu = {
 	_setQuiet(e) {
 		if (!this._draft) return;
 		let t = this._draft.quiet_hours.days;
-		e && Object.keys(t).length === 0 && (t = Object.fromEntries(Iu.map((e) => [String(e), { ...as }]))), this._set({ quiet_hours: {
+		e && Object.keys(t).length === 0 && (t = Object.fromEntries($u.map((e) => [String(e), { ...os }]))), this._set({ quiet_hours: {
 			enabled: e,
 			days: t
 		} });
@@ -26800,13 +27057,13 @@ var Tu = {
 		let e = this._draft.quiet_hours, t = e.days[0] ?? null;
 		this._set({ quiet_hours: {
 			...e,
-			days: Object.fromEntries(Iu.map((e) => [String(e), t ? { ...t } : null]))
+			days: Object.fromEntries($u.map((e) => [String(e), t ? { ...t } : null]))
 		} });
 	}
 	async _try(e, t) {
 		this._note(e, x("common.testing"));
 		try {
-			this._note(e, gn(await t()));
+			this._note(e, _n(await t()));
 		} catch (t) {
 			this._note(e, C(t));
 		}
@@ -26900,7 +27157,7 @@ var Tu = {
 			level: n.target.value
 		} : e) })}
               >
-                ${Nu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
+                ${Xu().map((e) => m`<option value=${e.value} .selected=${e.value === t.level}>${e.label}</option>`)}
               </select>
             </label>
             <button type="button" @click=${() => this._try(`phone:${t.service}`, () => $t(this.hass, t))}>${x("wizard.send_a_test")}</button>
@@ -26925,7 +27182,7 @@ var Tu = {
       </label>
       ${t.enabled ? m`
             <div class="days">
-              ${Iu.map((e) => {
+              ${$u.map((e) => {
 			let n = t.days[String(e)] ?? null;
 			return m`<div class="dayrow">
                   <span class="dayname">${O()[e]}</span>
@@ -26933,7 +27190,7 @@ var Tu = {
                     <input
                       type="checkbox"
                       .checked=${n === null}
-                      @change=${(t) => this._setDay(e, t.target.checked ? null : { ...as })}
+                      @change=${(t) => this._setDay(e, t.target.checked ? null : { ...os })}
                     />
                     ${x("common.no_limit")}
                   </label>
@@ -26988,7 +27245,7 @@ var Tu = {
         </div>
       </div>
       <p>${x("wizard.how_should_new_chores_nudge_you")}</p>
-      ${[...Mu(), ...(e.ladders ?? []).map((e) => ({
+      ${[...Yu(), ...(e.ladders ?? []).map((e) => ({
 			value: `ladder:${e.id}`,
 			label: Z(e),
 			text: m`
@@ -27020,7 +27277,7 @@ var Tu = {
                     .checked=${!!n}
                     @change=${(n) => {
 				let r = n.target.checked, i = e.lights.filter((e) => e.entity_id !== t);
-				this._set({ lights: r ? [...i, ss(t)] : i });
+				this._set({ lights: r ? [...i, cs(t)] : i });
 			}}
                   />
                   ${this._fn(t)}
@@ -27061,9 +27318,9 @@ var Tu = {
 			} : e) });
 			return m`<div class="choice col">
             <b>${this._fn(t.entity_id)}</b>
-            ${ms(this.hass, t.entity_id) ? m`<label class="num">
+            ${hs(this.hass, t.entity_id) ? m`<label class="num">
                   ${x("settings.color")}
-                  <input type="color" class="swatch" .value=${ds(t.color)} @input=${(e) => n({ color: us(e.target.value) })} />
+                  <input type="color" class="swatch" .value=${fs(t.color)} @input=${(e) => n({ color: ds(e.target.value) })} />
                 </label>` : m`<span class="muted small">${x("wizard.this_light_only_goes_on_and")}</span>`}
             ${t.mode === "blink" ? m`${this._numField(x("wizard.blink_length_ms"), t.blink_ms, 100, 3e4, (e) => n({ blink_ms: e }), 100)}
                 ${this._numField(x("wizard.number_of_blinks"), t.repeats, 1, 5, (e) => n({ repeats: e }))}
@@ -27099,12 +27356,12 @@ var Tu = {
                   name="speaker"
                   .checked=${this._speaker === t}
                   @change=${() => {
-				this._speaker = t, n || this._set({ speakers: [...e.speakers, cs(t)] });
+				this._speaker = t, n || this._set({ speakers: [...e.speakers, ls(t)] });
 			}}
                 />
                 <span>
                   ${this._fn(t)}
-                  ${n ? m`<span class="muted small">${S("wizard.set_up", { speaker: ys(n) })}</span>` : _}
+                  ${n ? m`<span class="muted small">${S("wizard.set_up", { speaker: bs(n) })}</span>` : _}
                 </span>
               </label>`;
 		})}
@@ -27135,10 +27392,10 @@ var Tu = {
 			kind: t.target.value,
 			sound: t.target.value === "bundled" ? e === "cue" ? "ding" : "alarm" : ""
 		})}>
-                ${Fu().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
+                ${Qu().filter((e) => e.value !== "alexa" || t.speech.route !== "tts").map((e) => m`<option value=${e.value} .selected=${e.value === i.kind}>${e.label}</option>`)}
               </select>
             </label>
-            ${i.kind === "alexa" ? Mc(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
+            ${i.kind === "alexa" ? Nc(i.sound, (t) => this._patchSound(e, { sound: t })) : i.kind === "bundled" ? _ : m`<label class="num wide">
                     ${x("wizard.file_in_the_media_folder_or")}
                     <input .value=${i.sound} @input=${(t) => this._patchSound(e, { sound: t.target.value })} />
                   </label>
@@ -27157,7 +27414,7 @@ var Tu = {
 				...t.speech,
 				...e
 			}
-		})), i = os(this.hass, n.route, n.target);
+		})), i = ss(this.hass, n.route, n.target);
 		return m`
       <p>${x("wizard.the_speaker_says_the_step_out")}</p>
       ${m`<div class="fields">
@@ -27183,7 +27440,7 @@ var Tu = {
 			}));
 		}}
               >
-                ${Pu().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
+                ${Zu().map((e) => m`<option value=${e.value} .selected=${e.value === n.route}>${e.label}</option>`)}
               </select>
             </label>
             <label class="num">
@@ -27232,7 +27489,7 @@ var Tu = {
 		}
 	}
 	_renderAlarmDevices(e) {
-		let t = Y(this.hass, is, e.alarm_devices.map((e) => e.entity_id));
+		let t = Y(this.hass, as, e.alarm_devices.map((e) => e.entity_id));
 		return m`
       <p>
         ${x("wizard.optional_a_siren_switch_or_script")}
@@ -27254,7 +27511,7 @@ var Tu = {
           type="button"
           ?disabled=${!this._addDevice}
           @click=${() => {
-			this._set({ alarm_devices: [...e.alarm_devices, ls(this._addDevice)] }), this._addDevice = "";
+			this._set({ alarm_devices: [...e.alarm_devices, us(this._addDevice)] }), this._addDevice = "";
 		}}
         >
           ${x("common.add")}
@@ -27297,13 +27554,13 @@ var Tu = {
     `;
 	}
 	_renderChores() {
-		let e = vc((this.snapshot?.chores ?? []).map((e) => e.name));
+		let e = yc((this.snapshot?.chores ?? []).map((e) => e.name));
 		return m`
       <p>
         ${x("wizard.some_chores_to_start_with_untick")}
       </p>
       <div class="list">
-        ${bc().map((t) => {
+        ${xc().map((t) => {
 			let n = e(t.draft.name);
 			return m`<label class="inline option">
             <input
@@ -27446,13 +27703,13 @@ var Tu = {
 		})));
 	}
 	_renderDone(e) {
-		let t = this._baseline ? sl(this._baseline, e, this.hass) : [], n = bc().filter((e) => this._picked.includes(e.label)).map((e) => e.draft.name);
+		let t = this._baseline ? cl(this._baseline, e, this.hass) : [], n = xc().filter((e) => this._picked.includes(e.label)).map((e) => e.draft.name);
 		return this._first && n.length && t.push(x("wizard.chores_added", { join: n.join(", ") })), m`
       <p>${S(this._first ? "wizard.what_changed_before_setup" : "wizard.what_changed_in_setup")}</p>
       ${t.length === 0 ? m`<p class="muted">${x("wizard.nothing_changed")}</p>` : m`<ul>${t.map((e) => m`<li>${e}</li>`)}</ul>`}
       ${this.wizard === "wall" && this._board() ? m`<p>${x("wizard.next_put_the_tiles_where_you")}</p>
             <p><button type="button" class="primary" ?disabled=${this._busy} @click=${() => this._editOnWall()}>${x("wizard.edit_it_on_the_wall")}</button></p>
-            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: wu(this._board()) })}</p>` : _}
+            <p class="small">${S("wizard.link_for_the_tablets_start_page", { value: Vu(this._board()) })}</p>` : _}
       <p class="muted small">
         ${x("wizard.everything_can_be_changed_again_in")}
       </p>
@@ -27502,7 +27759,7 @@ var Tu = {
 		return m`
       <div class="shell">
         <nav class="rail" aria-label=${x("common.steps")}>
-          <div class="rail-title">${Du()[this.wizard]}</div>
+          <div class="rail-title">${Wu()[this.wizard]}</div>
           ${this._steps.map((e, t) => m`<button
               type="button"
               class="rail-item ${t === this._index ? "current" : ""} ${t < this._index ? "past" : ""}"
@@ -27525,7 +27782,7 @@ var Tu = {
           </div>
           <div class="bar"><div class="fill" style="width:${(this._index + 1) / this._steps.length * 100}%"></div></div>
           <h2>${this._title(t, this._index)}</h2>
-          ${ju.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
+          ${Ju.includes(t) ? m`<div class="muted small optional">${x("wizard.optional_details_skip_if_the_defaults")}</div>` : _}
           ${this._renderStep(e)}
           ${this._error ? m`<div class="error">${this._error}</div>` : _}
           <div class="actions">
@@ -27859,25 +28116,25 @@ var Tu = {
     `];
 	}
 };
-customElements.define("boopli-wizard", Lu);
+customElements.define("boopli-wizard", ed);
 // node_modules/lit-html/static.js
-var Ru = Symbol.for(""), zu = (e) => {
-	if (e?.r === Ru) return e?._$litStatic$;
-}, Bu = (e) => ({
+var td = Symbol.for(""), nd = (e) => {
+	if (e?.r === td) return e?._$litStatic$;
+}, rd = (e) => ({
 	_$litStatic$: e,
-	r: Ru
-}), Vu = /* @__PURE__ */ new Map(), Hu = ((e) => (t, ...n) => {
+	r: td
+}), id = /* @__PURE__ */ new Map(), ad = ((e) => (t, ...n) => {
 	let r = n.length, i, a, o = [], s = [], c, l = 0, u = !1;
 	for (; l < r;) {
-		for (c = t[l]; l < r && (a = n[l], (i = zu(a)) !== void 0);) c += i + t[++l], u = !0;
+		for (c = t[l]; l < r && (a = n[l], (i = nd(a)) !== void 0);) c += i + t[++l], u = !0;
 		l !== r && s.push(a), o.push(c), l++;
 	}
 	if (l === r && o.push(t[r]), u) {
 		let e = o.join("$$lit$$");
-		(t = Vu.get(e)) === void 0 && (o.raw = o, Vu.set(e, t = o)), n = s;
+		(t = id.get(e)) === void 0 && (o.raw = o, id.set(e, t = o)), n = s;
 	}
 	return e(t, ...n);
-})(m), Uu = 3e4, Wu = class extends v {
+})(m), od = 3e4, sd = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -27900,7 +28157,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 		super(), this._onVisible = () => {
 			document.visibilityState === "visible" && this._keepAwake();
 		}, this._wake = () => {
-			this._awakeUntil = Date.now() + Uu, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
+			this._awakeUntil = Date.now() + od, window.clearTimeout(this._awakeTimer), this._awakeTimer = window.setTimeout(() => this.requestUpdate(), 30100);
 		}, this._down = (e) => {
 			if (!this.pickable || e.button > 0 || this._drag) return;
 			let t = e.target, n = t.dataset?.id, r = this._board();
@@ -27936,7 +28193,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 				...i,
 				w: Math.max(1, Math.min(r.cx - i.x + 1, r.cols - i.x)),
 				h: Math.max(1, Math.min(r.cy - i.y + 1, r.rows - i.y))
-			}, o = pu(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
+			}, o = Au(n.tiles.map((e) => e.id === t.id ? a : e), n.rows, t.id);
 			o && (this._live = o);
 		}, this._up = (e) => {
 			let t = this._drag;
@@ -27979,7 +28236,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 		} catch {}
 	}
 	_board() {
-		return this.board ?? Cu(this.snapshot?.settings?.boards, this.boardName);
+		return this.board ?? Bu(this.snapshot?.settings?.boards, this.boardName);
 	}
 	render() {
 		let e = this._board();
@@ -27988,23 +28245,23 @@ var Ru = Symbol.for(""), zu = (e) => {
 			bubbles: !0,
 			composed: !0
 		}))}>✕</button></div>`}`;
-		let t = this.snapshot.time_zone, n = !this.preview && !!tr(this.snapshot, this.nowMs).now, r = !this.preview && e.night !== "off" && ir(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t) && !n && Date.now() >= this._awakeUntil, i = !this.preview && this.hass?.connected === !1, a = !this.preview && this.snapshot.away_now ? this.snapshot.away : null, o = this.preview ? null : or(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t), s = r && e.night === "black", c = o && !r && e.night !== "off" ? x(n ? "wall.awake_because_a_step_is_due" : "wall.awake_for_a_moment_after_a_tap") : "";
+		let t = this.snapshot.time_zone, n = !this.preview && !!nr(this.snapshot, this.nowMs).now, r = !this.preview && e.night !== "off" && ar(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t) && !n && Date.now() >= this._awakeUntil, i = !this.preview && this.hass?.connected === !1, a = !this.preview && this.snapshot.away_now ? this.snapshot.away : null, o = this.preview ? null : sr(this.snapshot.settings?.quiet_hours, this.nowMs || Date.now(), t), s = r && e.night === "black", c = o && !r && e.night !== "off" ? x(n ? "wall.awake_because_a_step_is_due" : "wall.awake_for_a_moment_after_a_tap") : "";
 		return m`<div class="wall ${r ? `night-${e.night}` : ""}" @pointerdown=${this._wake}>
-      ${a ? m`<div class="away" role="status">${D("bag-suitcase")} <b>${x("wall.away_mode_is_on")}</b> <span>${$n(a, this.nowMs, t, !0)}</span></div>` : _}
-      ${o && !s ? m`<div class="quiet" role="status">${D("weather-night")} <b>${sr(o)}</b>${c ? m` <span>${c}</span>` : _}</div>` : _}
+      ${a ? m`<div class="away" role="status">${D("bag-suitcase")} <b>${x("wall.away_mode_is_on")}</b> <span>${er(a, this.nowMs, t, !0)}</span></div>` : _}
+      ${o && !s ? m`<div class="quiet" role="status">${D("weather-night")} <b>${cr(o)}</b>${c ? m` <span>${c}</span>` : _}</div>` : _}
       <div class="stage">
       <div class="grid" style="--cols:${e.columns};--rows:${e.rows}" @pointerdown=${this._down} @pointermove=${this._move} @pointerup=${this._up} @pointercancel=${this._cancel}>
         ${this.pickable ? this._ghosts(e) : _}
-        ${(this._live ?? e.tiles).filter((e) => !!bu(e.type)).map((e) => m`<div
+        ${(this._live ?? e.tiles).filter((e) => !!Lu(e.type)).map((e) => m`<div
               class="cell ${this.selectedId === e.id ? "selected" : ""} ${this._drag?.id === e.id ? "dragging" : ""}"
               style="--x:${e.x};--y:${e.y};--w:${e.w};--h:${e.h}"
-            >${Hu`<${Bu(`wall-tile-${e.type.replace(/_/g, "-")}`)}
+            >${ad`<${rd(`wall-tile-${e.type.replace(/_/g, "-")}`)}
               .hass=${this.hass}
               .snapshot=${this.snapshot}
               .nowMs=${this.nowMs}
               .options=${e.options}
               .preview=${this.preview}
-            ></${Bu(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
+            ></${rd(`wall-tile-${e.type.replace(/_/g, "-")}`)}>`}${this.pickable ? m`<button type="button" class="shield" data-id=${e.id} aria-label=${x("wall.edit_this_tile", { replace: e.type.replace(/_/g, " ") })} @click=${(t) => t.detail === 0 && this._pick(e.id)}></button>
                   <span class="handle" data-id=${e.id} data-resize title=${x("wall.drag_to_resize")}></span>
                   <button type="button" class="del" aria-label=${x("wall.remove_this_tile")} title=${x("wall.remove_this_tile")} @click=${() => this.dispatchEvent(new CustomEvent("tile-remove", {
 			detail: e.id,
@@ -28013,7 +28270,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 		}))}>✕</button>` : _}</div>`)}
       </div>
       </div>
-      ${s ? m`<div class="black"><div>${this._time(t)}</div>${o ? m`<small>${sr(o)}</small>` : _}</div>` : _}
+      ${s ? m`<div class="black"><div>${this._time(t)}</div>${o ? m`<small>${cr(o)}</small>` : _}</div>` : _}
       ${i ? m`<div class="down" role="status">${x("wall.reconnecting_to_home_assistant")}</div>` : _}
       ${this.preview ? _ : m`<div class="controls">
             ${this.canEdit ? m`<button type="button" aria-label=${x("wall.edit_this_board")} title=${x("wall.edit_this_board")} @click=${() => this.dispatchEvent(new CustomEvent("wall-edit", {
@@ -28070,7 +28327,7 @@ var Ru = Symbol.for(""), zu = (e) => {
 		this.styles = o`
     :host {
       display: block;
-      font-family: ${a(Nn)};
+      font-family: ${a(Pn)};
       color: var(--primary-text-color);
     }
     * {
@@ -28278,9 +28535,280 @@ var Ru = Symbol.for(""), zu = (e) => {
   `;
 	}
 };
-customElements.define("boopli-wall", Wu);
+customElements.define("boopli-wall", sd);
+// src/boopli-card-picker.ts
+var cd = [
+	"grid_options",
+	"layout_options",
+	"view_layout",
+	"visibility"
+];
+function ld(e) {
+	return /\b(lock|alarm_control_panel)\.[a-z0-9_]+/.test(e);
+}
+function ud(e) {
+	return [...e.cards ?? [], ...(e.sections ?? []).flatMap((e) => e?.cards ?? [])].filter((e) => !!e && typeof e.type == "string").map((e) => Object.fromEntries(Object.entries(e).filter(([e]) => !cd.includes(e))));
+}
+var dd = class extends v {
+	static {
+		this.properties = {
+			hass: { attribute: !1 },
+			config: { type: String },
+			admin: { type: Boolean },
+			_dashboards: { state: !0 },
+			_dash: { state: !0 },
+			_view: { state: !0 },
+			_code: { state: !0 },
+			_error: { state: !0 },
+			_busy: { state: !0 }
+		};
+	}
+	constructor() {
+		super(), this._loading = !1, this._cards = /* @__PURE__ */ new Map(), this._typed = 0, this._picks = 0, this.config = "", this.admin = !1, this._dashboards = null, this._dash = 0, this._view = 0, this._code = "", this._error = "", this._busy = !1;
+	}
+	willUpdate(e) {
+		if (this.hass && this.admin && (this._loading || (this._loading = !0, this._load(this.hass)), this._coded !== this.config && (this._coded = this.config, this._showCode(this.config)), e.has("hass"))) for (let [e, t] of this._cards) try {
+			t && (t.hass = this.hass);
+		} catch (t) {
+			console.warn(t), this._cards.set(e, null);
+		}
+	}
+	async _load(e) {
+		let t = [...(await e.callWS({ type: "lovelace/dashboards/list" }).catch(() => [])).map((e) => ({
+			path: e.url_path,
+			title: e.title || e.url_path
+		})), {
+			path: null,
+			title: x("card_picker.main_dashboard")
+		}], n = await Promise.all(t.map((t) => e.callWS({
+			type: "lovelace/config",
+			url_path: t.path
+		}).catch(() => null))), r = /* @__PURE__ */ new Set(), i = [];
+		n.forEach((e, n) => {
+			let a = JSON.stringify(e?.views ?? []);
+			if (r.has(a)) return;
+			r.add(a);
+			let o = (e?.views ?? []).map((e, t) => ({
+				title: e.title || x("card_picker.view_number", { number: t + 1 }),
+				cards: ud(e)
+			})).filter((e) => e.cards.length);
+			o.length && i.push({
+				title: t[n].title,
+				views: o
+			});
+		}), await vu(e).then((e) => this._make = (t) => e.createCardElement(t)).catch(() => void 0), this._dashboards = i;
+	}
+	async _showCode(e) {
+		let t = this._typed, n = e && this.hass ? await mn(this.hass, { config: e }).catch(() => null) : null;
+		this._coded === e && this._typed === t && (this._code = n?.code ?? "");
+	}
+	_pick(e) {
+		this._picks += 1, this._error = "", this.dispatchEvent(new CustomEvent("card-pick", {
+			detail: e,
+			bubbles: !0,
+			composed: !0
+		}));
+	}
+	async _useCode() {
+		if (!this.hass || this._busy) return;
+		this._busy = !0, this._error = "";
+		let e = this._picks;
+		try {
+			let { config: t } = await mn(this.hass, { code: this._code });
+			this._picks === e && this._pick(t);
+		} catch (e) {
+			this._error = C(e);
+		} finally {
+			this._busy = !1;
+		}
+	}
+	_preview(e, t) {
+		let n = this._cards.get(t);
+		if (n === void 0 && this._make) try {
+			n = this._make(e), n.hass = this.hass, this._cards.set(t, n);
+		} catch {
+			return;
+		}
+		return n;
+	}
+	_show(e, t) {
+		this._dash = e, this._view = t, this._cards.clear();
+	}
+	_name(e) {
+		let t = typeof e.entity == "string" ? J(this.hass, e.entity) : "", n = e.title ?? e.name ?? e.heading ?? t, r = e.type.replace(/^custom:/, "");
+		return typeof n == "string" && n ? `${n} (${r})` : r;
+	}
+	_chosen() {
+		try {
+			return this.config ? this._name(JSON.parse(this.config)) : "";
+		} catch {
+			return "";
+		}
+	}
+	render() {
+		let e = this._chosen(), t = ld(this.config) ? m`<p class="warn" role="status">${x("card_picker.unlock_warning")}</p>` : _, n = e ? m`<p class="now">${x("card_picker.chosen", { card: e })}</p>` : _;
+		return this.admin ? m`${n}${t}${this._renderChoice()}
+      <details>
+        <summary>${x("card_picker.advanced")}</summary>
+        <label for="code">${x("card_picker.code")}</label>
+        <textarea id="code" rows="8" spellcheck="false" ?readonly=${this._busy} .value=${this._code} @input=${(e) => {
+			this._typed += 1, this._code = e.target.value;
+		}}></textarea>
+        <p class="muted">${x("card_picker.code_help")}</p>
+        ${this._error ? m`<p class="error" role="alert">${this._error}</p>` : _}
+        <button type="button" ?disabled=${this._busy || !this._code.trim()} @click=${() => this._useCode()}>${x("card_picker.use_code")}</button>
+      </details>` : m`${n}${t}<p class="muted">${x("card_picker.only_admin")}</p>`;
+	}
+	_renderChoice() {
+		let e = this._dashboards;
+		if (!e) return m`<p class="muted">${x("common.loading")}</p>`;
+		if (!e.length) return m`<p class="muted">${x("card_picker.no_cards")}</p>`;
+		let t = e[this._dash] ?? e[0], n = t.views[this._view] ?? t.views[0];
+		return m`<p class="muted">${x("card_picker.select_a_card")}</p>
+      <div class="where">
+        <label>${x("card_picker.dashboard")}
+          <select @change=${(e) => this._show(Number(e.target.value), 0)}>
+            ${e.map((e, n) => m`<option value=${n} ?selected=${e === t}>${e.title}</option>`)}
+          </select></label>
+        <label>${x("card_picker.view")}
+          <select @change=${(e) => this._show(this._dash, Number(e.target.value))}>
+            ${t.views.map((e, t) => m`<option value=${t} ?selected=${e === n}>${e.title}</option>`)}
+          </select></label>
+      </div>
+      <div class="cards">
+        ${n.cards.map((e, t) => {
+			let n = JSON.stringify(e), r = n === this.config;
+			return m`<div class="card ${r ? "on" : ""}">
+            <div class="look" inert>${this._preview(e, `${t}:${n}`) ?? _}</div>
+            <div class="name">${this._name(e)}</div>
+            <button type="button" class="over" aria-pressed=${r} aria-label=${x("card_picker.use_card", { card: this._name(e) })} @click=${() => this._pick(n)}></button>
+          </div>`;
+		})}
+      </div>`;
+	}
+	static {
+		this.styles = o`
+    :host {
+      display: block;
+      font-size: 15px;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    p {
+      margin: 0 0 8px;
+    }
+    .muted,
+    label {
+      color: var(--secondary-text-color);
+    }
+    .now {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .error {
+      color: var(--error-color, #db4437);
+    }
+    .warn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--warning-color, #ffa600);
+      background: color-mix(in srgb, var(--warning-color, #ffa600) 18%, transparent);
+    }
+    .where {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .where label {
+      display: grid;
+      gap: 4px;
+    }
+    select,
+    textarea,
+    button {
+      font: inherit;
+      min-height: 40px;
+      padding: 8px 10px;
+      color: var(--primary-text-color);
+      background: var(--card-background-color, transparent);
+      border: 1px solid var(--divider-color);
+      border-radius: 8px;
+      width: 100%;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    textarea {
+      font-family: monospace;
+      margin-top: 4px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: 10px;
+      max-height: 46vh;
+      overflow: auto;
+      padding: 3px;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--divider-color);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card.on {
+      outline: 3px solid var(--boopli-accent, var(--primary-color));
+    }
+    .look {
+      height: 130px;
+      overflow: hidden;
+    }
+    .look > * {
+      display: block;
+    }
+    .name {
+      padding: 6px 10px;
+      margin-top: auto;
+      border-top: 1px solid var(--divider-color);
+      overflow-wrap: anywhere;
+    }
+    /* the whole card is the button; the card itself cannot be touched */
+    .over {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+    }
+    .over:hover {
+      background: color-mix(in srgb, var(--boopli-accent, var(--primary-color)) 14%, transparent);
+    }
+    .over:focus-visible {
+      outline: 3px solid var(--boopli-accent, var(--primary-color));
+      outline-offset: -3px;
+    }
+    details {
+      margin: 12px 0 4px;
+    }
+    summary {
+      cursor: pointer;
+      padding: 6px 0;
+    }
+  `;
+	}
+};
+customElements.define("boopli-card-picker", dd);
 // src/boopli-wall-edit.ts
-var Gu = 10, Ku = 30, qu = 40, Ju = [
+var fd = 10, pd = 30, md = 40, hd = [
 	"sensor",
 	"binary_sensor",
 	"light",
@@ -28297,11 +28825,11 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	"automation",
 	"person",
 	"media_player"
-], Yu = () => [
+], gd = () => [
 	["dim", x("wall_edit.dim_the_screen")],
 	["black", x("wall_edit.black_with_a_small_clock")],
 	["off", x("wall_edit.keep_as_it_is")]
-], Xu = () => [
+], _d = () => [
 	[
 		"window",
 		x("wall_edit.this_window"),
@@ -28317,10 +28845,10 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		x("wall_edit.upright"),
 		x("wall_edit.a_tablet_hung_upright_9_16")
 	]
-], Zu = {
+], vd = {
 	wide: [1280, 720],
 	tall: [720, 1280]
-}, Qu = class extends v {
+}, yd = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -28355,7 +28883,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		let e = this.snapshot.settings.boards ?? [];
 		if (this._boards && (this._dirty || JSON.stringify(e) === this._base)) return;
 		let t = structuredClone(e), n = this._boards ? this._id : "";
-		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || Cu(t, this.boardName)?.id || t[0]?.id || "";
+		this._base = JSON.stringify(t), this._boards = t, this._id = n && t.find((e) => e.id === n)?.id || Bu(t, this.boardName)?.id || t[0]?.id || "";
 	}
 	_merged(e) {
 		let t = this._boards ?? [], n = new Map(JSON.parse(this._base).map((e) => [e.id, e])), r = new Map([...n].map(([e, t]) => [e, JSON.stringify(t)])), i = new Map(t.map((e) => [e.id, e])), a = [];
@@ -28401,7 +28929,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		return this._cur?.tiles.find((e) => e.id === this._sel);
 	}
 	_screen() {
-		return this._view === "window" ? this._win : Zu[this._view];
+		return this._view === "window" ? this._win : vd[this._view];
 	}
 	_edit(e) {
 		let t = this._cur;
@@ -28418,7 +28946,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	_pick(e) {
 		this._sel = e.detail;
 		let t = this._cur?.tiles.find((t) => t.id === e.detail)?.type ?? "";
-		this._modal = bu(t)?.options.length ? "tile" : "";
+		this._modal = Lu(t)?.options.length ? "tile" : "";
 	}
 	_uniqueName(e) {
 		let t = new Set((this._boards ?? []).map((e) => e.name.toLowerCase()));
@@ -28428,14 +28956,14 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		return `${e} ${n}`;
 	}
 	_newBoard() {
-		if (!this._boards || this._boards.length >= Gu) return;
+		if (!this._boards || this._boards.length >= fd) return;
 		let e = {
-			id: hs(),
+			id: gs(),
 			name: this._uniqueName(x("wall_edit.my_board")),
 			columns: 16,
 			rows: 9,
 			night: "dim",
-			tiles: Su(16, 9)
+			tiles: zu(16, 9)
 		};
 		this._boards = [...this._boards, e], this._id = e.id, this._sel = "";
 	}
@@ -28446,15 +28974,20 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	_addTile(e) {
 		let t = this._cur;
 		if (!t) return;
-		if (t.tiles.length >= Ku) {
-			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: Ku }), this._modal = "";
+		if (t.tiles.length >= pd) {
+			this._error = x("wall_edit.a_board_can_have_tiles_at", { max_tiles: pd }), this._modal = "";
 			return;
 		}
-		let n = xu(e, t.tiles, t.columns, t.rows);
-		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = bu(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
+		let n = Ru(e, t.tiles, t.columns, t.rows);
+		n ? (this._edit((e) => e.tiles.push(n)), this._sel = n.id, this._modal = Lu(e)?.options.length ? "tile" : "") : (this._error = x("wall_edit.every_cell_of_this_board_is"), this._modal = "");
 	}
 	_remove(e = this._sel) {
 		this._edit((t) => t.tiles = t.tiles.filter((t) => t.id !== e)), e === this._sel && (this._sel = ""), this._modal = "";
+	}
+	_setCard(e, t, n, r, i) {
+		if (!this._boards) return;
+		let a = structuredClone(this._boards), o = a.find((t) => t.id === e)?.tiles.find((e) => e.id === t);
+		o && String(o.options[n] ?? "") === r && (o.options[n] = i, this._boards = a, this._error = "");
 	}
 	_setOption(e, t) {
 		this._editTile((n) => n.options[e] = t);
@@ -28462,7 +28995,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	_resize(e, t) {
 		let n = this._cur, r = this._tile;
 		if (!n || !r) return;
-		let i = pu(n.tiles.map((i) => i.id === r.id ? {
+		let i = Au(n.tiles.map((i) => i.id === r.id ? {
 			...i,
 			w: Math.max(1, Math.min(e, n.columns - i.x)),
 			h: Math.max(1, Math.min(t, n.rows - i.y))
@@ -28475,7 +29008,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 			columns: e,
 			rows: t
 		};
-		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = fu(n.tiles), o = du(n.tiles);
+		let r = Math.max(2, Math.min(32, e)), i = Math.max(2, Math.min(18, t)), a = ku(n.tiles), o = Ou(n.tiles);
 		return r < a || i < o ? (this._error = x("wall_edit.some_tiles_reach_to_column_and", {
 			columns: a,
 			rows: o
@@ -28492,7 +29025,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 	_scaleGrid(e) {
 		let t = this._cur;
 		if (!t) return;
-		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = hu(t.tiles, n);
+		let n = e ? 2 : .5, r = t.columns * n, i = t.rows * n, a = Mu(t.tiles, n);
 		!Number.isInteger(r) || !Number.isInteger(i) || r < 2 || i < 2 || r > 32 || i > 18 ? this._error = e ? x("wall_edit.by_is_the_finest_grid", {
 			columns_max: 32,
 			rows_max: 18
@@ -28557,7 +29090,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 				this._setOption(t.key, e);
 			});
 			case "color": {
-				let i = (e.options.style ?? "new") === "old", a = Vl.test(String(n)), o = Jl(e.type, n);
+				let i = (e.options.style ?? "new") === "old", a = Hl.test(String(n)), o = Yl(e.type, n);
 				return m`<fieldset class="field color" ?disabled=${i}>
           <legend>${t.label}</legend>
           <label class="inline"><input type="radio" name=${r} .checked=${!a} @change=${() => this._setOption(t.key, "")} /> ${x("wall_tiles.color_standard")}</label>
@@ -28568,8 +29101,17 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
           ${i ? m`<div class="small muted">${x("wall_tiles.color_only_in_the_new_style")}</div>` : _}
         </fieldset>`;
 			}
+			case "card": {
+				let r = this._cur?.id ?? "";
+				return m`<boopli-card-picker
+          .hass=${this.hass}
+          .config=${String(n)}
+          .admin=${q(this.snapshot).admin}
+          @card-pick=${(i) => this._setCard(r, e.id, t.key, String(n), i.detail)}
+        ></boopli-card-picker>`;
+			}
 			case "entity": {
-				let i = Y(this.hass, t.domains ?? Ju), a = `dl-${e.id}-${t.key}`;
+				let i = Y(this.hass, t.domains ?? hd), a = `dl-${e.id}-${t.key}`;
 				return m`<div class="field"><label for=${r}>${t.label}</label>
           <input id=${r} list=${a} placeholder=${x("wall_edit.start_typing_a_name")} .value=${String(n)}
             @change=${(e) => this._setOption(t.key, e.target.value.trim())} />
@@ -28577,16 +29119,16 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
           ${n && !this.hass?.states[String(n)] ? m`<div class="error small">${x("wall_edit.was_not_found", { value: String(n) })}</div>` : _}</div>`;
 			}
 			default: return m`<div class="field"><label for=${r}>${t.label}</label>
-          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${qu} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
+          ${t.long ? m`<textarea id=${r} rows="3" maxlength="300" .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)}></textarea>` : m`<input id=${r} maxlength=${md} .value=${String(n)} @change=${(e) => this._setOption(t.key, e.target.value)} />`}</div>`;
 		}
 	}
 	_renderTileModal(e) {
 		let t = this._tile;
 		if (!t) return _;
-		let n = bu(t.type);
+		let n = Lu(t.type);
 		return m`
       <div class="mhead"><h2>${D(n?.icon ?? "shape-outline")} ${n?.label ?? t.type}</h2></div>
-      ${n?.options.length ? m`<div class="opts">${n.options.map((e) => this._renderField(t, e))}</div>` : _}
+      ${n?.options.length ? m`<div class="opts ${n.bare ? "one" : ""}">${n.options.map((e) => this._renderField(t, e))}</div>` : _}
       <div class="srow">
         ${this._numField("tw", x("wall_edit.cells_wide"), t.w, 1, e.columns - t.x, (e) => (this._resize(e, t.h), this._tile?.w))}
         ${this._numField("th", x("wall_edit.cells_tall"), t.h, 1, e.rows - t.y, (e) => (this._resize(t.w, e), this._tile?.h))}
@@ -28603,7 +29145,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
       <div class="mhead"><h2>${D("monitor-dashboard")} ${x("wall_edit.this_board")}</h2></div>
       <div class="field">
         <label for="bname">${x("common.name")}</label>
-        <input id="bname" maxlength=${qu} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
+        <input id="bname" maxlength=${md} .value=${e.name} @change=${(e) => this._edit((t) => t.name = e.target.value.trim())} />
       </div>
       <div class="srow">
         ${this._numField("bcols", x("wall_edit.columns"), e.columns, 2, 32, (t) => this._setGrid(t, e.rows).columns)}
@@ -28618,13 +29160,13 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
       <div class="field">
         <label for="bnight">${x("wall_edit.at_night")}</label>
         <select id="bnight" @change=${(e) => this._edit((t) => t.night = e.target.value)}>
-          ${Yu().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
+          ${gd().map(([t, n]) => m`<option value=${t} ?selected=${e.night === t}>${n}</option>`)}
         </select>
       </div>
       <p class="muted small">${x("wall_edit.night_is_when_quiet_hours_are")}</p>
-      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: wu(e) })}</p>
+      <p class="small">${S("wall_edit.link_for_the_tablets_start_page", { link: Vu(e) })}</p>
       <div class="mfoot">
-        <button ?disabled=${(this._boards?.length ?? 0) >= Gu} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
+        <button ?disabled=${(this._boards?.length ?? 0) >= fd} @click=${() => this._newBoard()}>${x("wall_edit.new_board")}</button>
         <button class="danger" ?disabled=${(this._boards?.length ?? 0) < 2} @click=${() => this._deleteBoard()}>${x("wall_edit.delete_this_board")}</button>
         <span class="spacer"></span>
         <button class="primary" @click=${() => this._modal = ""}>${x("common.done")}</button>
@@ -28635,7 +29177,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
 		return m`
       <div class="mhead"><h2>${x("wall_edit.add_a_tile")}</h2></div>
       <div class="adds" role="group" aria-label=${x("wall_edit.add_a_tile_2")}>
-        ${_u().map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
+        ${Pu().filter((e) => !e.adminOnly || q(this.snapshot).admin).map((e) => m`<button class="addtile" @click=${() => this._addTile(e.type)}><span class="emoji">${D(e.icon)}</span><b>${e.label}</b><span class="muted small">${e.blurb}</span></button>`)}
       </div>
       <div class="mfoot"><span class="spacer"></span><button @click=${() => this._modal = ""}>${x("common.cancel")}</button></div>
     `;
@@ -28658,7 +29200,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
           <button @click=${() => this._modal = "board"}>${D("cog-outline")} ${x("wall_edit.board")}</button>
           <button @click=${() => this._modal = "add"}>${x("wall_edit.add_tile")}</button>
           <div class="views" role="group" aria-label=${x("wall_edit.show_it_as")}>
-            ${Xu().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
+            ${_d().map(([e, t, n]) => m`<button class=${this._view === e ? "on" : ""} title=${n} aria-pressed=${this._view === e} @click=${() => this._view = e}>${t}</button>`)}
           </div>
           <span class="hint muted small">${x("wall_edit.drag_to_move_drag_the_corner")}</span>
           <span class="spacer"></span>
@@ -28712,7 +29254,7 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
       display: block;
       color: var(--primary-text-color);
       background: var(--primary-background-color);
-      font-family: ${a(Nn)};
+      font-family: ${a(Pn)};
     }
     * {
       box-sizing: border-box;
@@ -28903,6 +29445,9 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
       grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
       gap: 4px 12px;
     }
+    .opts.one {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .adds {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
@@ -28956,15 +29501,15 @@ var Gu = 10, Ku = 30, qu = 40, Ju = [
   `;
 	}
 };
-customElements.define("boopli-wall-edit", Qu);
+customElements.define("boopli-wall-edit", yd);
 // src/boopli-panel.ts
-var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
+var bd = new URL("./slime.png", "" + import.meta.url).href, xd = () => ({
 	today: x("wall_tile_calendar.today"),
 	chores: x("common.chores"),
 	badges: x("badges.title"),
 	home: x("panel.my_home"),
 	settings: x("common.settings")
-}), td = class extends v {
+}), Sd = class extends v {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -29059,7 +29604,7 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 	}
 	_tabs() {
 		let e = q(this._snapshot);
-		return Object.keys(ed()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
+		return Object.keys(xd()).filter((t) => t === "today" || t === "chores" || t === "badges" || (t === "home" ? e.notes : e.all));
 	}
 	_dropRevoked() {
 		let e = q(this._snapshot), t = !1;
@@ -29105,7 +29650,7 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 		};
 	}
 	connectedCallback() {
-		super.connectedCallback(), Fn(), this._timer = window.setInterval(() => this._nowMs = Date.now(), 3e4), window.addEventListener("beforeunload", this._beforeUnload);
+		super.connectedCallback(), In(), this._timer = window.setInterval(() => this._nowMs = Date.now(), 3e4), window.addEventListener("beforeunload", this._beforeUnload);
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), window.clearInterval(this._timer), window.removeEventListener("beforeunload", this._beforeUnload), this._unsub?.(), this._unsub = void 0, this._subscribing = !1;
@@ -29113,7 +29658,7 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 	willUpdate(e) {
 		if (e.has("hass") && this.hass && _t(this.hass.language), e.has("_snapshot")) {
 			let e = this._snapshot?.settings;
-			wl(this, e?.pet_kind, e?.accent);
+			Tl(this, e?.pet_kind, e?.accent);
 		}
 	}
 	updated() {
@@ -29156,7 +29701,7 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 		if (!e?.active || (this._tab === "today" || this._tab === "settings") && !this._wizard && !this._breakdown) return _;
 		let t = !!this._snapshot?.away_now, n = this._snapshot?.time_zone ?? "UTC";
 		return m`<div class="away-bar" role="status">
-      <span>${D("bag-suitcase")} <b>${x(t ? "wall.away_mode_is_on" : "panel.away_mode_is_planned")}</b> ${$n(e, this._nowMs, n, t)}</span>
+      <span>${D("bag-suitcase")} <b>${x(t ? "wall.away_mode_is_on" : "panel.away_mode_is_planned")}</b> ${er(e, this._nowMs, n, t)}</span>
       ${q(this._snapshot).all ? m`<button type="button" @click=${() => this._selectTab("settings")}>${x(t ? "panel.back_now" : "away.change")}</button>` : _}
     </div>`;
 	}
@@ -29198,7 +29743,7 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 		return m`
       <header>
         ${this.narrow ? m`<button class="menu" aria-label=${x("panel.open_sidebar")} @click=${this._toggleSidebar}>${D("menu")}</button>` : _}
-        <img class="logo" src=${$u} alt="" width="32" height="32" />
+        <img class="logo" src=${bd} alt="" width="32" height="32" />
         <h1>${x("wizard.boopli")}</h1>
         ${this._snapshot?.version ? m`<span class="ver">${x("panel.version", { version: this._snapshot.version })}</span>` : _}
         <nav>
@@ -29206,12 +29751,12 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
               class="tab ${t === e && !this._wizard ? "on" : ""}"
               @click=${() => this._selectTab(e)}
             >
-              ${ed()[e]}
+              ${xd()[e]}
               ${n[e] ? m`<span class="dot" title=${x("panel.unsaved_changes")} aria-label=${x("panel.unsaved_changes")}></span>` : _}
             </button>`)}
         </nav>
         <span class="grow"></span>
-        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(Cu(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
+        <button class="wallbtn" title=${x("panel.show_a_board_for_a_screen")} @click=${() => this._openWall(Bu(this._snapshot?.settings?.boards, "")?.name ?? "")}>${D("monitor-dashboard")} ${x("panel.wall_view")}</button>
       </header>
       ${this._renderAwayBar()}
       <main
@@ -29223,7 +29768,7 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
 			let t = e.detail ?? {};
 			this._openWall(t.name ?? "", !!t.edit);
 		}}
-        @egg-started=${() => this.hass && void wn(this.hass).catch(() => void 0)}
+        @egg-started=${() => this.hass && void Tn(this.hass).catch(() => void 0)}
         @dirty-change=${this._onDirty}
       >
         ${this._accessNote ? m`<p class="muted" role="status">${this._accessNote}</p>` : _}
@@ -29419,5 +29964,5 @@ var $u = new URL("./slime.png", "" + import.meta.url).href, ed = () => ({
     `];
 	}
 };
-customElements.define("boopli-panel", td);
-export { td as BoopliPanel };
+customElements.define("boopli-panel", Sd);
+export { Sd as BoopliPanel };

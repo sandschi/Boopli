@@ -78,6 +78,7 @@ EXPECTED = {
     "backup_export": ACCESS_ADMIN,
     "backup_preview": ACCESS_ADMIN,
     "backup_import": ACCESS_ADMIN,
+    "card_code": ACCESS_ADMIN,
 }
 
 

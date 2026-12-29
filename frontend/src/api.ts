@@ -317,6 +317,11 @@ export function releaseStep(hass: Hass, runId: string, stepId: string): Promise<
   return hass.callWS({ type: "boopli/step_release", run_id: runId, step_id: stepId });
 }
 
+/** Card code for the wall board (admins): the config to keep for typed `code`, or the code to show for a kept `config`. */
+export function cardCode(hass: Hass, from: { code: string } | { config: string }): Promise<{ config: string; code: string }> {
+  return hass.callWS({ type: "boopli/card_code", ...from });
+}
+
 export function completeStep(
   hass: Hass,
   runId: string,

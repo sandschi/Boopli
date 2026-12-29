@@ -7,6 +7,7 @@ import "./wall-tile-weather";
 import "./wall-tile-calendar";
 import "./wall-tile-camera";
 import "./wall-tile-note";
+import "./wall-tile-ha-card";
 import { newLadderId } from "./helpers";
 import { firstFit } from "./wall-layout";
 import type { Board, Tile, TileOptions } from "./types";
@@ -23,7 +24,7 @@ import { t } from "./i18n";
 export interface OptionField {
   key: string;
   label: string;
-  kind: "choice" | "int" | "bool" | "text" | "entity" | "color"; // color: "" (the standard one) or "#rrggbb"
+  kind: "choice" | "int" | "bool" | "text" | "entity" | "color" | "card"; // card: a dashboard card's config as JSON text. color: "" (the standard one) or "#rrggbb"
   default: string | number | boolean;
   choices?: [string, string][];
   min?: number;
@@ -40,6 +41,8 @@ export interface TileDef {
   defaultW: number; // the size a new tile starts with on a 16 x 9 grid (it grows with a finer grid)
   defaultH: number;
   options: OptionField[];
+  bare?: boolean; // it brings its own box: no style and no colour
+  adminOnly?: boolean; // only an administrator can add it (the backend checks this too)
 }
 
 /** The options every tile has, after its own: the look (new card or old flat) and, for the new look, a colour. */
@@ -48,7 +51,7 @@ const COMMON_OPTIONS = (): OptionField[] => [
   { key: "color", label: t("wall_tiles.color"), kind: "color", default: "" },
 ];
 
-export const TILE_DEFS = (): TileDef[] => OWN_DEFS().map((d) => ({ ...d, options: [...d.options, ...COMMON_OPTIONS()] }));
+export const TILE_DEFS = (): TileDef[] => OWN_DEFS().map((d) => ({ ...d, options: d.bare ? d.options : [...d.options, ...COMMON_OPTIONS()] }));
 
 const OWN_DEFS = (): TileDef[] => [
   {
@@ -131,6 +134,17 @@ const OWN_DEFS = (): TileDef[] => [
       { key: "text", label: t("wall_tiles.text"), kind: "text", default: "", long: true },
       { key: "big", label: t("wall_tiles.big_letters"), kind: "bool", default: false },
     ],
+  },
+  {
+    type: "ha_card",
+    label: t("wall_tiles.ha_card"),
+    icon: "view-dashboard-outline",
+    blurb: t("wall_tiles.any_card_from_your_dashboards"),
+    defaultW: 6,
+    defaultH: 4,
+    bare: true,
+    adminOnly: true,
+    options: [{ key: "config", label: t("wall_tiles.ha_card"), kind: "card", default: "" }],
   },
 ];
 

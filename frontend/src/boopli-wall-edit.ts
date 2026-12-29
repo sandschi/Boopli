@@ -2,7 +2,8 @@ import { LitElement, css, html, nothing, unsafeCSS } from "lit";
 import { BOOPLI_FONT } from "./fonts";
 import { errorMessage, saveSettings } from "./api";
 import "./boopli-wall";
-import { entityIds, friendlyName, newLadderId } from "./helpers";
+import "./boopli-card-picker";
+import { accessOf, entityIds, friendlyName, newLadderId } from "./helpers";
 import { COLUMNS_MAX, COLUMNS_MIN, ROWS_MAX, ROWS_MIN, bottom, right, scaleTiles, settle } from "./wall-layout";
 import { HEX_COLOR, tileHue } from "./wall-hues";
 import { TILE_DEFS, boardLink, newTile, pickBoard, starterTiles, tileDef, type OptionField } from "./wall-tiles";
@@ -280,6 +281,20 @@ export class BoopliWallEdit extends LitElement {
     this._modal = "";
   }
 
+  /**
+   * The card for a tile. Card code takes a moment to be read, so another tile or board can be open by now,
+   * or the tile got another card meanwhile (it is no longer `before`): then that newer choice stays.
+   */
+  private _setCard(boardId: string, tileId: string, key: string, before: string, config: string): void {
+    if (!this._boards) return;
+    const boards = structuredClone(this._boards);
+    const tile = boards.find((b) => b.id === boardId)?.tiles.find((x) => x.id === tileId);
+    if (!tile || String(tile.options[key] ?? "") !== before) return;
+    tile.options[key] = config;
+    this._boards = boards;
+    this._error = "";
+  }
+
   private _setOption(key: string, value: string | number | boolean): void {
     this._editTile((t) => (t.options[key] = value));
   }
@@ -437,6 +452,15 @@ export class BoopliWallEdit extends LitElement {
           ${off ? html`<div class="small muted">${t("wall_tiles.color_only_in_the_new_style")}</div>` : nothing}
         </fieldset>`;
       }
+      case "card": {
+        const board = this._cur?.id ?? "";
+        return html`<boopli-card-picker
+          .hass=${this.hass}
+          .config=${String(value)}
+          .admin=${accessOf(this.snapshot).admin}
+          @card-pick=${(e: Event) => this._setCard(board, tile.id, f.key, String(value), (e as CustomEvent<string>).detail)}
+        ></boopli-card-picker>`;
+      }
       case "entity": {
         const ids = entityIds(this.hass, f.domains ?? ANY_DOMAINS);
         const list = `dl-${tile.id}-${f.key}`;
@@ -460,7 +484,7 @@ export class BoopliWallEdit extends LitElement {
     const def = tileDef(tile.type);
     return html`
       <div class="mhead"><h2>${icon(def?.icon ?? "shape-outline")} ${def?.label ?? tile.type}</h2></div>
-      ${def?.options.length ? html`<div class="opts">${def.options.map((f) => this._renderField(tile, f))}</div>` : nothing}
+      ${def?.options.length ? html`<div class="opts ${def.bare ? "one" : ""}">${def.options.map((f) => this._renderField(tile, f))}</div>` : nothing}
       <div class="srow">
         ${this._numField("tw", t("wall_edit.cells_wide"), tile.w, 1, cur.columns - tile.x, (n) => {
           this._resize(n, tile.h);
@@ -517,7 +541,7 @@ export class BoopliWallEdit extends LitElement {
     return html`
       <div class="mhead"><h2>${t("wall_edit.add_a_tile")}</h2></div>
       <div class="adds" role="group" aria-label=${t("wall_edit.add_a_tile_2")}>
-        ${TILE_DEFS().map((d) => html`<button class="addtile" @click=${() => this._addTile(d.type)}><span class="emoji">${icon(d.icon)}</span><b>${d.label}</b><span class="muted small">${d.blurb}</span></button>`)}
+        ${TILE_DEFS().filter((d) => !d.adminOnly || accessOf(this.snapshot).admin).map((d) => html`<button class="addtile" @click=${() => this._addTile(d.type)}><span class="emoji">${icon(d.icon)}</span><b>${d.label}</b><span class="muted small">${d.blurb}</span></button>`)}
       </div>
       <div class="mfoot"><span class="spacer"></span><button @click=${() => (this._modal = "")}>${t("common.cancel")}</button></div>
     `;
@@ -786,6 +810,9 @@ export class BoopliWallEdit extends LitElement {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
       gap: 4px 12px;
+    }
+    .opts.one {
+      grid-template-columns: minmax(0, 1fr);
     }
     .adds {
       display: grid;
