@@ -29,5 +29,5 @@ Het paneel is beschikbaar in het Engels (en), Duits (de), Nederlands (nl), Frans
 - **Wat er nog komt:** [Toekomstplannen](/Boopli/roadmap/)
 
 :::note
-Boopli is nog in ontwikkeling en nog niet klaar voor dagelijks gebruik. Op deze pagina’s lees je wat er nu al werkt.
+Boopli is in bèta. Er kan nog wat veranderen. [Maak een back-up](/Boopli/nl/data-and-backups/) van je instellingen voordat je Boopli bijwerkt.
 :::

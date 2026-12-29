@@ -14,7 +14,7 @@
     "install_button": "Instalar Boopli",
     "setup_button": "Configurar Boopli",
     "docs_button": "Abrir la documentación",
-    "early_note": "Boopli está en una etapa temprana de desarrollo y todavía no está listo para el uso diario. Es gratuito y de código abierto (MIT).",
+    "early_note": "Boopli está en fase beta. Algunas cosas aún pueden cambiar. Es gratuito y de código abierto (MIT).",
     "hero_image_alt": "Boopli, la mascota Slime, en su habitación junto a un cuenco de agua, uno de comida y una cama",
     "steps_title": "Empieza en tres pasos",
     "step_1": "<b>Añádelo.</b> Añade el repositorio al Marketplace como repositorio personalizado y descarga Boopli.",
