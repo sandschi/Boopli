@@ -1493,6 +1493,7 @@ export class BoopliToday extends LitElement {
       }
       .card.caught,
       .card.catch-ask {
+        overflow-wrap: anywhere; /* a long chore name breaks instead of being cut off by the card */
         margin-bottom: var(--gap);
         padding: 14px 16px;
         border-radius: 18px;
