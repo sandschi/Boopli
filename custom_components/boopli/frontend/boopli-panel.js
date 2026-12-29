@@ -28984,10 +28984,10 @@ var fd = 10, pd = 30, md = 40, hd = [
 	_remove(e = this._sel) {
 		this._edit((t) => t.tiles = t.tiles.filter((t) => t.id !== e)), e === this._sel && (this._sel = ""), this._modal = "";
 	}
-	_setCard(e, t, n, r) {
+	_setCard(e, t, n, r, i) {
 		if (!this._boards) return;
-		let i = structuredClone(this._boards), a = i.find((t) => t.id === e)?.tiles.find((e) => e.id === t);
-		a && (a.options[n] = r, this._boards = i, this._error = "");
+		let a = structuredClone(this._boards), o = a.find((t) => t.id === e)?.tiles.find((e) => e.id === t);
+		o && String(o.options[n] ?? "") === r && (o.options[n] = i, this._boards = a, this._error = "");
 	}
 	_setOption(e, t) {
 		this._editTile((n) => n.options[e] = t);
@@ -29107,7 +29107,7 @@ var fd = 10, pd = 30, md = 40, hd = [
           .hass=${this.hass}
           .config=${String(n)}
           .admin=${q(this.snapshot).admin}
-          @card-pick=${(n) => this._setCard(r, e.id, t.key, n.detail)}
+          @card-pick=${(i) => this._setCard(r, e.id, t.key, String(n), i.detail)}
         ></boopli-card-picker>`;
 			}
 			case "entity": {

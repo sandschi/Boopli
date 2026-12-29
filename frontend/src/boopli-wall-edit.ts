@@ -281,12 +281,15 @@ export class BoopliWallEdit extends LitElement {
     this._modal = "";
   }
 
-  /** The card for a tile. Card code takes a moment to be read, so another tile or board can be open by now. */
-  private _setCard(boardId: string, tileId: string, key: string, config: string): void {
+  /**
+   * The card for a tile. Card code takes a moment to be read, so another tile or board can be open by now,
+   * or the tile got another card meanwhile (it is no longer `before`): then that newer choice stays.
+   */
+  private _setCard(boardId: string, tileId: string, key: string, before: string, config: string): void {
     if (!this._boards) return;
     const boards = structuredClone(this._boards);
     const tile = boards.find((b) => b.id === boardId)?.tiles.find((x) => x.id === tileId);
-    if (!tile) return;
+    if (!tile || String(tile.options[key] ?? "") !== before) return;
     tile.options[key] = config;
     this._boards = boards;
     this._error = "";
@@ -455,7 +458,7 @@ export class BoopliWallEdit extends LitElement {
           .hass=${this.hass}
           .config=${String(value)}
           .admin=${accessOf(this.snapshot).admin}
-          @card-pick=${(e: Event) => this._setCard(board, tile.id, f.key, (e as CustomEvent<string>).detail)}
+          @card-pick=${(e: Event) => this._setCard(board, tile.id, f.key, String(value), (e as CustomEvent<string>).detail)}
         ></boopli-card-picker>`;
       }
       case "entity": {
