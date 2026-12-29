@@ -1,4 +1,5 @@
 import { t } from "./i18n";
+import type { BadgeOverview } from "./types";
 
 /**
  * Achievements in the panel. The integration only knows ids and what they need (engine.py: SERIES and
@@ -76,6 +77,21 @@ export function achievementIcon(seriesOrId: string): string {
 export function badgeSentence(b: Badge): string {
   if (!b.tier) return t(`news.single_${b.id}`);
   return t(`news.badge_${b.tier}`, { series: t(`news.series_${b.series}`) });
+}
+
+/**
+ * Which achievement unlocks a shop item, in words: "Unlocked by the gold Streak badge: 50 days in a row."
+ * The goal comes from the badges overview (`targets`), so it always matches the engine. The hidden cat stays a secret.
+ * An id this panel does not know falls back to the plain "Unlocked by an achievement".
+ */
+export function unlockHint(achievementId: string, badges?: BadgeOverview): string {
+  const b = parseAchievement(achievementId);
+  if (!b) return t("shop.needs_an_achievement");
+  if (!b.tier) return t(`shop.needs_${b.id}`);
+  const target = badges?.series.find((s) => s.id === b.series)?.targets[TIERS.indexOf(b.tier)];
+  if (target === undefined) return t("shop.needs_an_achievement");
+  const series = t(`news.series_${b.series}`);
+  return t(`shop.needs_badge_${b.tier}`, { series, goal: t(`shop.goal_${b.series}`, { count: target }) });
 }
 
 /** The funny line that goes with it. */

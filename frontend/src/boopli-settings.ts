@@ -17,6 +17,7 @@ import {
 import { weekdayNames } from "./time";
 import { sharedStyles } from "./styles";
 import "./boopli-speakers";
+import { describeButton } from "./boopli-buttons";
 import "./boopli-away";
 import { accessOf } from "./helpers";
 import "./boopli-ladders";
@@ -44,7 +45,7 @@ import type {
 const ADDRESS_CHOICE = "@address";
 
 /** The parts of Settings. Each is a card on the page, with a guide and an "Advanced" window. */
-type Area = "phone" | "lights" | "speakers" | "alarms" | "quiet" | "timing" | "ladders" | "presence" | "pet" | "wall" | "ai" | "backup" | "access" | "language";
+type Area = "phone" | "lights" | "speakers" | "alarms" | "buttons" | "quiet" | "timing" | "ladders" | "presence" | "pet" | "wall" | "ai" | "backup" | "access" | "language";
 
 interface AreaDef {
   icon: string; // a Material Design icon name (mdi:<name>)
@@ -58,6 +59,7 @@ const AREAS = (): Record<Area, AreaDef> => ({
   lights: { icon: "lightbulb-outline", title: t("settings.reminder_lights"), wizard: "lights", keys: ["lights"] },
   speakers: { icon: "volume-high", title: t("speakers.speakers"), wizard: "speakers", keys: ["speakers", "speech_template", "sounds"] },
   alarms: { icon: "bell-ring-outline", title: t("speakers.alarm_devices"), wizard: "alarms", keys: ["alarm_devices"] },
+  buttons: { icon: "gesture-tap-button", title: t("buttons.title"), wizard: "buttons", keys: ["buttons"] },
   quiet: { icon: "weather-night", title: t("settings.quiet_hours"), wizard: "quiet", keys: ["quiet_hours"] },
   timing: {
     icon: "alarm",
@@ -77,7 +79,7 @@ const AREAS = (): Record<Area, AreaDef> => ({
 
 /** The groups on the page, and the cards in each. */
 const GROUPS = (): { title: string; areas: Area[] }[] => [
-  { title: t("settings.devices"), areas: ["phone", "lights", "speakers", "alarms"] },
+  { title: t("settings.devices"), areas: ["phone", "lights", "speakers", "alarms", "buttons"] },
   { title: t("settings.timing"), areas: ["quiet", "timing", "ladders", "presence"] },
   { title: t("settings.extras"), areas: ["pet", "wall", "ai", "backup", "access", "language"] },
 ];
@@ -953,6 +955,7 @@ export class BoopliSettings extends LitElement {
       t("settings.no_reminder_lights_yet"),
       t("settings.no_speakers_yet"),
       t("settings.no_alarm_devices_yet"),
+      t("buttons.none_yet"),
       t("settings.no_ladders_of_your_own_yet"),
       t("settings.not_set_boopli_assumes_you_are"),
       t("settings.off_splits_big_tasks_into_tiny"),
@@ -977,6 +980,8 @@ export class BoopliSettings extends LitElement {
         return d.alarm_devices.length
           ? d.alarm_devices.map((a) => t("settings.on_for_s", { name: fn(a.entity_id), seconds: a.seconds  }))
           : [t("settings.no_alarm_devices_yet")];
+      case "buttons":
+        return (d.buttons ?? []).length ? (d.buttons ?? []).map((b) => describeButton(this.hass, b)) : [t("buttons.none_yet")];
       case "quiet":
         return [describeQuiet(d.quiet_hours)];
       case "timing":
@@ -1221,6 +1226,8 @@ export class BoopliSettings extends LitElement {
         return html`<boopli-speakers plain show="speakers" .hass=${this.hass} .settings=${d} @settings-patch=${patch}></boopli-speakers>`;
       case "alarms":
         return html`<boopli-speakers plain show="devices" .hass=${this.hass} .settings=${d} @settings-patch=${patch}></boopli-speakers>`;
+      case "buttons":
+        return html`<boopli-buttons .hass=${this.hass} .buttons=${d.buttons ?? []} @settings-patch=${patch}></boopli-buttons>`;
       case "quiet":
         return this._renderQuiet(d);
       case "timing":

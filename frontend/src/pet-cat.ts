@@ -1,12 +1,13 @@
 import { css, svg, type SVGTemplateResult } from "lit";
-import { extras, scarfArt } from "./pet-kit";
+import { extras } from "./pet-kit";
+import { bowArt, headArt, neckArt } from "./pet-wear";
 import { momentArt, workArms, workBehind, workFront, type Activity, type Hands, type Moment } from "./pet-work";
 import type { Mood } from "./types";
 
 /**
- * The cat: a slim black cat, dark purple in the light, with big lavender eyes, whiskers, a green
- * bow tie and a long swishing tail. A black body would disappear in a dark room, so every shape
- * has a light violet rim line. Built on the same kit as the other pets.
+ * The cat: a slim black cat, dark purple in the light, with big lavender eyes, whiskers and a long
+ * swishing tail (its green bow tie is a shop item now, see pet-wear). A black body would disappear in a
+ * dark room, so every shape has a light violet rim line. Built on the same kit as the other pets.
  */
 
 const RIM = "var(--fur-rim, #8C78CC)"; // the light outline
@@ -14,12 +15,11 @@ const DARK = "#1B1133";
 const BODY_TOP = "var(--fur, #2F2054)"; // --fur: the fur colour the pet wears (see furStyle in pet-kit)
 const BODY_BOTTOM = "var(--fur-dark, #170E2E)";
 const VEST = "var(--fur-vest, #3C2C70)";
-const NECK = { x: 100, y: 121, w: 52 }; // where a scarf goes
+const NECK = { x: 100, y: 121, w: 52 }; // where a scarf or bow tie goes
+const HAT = { x: 100, y: 54, w: 68, tilt: 0 }; // where a hat sits (see HeadAt in pet-wear)
 const EYE = "#C4B6F0";
 const EYE_LINE = "var(--fur-line, #C4B6F0)"; // the eye arcs and brows: light on the dark coat, dark when a light fur colour is worn
 const NOSE = "#D69AE8";
-const BOW = "#1F9C7C";
-const BOW_DARK = "#0E5C48";
 
 const HANDS: Hands = {
   color: "var(--fur-deep, #2A1B4A)",
@@ -95,8 +95,10 @@ export interface CatOptions {
   activity?: Activity;
   moment?: Moment;
   text?: string;
-  /** The colour of a scarf the pet wears (none = no scarf; with a scarf the bow tie is left off). */
+  /** What the pet wears at the neck (a scarf or bow tie id; none = nothing). */
   neck?: string;
+  /** What the pet wears on its head (a hat or crown id; none = nothing). */
+  head?: string;
 }
 
 export function catSvg(mood: Mood, options: CatOptions = {}): SVGTemplateResult {
@@ -131,16 +133,14 @@ export function catSvg(mood: Mood, options: CatOptions = {}): SVGTemplateResult 
       <path d=${BODY} fill="none" stroke=${RIM} stroke-width="3.5" stroke-linejoin="round"/>
       <ellipse cx="86" cy="180" rx="13" ry="7.5" fill=${VEST} stroke=${RIM} stroke-width="3.5"/>
       <ellipse cx="114" cy="180" rx="13" ry="7.5" fill=${VEST} stroke=${RIM} stroke-width="3.5"/>
-      ${scarfArt(options.neck, NECK)}
+      ${neckArt(options.neck, NECK)}
       <path d=${HEAD} fill="url(#cat-fill)" stroke=${RIM} stroke-width="3.5" stroke-linejoin="round"/>
       <path d="M62 70 C62 60 70 54 82 52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.14"/>
       ${whiskers()} ${eyes(mood)}
       <path d="M94.5 89 L105.5 89 L100 96 Z" fill=${NOSE} stroke=${NOSE} stroke-width="2" stroke-linejoin="round"/>
       ${moment === "wake" ? svg`<path d="M100 95 V98" stroke=${EYE_LINE} stroke-width="2.8" stroke-linecap="round"/>` : mouth(mood)}
       ${sleepBubble(mood)}
-      ${options.neck ? svg`` : svg`<g><path d="M100 121 L80 112 L80 130 Z" fill=${BOW} stroke=${BOW_DARK} stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M100 121 L120 112 L120 130 Z" fill=${BOW} stroke=${BOW_DARK} stroke-width="2.4" stroke-linejoin="round"/>
-        <circle cx="100" cy="121" r="5" fill="#27B592" stroke=${BOW_DARK} stroke-width="2.4"/></g>`}
+      ${bowArt(options.neck, NECK)} ${headArt(options.head, HAT)}
     </g>
     ${workFront(activity, HANDS)}
     ${activity ? svg`` : extras(mood, { z: [10, -30], tear: [-10, -62] })}

@@ -37,11 +37,24 @@ In the chore editor, every step has an optional **Finishes by itself when…** s
 
 - **An entity changes.** Pick any entity and a state (`on`, `open`, `home`…), or a number it must go above or below, and optionally how many minutes it must stay that way. Example: a door sensor opens, or soil moisture goes above 40.
 - **An NFC tag is scanned.** Pick a tag from Home Assistant's tag list, or select **Scan now** and hold your phone to the tag.
-- **A button is pressed.** Any `event`, `input_button` or `button` entity, optionally only one kind of press (single, double).
+- **A button is pressed**. Select an `event`, `input_button`, or `button` entity. You can limit it to one type of press, like a single or double press. A remote without an entity works too. In that case, select one type of press. Under **A press**, select **marks the step as done** or **snoozes the step**. A button that snoozes never starts the chore by itself. For one button that works for every chore, see [Buttons for every chore](/Boopli/setup/#buttons-for-every-chore).
 
 By default a trigger has to happen **after the step starts**, so a door that was already open does not finish "open it to dry". Below the condition, select **Count the condition if it’s already met when the step starts** to include cases like windows that are already shut. If you haven’t set a time for the condition to stay true, the step finishes right away without a nudge.
 
 An unavailable or unknown sensor never counts as done. Steps finished this way show on the Today screen under "Done by itself" with what happened, and `boopli_step_done` events carry `by` (`manual` or `auto`) and `reason`. Triggers that were already true when Home Assistant restarts are checked again, but a press or scan that happened while Home Assistant was down is lost.
+
+### Starting a chore by itself (Auto-Catch)
+
+You started the washing machine but forgot to start "Laundry" in Boopli? A step that finishes by itself or waits for something has the switch **Starts this chore by itself** (off by default). Switch it on for the steps that should start the chore. When one of that step's triggers fires while the chore is not running, the chore starts right there:
+
+- With a **Finishes by itself when…** trigger, the chore starts with that step already done. "Start the washing machine" is done, and "Hang up the laundry" comes next.
+- With a **Wait until this happens…** trigger, the chore starts with that step's turn.
+
+The steps before it are skipped and give nothing, and the questions are not asked. Only a change counts: a state that simply lasts ("the window is open") never starts the chore again, and after a run you can catch the next one (two loads of laundry a day are fine). A catch counts as the chore's planned run: if laundry is planned for 18:00 and caught at 14:00, nothing comes at 18:00.
+
+Your phone and Today show a calm line: "Laundry started by itself", with what Boopli noticed and a **Wasn't me** button. **Wasn't me** takes the chore back, and the planned time returns. It is there until you finish the next step, and the Blubs for the caught step come then too, so nothing has to be taken back later.
+
+When the same trigger fits more than one chore (the washer in "Laundry" and in "Wash towels"), none of them starts. Boopli asks **Which chore is this?** on Today and on your phone, with one button per chore and **None of these**. An unanswered question goes away after two hours. While away mode is on, only chores that keep going can be caught. The `boopli_chore_started` event carries `caught: true` and `reason` for a caught chore.
 
 ### "On it" while you work
 

@@ -29,9 +29,15 @@ On the Settings page and in the chore editor, a bar sticks to the bottom of the 
 
 ## Settings are one calm page
 
-Cards are in three groups. **Devices** has **Phone**, **Lights for nudges**, **Speakers** and **Alarm devices**. **Timing** has **Quiet hours**, **Snooze and timing**, **Nudge sequences** and **Where you are**. **Extras** has **Your pet and accent color**, **Wall board**, **AI help**, **Backup** and **Language**. Most cards have two buttons, **Guide me** (a step-by-step guide) and **Advanced** (a window for that card). On the **Wall board** card, **Edit on the wall** opens the wall board in edit mode. The Advanced window has **Save and close**, **Discard and close** (throws away what you changed in that window) and **Keep for later** (closes it and keeps your changes as an unsaved draft).
+Cards are in three groups. **Devices** has **Phone**, **Lights for nudges**, **Speakers**, **Alarm devices** and **Buttons**. **Timing** has **Quiet hours**, **Snooze and timing**, **Nudge sequences** and **Where you are**. **Extras** has **Your pet and accent color**, **Wall board**, **AI help**, **Backup** and **Language**. Most cards have two buttons, **Guide me** (a step-by-step guide) and **Advanced** (a window for that card). On the **Wall board** card, **Edit on the wall** opens the wall board in edit mode. The Advanced window has **Save and close**, **Discard and close** (throws away what you changed in that window) and **Keep for later** (closes it and keeps your changes as an unsaved draft).
 
 
+
+## Buttons for every chore
+
+On the **Buttons** card, you can set up a button for every chore, like a Zigbee button by the door. Select an `event`, `input_button`, or `button` entity. If you like, you can limit it to one type of press. Zigbee2MQTT and ZHA remotes like the IKEA RODRET work even without an entity. Boopli lists them by their device name in Home Assistant. If your remote is missing, press each button on it once, then select **Refresh**. For a remote without an entity, select one type of press. The remote sends one signal when you hold a button and another when you let go. Select **Detect by pressing**, then press the button the way you want. Boopli fills in the type of press for you. Under **A press**, select **marks the step as done** or **snoozes the step**. One button can do both. For example, press once for done and twice for snooze.
+
+A press always means the step Boopli is nudging you about right now. If there are several, the newest one. If nothing is nudging yet, the newest step whose turn it is. When nothing is due, a press does nothing. When a step has the same button under its own **Finishes by itself when…**, the step’s own setting wins.
 
 ## Start again
 

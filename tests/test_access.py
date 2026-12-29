@@ -45,6 +45,8 @@ EXPECTED = {
     "part_time": ACCESS_USE,
     "step_complete": ACCESS_USE,
     "step_release": ACCESS_USE,
+    "wasnt_me": ACCESS_USE,
+    "catch_answer": ACCESS_USE,
     "step_snooze": ACCESS_USE,
     "step_on_it": ACCESS_USE,
     "step_not_on_it": ACCESS_USE,
@@ -62,6 +64,8 @@ EXPECTED = {
     "settings_save": ACCESS_ALL,
     "setup_save": ACCESS_ALL,
     "schedule_preview": ACCESS_ALL,
+    "button_devices": ACCESS_ALL,
+    "button_listen": ACCESS_ALL,
     "ai_questions": ACCESS_ALL,
     "ai_steps": ACCESS_ALL,
     "ai_defaults": ACCESS_ALL,
@@ -74,6 +78,7 @@ EXPECTED = {
     "backup_export": ACCESS_ADMIN,
     "backup_preview": ACCESS_ADMIN,
     "backup_import": ACCESS_ADMIN,
+    "card_code": ACCESS_ADMIN,
 }
 
 

@@ -15,6 +15,11 @@ import { t, rich } from "./i18n";
 
 const MAX_QUESTIONS = 8; // the same as in the integration
 
+/** Whether a step can start its chore by itself: it finishes by itself (a button that only snoozes does not count) or waits for something. */
+function canStartChore(step: { triggers?: Trigger[]; wait_for?: Trigger[] }): boolean {
+  return (step.triggers ?? []).some((trig) => trig.does !== "snooze") || (step.wait_for ?? []).length > 0;
+}
+
 const STYLE_OPTIONS = (): { value: NudgeStyle; label: string }[] => [
   { value: "quiet", label: t("chore_editor.quiet_only_shown_in_boopli_no") },
 ];
@@ -268,6 +273,8 @@ export class BoopliChoreEditor extends LitElement {
           title: s.title.trim(),
           only_if: s.only_if && known.has(s.only_if) ? s.only_if : "",
           image: (s.image ?? "").trim(),
+          // only a step that finishes by itself or waits for something can start the chore
+          starts_chore: !!s.starts_chore && canStartChore(s),
         })),
       };
       let incomplete = false;
@@ -507,6 +514,19 @@ export class BoopliChoreEditor extends LitElement {
               this._updateStep(index, { triggers: e.detail })}
           ></boopli-triggers>
         </details>
+        ${canStartChore(step)
+          ? html`<div class="field check starts-chore">
+              <label class="inline">
+                <input
+                  type="checkbox"
+                  .checked=${step.starts_chore ?? false}
+                  @change=${(e: Event) => this._updateStep(index, { starts_chore: (e.target as HTMLInputElement).checked })}
+                />
+                ${t("chore_editor.starts_this_chore_by_itself")}
+              </label>
+              <div class="muted small">${t("chore_editor.starts_this_chore_by_itself_hint")}</div>
+            </div>`
+          : nothing}
       </div>
     `;
   }

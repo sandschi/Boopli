@@ -1,5 +1,6 @@
 import { svg, type SVGTemplateResult } from "lit";
-import { extras, scarfArt } from "./pet-kit";
+import { extras } from "./pet-kit";
+import { bowArt, headArt, neckArt } from "./pet-wear";
 import { momentArt, workArms, workBehind, workFront, type Activity, type Hands, type Moment } from "./pet-work";
 import type { Mood } from "./types";
 
@@ -13,7 +14,8 @@ import type { Mood } from "./types";
 
 const INK = "#101010";
 /** The slime has no limbs: its "hands" are small jelly arms in the same green. */
-const NECK = { x: 100, y: 167, w: 96 }; // where a scarf goes
+const NECK = { x: 100, y: 167, w: 96 }; // where a scarf or bow tie goes
+const HAT = { x: 100, y: 80, w: 68, tilt: 0 }; // where a hat sits (see HeadAt in pet-wear)
 const SLIME_HANDS: Hands = { color: "var(--fur-lt, #4DFF2B)", thick: 1, typingBehind: true };
 
 // A round jelly: wide, with a soft little tip on top and a short flat bottom to sit on.
@@ -90,8 +92,10 @@ export interface SlimeOptions {
   moment?: Moment;
   /** The words of a moment: "Level 6!" or "+10 XP". */
   text?: string;
-  /** The colour of a scarf the pet wears (none = no scarf). */
+  /** What the pet wears at the neck (a scarf or bow tie id; none = nothing). */
   neck?: string;
+  /** What the pet wears on its head (a hat or crown id; none = nothing). */
+  head?: string;
 }
 
 export function slimeSvg(mood: Mood, options: SlimeOptions = {}): SVGTemplateResult {
@@ -127,7 +131,8 @@ export function slimeSvg(mood: Mood, options: SlimeOptions = {}): SVGTemplateRes
       <circle cx="49" cy="143" r="3.6" fill="#fff" opacity="0.65"/>
       ${cheeks(mood)} ${eyes(mood)}
       ${moment === "wake" ? svg`` : mouth(mood)} ${sleepBubble(mood)}
-      ${scarfArt(options.neck, NECK)}
+      ${neckArt(options.neck, NECK)}
+      ${bowArt(options.neck, NECK)} ${headArt(options.head, HAT)}
     </g>
     ${workFront(activity, SLIME_HANDS)}
     ${activity ? svg`` : extras(mood)}

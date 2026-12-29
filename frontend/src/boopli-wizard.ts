@@ -35,6 +35,7 @@ import "./boopli-claude";
 import "./boopli-claude-guide";
 import "./boopli-pet-picker";
 import "./boopli-rung";
+import "./boopli-buttons";
 import { boardLink, starterTiles } from "./wall-tiles";
 import { sharedStyles } from "./styles";
 import { starterNamesTaken, TEMPLATES } from "./templates";
@@ -69,6 +70,7 @@ export type WizardId =
   | "lights"
   | "speakers"
   | "alarms"
+  | "buttons"
   | "presence"
   | "nudging"
   | "pet"
@@ -92,6 +94,7 @@ type StepId =
   | "spk_when"
   | "alarm_devices"
   | "alarm_detail"
+  | "buttons"
   | "presence"
   | "pet"
   | "ai_intro"
@@ -116,6 +119,7 @@ const SEQUENCES: Record<WizardId, StepId[]> = {
   lights: ["lights", "lights_detail", "done"],
   speakers: ["spk_pick", "spk_ding", "spk_speech", "spk_alarm", "spk_when", "done"],
   alarms: ["alarm_devices", "alarm_detail", "done"],
+  buttons: ["buttons", "done"],
   presence: ["presence", "done"],
   nudging: ["nudging", "done"],
   pet: ["pet", "done"],
@@ -134,6 +138,7 @@ export const WIZARD_TITLES = (): Record<WizardId, string> => ({
   lights: t("wizard.reminder_lights_setup"),
   speakers: t("wizard.speaker_setup"),
   alarms: t("wizard.alarm_devices_setup"),
+  buttons: t("buttons.title"),
   presence: t("common.where_you_are"),
   nudging: t("wizard.snooze_and_style"),
   pet: t("common.your_pet"),
@@ -161,6 +166,7 @@ const TITLES = (): Record<StepId, string> => ({
   spk_when: t("wizard.when_it_joins_in"),
   alarm_devices: t("speakers.alarm_devices"),
   alarm_detail: t("wizard.alarm_device_details"),
+  buttons: t("buttons.title"),
   presence: t("common.where_you_are"),
   pet: t("common.your_pet"),
   ai_intro: t("settings.ai_help"),
@@ -1575,6 +1581,8 @@ export class BoopliWizard extends LitElement {
         return this._renderAlarmDevices(d);
       case "alarm_detail":
         return this._renderAlarmDetail(d);
+      case "buttons":
+        return html`<boopli-buttons .hass=${this.hass} .buttons=${d.buttons ?? []} @settings-patch=${(e: CustomEvent<Partial<Settings>>) => this._set(e.detail)}></boopli-buttons>`;
       case "presence":
         return this._renderPresence(d);
       case "chores":

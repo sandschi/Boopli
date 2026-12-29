@@ -5,6 +5,7 @@ import type { PetKind } from "./pets";
 import { BONE, CLOCK, FLOWER, GEM, GLITTER_BALL, HONEY_POT, PICTURE, PILLOW, PINE_CONE, PLANT, YARN } from "./room-art";
 import { DESIGN_PAINT } from "./design-art";
 import { splitScarf } from "./pet-kit";
+import { HEAD_ITEMS, NECK_ITEMS, bowPicture, headPicture, scarfColors } from "./pet-wear";
 
 /**
  * The pictures of the shop items, and what a colour or a pattern looks like in the room.
@@ -250,9 +251,9 @@ export const ROOM_ITEMS: RoomItem[] = [
 ];
 
 /**
- * What a pet can wear. A fur colour changes the pet's main colour (every pet's drawing reads it); a neck item
- * is worn at the neck (a scarf). Each has a colour here; its price and rules live in engine.SHOP_ITEMS.
- * A new colour or scarf is one more row here, one in the integration and its name in the language files.
+ * What a pet can wear. A fur colour changes the pet's main colour (every pet's drawing reads it); the things worn at
+ * the neck (scarves, bow ties) and on the head (hats, crowns) are drawn in pet-wear.ts. Their prices and rules live in
+ * engine.SHOP_ITEMS. A new fur colour is one more row here, one in the integration and its name in the language files.
  */
 export const PET_FUR: Record<string, string> = {
   fur_snow: "#F4F1EA",
@@ -265,22 +266,15 @@ export const PET_FUR: Record<string, string> = {
   fur_gold: "#E8C45A",
 };
 
-export const PET_NECK: Record<string, string> = {
-  scarf_red: "#E8505B",
-  scarf_blue: "#4F86E0",
-  scarf_green: "#4FB36B",
-  // two colours: the scarf and its stripes ("scarf|stripes", see splitScarf)
-  scarf_striped: "#F6E3B4|#3E6FD0",
-  scarf_gold: "#E8C45A",
-};
-
-/** The fur colour and scarf colour a pet wears, from what is put on it (`placed`). "" = nothing: the pet keeps its own look. */
-export function petLook(placed: { fur?: string; neck?: string } | undefined): { fur: string; neck: string } {
-  return { fur: PET_FUR[placed?.fur ?? ""] ?? "", neck: PET_NECK[placed?.neck ?? ""] ?? "" };
+/** What a pet wears, from what is put on it (`placed`): its fur colour, and the ids of what is at its neck and on its head.
+ * "" = nothing (an id the panel does not know counts as nothing too): the pet keeps its own look. */
+export function petLook(placed: { fur?: string; neck?: string; head?: string } | undefined): { fur: string; neck: string; head: string } {
+  const known = (list: string[], id: string | undefined) => (id && list.includes(id) ? id : "");
+  return { fur: PET_FUR[placed?.fur ?? ""] ?? "", neck: known(NECK_ITEMS, placed?.neck), head: known(HEAD_ITEMS, placed?.head) };
 }
 
-/** Where a pet's look goes: the slots of the pet itself (fur and neck), next to the room's wall and floor. */
-export const PET_SLOTS = ["fur", "neck"] as const;
+/** Where a pet's look goes: the slots of the pet itself (fur, neck, head), next to the room's wall and floor. */
+export const PET_SLOTS = ["fur", "neck", "head"] as const;
 
 /** A scarf as a picture, for the shop and the inventory. */
 const scarfPicture = (colors: string) => {
@@ -297,7 +291,10 @@ export function itemArt(id: string): TemplateResult {
   const room = ROOM_ITEMS.find((item) => item.id === id);
   if (room) return room.art;
   if (PET_FUR[id]) return swatch(PET_FUR[id]);
-  if (PET_NECK[id]) return html`${scarfPicture(PET_NECK[id])}`;
+  if (scarfColors(id)) return html`${scarfPicture(scarfColors(id))}`;
+  const bow = bowPicture(id);
+  if (bow) return html`${bow}`;
+  if (HEAD_ITEMS.includes(id)) return html`${headPicture(id)}`;
   switch (id) {
     case "food_small":
       return html`${FOOD_SMALL}`;

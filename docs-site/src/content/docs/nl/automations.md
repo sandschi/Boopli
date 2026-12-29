@@ -28,7 +28,8 @@ Boopli stuurt deze gebeurtenissen via de gebeurtenisbus van Home Assistant. Je k
 
 | Gebeurtenis | Wanneer |
 |---|---|
-| `boopli_chore_started` | Een taak is gestart. |
+| `boopli_chore_started` | Een taak is gestart. Is de taak vanzelf gestart (Auto-Catch)? Dan bevat de gebeurtenis ook `caught: true` en `reason`. |
+| `boopli_catch_undone` | Een taak die vanzelf startte, is teruggedraaid met **Ik was het niet**. |
 | `boopli_questions_answered` | Je hebt de vragen bij een taak beantwoord voordat die begon. |
 | `boopli_step_active` | Een stap is aan de beurt. |
 | `boopli_step_on_it` | Je hebt bij een stap **Ik ben bezig** gekozen. |

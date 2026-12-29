@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -242,6 +243,25 @@ def test_the_references_of_a_backup_are_listed():
     entities, services = engine.backup_references(s, [chore])
     assert entities == ["binary_sensor.door", "camera.front", "light.hall", "media_player.kitchen", "person.sam", "weather.home"]
     assert services == ["mobile_app_pixel"]
+
+
+def test_the_entities_inside_a_home_assistant_card_are_listed():
+    card = {
+        "type": "vertical-stack",
+        "cards": [
+            {"type": "tile", "entity": "light.desk", "tap_action": {"action": "perform-action", "perform_action": "light.turn_on", "target": {"entity_id": ["light.lamp"]}}},
+            {"type": "entities", "entities": ["sensor.outside", {"entity": "sensor.inside", "name": "a.b"}]},
+            {"type": "picture-glance", "camera_image": "camera.front", "entities": []},
+            {"type": "custom:auto-entities", "filter": {"include": [{"entity_id": "light.*"}]}},
+        ],
+    }
+    tiles = [
+        {"type": "ha_card", "options": {"config": json.dumps(card)}},
+        {"type": "ha_card", "options": {"config": ""}},
+    ]
+    s = engine.Settings.from_dict({"boards": [{"name": "Wall", "tiles": tiles}]})
+    entities, _services = engine.backup_references(s, [])
+    assert entities == ["camera.front", "light.desk", "light.lamp", "sensor.inside", "sensor.outside"]
 
 
 def test_without_settings_or_chores_there_are_no_references():

@@ -1,5 +1,6 @@
 import { css, svg, type SVGTemplateResult } from "lit";
-import { extras, scarfArt } from "./pet-kit";
+import { extras } from "./pet-kit";
+import { bowArt, headArt, neckArt } from "./pet-wear";
 import { momentArt, workArms, workBehind, workFront, type Activity, type Hands, type Moment } from "./pet-work";
 import type { Mood } from "./types";
 
@@ -11,7 +12,8 @@ import type { Mood } from "./types";
 const INK = "#2F2E5C";
 const ORANGE = "var(--fur, #F9A03B)"; // --fur: the fur colour the pet wears (see furStyle in pet-kit)
 const ORANGE_DARK = "var(--fur-dark, #E0821F)";
-const NECK = { x: 100, y: 116, w: 58 }; // where a scarf goes
+const NECK = { x: 100, y: 116, w: 58 }; // where a scarf or bow tie goes
+const HAT = { x: 100, y: 48, w: 72, tilt: 0 }; // where a hat sits (see HeadAt in pet-wear)
 const CREAM = "#FFF4E2";
 const EAR = "#9C6A57";
 const EAR_LIGHT = "#B8826C";
@@ -94,8 +96,10 @@ export interface DogOptions {
   activity?: Activity;
   moment?: Moment;
   text?: string;
-  /** The colour of a scarf the pet wears (none = no scarf). */
+  /** What the pet wears at the neck (a scarf or bow tie id; none = nothing). */
   neck?: string;
+  /** What the pet wears on its head (a hat or crown id; none = nothing). */
+  head?: string;
 }
 
 export function dogSvg(mood: Mood, options: DogOptions = {}): SVGTemplateResult {
@@ -132,7 +136,7 @@ export function dogSvg(mood: Mood, options: DogOptions = {}): SVGTemplateResult 
       ${activity ? svg`` : svg`<path d="M97 140 V178 M103 140 V178" stroke=${INK} stroke-width="3" stroke-linecap="round"/>`}
       <ellipse cx="86" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${INK} stroke-width="4"/>
       <ellipse cx="114" cy="180" rx="13" ry="7.5" fill="#fff" stroke=${INK} stroke-width="4"/>
-      ${scarfArt(options.neck, NECK)}
+      ${neckArt(options.neck, NECK)}
       <path d=${HEAD} fill=${ORANGE}/>
       <g clip-path="url(#dog-head-clip)">
         <path d=${FACE} fill=${CREAM}/>
@@ -144,6 +148,7 @@ export function dogSvg(mood: Mood, options: DogOptions = {}): SVGTemplateResult 
       <ellipse cx="98" cy="91.6" rx="1.8" ry="1" fill="#fff" opacity="0.7"/>
       ${moment === "wake" ? svg`<path d="M100 97 V101" stroke=${INK} stroke-width="3" stroke-linecap="round"/>` : mouth(mood)}
       ${sleepBubble(mood)}
+      ${bowArt(options.neck, NECK)} ${headArt(options.head, HAT)}
     </g>
     ${workFront(activity, HANDS)}
     ${activity ? svg`` : extras(mood, { z: [10, -30], tear: [-8, -58] })}

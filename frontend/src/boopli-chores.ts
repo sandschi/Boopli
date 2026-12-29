@@ -146,6 +146,7 @@ export class BoopliChores extends LitElement {
         group: s.group ?? "",
         only_if: s.only_if ?? "",
         image: s.image ?? "",
+        starts_chore: s.starts_chore ?? false,
       })),
     };
   }

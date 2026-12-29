@@ -6,6 +6,8 @@ import type {
   AiQuestion,
   AiStep,
   AlarmDeviceCfg,
+  ButtonDevice,
+  ButtonSource,
   ClaudeStatus,
   ChoreDraft,
   ChoreQuestion,
@@ -34,6 +36,17 @@ export interface TestResult {
 
 export function saveSettings(hass: Hass, settings: Settings): Promise<{ ladders?: Settings["ladders"] } | void> {
   return hass.callWS({ type: "boopli/settings_save", settings });
+}
+
+/** The remotes that have presses but no entity for them. */
+export async function listButtonDevices(hass: Hass): Promise<ButtonDevice[]> {
+  return (await hass.callWS<{ devices: ButtonDevice[] }>({ type: "boopli/button_devices" })).devices;
+}
+
+/** Hear every press of one button until the returned function is called. Meanwhile it does nothing else in Boopli. */
+export function listenToButton(hass: Hass, button: ButtonSource, heard: (press: string) => void): Promise<() => void> {
+  const source = button.device_id ? { device_id: button.device_id } : { entity_id: button.entity_id };
+  return hass.connection.subscribeMessage<{ press: string }>((message) => heard(message.press), { type: "boopli/button_listen", ...source });
 }
 
 /** An administrator chooses what everyone else may do: 1 use, 2 also edit notes, 3 everything else. */
@@ -289,9 +302,24 @@ export function answerQuestions(
   return hass.callWS({ type: "boopli/questions_answer", run_id: runId, answers });
 }
 
+/** "Wasn't me": take back a chore that was caught by itself. */
+export function wasntMe(hass: Hass, runId: string): Promise<void> {
+  return hass.callWS({ type: "boopli/wasnt_me", run_id: runId });
+}
+
+/** The answer to "which chore is this?" ("" = none of these). */
+export function answerCatch(hass: Hass, questionId: string, choreId: string): Promise<void> {
+  return hass.callWS({ type: "boopli/catch_answer", question_id: questionId, chore_id: choreId });
+}
+
 /** Start a waiting step now, by hand (its turn begins as if what it waited for had happened). */
 export function releaseStep(hass: Hass, runId: string, stepId: string): Promise<void> {
   return hass.callWS({ type: "boopli/step_release", run_id: runId, step_id: stepId });
+}
+
+/** Card code for the wall board (admins): the config to keep for typed `code`, or the code to show for a kept `config`. */
+export function cardCode(hass: Hass, from: { code: string } | { config: string }): Promise<{ config: string; code: string }> {
+  return hass.callWS({ type: "boopli/card_code", ...from });
 }
 
 export function completeStep(
@@ -435,7 +463,7 @@ export function shopBuy(hass: Hass, item: string): Promise<void> {
 }
 
 /** The places an owned item can be put: the room's wall and floor, and the pet's fur and neck. */
-export type Place = "wall" | "floor" | "fur" | "neck";
+export type Place = "wall" | "floor" | "fur" | "neck" | "head";
 
 /** Put an owned item in a place ("" empties the place). */
 export function shopPlace(hass: Hass, place: Place, item: string): Promise<void> {

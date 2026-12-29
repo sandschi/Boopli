@@ -37,11 +37,24 @@ En el editor de tareas, cada paso tiene una sección opcional **Se completa auto
 
 - **Cambia una entidad**. Elige cualquier entidad y un estado (`on`, `open`, `home`…). Si la entidad tiene un valor numérico, elige un límite e indica si el valor debe quedar por encima o por debajo. También puedes indicar cuántos minutos debe mantenerse así. Por ejemplo, que un sensor detecte que se abre una puerta o que la humedad de la tierra supere 40.
 - **Se escanea una etiqueta NFC**. Elige una etiqueta de la lista de Home Assistant o selecciona **Escanear ahora** y acerca el teléfono a la etiqueta.
-- **Se pulsa un botón**. Elige cualquier entidad `event`, `input_button` o `button`. Si quieres, limita la condición a un tipo de pulsación (simple o doble).
+- **Se pulsa un botón**. Elige cualquier entidad `event`, `input_button` o `button`. Si quieres, limita la condición a un tipo de pulsación (simple o doble). También puedes usar un control remoto sin entidad. En ese caso, elige un solo tipo de pulsación. En **Al pulsarlo** eliges si el botón **marca el paso como hecho** o **pospone el paso**. Un botón que pospone nunca inicia la tarea automáticamente. Para un botón que sirva para todas las tareas, consulta [Botones para todas las tareas](/Boopli/es/setup/#botones-para-todas-las-tareas).
 
 Por defecto, el activador debe ocurrir **después de que empiece el paso**. Así, una puerta que ya estaba abierta no completa «Abrirla para que se seque». Debajo de la condición, selecciona **Contar la condición si ya se cumple al empezar el paso**. Así cuentan, por ejemplo, las ventanas que ya están cerradas. Si no has indicado cuánto tiempo debe mantenerse la condición, el paso se completa al instante y sin recordatorio.
 
 Un sensor que no está disponible o cuyo estado se desconoce nunca completa un paso. Los pasos que terminan así aparecen en Hoy, en «Pasos completados automáticamente», junto con lo que ocurrió. Los eventos `boopli_step_done` incluyen `by` (`manual` o `auto`) y `reason`. Si ya se cumplían los requisitos de un activador al reiniciar Home Assistant, Boopli lo vuelve a comprobar. Las pulsaciones o los escaneos que ocurrieron mientras Home Assistant estaba apagado se pierden.
+
+### Cuando una tarea se inicia sola (Auto-Catch)
+
+¿Pusiste en marcha la lavadora y se te olvidó iniciar «Lavar la ropa» en Boopli? Cada paso que se completa automáticamente o espera a que pase algo tiene la opción **Inicia esta tarea automáticamente**. Está desactivada por defecto. Actívala en los pasos que quieras que inicien la tarea. Si se produce uno de los activadores de ese paso y la tarea no está en curso, empieza justo en ese paso:
+
+- Con **Se completa automáticamente cuando…**, la tarea empieza con ese paso ya completado. «Poner en marcha la lavadora» ya está hecho y ahora toca «Tender la ropa».
+- Con **Esperar a que pase esto…**, te toca hacer ese paso en cuanto empieza la tarea.
+
+Boopli se salta los pasos anteriores y no recibes Blubs por ellos. Tampoco te hace las preguntas. Solo cuentan los cambios. Por ejemplo, si la ventana sigue abierta, la tarea no vuelve a empezar por eso. Cuando termines la tarea, podrá volver a iniciarse sola. Así puedes lavar dos cargas de ropa el mismo día. El inicio automático cuenta como el que estaba programado. Si «Lavar la ropa» estaba programada para las 18:00 y se inicia sola a las 14:00, a las 18:00 ya no pasa nada.
+
+En el teléfono y en Hoy verás un mensaje breve como *La tarea «Lavar la ropa» se inició sola*. También verás lo que notó Boopli y el botón **No fui yo**. Con **No fui yo** deshaces el inicio y la tarea vuelve a la hora programada. Puedes hacerlo hasta que completes el paso siguiente. En ese momento recibes los Blubs del paso que se completó automáticamente. Así Boopli no tendrá que quitártelos después.
+
+Si un mismo activador coincide con varias tareas, como la lavadora en «Lavar la ropa» y «Lavar las toallas», no se inicia ninguna. En Hoy y en el teléfono, Boopli te pregunta **¿Qué tarea es?** Hay un botón por tarea y otro que dice **Ninguna de estas**. Si no respondes, la pregunta desaparece al cabo de dos horas. Con el modo ausencia activado, solo pueden iniciarse solas las tareas que siguen activas mientras estás fuera. Cuando una tarea se inicia así, el evento `boopli_chore_started` también incluye `caught: true` y `reason`.
 
 ### «Estoy en ello» mientras trabajas
 

@@ -38,6 +38,7 @@ export class BoopliPet extends LitElement {
     hungry: { type: Boolean },
     fur: { type: String },
     neck: { type: String },
+    head: { type: String },
     still: { type: Boolean, reflect: true },
     activity: { type: String },
     moment: { type: String },
@@ -53,7 +54,8 @@ export class BoopliPet extends LitElement {
   declare away: boolean; // away mode is on: the stage shows a suitcase; here only the emoji pets get a badge
   declare hungry: boolean; // nothing to eat yet today: a rumbling belly and a thought of food (only over a content or happy mood)
   declare fur: string; // the fur colour it wears (#rrggbb); "" = its own colour
-  declare neck: string; // the colour of the scarf it wears (#rrggbb); "" = none
+  declare neck: string; // what it wears at the neck (a scarf or bow tie id, see pet-wear); "" = nothing
+  declare head: string; // what it wears on its head (a hat or crown id, see pet-wear); "" = nothing
   declare still: boolean; // draw it without moving (small previews)
   declare activity: Activity; // busy with housework or typing
   declare moment: Moment; // which moment to play when momentSeq changes
@@ -75,6 +77,7 @@ export class BoopliPet extends LitElement {
     this.hungry = false;
     this.fur = "";
     this.neck = "";
+    this.head = "";
     this.still = false;
     this.activity = "";
     this.moment = "";
@@ -140,7 +143,7 @@ export class BoopliPet extends LitElement {
 
   private _art() {
     const info = petInfo(this.kind);
-    const options = { activity: this.activity, moment: this._playing, text: this._text, neck: this.neck || undefined };
+    const options = { activity: this.activity, moment: this._playing, text: this._text, neck: this.neck || undefined, head: this.head || undefined };
     if (info.art && info.kind === "slime") return slimeSvg(this.mood, options);
     if (info.art && info.kind === "bear") return bearSvg(this.mood, options);
     if (info.art && info.kind === "dog") return dogSvg(this.mood, options);

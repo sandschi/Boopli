@@ -43,6 +43,19 @@ jobs:
           last=$(git tag -l "v${base}-alpha.*" | sed "s/^v${base}-alpha\.//" | sort -n | tail -1)
           next=$(( ${last:-0} + 1 ))
           echo "version=${base}-alpha.${next}" >> "$GITHUB_OUTPUT"
+          # The release notes list what came since the previous alpha of this base. The first
+          # alpha of a base starts at the last stable release below it. GitHub cannot work this
+          # out on its own: every tag sits on its own stamp commit, so no tag is an ancestor of
+          # the next one, and without a start tag the notes list every pull request ever merged.
+          if [ -n "$last" ]; then
+            prev="v${base}-alpha.${last}"
+          else
+            prev=$({ git tag -l 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$'; echo "v${base}"; } \
+              | sort -V | grep -x -B1 "v${base}" | head -1)
+            [ "$prev" = "v${base}" ] && prev=""
+          fi
+          echo "Release notes start at: ${prev:-the first commit}"
+          echo "previous=${prev}" >> "$GITHUB_OUTPUT"
 
       - name: Stamp the version and tag it
         env:
@@ -60,6 +73,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.v.outputs.version }}
+          PREVIOUS: ${{ steps.v.outputs.previous }}
         run: |
+          start=()
+          if [ -n "$PREVIOUS" ]; then start=(--notes-start-tag "$PREVIOUS"); fi
           gh release create "v${VERSION}" --verify-tag --prerelease \
-            --title "Boopli ${VERSION}" --generate-notes
+            --title "Boopli ${VERSION}" --generate-notes "${start[@]}"

@@ -14,7 +14,8 @@ const PLACES: Record<Place, { kinds: ShopItem["kind"][]; title: () => string; no
   wall: { kinds: ["color", "pattern"], title: () => t("inventory.wall"), none: () => t("inventory.plain") },
   floor: { kinds: ["color", "pattern"], title: () => t("inventory.floor"), none: () => t("inventory.plain") },
   fur: { kinds: ["fur"], title: () => t("inventory.fur"), none: () => t("inventory.own_colour") },
-  neck: { kinds: ["wear"], title: () => t("inventory.neck"), none: () => t("inventory.neck_default") },
+  neck: { kinds: ["wear"], title: () => t("inventory.neck"), none: () => t("inventory.nothing") },
+  head: { kinds: ["head"], title: () => t("inventory.head"), none: () => t("inventory.nothing") },
 };
 const isPlace = (kind: string): kind is Place => kind in PLACES;
 
@@ -147,9 +148,9 @@ export class BoopliInventory extends LitElement {
     </div>`;
   }
 
-  /** What the pet wears (fur colour, scarf): only when the household owns something for it. */
+  /** What the pet wears (fur colour, neck, head): only the places the household owns something for. */
   private _petLooks(pet: Pet) {
-    const places = (["fur", "neck"] as const).filter((p) => pet.items.some((i) => PLACES[p].kinds.includes(i.kind) && i.owned));
+    const places = (["fur", "neck", "head"] as const).filter((p) => pet.items.some((i) => PLACES[p].kinds.includes(i.kind) && i.owned));
     if (!places.length) return nothing;
     return html`<div class="group"><h4>${t("inventory.pet_looks", { name: pet.name })}</h4></div>
       ${places.map((p) => this._paint(pet, p, PLACES[p].title()))}`;

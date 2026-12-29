@@ -1,5 +1,5 @@
 import { LitElement, html, css, nothing } from "lit";
-import { answerQuestions, awayEnd, completeStep, deleteChore, errorMessage, notOnIt, onIt, partPark, partTime, questSeen, releaseStep, snoozeStep, startChore, type ParkWhen } from "./api";
+import { answerCatch, answerQuestions, awayEnd, completeStep, deleteChore, errorMessage, notOnIt, onIt, partPark, partTime, questSeen, releaseStep, snoozeStep, startChore, wasntMe, type ParkWhen } from "./api";
 import "./boopli-questions";
 import { agentOn, anyAi } from "./claude";
 import { awayWhen } from "./boopli-away";
@@ -413,6 +413,7 @@ export class BoopliToday extends LitElement {
           .mood=${"happy"}
           .fur=${look.fur}
           .neck=${look.neck}
+          .head=${look.head}
         ></boopli-pet>
         <span class="flag">${icon("flag-checkered")}</span>
       </div>
@@ -606,6 +607,48 @@ export class BoopliToday extends LitElement {
             this._partAction(() => answerQuestions(this.hass!, run.id, e.detail.answers))}
           @all-steps=${() => this._partAction(() => answerQuestions(this.hass!, run.id, {}))}
         ></boopli-questions>
+      </section>`
+    );
+  }
+
+  /** Chores that were caught by themselves and can still be taken back with "Wasn't me". */
+  private _renderCaught() {
+    const caught = (this.snapshot?.runs ?? []).filter((r) => r.caught && r.caught_open);
+    return caught.map(
+      (run) => html`<section class="card caught" role="status">
+        <span class="mark" aria-hidden="true">${icon("eye-check-outline")}</span>
+        <span class="seal" aria-hidden="true">${icon("eye-check")}</span>
+        <div class="caught-text">
+          <div class="strong">${t("today.chore_started_by_itself", { chore: run.chore_name })}</div>
+          <div class="muted small">${t("today.caught_because", { reason: run.caught_reason ?? "" })}</div>
+        </div>
+        <button ?disabled=${this._busy} @click=${() => this._partAction(() => wasntMe(this.hass!, run.id))}>
+          ${t("today.wasnt_me")}
+        </button>
+      </section>`
+    );
+  }
+
+  /** One thing fitted more than one chore: none started, so Boopli asks which one it is. */
+  private _renderCatchQuestions() {
+    return (this.snapshot?.catch_questions ?? []).map(
+      (q) => html`<section class="card ask catch-ask" role="group" aria-label=${t("today.which_chore_is_this")}>
+        <span class="mark" aria-hidden="true">${icon("help-circle-outline")}</span>
+        <div class="now-head">
+          <span class="seal" aria-hidden="true">${icon("help")}</span>
+          <div class="muted small">${q.reason}</div>
+        </div>
+        <h2>${t("today.which_chore_is_this")}</h2>
+        <div class="park-buttons">
+          ${q.options.map(
+            (o) => html`<button ?disabled=${this._busy} @click=${() => this._partAction(() => answerCatch(this.hass!, q.id, o.chore_id))}>
+              ${o.chore_name}
+            </button>`
+          )}
+          <button class="link" ?disabled=${this._busy} @click=${() => this._partAction(() => answerCatch(this.hass!, q.id, ""))}>
+            ${t("today.none_of_these")}
+          </button>
+        </div>
       </section>`
     );
   }
@@ -846,6 +889,8 @@ export class BoopliToday extends LitElement {
             </button>
           </section>`
         : nothing}
+      ${this._renderCatchQuestions()}
+      ${this._renderCaught()}
       ${this._renderQuestions()}
       ${model.now
         ? html`
@@ -1341,6 +1386,8 @@ export class BoopliToday extends LitElement {
       /* The faint symbol in the corner behind the content: the same on every card, in the card's own colour. */
       .now,
       .card.quick,
+      .card.caught,
+      .card.catch-ask,
       .pet-info,
       .sec,
       .card.banner {
@@ -1368,6 +1415,8 @@ export class BoopliToday extends LitElement {
       }
       .now > *:not(.mark),
       .card.quick > *:not(.mark),
+      .card.caught > *:not(.mark),
+      .card.catch-ask > *:not(.mark),
       .pet-info > *:not(.mark),
       .sec > *:not(.mark) {
         position: relative;
@@ -1430,6 +1479,27 @@ export class BoopliToday extends LitElement {
       /* The questions of a chore that started with all its steps: a coral card, so it is noticed without shouting. */
       .card.ask {
         --hue: #ee8a6b;
+      }
+      /* A chore that was caught by itself: a calm line with "Wasn't me" at the end. */
+      .card.caught {
+        --hue: var(--boopli-accent, var(--primary-color, #4a90e2));
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .caught-text {
+        flex: 1 1 200px;
+      }
+      .card.caught,
+      .card.catch-ask {
+        overflow-wrap: anywhere; /* a long chore name breaks instead of being cut off by the card */
+        margin-bottom: var(--gap);
+        padding: 14px 16px;
+        border-radius: 18px;
+        border: 1px solid color-mix(in srgb, var(--hue) 45%, transparent);
+        background: linear-gradient(155deg, color-mix(in srgb, var(--hue) 20%, var(--pane)), var(--pane) 62%);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
       }
       .ask h2 {
         font-size: 28px;

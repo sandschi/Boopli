@@ -37,11 +37,24 @@ Dans l’éditeur de tâches, chaque étape a une section facultative **Se termi
 
 - **Une entité change**. Choisis une entité et un état (`on`, `open`, `home`…), ou un seuil au-dessus ou en dessous duquel sa valeur doit passer. Tu peux aussi préciser combien de minutes la condition doit rester vraie. Par exemple, un capteur de porte passe à l’état ouvert ou l’humidité du sol dépasse 40.
 - **Une étiquette NFC est scannée**. Choisis une étiquette dans la liste de Home Assistant ou sélectionne **Scanner maintenant**, puis approche ton téléphone de l’étiquette.
-- **Un bouton est actionné**. Choisis une entité `event`, `input_button` ou `button`. Tu peux aussi choisir un seul type d’appui (simple ou double).
+- **Un bouton est actionné**. Choisis une entité `event`, `input_button` ou `button`. Si tu veux, choisis un seul type d’appui (simple ou double). Une télécommande sans entité fonctionne aussi. Dans ce cas, choisis un seul type d’appui. Dans **Un appui**, tu choisis si le bouton **coche l’étape comme terminée** ou **reporte l’étape**. Un bouton qui reporte ne démarre jamais la tâche automatiquement. Pour un bouton qui marche pour toutes les tâches, vois [Des boutons pour toutes les tâches](/Boopli/fr/setup/#des-boutons-pour-toutes-les-tâches).
 
 Par défaut, un déclencheur doit se produire **après le début de l’étape**. Par exemple, une porte déjà ouverte ne termine pas l’étape « ouvrir la porte pour laisser sécher ». Sous la condition, sélectionne **Compter la condition si elle est déjà remplie au début de l’étape**. Des fenêtres déjà fermées comptent alors aussi. Si tu n’as pas réglé de durée pour cette condition, l’étape se termine tout de suite, sans rappel.
 
 Un capteur indisponible ou dont l’état est inconnu ne termine jamais une étape. Les étapes terminées automatiquement s’affichent dans Aujourd’hui sous « Fait automatiquement », avec ce qui s’est passé. Les événements `boopli_step_done` contiennent `by` (`manual` ou `auto`) et `reason`. Quand Home Assistant redémarre, Boopli vérifie de nouveau les conditions déjà remplies. Il ne récupère pas les appuis ni les lectures d’étiquettes qui ont eu lieu pendant l’arrêt.
+
+### Quand une tâche démarre toute seule (Auto-Catch)
+
+Tu as lancé la machine à laver, mais tu as oublié de démarrer « Lessive » dans Boopli ? Chaque étape qui se termine automatiquement ou qui attend que quelque chose se passe a une option **Démarre cette tâche automatiquement**. Elle est désactivée par défaut. Active-la pour les étapes qui peuvent démarrer la tâche. Si l’un des déclencheurs se produit alors que la tâche n’est pas en cours, elle démarre à cette étape :
+
+- Avec **Se termine automatiquement quand…**, l’étape est déjà terminée au démarrage de la tâche. Boopli a déjà coché « Lancer la machine à laver ». Tu passes à « Étendre le linge ».
+- Avec **Attendre que ça arrive…**, c’est tout de suite à toi de faire cette étape.
+
+Boopli saute les étapes précédentes. Elles ne te rapportent pas de Blubs. Boopli ne te pose pas non plus les questions. Seul un changement compte. Par exemple, si la fenêtre reste ouverte, la tâche ne redémarre pas pour autant. Une fois la tâche terminée, elle peut à nouveau démarrer toute seule. Tu peux donc faire deux lessives dans la même journée. Ce démarrage remplace celui qui était prévu. Si « Lessive » est prévue à 18 h et démarre toute seule à 14 h, il ne se passe rien à 18 h.
+
+Sur ton téléphone et dans Aujourd’hui, tu vois un petit message comme *La tâche « Lessive » a démarré toute seule*. Tu vois aussi ce que Boopli a remarqué et le bouton **Pas moi**. Avec **Pas moi**, tu annules le démarrage et la tâche retrouve son horaire prévu. Tu peux le faire jusqu’à ce que tu termines l’étape suivante. C’est à ce moment-là que tu reçois les Blubs de l’étape terminée automatiquement. Comme ça, Boopli n’aura pas à te les retirer plus tard.
+
+Si le même déclencheur correspond à plusieurs tâches, comme la machine à laver pour « Lessive » et « Laver les serviettes », aucune ne démarre. Dans Aujourd’hui et sur ton téléphone, Boopli te demande **C’est quelle tâche ?** Tu as un bouton par tâche et un bouton **Aucune de ces tâches**. Sans réponse, la question disparaît au bout de deux heures. Quand le mode absence est activé, seules les tâches qui continuent en ton absence peuvent démarrer toutes seules. Quand une tâche démarre ainsi, l’événement `boopli_chore_started` contient aussi `caught: true` et `reason`.
 
 ### « Je m’y mets » pendant que tu avances
 

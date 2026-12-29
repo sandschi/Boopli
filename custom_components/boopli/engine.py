@@ -20,6 +20,7 @@ from __future__ import annotations
 
 
 import colorsys
+import json
 import re
 import uuid
 import zlib
@@ -81,6 +82,12 @@ TRIGGER_STATE = "state"  # an entity is in a state, or above/below a number
 TRIGGER_TAG = "tag"  # an NFC tag is scanned
 TRIGGER_BUTTON = "button"  # a button or event entity is pressed
 TRIGGER_KINDS = (TRIGGER_STATE, TRIGGER_TAG, TRIGGER_BUTTON)
+# What a press of a button does: finish the step, or snooze it (only buttons can snooze).
+DOES_DONE = "done"
+DOES_SNOOZE = "snooze"
+DOES_VALUES = (DOES_DONE, DOES_SNOOZE)
+BUTTON_DOMAINS = ("event", "input_button", "button")
+BUTTONS_MAX = 10  # general buttons in Settings
 MODE_HAPPENS = "happens"  # it has to happen after the step became active
 MODE_IS = "is"  # already being true also counts (checked when the step starts)
 MODE_VALUES = (MODE_HAPPENS, MODE_IS)
@@ -120,6 +127,7 @@ AWAY_MAX_DAYS = 400
 AWAY_STAGGER_MINUTES = 2  # back from away: the frozen chores nudge one after the other, not all at once
 EVENT_QUESTIONS_ANSWERED = "questions_answered"
 EVENT_CHORE_STARTED = "chore_started"
+EVENT_CATCH_UNDONE = "catch_undone"  # a chore that started by itself was taken back with "Wasn't me"
 EVENT_STEP_ACTIVE = "step_active"
 EVENT_STEP_ON_IT = "step_on_it"
 EVENT_STEP_DONE = "step_done"
@@ -248,6 +256,13 @@ ACTION_NOT_ON_IT = "BOOPLI_NOTONIT"  # taken back: not working on it after all
 CHECK_IN_DEFAULT = 30  # minutes until Boopli asks "still on it?"
 ON_IT_COLOR = "#2e7d32"  # the green of a notification for a step that is in progress
 QUESTIONS_STEP = "q"  # stands in for a step id in the notification of the questions
+ACTION_WASNT_ME = "BOOPLI_WASNTME"  # "Wasn't me" on the message of a chore that was caught by itself
+ACTION_CATCH = "BOOPLI_CATCH"  # the answer to "which chore is this?": carries the question id and the chore id
+CAUGHT_STEP = "c"  # stands in for a step id in the notification of a chore that was caught by itself
+CATCH_FINISH = "finish"  # caught by a "finishes by itself" trigger: the chore starts with that step done
+CATCH_RELEASE = "release"  # caught by a "wait until" trigger: the chore starts with that step's turn
+CATCH_QUESTION_HOURS = 2  # an unanswered "which chore is this?" goes away after this long
+CATCH_NONE = ""  # the answer "None of these" (carried where a chore id would be; no chore has an empty id)
 
 
 def new_id() -> str:
@@ -283,19 +298,25 @@ class Trigger:
 
     kind: str = TRIGGER_STATE
     entity_id: str = ""  # state and button
+    device_id: str = ""  # button: a remote without an entity of its own (then there is no entity_id)
     mode: str = MODE_HAPPENS  # state only; tags and buttons always "happen"
     state: str = ""  # state: the state to wait for, for example "on" or "open"
     above: float | None = None  # state: a number the value must be above
     below: float | None = None  # state: a number the value must be below
     for_minutes: int = 0  # state: it has to hold this long
     tag_id: str = ""  # tag
-    press: str = ""  # button: a specific event_type, empty = any press
+    press: str = ""  # button: a specific event_type, empty = any press; for a device see join_press
+    does: str = DOES_DONE  # button: a press finishes the step ("done") or snoozes it ("snooze")
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Trigger:
+        kind = str(d.get("kind", TRIGGER_STATE))
+        device_id = str(d.get("device_id") or "").strip() if kind == TRIGGER_BUTTON else ""
         return cls(
-            kind=str(d.get("kind", TRIGGER_STATE)),
-            entity_id=str(d.get("entity_id", "")).strip(),
+            does=str(d.get("does") or DOES_DONE).strip(),
+            kind=kind,
+            entity_id="" if device_id else str(d.get("entity_id", "")).strip(),
+            device_id=device_id,
             mode=str(d.get("mode", MODE_HAPPENS)),
             state=str(d.get("state", "")).strip(),
             above=_float_or_none(d.get("above")),
@@ -337,12 +358,15 @@ class Step:
     wait_for: list[Trigger] = field(default_factory=list)
     only_if: str = ""  # id of a question of the chore: the step is only there when it is answered yes
     image: str = ""  # a picture for the phone notification: "camera.x" or a file in the media folder
+    # Auto-Catch: while the chore is not running, this step's triggers start it at this step
+    starts_chore: bool = False
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Step:
         triggers = [Trigger.from_dict(t) for t in d.get("triggers") or []]
         size = str(d.get("size", SIZE_SMALL))
         return cls(
+            starts_chore=bool(d.get("starts_chore", False)),
             image=str(d.get("image") or "").strip(),
             only_if=str(d.get("only_if") or "").strip(),
             wait_for=[Trigger.from_dict(t) for t in d.get("wait_for") or []],
@@ -522,10 +546,21 @@ class Run:
     answers: dict[str, bool] = field(default_factory=dict)  # question id -> yes
     questions_open: bool = False  # started without answers: all steps are in, still to be asked
     asking_until: str | None = None  # the first nudge waits for the answers until then
+    # Caught by itself (Auto-Catch): a step's trigger started the chore.
+    caught: bool = False
+    caught_reason: str = ""  # what was seen, for the message ("Washer power above 10")
+    caught_open: bool = False  # "Wasn't me" can still take it back (until the next step is done)
+    caught_held: bool = False  # the Blubs of the caught step wait until the next step is done
+    caught_prev_due: str | None = None  # the chore's next due time before the catch, put back by "Wasn't me"
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Run:
         return cls(
+            caught=bool(d.get("caught", False)),
+            caught_reason=str(d.get("caught_reason") or ""),
+            caught_open=bool(d.get("caught_open", False)),
+            caught_held=bool(d.get("caught_held", False)),
+            caught_prev_due=d.get("caught_prev_due"),
             questions=[Question.from_dict(q) for q in d.get("questions") or []],
             answers={str(k): bool(v) for k, v in (d.get("answers") or {}).items()},
             questions_open=bool(d.get("questions_open", False)),
@@ -715,7 +750,7 @@ class Progress:
     food: dict[str, int] = field(default_factory=dict)  # food size -> how many are in the inventory
     fed: dict[str, int] = field(default_factory=dict)  # local date -> meals that day
     owned: list[str] = field(default_factory=list)  # ids of the shop items bought
-    placed: dict[str, str] = field(default_factory=dict)  # place ("wall", "floor", "fur", "neck": see PLACE_KINDS) -> item id
+    placed: dict[str, str] = field(default_factory=dict)  # place ("wall", "floor", "fur", "neck", "head": see PLACE_KINDS) -> item id
     achievements: list[str] = field(default_factory=list)  # ids of the achievements reached (never removed)
     stats: dict[str, int] = field(default_factory=dict)  # what the household has done so far: STAT_* -> how often
     streak: int = 0  # days in a row with a finished step, up to streak_day
@@ -1067,16 +1102,18 @@ KIND_PATTERN = "pattern"  # a pattern for the wall or the floor
 KIND_FOOD = "food"  # bought again and again, kept as a stock, fed to the pet
 KIND_UPGRADE = "upgrade"  # works as soon as it is bought (see EFFECT_MEALS)
 KIND_FUR = "fur"  # a fur colour for the pet
-KIND_WEAR = "wear"  # something the pet wears (a scarf)
-ITEM_KINDS = (KIND_EXTRA, KIND_COLOR, KIND_PATTERN, KIND_FOOD, KIND_UPGRADE, KIND_FUR, KIND_WEAR)
+KIND_WEAR = "wear"  # something the pet wears at the neck (a scarf, a bow tie)
+KIND_HEAD = "head"  # something the pet wears on its head (a hat, a crown)
+ITEM_KINDS = (KIND_EXTRA, KIND_COLOR, KIND_PATTERN, KIND_FOOD, KIND_UPGRADE, KIND_FUR, KIND_WEAR, KIND_HEAD)
 # Where an owned item can be put, and which kinds of item fit there. A new place (a hat, say) is one more row.
 PLACE_KINDS: dict[str, tuple[str, ...]] = {
     "wall": (KIND_COLOR, KIND_PATTERN),
     "floor": (KIND_COLOR, KIND_PATTERN),
     "fur": (KIND_FUR,),
     "neck": (KIND_WEAR,),
+    "head": (KIND_HEAD,),
 }
-ROOM_PLACES = tuple(PLACE_KINDS)  # the places (the room's wall and floor, and the pet's own fur and neck)
+ROOM_PLACES = tuple(PLACE_KINDS)  # the places (the room's wall and floor, and the pet's own fur, neck and head)
 EFFECT_MEALS = "meals"  # one more meal per day before the pet is full
 
 # Food sizes: what it costs in Blubs and what it gives in XP.
@@ -1110,6 +1147,7 @@ class ShopItem:
 GOLD_LEVEL = 20  # the level of every gold item that does not hang on an achievement
 DESIGN_PRICES = (20, 20, 30, 40, 150)  # a design of an achievement series, one price for each tier (in the order of TIERS)
 ONE_OFF_DESIGN_PRICE = 60  # the design of a one-off achievement
+CROWN_PRICE = 150  # the crown of a series (unlocked by its legendary achievement)
 
 SHOP_ITEMS: tuple[ShopItem, ...] = (
     ShopItem("water_bowl", KIND_EXTRA, 30, min_level=1),
@@ -1154,6 +1192,29 @@ SHOP_ITEMS: tuple[ShopItem, ...] = (
     ShopItem("fur_midnight", KIND_FUR, 120, min_level=19),
     ShopItem("scarf_gold", KIND_WEAR, 200, min_level=GOLD_LEVEL),
     ShopItem("fur_gold", KIND_FUR, 200, min_level=GOLD_LEVEL),
+    # Hats and bow ties (issue #54): a hat for the head at many levels, a bow tie at the neck (instead of a scarf).
+    ShopItem("hat_beanie", KIND_HEAD, 30, min_level=1),
+    ShopItem("bow_teal", KIND_WEAR, 20, min_level=1),
+    ShopItem("hat_cap", KIND_HEAD, 40, min_level=3),
+    ShopItem("hat_party", KIND_HEAD, 50, min_level=4),
+    ShopItem("bow_red", KIND_WEAR, 40, min_level=5),
+    ShopItem("hat_beret", KIND_HEAD, 50, min_level=6),
+    ShopItem("hat_bow", KIND_HEAD, 40, min_level=7),
+    ShopItem("hat_straw", KIND_HEAD, 60, min_level=8),
+    ShopItem("hat_headphones", KIND_HEAD, 70, min_level=9),
+    ShopItem("hat_flowers", KIND_HEAD, 70, min_level=11),
+    ShopItem("hat_chef", KIND_HEAD, 70, min_level=12),
+    ShopItem("bow_black", KIND_WEAR, 70, min_level=13),  # black with gold edges (not a gold item: no "gold" in the id)
+    ShopItem("hat_tophat", KIND_HEAD, 90, min_level=14),
+    ShopItem("hat_cowboy", KIND_HEAD, 90, min_level=15),
+    ShopItem("hat_pirate", KIND_HEAD, 100, min_level=16),
+    ShopItem("hat_wizard", KIND_HEAD, 120, min_level=18),
+    ShopItem("hat_tophat_gold", KIND_HEAD, 200, min_level=GOLD_LEVEL),
+    # A crown for each series, unlocked by its legendary achievement and by nothing else.
+    *(
+        ShopItem(f"crown_{series}", KIND_HEAD, CROWN_PRICE, achievement=achievement_id(series, TIER_LEGENDARY))
+        for series, _stat, _targets in SERIES
+    ),
     # One design for each tier of each series (a pattern of the series in the colour of the tier) and one for
     # each one-off. Each is unlocked by its own achievement and by nothing else; it fits the wall and the floor.
     *(
@@ -1229,9 +1290,10 @@ def buy_item(progress: Progress, item_id: str, level: int, kind: str = "") -> Sh
 
 
 def place_item(progress: Progress, place: str, item_id: str) -> None:
-    """Put an owned item in a place (the wall, the floor, the pet's fur or neck), or empty the place with "". Raises ShopError.
+    """Put an owned item in a place (the wall, the floor, the pet's fur, neck or head), or empty the place with "". Raises ShopError.
 
-    Which items fit a place is PLACE_KINDS: colours and patterns on the wall and the floor, a fur colour on the fur, a scarf at the neck.
+    Which items fit a place is PLACE_KINDS: colours and patterns on the wall and the floor, a fur colour on the fur, a scarf
+    or a bow tie at the neck, a hat or a crown on the head.
     """
     if place not in ROOM_PLACES:
         raise ShopError(Msg("That is not a place in the room."))
@@ -1281,8 +1343,14 @@ def validate_trigger(t: Trigger) -> str | None:
     """Return an error message, or None when the trigger is valid."""
     if t.kind not in TRIGGER_KINDS:
         return "Choose a supported condition type."
+    if t.does not in DOES_VALUES:
+        return "A button either marks the step done or snoozes it."
+    if t.does == DOES_SNOOZE and t.kind != TRIGGER_BUTTON:
+        return "Only a button can snooze a step."
     if t.kind == TRIGGER_TAG:
         return None if t.tag_id else "Pick an NFC tag."
+    if t.kind == TRIGGER_BUTTON and t.device_id:
+        return None if split_press(t.press) else "Select which type of press counts for this button."
     domain, _, name = t.entity_id.partition(".")
     if not domain or not name:
         return "Pick an entity."
@@ -1390,6 +1458,13 @@ def validate_chore(chore: Chore, ladder_ids: Iterable[str] = ()) -> str | None:
             error = validate_trigger(trigger)
             if error:
                 return Msg("Step '{title}' (wait until): {error}", title=step.title, error=as_msg(error))
+            if trigger.does == DOES_SNOOZE:
+                return Msg("Step '{title}': a button that snoozes cannot be a wait condition.", title=step.title)
+        if step.starts_chore and not (finish_triggers(step.triggers) or step.wait_for):
+            return Msg(
+                "Step '{title}' can only start the chore by itself when it finishes by itself or waits for something.",
+                title=step.title,
+            )
         if len(step.triggers) > MAX_TRIGGERS:
             return Msg("A step can have up to {max_triggers} conditions for finishing automatically.", max_triggers=MAX_TRIGGERS)
         for trigger in step.triggers:
@@ -1870,13 +1945,18 @@ def wake_steps(run: Run, now: datetime) -> list[Event]:
 # --- triggers: finishing a step by itself ---------------------------------
 
 
+def has_reading(state: str | None) -> bool:
+    """Whether an entity says anything at all right now: not unavailable, unknown or missing."""
+    return state is not None and state.strip().lower() not in NO_STATE
+
+
 def state_matches(t: Trigger, state: str | None) -> bool:
     """Whether an entity's current state satisfies a state trigger.
 
     Unavailable, unknown or missing never counts: a broken sensor must not
     finish a chore.
     """
-    if state is None or state.strip().lower() in NO_STATE:
+    if state is None or not has_reading(state):
         return False
     if t.state:
         return state.strip().lower() == t.state.lower()
@@ -1932,6 +2012,14 @@ def advance_watch(
     return now >= watch.since + timedelta(minutes=t.for_minutes)
 
 
+def pause_watch(watch: TriggerWatch) -> None:
+    """The entity has no reading (unavailable, unknown, missing). That is not a change: a state that
+    was used up stays used up, so coming back with the same state is nothing new. Only the time it
+    has to stay true starts again, because nobody knows what it did meanwhile."""
+    if not watch.blocked:
+        watch.since = None
+
+
 def watch_due(t: Trigger, watch: TriggerWatch) -> datetime | None:
     """When a true-but-not-yet-long-enough trigger will be met, so a timer can be set."""
     if t.for_minutes > 0 and watch.since is not None and not watch.blocked:
@@ -1941,6 +2029,17 @@ def watch_due(t: Trigger, watch: TriggerWatch) -> datetime | None:
 
 def tag_matches(t: Trigger, tag_id: str) -> bool:
     return t.kind == TRIGGER_TAG and bool(t.tag_id) and t.tag_id == tag_id
+
+
+def join_press(domain: str, kind: str, subtype: str) -> str:
+    """One press of a remote without an entity, as it is saved: "mqtt|action|on"."""
+    return f"{domain}|{kind}|{subtype}"
+
+
+def split_press(press: str) -> tuple[str, str, str] | None:
+    """The integration, type and subtype of a saved press of a device, or None when it is not one."""
+    parts = press.split("|", 2)
+    return (parts[0], parts[1], parts[2]) if len(parts) == 3 and all(parts) else None
 
 
 def button_pressed(
@@ -1961,12 +2060,43 @@ def button_pressed(
     return not t.press or t.press == (event_type or "")
 
 
+def finish_triggers(triggers: list[Trigger]) -> list[Trigger]:
+    """The triggers that finish a step (a button that only snoozes is left out)."""
+    return [t for t in triggers if t.does != DOES_SNOOZE]
+
+
+def button_step(
+    runs: list[Run], now: datetime, paused: frozenset[str] = frozenset()
+) -> tuple[Run, StepRun] | None:
+    """The step a general button means: the one that is nudging now, of several the one whose turn
+    began last. A snoozed step or one you are on (until its check-in is sent) is quiet for now, so it
+    is not nudging. When nothing is nudging, the active step whose turn began last. A run away mode
+    has paused (its id in `paused`) is frozen: the button never reaches it."""
+    active = [
+        (run, step)
+        for run in runs
+        if run.status == RUN_ACTIVE and run.id not in paused
+        for step in run.steps
+        if step.status == STEP_ACTIVE
+    ]
+    if not active:
+        return None
+
+    def quiet(step: StepRun) -> bool:
+        if in_progress(step):
+            return True
+        return bool(step.snoozed_until and parse_ts(step.snoozed_until) > now)
+
+    nudging = [pair for pair in active if pair[1].nudge_count > 0 and not quiet(pair[1])]
+    return max(nudging or active, key=lambda pair: (pair[1].active_at or pair[0].started_at))
+
+
 def trigger_reason(t: Trigger, name: str, state: str | None = None) -> str:
     """A short human sentence for what finished a step."""
     if t.kind == TRIGGER_TAG:
         return f"NFC tag {name or t.tag_id} scanned"
     if t.kind == TRIGGER_BUTTON:
-        return f"{name or t.entity_id} pressed"
+        return f"{name or t.entity_id or t.device_id} pressed"
     name = name or t.entity_id
     if t.state:
         return f"{name} is {t.state}"
@@ -2035,6 +2165,195 @@ def skip_round(chore: Chore, has_run: bool, now: datetime, tz: tzinfo) -> None:
         raise ValueError("no next round")  # switched off: nothing is coming
     due = compute_next_due(chore.repeat, parse_ts(chore.next_due), tz)
     chore.next_due = fmt_ts(due) if due else None
+
+
+# --- Auto-Catch: a chore starts by itself when one of its steps is seen ------------------
+#
+# A step with "Starts this chore by itself" switched on has its triggers watched while its chore
+# is not running. When one fires, the chore starts at that step (the steps before it are left out
+# and give nothing). The questions are not asked. A "finishes by itself" trigger starts the
+# chore with that step done; a "wait until" trigger starts it with that step's turn.
+
+
+@dataclass
+class CatchHit:
+    """A trigger of a chore that is not running has fired."""
+
+    chore_id: str
+    step_id: str
+    action: str  # CATCH_FINISH or CATCH_RELEASE
+    key: str  # what fired: an entity id, or "tag:<id>" for an NFC tag
+    reason: str  # what was seen, in a few words
+
+
+@dataclass
+class CatchOption:
+    """One answer to "which chore is this?"."""
+
+    chore_id: str
+    chore_name: str
+    step_id: str
+    action: str
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> CatchOption:
+        return cls(
+            chore_id=str(d.get("chore_id", "")),
+            chore_name=str(d.get("chore_name", "")),
+            step_id=str(d.get("step_id", "")),
+            action=str(d.get("action", CATCH_FINISH)),
+        )
+
+
+@dataclass
+class CatchQuestion:
+    """The same trigger fits more than one chore: none starts, Boopli asks which one it is."""
+
+    id: str
+    reason: str
+    asked_at: str
+    options: list[CatchOption] = field(default_factory=list)
+    # Which phone was offered which chores (notify service -> chore ids): each phone only gets the
+    # chores it is set up for, and an answer from a phone may only pick one of those.
+    sent: dict[str, list[str]] = field(default_factory=dict)
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> CatchQuestion:
+        sent = d.get("sent") if isinstance(d.get("sent"), dict) else {}
+        return cls(
+            id=str(d.get("id") or new_id()),
+            reason=str(d.get("reason", "")),
+            asked_at=str(d.get("asked_at", "")),
+            options=[CatchOption.from_dict(o) for o in d.get("options") or []],
+            sent={str(k): [str(c) for c in v] for k, v in sent.items() if isinstance(v, list)},
+        )
+
+
+def catch_watches(chore: Chore) -> list[tuple[Step, list[Trigger], str]]:
+    """The triggers that can catch a chore: (step, triggers, CATCH_FINISH or CATCH_RELEASE).
+
+    Only the steps with "Starts this chore by itself", of a chore that is switched on. A part
+    that was set aside for later is never caught (it has its own time, or waits for you).
+    """
+    if not chore.enabled or chore.parked:
+        return []
+    result: list[tuple[Step, list[Trigger], str]] = []
+    for step in chore.steps:
+        if not step.starts_chore:
+            continue
+        finish = finish_triggers(step.triggers)  # a button that only snoozes never starts a chore
+        if finish:
+            result.append((step, finish, CATCH_FINISH))
+        if step.wait_for:
+            result.append((step, step.wait_for, CATCH_RELEASE))
+    return result
+
+
+def catch_trigger(t: Trigger) -> Trigger:
+    """Only the change counts: a state that simply lasts ("the window is open") never catches a
+    chore, so for catching every state trigger has to happen (become true while Boopli watches)."""
+    return replace(t, mode=MODE_HAPPENS)
+
+
+def trigger_key(t: Trigger) -> str:
+    """What a trigger listens to, to see when one thing fits more than one chore."""
+    if t.kind == TRIGGER_TAG:
+        return f"tag:{t.tag_id}"
+    return f"device:{t.device_id}" if t.device_id else t.entity_id
+
+
+def sort_catches(hits: list[CatchHit]) -> tuple[list[CatchHit], list[list[CatchHit]]]:
+    """Split what fired into chores that start and groups to ask about.
+
+    A chore counts once, at the first of its steps that fired (`hits` come in step order).
+    When one thing (an entity or a tag) caught more than one chore, none of them starts:
+    they are asked about together.
+    """
+    first: dict[str, CatchHit] = {}
+    for hit in hits:
+        first.setdefault(hit.chore_id, hit)
+    by_key: dict[str, list[CatchHit]] = {}
+    for hit in first.values():
+        by_key.setdefault(hit.key, []).append(hit)
+    start = [group[0] for group in by_key.values() if len(group) == 1]
+    ask = [group for group in by_key.values() if len(group) > 1]
+    return start, ask
+
+
+def catch_schedule(chore: Chore, now: datetime, tz: tzinfo) -> str | None:
+    """A catch counts as the planned run: move the chore's next due time on. Return it from before.
+
+    A schedule skips its next time when that is still today (laundry planned for 18:00 and
+    caught at 14:00: nothing comes at 18:00). "Every N days" counts again from when this run is
+    finished. "Wasn't me" puts the returned time back.
+    """
+    before = chore.next_due
+    if chore.repeat.type == REPEAT_SCHEDULE and chore.next_due:
+        due = parse_ts(chore.next_due)
+        if due.astimezone(tz).date() == now.astimezone(tz).date():
+            following = compute_next_due(chore.repeat, max(due, now), tz)
+            chore.next_due = fmt_ts(following) if following else None
+    elif chore.repeat.type == REPEAT_EVERY_N_DAYS:
+        chore.next_due = None
+    return before
+
+
+def start_caught_run(
+    chore: Chore, step_id: str, action: str, now: datetime, reason: str, tz: tzinfo
+) -> tuple[Run, list[Event]]:
+    """Start a chore that was caught by itself at one of its steps.
+
+    The steps before it are left out. The questions are not asked: every step from there on is
+    in. CATCH_FINISH: that step is done at once, and its Blubs are held until the next step is
+    done (`caught_held`); until then "Wasn't me" can take the run back (`caught_open`). When it
+    was the last step, the run is over at once and nothing is held. CATCH_RELEASE: it is that
+    step's turn now. The chore's next due time moves on (see `catch_schedule`).
+    Raises ValueError when the step is not part of the chore.
+    """
+    index = next((i for i, s in enumerate(chore.steps) if s.id == step_id), None)
+    if index is None:
+        raise ValueError("That step is not part of the chore.")
+    run, events = start_run(replace(chore, steps=chore.steps[index:], questions=[]), now)
+    run.caught = True
+    run.caught_reason = reason
+    events[0].data["caught"] = True
+    events[0].data["reason"] = reason
+    first = run.steps[0]
+    if first.status == STEP_WAITING:
+        events += release_step(run, first.step_id, now)
+    if action == CATCH_FINISH:
+        events += complete_step(run, first.step_id, now, BY_AUTO, reason)
+    run.caught_open = run.status == RUN_ACTIVE
+    run.caught_held = run.caught_open and action == CATCH_FINISH
+    run.caught_prev_due = catch_schedule(chore, now, tz)
+    return run, events
+
+
+def close_catch(run: Run) -> bool:
+    """The next step of a caught run is done: "Wasn't me" is over. Return True when the Blubs of
+    the caught step were held and are due now."""
+    if not run.caught_open:
+        return False
+    held = run.caught_held
+    run.caught_open = False
+    run.caught_held = False
+    return held
+
+
+def undo_catch(chore: Chore | None, run: Run) -> bool:
+    """"Wasn't me": the caller drops the run. The chore gets its next due time back.
+
+    Return False when the run cannot be taken back (any more).
+    """
+    if not run.caught_open:
+        return False
+    if chore is not None:
+        chore.next_due = run.caught_prev_due
+    return True
+
+
+def catch_question_expired(question: CatchQuestion, now: datetime) -> bool:
+    return now - parse_ts(question.asked_at) >= timedelta(hours=CATCH_QUESTION_HOURS)
 
 
 # --- away mode ---------------------------------------------------------------
@@ -2198,6 +2517,18 @@ def return_from_away(
         elif chore.repeat.type == REPEAT_EVERY_N_DAYS:
             due = compute_next_due(chore.repeat, now, tz)
             chore.next_due = fmt_ts(due) if due else None
+    # A chore caught before away keeps the time "Wasn't me" would put back. When that passed while
+    # away, it starts over from today as well, so taking the catch back does not start it at once.
+    by_id = {c.id: c for c in chores}
+    for run in frozen_runs:
+        chore = by_id.get(run.chore_id)
+        if not run.caught_open or not run.caught_prev_due or chore is None:
+            continue
+        if parse_ts(run.caught_prev_due) > now:
+            continue
+        if chore.repeat.type in (REPEAT_SCHEDULE, REPEAT_EVERY_N_DAYS):
+            due = compute_next_due(chore.repeat, now, tz)
+            run.caught_prev_due = fmt_ts(due) if due else None
 
 
 def next_wakeup(
@@ -2807,11 +3138,24 @@ NIGHT_VALUES = (NIGHT_DIM, NIGHT_BLACK, NIGHT_OFF)
 # Boards saved before tiles had a place had a named size; these become the size on the grid.
 LEGACY_TILE_SIZES = {"small": (1, 1), "wide": (2, 1), "tall": (1, 2), "big": (2, 2)}
 TILE_TEXT_MAX = 300
+TILE_CARD_MAX = 20000  # the config of a dashboard card, as JSON text
+TILE_HA_CARD = "ha_card"
 RETIRED_TILE_TYPES = ("away",)  # tiles that no longer exist; boards that still have one lose it (away mode is a bar now)
 
 # type -> option -> (kind, default, extra). Kinds: choice (extra: the choices), int (extra: min, max),
-# bool, text (extra: the longest), entity (extra: the allowed domains, or None for any).
-TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
+# bool, text (extra: the longest), entity (extra: the allowed domains, or None for any), color ("" for
+# the tile's standard colour, or "#rrggbb"; anything else becomes ""), card (a dashboard card's config as
+# JSON text; extra: the longest).
+# Every type also has the options in TILE_COMMON_OPTIONS: the look (the new card or the old flat one) and,
+# for the new look, a colour of its own. Only a Home Assistant card has neither: it brings its own box.
+TILE_STYLES = ("new", "old")
+TILE_COMMON_OPTIONS: dict[str, tuple[str, Any, Any]] = {
+    "style": ("choice", "new", TILE_STYLES),
+    "color": ("color", "", None),
+}
+_ENTITY_RE = re.compile(r"^[a-z0-9_]+\.[a-z0-9_]+$")
+HEX_COLOR = re.compile(r"^#[0-9a-f]{6}$")
+_TILE_OWN_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     "clock": {"format": ("choice", "24h", ("24h", "12h")), "date": ("bool", True, None)},
     "pet": {},
     "due_now": {},
@@ -2825,17 +3169,59 @@ TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
     "calendar": {"entity_id": ("entity", "", ("calendar",)), "count": ("int", 4, (1, 10))},
     "camera": {"entity_id": ("entity", "", ("camera",)), "refresh_s": ("int", 10, (5, 300))},
     "note": {"text": ("text", "", TILE_TEXT_MAX), "big": ("bool", False, None)},
+    TILE_HA_CARD: {"config": ("card", "", TILE_CARD_MAX)},
+}
+TILE_OPTIONS: dict[str, dict[str, tuple[str, Any, Any]]] = {
+    tile_type: dict(own) if tile_type == TILE_HA_CARD else {**own, **TILE_COMMON_OPTIONS}
+    for tile_type, own in _TILE_OWN_OPTIONS.items()
 }
 
 
+def _no_constant(name: str) -> None:
+    """NaN and Infinity: Python reads them, but they are no JSON and a browser refuses them."""
+    raise ValueError(name)
+
+
+def is_card_config(text: str) -> bool:
+    """Whether a text is the config of a dashboard card: a JSON object that says its type."""
+    try:
+        config = json.loads(text, parse_constant=_no_constant)
+    except (ValueError, RecursionError):
+        return False
+    return isinstance(config, dict) and isinstance(config.get("type"), str) and bool(config["type"].strip())
+
+
+def card_entities(text: str) -> set[str]:
+    """The entities a dashboard card shows, also those of the cards inside it. Cards name them under keys such
+    as `entity`, `entities` and `camera_entity`; an action (light.turn_on) looks the same but has other keys."""
+    if not is_card_config(text):
+        return set()
+    found: set[str] = set()
+    todo: list[Any] = [json.loads(text)]
+    while todo:
+        part = todo.pop()
+        if isinstance(part, dict):
+            for key, value in part.items():
+                if key == "camera_image" or "entity" in key or "entities" in key:
+                    names = value if isinstance(value, list) else [value]
+                    found.update(name for name in names if isinstance(name, str) and _ENTITY_RE.match(name))
+                todo.append(value)
+        elif isinstance(part, list):
+            todo.extend(part)
+    return found
+
+
 def _tile_option(kind: str, default: Any, value: Any) -> Any:
+    if kind == "color":
+        color = str(value).strip().lower() if isinstance(value, str) else ""
+        return color if HEX_COLOR.match(color) else default
     if kind == "int":
         return _int(value, default)
     if kind == "bool":
         return bool(value) if value is not None else default
     if value is None:
         return default
-    return str(value).strip() if kind in ("text", "entity") else str(value)
+    return str(value).strip() if kind in ("text", "entity", "card") else str(value)
 
 
 @dataclass
@@ -2994,8 +3380,12 @@ def validate_boards(boards: list[Board]) -> str | None:
                     return Msg("'{name}': a {type} tile has an unknown {key}.", name=board.name, type=tile.type, key=key)
                 if kind == "int" and not extra[0] <= value <= extra[1]:
                     return Msg("'{name}': a {type} tile's {key} must be {extra} to {extra2}.", name=board.name, type=tile.type, key=key, extra=extra[0], extra2=extra[1])
-                if kind == "text" and len(value) > extra:
+                if kind in ("text", "card") and len(value) > extra:
                     return Msg("On “{name},” the {key} field for this tile (type: {type}) can have up to {extra} characters.", name=board.name, type=tile.type, key=key, extra=extra)
+                if kind == "card" and not value:
+                    return Msg("Select a Home Assistant card for the tile on “{name}” before saving.", name=board.name)
+                if kind == "card" and not is_card_config(value):
+                    return Msg("The code for a Home Assistant card on “{name}” is not valid.", name=board.name)
                 if kind == "entity":
                     domain, _, rest = value.partition(".")
                     if tile.type != "entity" and not value:
@@ -3010,6 +3400,62 @@ def validate_boards(boards: list[Board]) -> str | None:
 def domain_label(domains: tuple[str, ...] | None) -> str:
     """Words for the entity a tile needs, for error messages."""
     return " or ".join(domains) + " entity" if domains else "entity"
+
+
+@dataclass
+class ButtonCfg:
+    """A general button: a press finishes or snoozes the step Boopli is nudging about (see button_step)."""
+
+    entity_id: str = ""  # an event, input_button or button entity
+    press: str = ""  # a specific event_type, empty = any press
+    does: str = DOES_DONE  # "done" or "snooze"
+    device_id: str = ""  # a remote without an entity of its own (then there is no entity_id)
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any]) -> ButtonCfg:
+        device_id = str(d.get("device_id") or "").strip()
+        return cls(
+            entity_id="" if device_id else str(d.get("entity_id", "")).strip(),
+            press=str(d.get("press", "")).strip(),
+            does=str(d.get("does") or DOES_DONE).strip(),
+            device_id=device_id,
+        )
+
+    def trigger(self) -> Trigger:
+        return Trigger(
+            kind=TRIGGER_BUTTON,
+            entity_id=self.entity_id,
+            device_id=self.device_id,
+            press=self.press,
+            does=self.does,
+        )
+
+
+def validate_buttons(buttons: list[ButtonCfg]) -> str | None:
+    """Check the general buttons: a button entity, a known action, and no press that means two things."""
+    if len(buttons) > BUTTONS_MAX:
+        return Msg("You can have up to {buttons_max} buttons.", buttons_max=BUTTONS_MAX)
+    seen: dict[str, set[str]] = {}
+    for button in buttons:
+        domain, _, rest = button.entity_id.partition(".")
+        if not button.device_id and (domain not in BUTTON_DOMAINS or not rest):
+            return "Pick a button (an event, input_button or button entity)."
+        if button.does not in DOES_VALUES:
+            return "A button either marks the step done or snoozes it."
+        if button.device_id:
+            if not split_press(button.press):
+                return "Select which type of press counts for this button."
+            taken = seen.setdefault(f"device:{button.device_id}", set())
+            if button.press in taken:
+                return "This button is listed twice with the same type of press."
+            taken.add(button.press)
+            continue
+        presses = seen.setdefault(button.entity_id, set())
+        # "any press" overlaps every other press of the same button
+        if button.press in presses or (presses and (not button.press or "" in presses)):
+            return Msg("'{entity_id}' is in the list twice for the same press.", entity_id=button.entity_id)
+        presses.add(button.press)
+    return None
 
 
 @dataclass
@@ -3035,6 +3481,7 @@ class Settings:
     boards: list[Board] = field(default_factory=lambda: [default_board()])  # wall boards
     sounds: list[ExtraSound] = field(default_factory=list)  # your own sounds, shared by all speakers
     standard_done: bool = False  # the three standard styles have been turned into ladders (see seed_standard_ladders)
+    buttons: list[ButtonCfg] = field(default_factory=list)  # general buttons: done or snooze for what is nudging
 
     @classmethod
     def from_dict(cls, d: dict[str, Any] | None) -> Settings:
@@ -3089,8 +3536,10 @@ class Settings:
         ladders = d.get("ladders")
         boards = d.get("boards")
         sounds = d.get("sounds")
+        buttons = d.get("buttons")
         board_list = [Board.from_dict(x) for x in boards if isinstance(x, dict)] if isinstance(boards, list) else []
         return cls(
+            buttons=[ButtonCfg.from_dict(x) for x in buttons if isinstance(x, dict)] if isinstance(buttons, list) else [],
             sounds=[ExtraSound.from_dict(x) for x in sounds if isinstance(x, dict)] if isinstance(sounds, list) else [],
             standard_done=bool(d.get("standard_done", False)),
             boards=board_list or [default_board()],
@@ -3271,7 +3720,12 @@ def validate_settings(settings: Settings) -> str | None:
         return "Pick a pet from the list."
     if settings.accent and not ACCENT_RE.fullmatch(settings.accent):
         return "Enter a color code like #1A2B3C."
-    error = validate_sounds(settings.sounds) or validate_ladders(settings.ladders) or validate_boards(settings.boards)
+    error = (
+        validate_sounds(settings.sounds)
+        or validate_ladders(settings.ladders)
+        or validate_boards(settings.boards)
+        or validate_buttons(settings.buttons)
+    )
     if error:
         return error
     if not style_known(settings.default_style, settings.ladders):
@@ -3476,11 +3930,13 @@ def action_id(kind: str, run_id: str, step_id: str) -> str:
 
 def parse_action(action: str) -> tuple[str, str, str] | None:
     """Split a button id into (kind, run_id, step_id), or None if not ours."""
-    for kind in (ACTION_DONE, ACTION_SNOOZE, ACTION_ALL_STEPS, ACTION_ON_IT, ACTION_NOT_ON_IT):
+    for kind in (ACTION_DONE, ACTION_SNOOZE, ACTION_ALL_STEPS, ACTION_ON_IT, ACTION_NOT_ON_IT, ACTION_WASNT_ME, ACTION_CATCH):
         prefix = f"{kind}_"
         if action.startswith(prefix):
-            parts = action[len(prefix) :].split("_")
-            if len(parts) == 2 and all(parts):
+            # A catch answer carries a question id (no underscores) and a chore id (may have some).
+            parts = action[len(prefix) :].split("_", 1 if kind == ACTION_CATCH else -1)
+            # Its chore id is empty for "None of these".
+            if len(parts) == 2 and parts[0] and (parts[1] or kind == ACTION_CATCH):
                 return kind, parts[0], parts[1]
     return None
 
@@ -3505,6 +3961,11 @@ PHONE_TEXTS: dict[str, str] = {
     "still_on": "Still on: {step}?",
     "quick_look_one": "Quick look first: {count} question about what needs doing.",
     "quick_look_other": "Quick look first: {count} questions about what needs doing.",
+    "caught": "Started by itself: {reason}.",
+    "wasnt_me": "Wasn't me",
+    "which_chore": "{reason}. Which chore is this?",
+    "open_boopli": "Open Boopli",
+    "none_of_these": "None of these",
     "test_title": "Boopli test",
     "test_message": "This is a test of your Boopli notification.",
     "test_speech": "Dishwasher: empty it",
@@ -3609,6 +4070,53 @@ def check_in_payload(
 
 
 PANEL_PATH = "/boopli"  # where Boopli lives inside Home Assistant (the app opens it from a button)
+
+CATCH_PHONE_BUTTONS = 3  # Android shows at most three buttons on a notification
+
+
+def caught_payload(run_id: str, chore_name: str, reason: str, texts: dict[str, str] | None = None) -> dict[str, Any]:
+    """The calm message for a chore that was caught by itself, with "Wasn't me" to take it back."""
+    return {
+        "title": chore_name,
+        "message": phone_text(texts, "caught", reason=reason),
+        "data": {
+            "tag": notification_tag(run_id, CAUGHT_STEP),
+            "clickAction": PANEL_PATH,
+            "actions": [
+                {"action": action_id(ACTION_WASNT_ME, run_id, CAUGHT_STEP), "title": phone_text(texts, "wasnt_me")},
+            ],
+        },
+    }
+
+
+def catch_question_tag(question_id: str) -> str:
+    return notification_tag(question_id, CAUGHT_STEP)
+
+
+def catch_question_payload(
+    question: CatchQuestion, texts: dict[str, str] | None = None, chore_ids: list[str] | None = None
+) -> dict[str, Any]:
+    """"Which chore is this?": one button per chore, and "None of these" when it fits. With more chores
+    than fit, the last button opens Boopli (Today has every choice). With `chore_ids` only those
+    chores get a button (the ones that phone is set up for)."""
+    offered = [o for o in question.options if chore_ids is None or o.chore_id in chore_ids]
+    options = offered
+    if len(options) > CATCH_PHONE_BUTTONS:
+        options = options[: CATCH_PHONE_BUTTONS - 1]
+    actions: list[dict[str, str]] = [
+        {"action": action_id(ACTION_CATCH, question.id, o.chore_id), "title": o.chore_name} for o in options
+    ]
+    if len(offered) > CATCH_PHONE_BUTTONS:
+        actions.append({"action": "URI", "title": phone_text(texts, "open_boopli"), "uri": PANEL_PATH})
+    elif len(actions) < CATCH_PHONE_BUTTONS:
+        actions.append(
+            {"action": action_id(ACTION_CATCH, question.id, CATCH_NONE), "title": phone_text(texts, "none_of_these")}
+        )
+    return {
+        "title": "Boopli",
+        "message": phone_text(texts, "which_chore", reason=question.reason),
+        "data": {"tag": catch_question_tag(question.id), "clickAction": PANEL_PATH, "actions": actions},
+    }
 
 
 def questions_payload(run_id: str, chore_name: str, count: int, texts: dict[str, str] | None = None) -> dict[str, Any]:
@@ -4063,6 +4571,15 @@ def check_backup_selection(
     return None
 
 
+def button_devices(settings: Settings | None, chores: Iterable[Chore] | None) -> set[str]:
+    """The devices (remotes without an entity) that buttons and steps point to."""
+    found = {button.device_id for button in settings.buttons} if settings is not None else set()
+    for chore in chores or []:
+        for step in chore.steps:
+            found.update(trigger.device_id for trigger in [*step.triggers, *step.wait_for])
+    return found - {""}
+
+
 def backup_references(settings: Settings | None, chores: Iterable[Chore] | None) -> tuple[list[str], list[str]]:
     """The entities and the notify services a backup points to (to say which ones this install lacks)."""
     entities: set[str] = set()
@@ -4077,11 +4594,14 @@ def backup_references(settings: Settings | None, chores: Iterable[Chore] | None)
                 (services if speech.route == SPEECH_ALEXA_MEDIA else entities).add(speech.target)
         entities.update(device.entity_id for device in settings.alarm_devices)
         entities.update([settings.presence_entity, settings.ai.entity_id, settings.ai.photo_entity_id])
+        entities.update(button.entity_id for button in settings.buttons)
         for board in settings.boards:
             for tile in board.tiles:
                 value = tile.options.get("entity_id")
                 if isinstance(value, str):
                     entities.add(value)
+                if tile.type == TILE_HA_CARD:
+                    entities.update(card_entities(str(tile.options.get("config", ""))))
         services.update(phone.service for phone in settings.phones)
     for chore in chores or []:
         for step in chore.steps:

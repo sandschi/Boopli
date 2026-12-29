@@ -13,7 +13,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import Unauthorized
 from homeassistant.loader import async_get_integration
 
-from . import breakdown, engine
+from . import breakdown, cards, engine
 from .const import ACCESS_ADMIN, ACCESS_ALL, ACCESS_NOTES, ACCESS_USE, DOMAIN
 from .errors import message_key
 from .manager import BoopliError, BoopliManager
@@ -71,10 +71,15 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_part_time)
     websocket_api.async_register_command(hass, ws_step_complete)
     websocket_api.async_register_command(hass, ws_step_release)
+    websocket_api.async_register_command(hass, ws_wasnt_me)
+    websocket_api.async_register_command(hass, ws_catch_answer)
     websocket_api.async_register_command(hass, ws_step_snooze)
     websocket_api.async_register_command(hass, ws_step_on_it)
     websocket_api.async_register_command(hass, ws_step_not_on_it)
     websocket_api.async_register_command(hass, ws_settings_save)
+    websocket_api.async_register_command(hass, ws_card_code)
+    websocket_api.async_register_command(hass, ws_button_devices)
+    websocket_api.async_register_command(hass, ws_button_listen)
     websocket_api.async_register_command(hass, ws_setup_save)
     websocket_api.async_register_command(hass, ws_schedule_preview)
     websocket_api.async_register_command(hass, ws_ai_questions)
@@ -442,6 +447,51 @@ def ws_step_release(
 @_access(ACCESS_USE)
 @websocket_api.websocket_command(
     {
+        vol.Required("type"): "boopli/wasnt_me",
+        vol.Required("run_id"): str,
+    }
+)
+@websocket_api.async_response
+async def ws_wasnt_me(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """"Wasn't me": take back a chore that was caught by itself. Answered once it is saved."""
+    manager = _manager(hass)
+    if manager is None:
+        _not_loaded(connection, msg)
+        return
+    try:
+        await manager.async_wasnt_me(msg["run_id"])
+    except BoopliError as err:
+        _send_error(connection, msg, "invalid", err)
+        return
+    connection.send_result(msg["id"])
+
+
+@_access(ACCESS_USE)
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "boopli/catch_answer",
+        vol.Required("question_id"): str,
+        vol.Required("chore_id"): str,  # "" = none of these
+    }
+)
+@callback
+def ws_catch_answer(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """The answer to "which chore is this?" after one thing caught more than one chore."""
+    manager = _manager(hass)
+    if manager is None:
+        _not_loaded(connection, msg)
+        return
+    manager.answer_catch(msg["question_id"], msg["chore_id"])
+    connection.send_result(msg["id"])
+
+
+@_access(ACCESS_USE)
+@websocket_api.websocket_command(
+    {
         vol.Required("type"): "boopli/step_snooze",
         vol.Required("run_id"): str,
         vol.Required("step_id"): str,
@@ -516,12 +566,92 @@ def ws_settings_save(
         _not_loaded(connection, msg)
         return
     try:
-        manager.save_settings(msg["settings"])
+        manager.save_settings(msg["settings"], admin=bool(connection.user and connection.user.is_admin))
     except BoopliError as err:
         _send_error(connection, msg, "invalid", err)
         return
     # The ladders as saved (a new device may have been added to the standard ones), so a screen keeping its own copy can follow.
     connection.send_result(msg["id"], {"ladders": manager.snapshot()["settings"]["ladders"]})
+
+
+@_access(ACCESS_ADMIN)
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "boopli/card_code",
+        vol.Exclusive("code", "card"): str,
+        vol.Exclusive("config", "card"): str,
+    }
+)
+@callback
+def ws_card_code(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """A dashboard card for the wall board: the config to keep for typed `code`, or the code to show for a kept `config`."""
+    try:
+        config = cards.config_from_code(msg["code"]) if "code" in msg else msg.get("config", "")
+        result = {"config": config, "code": cards.code_from_config(config)}
+    except BoopliError as err:
+        _send_error(connection, msg, "invalid", err)
+        return
+    connection.send_result(msg["id"], result)
+
+
+@_access(ACCESS_ALL)
+@websocket_api.websocket_command({vol.Required("type"): "boopli/button_devices"})
+@websocket_api.async_response
+async def ws_button_devices(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """The remotes that have presses but no entity, to pick as a button."""
+    manager = _manager(hass)
+    if manager is None:
+        _not_loaded(connection, msg)
+        return
+    connection.send_result(msg["id"], {"devices": await manager.async_button_devices()})
+
+
+@_access(ACCESS_ALL)
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "boopli/button_listen",
+        vol.Exclusive("device_id", "button"): str,
+        vol.Exclusive("entity_id", "button"): str,
+    }
+)
+@websocket_api.async_response
+async def ws_button_listen(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Send every press of one button ("press it now") until the panel unsubscribes."""
+    manager = _manager(hass)
+    if manager is None:
+        _not_loaded(connection, msg)
+        return
+    stop: Callable[[], None] | None = None
+    closed = False
+
+    @callback
+    def unsubscribe() -> None:
+        nonlocal closed
+        closed = True
+        if stop is not None:
+            stop()
+
+    @callback
+    def heard(press: str) -> None:
+        connection.send_message(websocket_api.event_message(msg["id"], {"press": press}))
+
+    connection.subscriptions[msg["id"]] = unsubscribe  # before the wait: the panel may close meanwhile
+    try:
+        stop = await manager.async_learn_press(msg.get("device_id", ""), msg.get("entity_id", ""), heard)
+    except BoopliError as err:
+        connection.subscriptions.pop(msg["id"], None)
+        _send_error(connection, msg, "invalid", err)
+        return
+    if closed:
+        stop()
+        return
+    connection.send_result(msg["id"])
 
 
 @_access(ACCESS_ALL)
@@ -895,7 +1025,7 @@ def ws_shop_buy(
 def ws_shop_place(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
 ) -> None:
-    """Put an owned colour or pattern on the wall or the floor of the room ("" empties the place)."""
+    """Put an owned item in a place: the room's wall or floor, or the pet's fur, neck or head ("" empties the place)."""
     manager = _manager(hass)
     if manager is None:
         _not_loaded(connection, msg)

@@ -144,7 +144,7 @@ export class WallTileCalendar extends WallTile {
         justify-content: space-between;
         gap: 10px;
         padding: 6px 0;
-        border-top: 1px solid var(--divider-color);
+        border-top: 1px solid var(--line);
       }
       .t {
         overflow: hidden;

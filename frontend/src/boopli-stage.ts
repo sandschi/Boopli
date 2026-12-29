@@ -41,7 +41,7 @@ export class BoopliStage extends LitElement {
     momentSeq: { type: Number },
     momentText: { type: String },
     owned: { attribute: false },
-    placed: { attribute: false }, // wall and floor (colours, patterns) and the pet's own slots (fur, neck)
+    placed: { attribute: false }, // wall and floor (colours, patterns) and the pet's own slots (fur, neck, head)
     controls: { type: Boolean },
     blubs: { type: Number },
     canBuy: { type: Boolean },
@@ -61,7 +61,7 @@ export class BoopliStage extends LitElement {
   declare momentSeq: number;
   declare momentText: string;
   declare owned: string[]; // the ids of what the household bought
-  declare placed: { wall?: string; floor?: string; fur?: string; neck?: string };
+  declare placed: { wall?: string; floor?: string; fur?: string; neck?: string; head?: string };
   declare controls: boolean; // show the Blubs field and the inventory button
   declare blubs: number;
   declare canBuy: boolean; // something new can be bought right now: the Blubs field turns green
@@ -252,6 +252,7 @@ export class BoopliStage extends LitElement {
           .hungry=${this.hungry}
           .fur=${look.fur}
           .neck=${look.neck}
+          .head=${look.head}
           .activity=${activity}
           .moment=${this.moment}
           .momentSeq=${this.momentSeq}
