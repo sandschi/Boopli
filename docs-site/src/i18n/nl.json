@@ -14,7 +14,7 @@
     "install_button": "Installeer Boopli",
     "setup_button": "Stel Boopli in",
     "docs_button": "Open de documentatie",
-    "early_note": "Boopli is nog in ontwikkeling en nog niet klaar voor dagelijks gebruik. Gratis en met open broncode (MIT).",
+    "early_note": "Boopli is in bèta. Er kan nog wat veranderen. Gratis en met open broncode (MIT).",
     "hero_image_alt": "Boopli het slijm in een kamer met een waterbakje, een voerbakje en een bed",
     "steps_title": "Aan de slag in drie stappen",
     "step_1": "<b>Voeg Boopli toe.</b> Voeg de repository in de Marketplace toe als aangepaste repository en download Boopli.",

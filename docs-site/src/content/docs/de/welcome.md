@@ -29,5 +29,5 @@ Das Panel gibt es auf Englisch (en), Deutsch (de), Niederländisch (nl), Franzö
 - **Was als Nächstes kommt:** [Entwicklungsplan](/Boopli/roadmap/)
 
 :::note
-Boopli ist noch am Anfang der Entwicklung und noch nicht für den Alltag bereit. Diese Seiten beschreiben, was schon eingebaut ist.
+Boopli ist in der Betaphase. Manches kann sich noch ändern. [Erstelle ein Backup](/Boopli/de/data-and-backups/) deiner Einrichtung, bevor du Boopli aktualisierst.
 :::
