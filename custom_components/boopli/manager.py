@@ -873,6 +873,27 @@ class BoopliManager:
             events += self._apply_trigger(hit[0], hit[1], hit[2], now, hit[3])
         return events
 
+    def _look_at_state(
+        self, watches: dict[Any, engine.TriggerWatch], key: Any, trigger: engine.Trigger, now: datetime
+    ) -> tuple[engine.TriggerWatch | None, bool, str | None]:
+        """Feed the entity's current state to the watch of a state trigger: (watch, met, state).
+
+        A watch begins at the first real reading, so after a restart an entity that is not ready yet
+        does not look like one that changes when it comes back.
+        """
+        state = self.hass.states.get(trigger.entity_id)
+        value = state.state if state else None
+        if not engine.has_reading(value):
+            watch = watches.get(key)
+            if watch is not None:
+                engine.pause_watch(watch)
+            return watch, False, value
+        watch = watches.setdefault(key, engine.TriggerWatch())
+        met = engine.advance_watch(
+            trigger, watch, engine.state_matches(trigger, value), now, state.last_changed
+        )
+        return watch, met, value
+
     def _check_state_triggers(
         self,
         run: engine.Run,
@@ -887,23 +908,12 @@ class BoopliManager:
         for index, trigger in enumerate(triggers):
             if trigger.kind != engine.TRIGGER_STATE:
                 continue
-            state = self.hass.states.get(trigger.entity_id)
-            matched = engine.state_matches(trigger, state.state if state else None)
-            watch = self._watches.setdefault(
-                (run.id, step.step_id, index + offset), engine.TriggerWatch()
-            )
-            met = engine.advance_watch(
-                trigger,
-                watch,
-                matched,
-                now,
-                state.last_changed if state else None,
+            watch, met, value = self._look_at_state(
+                self._watches, (run.id, step.step_id, index + offset), trigger, now
             )
             if met and found is None:
-                found = engine.trigger_reason(
-                    trigger, self._friendly(trigger.entity_id), state.state if state else None
-                )
-            due = engine.watch_due(trigger, watch)
+                found = engine.trigger_reason(trigger, self._friendly(trigger.entity_id), value)
+            due = engine.watch_due(trigger, watch) if watch else None
             if due is not None:
                 wakeups.append(due)
         return found
@@ -1182,15 +1192,8 @@ class BoopliManager:
                 key = self._catch_key(chore, step, action, index, trigger)
                 if key in self._catch_watches:
                     continue
-                state = self.hass.states.get(trigger.entity_id)
-                watch = self._catch_watches[key] = engine.TriggerWatch()
-                engine.advance_watch(  # the first look of a "happens" trigger never fires
-                    engine.catch_trigger(trigger),
-                    watch,
-                    engine.state_matches(trigger, state.state if state else None),
-                    now,
-                    state.last_changed if state else None,
-                )
+                # the first look of a "happens" trigger never fires
+                self._look_at_state(self._catch_watches, key, engine.catch_trigger(trigger), now)
 
     def _auto_catch(self, now: datetime, wakeups: list[datetime]) -> list[engine.Event]:
         """Look at the state triggers of the chores that can be caught; start or ask about what fired."""
@@ -1204,27 +1207,22 @@ class BoopliManager:
                     continue
                 key = self._catch_key(chore, step, action, index, trigger)
                 alive.add(key)
-                state = self.hass.states.get(trigger.entity_id)
-                watch = self._catch_watches.setdefault(key, engine.TriggerWatch())
-                met = engine.advance_watch(
-                    engine.catch_trigger(trigger),
-                    watch,
-                    engine.state_matches(trigger, state.state if state else None),
-                    now,
-                    state.last_changed if state else None,
+                watch, met, value = self._look_at_state(
+                    self._catch_watches, key, engine.catch_trigger(trigger), now
                 )
+                if met and watch:
+                    # Used up: it has to turn false and true again to catch once more. That goes for every
+                    # trigger that fired, or the next one would catch the same thing again a moment later.
+                    watch.blocked = True
                 if met and found is None:
-                    watch.blocked = True  # used up: it has to turn false and true again to catch once more
                     found = engine.CatchHit(
                         chore.id,
                         step.id,
                         action,
                         engine.trigger_key(trigger),
-                        engine.trigger_reason(
-                            trigger, self._friendly(trigger.entity_id), state.state if state else None
-                        ),
+                        engine.trigger_reason(trigger, self._friendly(trigger.entity_id), value),
                     )
-                due = engine.watch_due(trigger, watch)
+                due = engine.watch_due(trigger, watch) if watch else None
                 if due is not None:
                     wakeups.append(due)
             if found is not None:

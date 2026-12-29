@@ -7,12 +7,29 @@ so the board editor has it turned from one into the other here.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 import yaml
 
 from . import engine
 from .errors import BoopliError
+
+
+class _Loader(yaml.SafeLoader):
+    """yaml.SafeLoader that reads 1e3 as a number, as JSON and Home Assistant's own card editor do."""
+
+
+class _Dumper(yaml.SafeDumper):
+    """yaml.SafeDumper that puts quotes around the text "1e3", so it is read back as text."""
+
+
+for _yaml in (_Loader, _Dumper):
+    _yaml.add_implicit_resolver(
+        "tag:yaml.org,2002:float",
+        re.compile(r"^[-+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)[eE][-+]?[0-9]+$"),
+        list("-+.0123456789"),
+    )
 
 
 def _full_size(node: yaml.Node, sizes: dict[int, int | None]) -> int:
@@ -37,7 +54,7 @@ def _full_size(node: yaml.Node, sizes: dict[int, int | None]) -> int:
 
 def _load(code: str) -> Any:
     """yaml.safe_load, but code that would grow far beyond what a tile can keep is refused first."""
-    loader = yaml.SafeLoader(code)
+    loader = _Loader(code)
     try:
         node = loader.get_single_node()
         if node is None:
@@ -70,7 +87,7 @@ def code_from_config(config: str) -> str:
     """The card code (YAML) to show for a kept config."""
     if not engine.is_card_config(config):
         return ""
-    return yaml.safe_dump(json.loads(config), sort_keys=False, allow_unicode=True)
+    return yaml.dump(json.loads(config), Dumper=_Dumper, sort_keys=False, allow_unicode=True)
 
 
 def _cards(settings: engine.Settings) -> dict[tuple[str, str], Any]:

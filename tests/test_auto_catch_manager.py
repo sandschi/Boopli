@@ -9,6 +9,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
 from custom_components.boopli import engine, manager as manager_module  # noqa: E402
@@ -410,3 +412,107 @@ def test_picking_a_chore_that_may_no_longer_start_leaves_the_others_their_choice
     assert manager.runs == {} and [[o.chore_id for o in q.options] for q in manager.catch_questions] == [["dish2"]]
     manager.answer_catch("q1", "dish2", phones={"mobile_app_ben"})
     assert [r.chore_id for r in manager.runs.values()] == ["dish2"] and manager.catch_questions == []
+
+
+# --- found by the CodeRabbit review on PR 70 ---------------------------------------------
+
+
+def washer(chore_id: str, *above: float, for_minutes: int = 0) -> engine.Chore:
+    """Two steps, so that a caught chore stays a run; the first is caught above each of the values."""
+    return engine.Chore(
+        id=chore_id,
+        name=chore_id,
+        steps=[
+            engine.Step(f"{chore_id}-start", "Start it", starts_chore=True,
+                        triggers=[engine.Trigger(kind=engine.TRIGGER_STATE, entity_id=SENSOR, above=a, for_minutes=for_minutes)
+                                  for a in above]),
+            engine.Step(f"{chore_id}-empty", "Empty it"),
+        ],
+    )
+
+
+def readings(manager, *values: str | None) -> None:
+    for value in values:
+        if value is None:
+            manager.hass.states.values.pop(SENSOR, None)
+        else:
+            manager.hass.states.values[SENSOR] = value
+        look(manager)
+
+
+@pytest.mark.parametrize("gap", ["unavailable", "unknown", None])
+def test_a_sensor_that_drops_out_and_comes_back_catches_nothing(monkeypatch, gap):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"w": washer("w", 10)}
+    readings(manager, "1200", gap, "1200", gap, gap, "1200")
+    assert manager.runs == {}
+    readings(manager, "2", gap, "1200")  # it went off, and is really on again
+    assert [r.chore_id for r in manager.runs.values()] == ["w"]
+
+
+@pytest.mark.parametrize("gap", ["unavailable", "unknown", None])
+def test_after_a_restart_the_first_real_reading_catches_nothing(monkeypatch, gap):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"w": washer("w", 10)}
+    readings(manager, gap, gap, "1200")
+    assert manager.runs == {}
+    readings(manager, "2", "1200")
+    assert len(manager.runs) == 1
+
+
+def test_a_late_sensor_that_is_off_is_looked_at_so_the_next_start_counts(monkeypatch):
+    manager = state_manager(monkeypatch)
+    ticks: list[int] = []
+    monkeypatch.setattr(manager, "_tick", lambda: (ticks.append(1), look(manager)))
+    manager.chores = {"w": washer("w", 10)}
+    readings(manager, "unavailable")
+    for value in ("2", "1200"):  # only the events tell Boopli about it
+        manager.hass.states.values[SENSOR] = value
+        manager._triggers_changed(lambda t: t.entity_id == SENSOR, lambda _t: False, value, lambda: "Washer")
+    assert len(manager.runs) == 1
+
+
+def test_a_gap_starts_the_minutes_again(monkeypatch):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"w": washer("w", 10, for_minutes=10)}
+    start = dt_util.utcnow()
+
+    def at(minute: int, value: str) -> list:
+        manager.hass.states.values[SENSOR] = value
+        wakeups: list = []
+        manager._auto_catch(start + timedelta(minutes=minute), wakeups)
+        return wakeups
+
+    at(0, "2")
+    assert at(1, "1200") == [start + timedelta(minutes=11)]
+    assert at(5, "unavailable") == []
+    assert at(8, "1200") == [start + timedelta(minutes=18)]
+    at(12, "1200")
+    assert manager.runs == {}
+    at(18, "1200")
+    assert len(manager.runs) == 1
+
+
+def test_a_step_that_waits_for_a_change_is_not_finished_by_a_dropout(monkeypatch):
+    manager = state_manager(monkeypatch)
+    trigger = engine.Trigger(kind=engine.TRIGGER_STATE, entity_id=SENSOR, above=10, mode=engine.MODE_HAPPENS)
+    waiting = engine.Chore(id="c", name="c", steps=[engine.Step("s", "Start it", triggers=[trigger])])
+    run, _ = engine.start_run(waiting, dt_util.utcnow())
+    manager.chores, manager.runs = {"c": waiting}, {run.id: run}
+    for value in ("unavailable", "1200", "unavailable", "1200"):
+        manager.hass.states.values[SENSOR] = value
+        manager._auto_finish(dt_util.utcnow(), [])
+    assert run.id in manager.runs
+    for value in ("2", "1200"):
+        manager.hass.states.values[SENSOR] = value
+        manager._auto_finish(dt_util.utcnow(), [])
+    assert manager.runs == {}
+
+
+@pytest.mark.parametrize("second", [(10, 20), (10,)])
+def test_two_conditions_on_one_sensor_ask_only_once(monkeypatch, second):
+    manager = state_manager(monkeypatch)
+    manager.chores = {"a": washer("a", 10, 20), "b": washer("b", *second)}
+    readings(manager, "2", "1200", "1200", "1200")
+    assert len(manager.catch_questions) == 1
+    assert manager.runs == {}

@@ -34,11 +34,12 @@ function contrast(a: number, b: number): number {
 }
 
 /**
- * The text colour for the main button in a tile's colour: white (bold, on a button that also gets darker
- * towards its edge), or dark on a light colour (white, yellow, light grey, ...) where white would fade away.
+ * Whether the main button in a tile's colour needs black text: white is only strong enough (4.5 to 1) on a
+ * dark colour. The button is never lighter than its colour under white text and never darker under black
+ * text (see wall-tile.ts), so the text can be read on all of it, whatever colour was picked.
  */
-export function buttonInk(hue: string): string {
-  return luminance(hue) > 0.5 ? "#1a1a1a" : "#fff";
+export function needsDarkInk(hue: string): boolean {
+  return contrast(1, luminance(hue)) < 4.5;
 }
 
 /**

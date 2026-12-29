@@ -1945,13 +1945,18 @@ def wake_steps(run: Run, now: datetime) -> list[Event]:
 # --- triggers: finishing a step by itself ---------------------------------
 
 
+def has_reading(state: str | None) -> bool:
+    """Whether an entity says anything at all right now: not unavailable, unknown or missing."""
+    return state is not None and state.strip().lower() not in NO_STATE
+
+
 def state_matches(t: Trigger, state: str | None) -> bool:
     """Whether an entity's current state satisfies a state trigger.
 
     Unavailable, unknown or missing never counts: a broken sensor must not
     finish a chore.
     """
-    if state is None or state.strip().lower() in NO_STATE:
+    if state is None or not has_reading(state):
         return False
     if t.state:
         return state.strip().lower() == t.state.lower()
@@ -2005,6 +2010,14 @@ def advance_watch(
         else:
             watch.since = now
     return now >= watch.since + timedelta(minutes=t.for_minutes)
+
+
+def pause_watch(watch: TriggerWatch) -> None:
+    """The entity has no reading (unavailable, unknown, missing). That is not a change: a state that
+    was used up stays used up, so coming back with the same state is nothing new. Only the time it
+    has to stay true starts again, because nobody knows what it did meanwhile."""
+    if not watch.blocked:
+        watch.since = None
 
 
 def watch_due(t: Trigger, watch: TriggerWatch) -> datetime | None:
