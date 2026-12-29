@@ -152,3 +152,20 @@ def test_the_code_command_goes_both_ways():
     assert connection.send_result.call_args[0][1] == {"config": '{"type": "tile"}', "code": "type: tile\n"}
     websocket_api.ws_card_code(MagicMock(data={}), connection, {"id": 2, "type": "boopli/card_code", "config": ""})
     assert connection.send_result.call_args[0][1] == {"config": "", "code": ""}
+
+
+@pytest.mark.parametrize(("number", "value"), [("1e3", 1000), ("1E+4", 10000), ("-2.5e-1", -0.25), ("1.e2", 100), (".5e1", 5)])
+def test_a_number_with_an_exponent_stays_a_number(number, value):
+    config = json.loads(cards.config_from_code(f"type: gauge\nmax: {number}\n"))
+    assert config["max"] == value and not isinstance(config["max"], str)
+
+
+def test_text_that_looks_like_such_a_number_stays_text():
+    config = '{"type": "markdown", "content": "1e3", "title": "12e5"}'
+    assert json.loads(cards.config_from_code(cards.code_from_config(config))) == json.loads(config)
+    assert json.loads(cards.config_from_code(config)) == json.loads(config)
+
+
+def test_a_number_too_big_to_keep_is_refused():
+    with pytest.raises(BoopliError, match="not valid card code"):
+        cards.config_from_code("type: gauge\nmax: 1e999")

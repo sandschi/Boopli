@@ -1,6 +1,6 @@
 import { LitElement, css, unsafeCSS, type PropertyValues } from "lit";
 import { BOOPLI_FONT } from "./fonts";
-import { buttonInk, labelTakesHue, tileHue, toHex } from "./wall-hues";
+import { needsDarkInk, labelTakesHue, tileHue, toHex } from "./wall-hues";
 import type { Hass, Snapshot, TileOptions } from "./types";
 
 /**
@@ -49,7 +49,7 @@ export class WallTile extends LitElement {
     const hue = tileHue(this.tileType, this.options.color);
     this.style.setProperty("--hue", hue);
     // any colour can be picked, so the text on it is chosen to stay readable, in the theme's own colours
-    this.style.setProperty("--hue-ink", buttonInk(hue));
+    this.toggleAttribute("dark-ink", needsDarkInk(hue));
     const theme = getComputedStyle(this);
     // a see-through text colour is checked as it looks on the card; a theme colour that cannot be read
     // (a name, hsl(...), ...) is not guessed: the label stays grey then
@@ -89,9 +89,9 @@ export const wallTileStyles = css`
        tile's own button rules still win) */
     --btn-bg: color-mix(in srgb, var(--hue) 8%, transparent);
     --btn-edge: color-mix(in srgb, var(--hue) 35%, var(--divider-color));
-    --main-bg: linear-gradient(180deg, color-mix(in srgb, var(--hue) 100%, #fff 12%), color-mix(in srgb, var(--hue) 74%, #000));
+    --main-bg: linear-gradient(180deg, var(--hue), color-mix(in srgb, var(--hue) 74%, #000));
     --main-edge: color-mix(in srgb, var(--hue) 55%, #000);
-    --main-ink: var(--hue-ink, #fff); /* white, or dark on a light colour */
+    --main-ink: #fff;
     --line: color-mix(in srgb, var(--hue) 22%, var(--divider-color)); /* thin lines between rows */
     --glow: var(--hue); /* the glow of something that is on */
     display: block;
@@ -106,6 +106,11 @@ export const wallTileStyles = css`
     background: linear-gradient(155deg, color-mix(in srgb, var(--hue) 20%, var(--pane)), var(--pane) 62%);
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
     font-family: ${unsafeCSS(BOOPLI_FONT)};
+  }
+  /* a light colour: black text, and the button gets lighter towards the top instead of darker below */
+  :host([dark-ink]) {
+    --main-bg: linear-gradient(180deg, color-mix(in srgb, var(--hue) 74%, #fff), var(--hue));
+    --main-ink: #000;
   }
   :host([old]) {
     --pad: 12px 8px 0;
@@ -134,9 +139,10 @@ export const wallTileStyles = css`
     font-size: clamp(12px, 3.2cqw, 18px);
     margin-bottom: 4px;
   }
-  /* a very dark colour of its own would make the label too dim: then it stays grey */
+  /* a colour that is too weak to read here: then the label is grey, a bit stronger than the theme's
+     grey, because the card behind it is tinted */
   :host([plain-label]) .label {
-    color: var(--secondary-text-color);
+    color: color-mix(in srgb, var(--primary-text-color) 50%, var(--secondary-text-color));
   }
   :host([old]) .label {
     color: var(--secondary-text-color);

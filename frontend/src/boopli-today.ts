@@ -1386,6 +1386,8 @@ export class BoopliToday extends LitElement {
       /* The faint symbol in the corner behind the content: the same on every card, in the card's own colour. */
       .now,
       .card.quick,
+      .card.caught,
+      .card.catch-ask,
       .pet-info,
       .sec,
       .card.banner {
@@ -1413,6 +1415,8 @@ export class BoopliToday extends LitElement {
       }
       .now > *:not(.mark),
       .card.quick > *:not(.mark),
+      .card.caught > *:not(.mark),
+      .card.catch-ask > *:not(.mark),
       .pet-info > *:not(.mark),
       .sec > *:not(.mark) {
         position: relative;
@@ -1478,17 +1482,24 @@ export class BoopliToday extends LitElement {
       }
       /* A chore that was caught by itself: a calm line with "Wasn't me" at the end. */
       .card.caught {
+        --hue: var(--boopli-accent, var(--primary-color, #4a90e2));
         display: flex;
         align-items: center;
         gap: 12px;
         flex-wrap: wrap;
-        margin-bottom: var(--gap);
       }
       .caught-text {
         flex: 1 1 200px;
       }
-      .catch-ask {
+      .card.caught,
+      .card.catch-ask {
+        overflow-wrap: anywhere; /* a long chore name breaks instead of being cut off by the card */
         margin-bottom: var(--gap);
+        padding: 14px 16px;
+        border-radius: 18px;
+        border: 1px solid color-mix(in srgb, var(--hue) 45%, transparent);
+        background: linear-gradient(155deg, color-mix(in srgb, var(--hue) 20%, var(--pane)), var(--pane) 62%);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
       }
       .ask h2 {
         font-size: 28px;
