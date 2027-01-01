@@ -2,17 +2,20 @@
 
 from __future__ import annotations
 
+import asyncio
 import sys
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 
-from homeassistant.exceptions import Unauthorized  # noqa: E402
+from homeassistant.core import Context, ServiceCall  # noqa: E402
+from homeassistant.exceptions import ServiceValidationError, Unauthorized, UnknownUser  # noqa: E402
 
+import custom_components.boopli as boopli  # noqa: E402
 from custom_components.boopli import manager as manager_module, websocket_api  # noqa: E402
 from custom_components.boopli.const import (  # noqa: E402
     ACCESS_ADMIN,
@@ -251,3 +254,109 @@ def test_room_notes_travel_only_to_people_who_may_edit_them():
     assert manager.snapshot_for(ADMIN)["home"]["rooms"][0]["notes"] == "Door sticks"
     manager.access_level = ACCESS_NOTES
     assert manager.snapshot_for(PERSON)["home"]["rooms"][0]["notes"] == "Door sticks"
+
+
+# --- the Home Assistant actions (boopli.add_task ...) ---
+
+# What each action needs: the same as its twin in the panel. A new action has to be added here.
+EXPECTED_ACTIONS = {
+    "add_task": ACCESS_ALL,
+    "break_down": ACCESS_ALL,
+    "delete_chore": ACCESS_ALL,
+    "start_chore": ACCESS_USE,
+    "complete_step": ACCESS_USE,
+    "snooze_step": ACCESS_USE,
+    "step_on_it": ACCESS_USE,
+    "step_not_on_it": ACCESS_USE,
+    "set_away": ACCESS_USE,
+    "end_away": ACCESS_USE,
+}
+ACTION_DATA = {
+    "add_task": {"title": "Dishes"},
+    "break_down": {"task": "Dishes"},
+    "set_away": {},
+    "end_away": {},
+}
+# The manager method behind each action: it must not be reached by a refused call.
+ACTION_METHODS = {
+    "add_task": "add_task",
+    "break_down": "async_ai_steps",
+    "delete_chore": "delete_chore",
+    "start_chore": "start_chore",
+    "complete_step": "complete_active_step_for",
+    "snooze_step": "snooze_chore",
+    "step_on_it": "on_it_chore",
+    "step_not_on_it": "not_on_it_chore",
+    "set_away": "set_away",
+    "end_away": "end_away",
+}
+
+
+def registered_actions(hass) -> dict[str, tuple]:
+    """Every action the integration registers: name -> (handler, schema)."""
+    hass.services.async_register = MagicMock()
+    original = boopli.async_register_websocket_commands
+    boopli.async_register_websocket_commands = MagicMock()
+    try:
+        asyncio.run(boopli.async_setup(hass, {}))
+    finally:
+        boopli.async_register_websocket_commands = original
+    return {c.args[1]: (c.args[2], c.args[3]) for c in hass.services.async_register.call_args_list}
+
+
+def run_action(name: str, level: int | None, user, user_id: str | None = "someone"):
+    """Run an action the way Home Assistant does. Returns (the manager's method, the answer)."""
+    hass = make_hass(level)
+    hass.auth.async_get_user = AsyncMock(return_value=user)
+    method = (AsyncMock if name == "break_down" else MagicMock)(return_value={"steps": []})
+    if level is not None:
+        setattr(hass.data[DOMAIN], ACTION_METHODS[name], method)
+    handler, schema = registered_actions(hass)[name]
+    data = ACTION_DATA.get(name, {"chore": "Dishes"})
+    call = ServiceCall(hass, DOMAIN, name, schema(data) if schema else data, Context(user_id=user_id))
+    try:
+        answer = asyncio.run(handler(call))
+    except (Unauthorized, UnknownUser):
+        method.assert_not_called()
+        raise
+    return method, answer
+
+
+def test_every_action_is_in_the_list():
+    assert set(registered_actions(make_hass(ACCESS_USE))) == set(EXPECTED_ACTIONS) == set(ACTION_METHODS)
+
+
+@pytest.mark.parametrize("level", [1, 2, 3])
+@pytest.mark.parametrize("name", EXPECTED_ACTIONS)
+def test_the_actions_follow_the_level_for_a_person(name, level):
+    if EXPECTED_ACTIONS[name] <= level:
+        run_action(name, level, PERSON)[0].assert_called_once()
+    else:
+        with pytest.raises(Unauthorized):
+            run_action(name, level, PERSON)
+
+
+@pytest.mark.parametrize("name", EXPECTED_ACTIONS)
+def test_an_admin_may_run_every_action(name):
+    run_action(name, ACCESS_USE, ADMIN)[0].assert_called_once()
+
+
+@pytest.mark.parametrize("name", EXPECTED_ACTIONS)
+def test_an_action_without_a_person_keeps_working(name):
+    """An automation with its own trigger has no person behind it."""
+    run_action(name, ACCESS_USE, None, user_id=None)[0].assert_called_once()
+
+
+@pytest.mark.parametrize("name", EXPECTED_ACTIONS)
+def test_an_action_from_an_unknown_person_is_refused(name):
+    with pytest.raises(UnknownUser):
+        run_action(name, ACCESS_ALL, None, user_id="deleted")
+
+
+def test_break_down_still_returns_its_steps():
+    assert run_action("break_down", ACCESS_ALL, PERSON)[1] == {"steps": []}
+
+
+def test_an_action_before_setup_says_so():
+    with pytest.raises(ServiceValidationError):
+        run_action("add_task", None, PERSON)

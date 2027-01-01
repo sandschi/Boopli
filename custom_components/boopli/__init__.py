@@ -5,7 +5,10 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+from collections.abc import Awaitable, Callable
+from functools import wraps
 from pathlib import Path
+from typing import Any
 
 import voluptuous as vol
 
@@ -18,11 +21,13 @@ from homeassistant.core import (
     ServiceResponse,
     SupportsResponse,
 )
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import ServiceValidationError, Unauthorized, UnknownUser
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
 from .const import (
+    ACCESS_ALL,
+    ACCESS_USE,
     DATA_STATIC_REGISTERED,
     DOMAIN,
     PANEL_BUNDLE,
@@ -107,6 +112,27 @@ def _manager(hass: HomeAssistant) -> BoopliManager:
     return manager
 
 
+def _access(
+    hass: HomeAssistant, level: int, handler: Callable[[ServiceCall], Awaitable[Any]]
+) -> Callable[[ServiceCall], Awaitable[Any]]:
+    """Guard an action with the same access level as its twin in the panel (see websocket_api._access).
+
+    A call without a person (an automation with its own trigger, for example) stays allowed.
+    """
+
+    @wraps(handler)
+    async def guarded(call: ServiceCall) -> Any:
+        if call.context.user_id:
+            user = await hass.auth.async_get_user(call.context.user_id)
+            if user is None:
+                raise UnknownUser(context=call.context)
+            if not _manager(hass).may(user, level):
+                raise Unauthorized(context=call.context)
+        return await handler(call)
+
+    return guarded
+
+
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Register the websocket commands and services (once per Home Assistant run)."""
     async_register_websocket_commands(hass)
@@ -180,30 +206,20 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         except BoopliError as err:
             raise ServiceValidationError(str(err)) from err
 
-    hass.services.async_register(DOMAIN, SERVICE_ADD_TASK, add_task, ADD_TASK_SCHEMA)
-    hass.services.async_register(
-        DOMAIN,
-        SERVICE_BREAK_DOWN,
-        break_down,
-        BREAK_DOWN_SCHEMA,
-        supports_response=SupportsResponse.ONLY,
-    )
-    hass.services.async_register(
-        DOMAIN, SERVICE_START_CHORE, start_chore, CHORE_SCHEMA
-    )
-    hass.services.async_register(
-        DOMAIN, SERVICE_COMPLETE_STEP, complete_step, CHORE_SCHEMA
-    )
-    hass.services.async_register(
-        DOMAIN, SERVICE_SNOOZE_STEP, snooze_step, CHORE_SCHEMA
-    )
-    hass.services.async_register(DOMAIN, SERVICE_STEP_ON_IT, step_on_it, CHORE_SCHEMA)
-    hass.services.async_register(DOMAIN, SERVICE_STEP_NOT_ON_IT, step_not_on_it, CHORE_SCHEMA)
-    hass.services.async_register(
-        DOMAIN, SERVICE_DELETE_CHORE, delete_chore, CHORE_SCHEMA
-    )
-    hass.services.async_register(DOMAIN, SERVICE_SET_AWAY, set_away, SET_AWAY_SCHEMA)
-    hass.services.async_register(DOMAIN, SERVICE_END_AWAY, end_away)
+    def register(name: str, level: int, handler: Callable[[ServiceCall], Awaitable[Any]], schema: vol.Schema | None, **kwargs: Any) -> None:
+        """Register one action. Each one names its access level, so none stays open by accident."""
+        hass.services.async_register(DOMAIN, name, _access(hass, level, handler), schema, **kwargs)
+
+    register(SERVICE_ADD_TASK, ACCESS_ALL, add_task, ADD_TASK_SCHEMA)
+    register(SERVICE_BREAK_DOWN, ACCESS_ALL, break_down, BREAK_DOWN_SCHEMA, supports_response=SupportsResponse.ONLY)
+    register(SERVICE_DELETE_CHORE, ACCESS_ALL, delete_chore, CHORE_SCHEMA)
+    register(SERVICE_START_CHORE, ACCESS_USE, start_chore, CHORE_SCHEMA)
+    register(SERVICE_COMPLETE_STEP, ACCESS_USE, complete_step, CHORE_SCHEMA)
+    register(SERVICE_SNOOZE_STEP, ACCESS_USE, snooze_step, CHORE_SCHEMA)
+    register(SERVICE_STEP_ON_IT, ACCESS_USE, step_on_it, CHORE_SCHEMA)
+    register(SERVICE_STEP_NOT_ON_IT, ACCESS_USE, step_not_on_it, CHORE_SCHEMA)
+    register(SERVICE_SET_AWAY, ACCESS_USE, set_away, SET_AWAY_SCHEMA)
+    register(SERVICE_END_AWAY, ACCESS_USE, end_away, None)
     return True
 
 
